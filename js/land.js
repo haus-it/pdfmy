@@ -77,6 +77,19 @@
       CH: 'Gerichts- und Behördenfristen berechnen – mit Vorfrist, Feiertagen, Fristenstillstand und Kalendereintrag' },
     frLandLabel: { DE: 'Bundesland (Gericht/Behörde)', AT: 'Staat oder Bundesland (Gericht/Behörde)' },
     quelleBeispiel: { DE: 'z. B. Jobbörse der Agentur für Arbeit', AT: 'z. B. Stellenangebot des AMS', CH: 'z. B. Job-Room (arbeit.swiss)' },
+    // Anlagen/Beilagen zu Schriftsätzen (app-v371): DE „Anlage K 1“, AT „Beilage ./A“, CH „Beilage 1“ bzw. „KB 1“
+    anlMenu: { DE: 'Anlagen nummerieren …', AT: 'Beilagen nummerieren …' },
+    anlTitel: { DE: 'Anlagen nummerieren', AT: 'Beilagen nummerieren' },
+    anlTip: { DE: 'Jede geöffnete Datei wird eine Anlage: Stempel „Anlage K 1“, Anlagenverzeichnis, einzelne Dateien für das beA',
+      AT: 'Jede geöffnete Datei wird eine Beilage: Stempel „Beilage ./A“, Beilagenverzeichnis, einzelne Dateien für den ERV',
+      CH: 'Jede geöffnete Datei wird eine Beilage: Stempel „Beilage 1“, Beilagenverzeichnis, einzelne Dateien für die elektronische Eingabe' },
+    anlHinweis: { DE: 'Jede geöffnete Datei wird eine Anlage – in der Reihenfolge der Seitenübersicht.', AT: 'Jede geöffnete Datei wird eine Beilage – in der Reihenfolge der Seitenübersicht.' },
+    anlPreLabel: { DE: 'Kennbuchstabe', AT: 'Buchstaben oder Ziffern', CH: 'Kürzel (freiwillig)' },
+    anlStampLabel: { DE: 'Stempel „Anlage …“ oben rechts auf die erste Seite jeder Anlage', AT: 'Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage' },
+    anlIndexLabel: { DE: 'Anlagenverzeichnis erstellen', AT: 'Beilagenverzeichnis erstellen' },
+    anlEachLabel: { DE: 'Jede Anlage als eigene Datei speichern (beA-tauglich, als ZIP oder in den Ablageordner)',
+      AT: 'Jede Beilage als eigene Datei speichern (für den ERV, als ZIP oder in den Ablageordner)',
+      CH: 'Jede Beilage als eigene Datei speichern (für die elektronische Eingabe, als ZIP oder in den Ablageordner)' },
     steuerberater: { DE: 'Belege für Steuerberater (DATEV) …', AT: 'Belege für Steuerberater (DATEV/RZL) …', CH: 'Belege für den Treuhänder …', XX: 'Belege für Steuerberater (DATEV) …' },
   };
   // Vorschlagslisten je Land (z. B. „Stellenangebot gefunden über“) – bleiben deutsch, denn sie stehen im deutschen Nachweis
@@ -94,6 +107,20 @@
   const VEREIN = { DE: { satzung: 'Satzung', pruefer: 'Kassenprüfer' }, AT: { satzung: 'Statuten', pruefer: 'Rechnungsprüfer' }, CH: { satzung: 'Statuten', pruefer: 'Rechnungsrevisoren' } };
   // i18n-an
   const verein = (land = get()) => VEREIN[land] || VEREIN.DE;
+  /* Bezeichnung einer Anlage/Beilage (app-v371). n: laufende Nummer ab 1, pre: Kennung aus dem Dialog.
+     DE: „Anlage K 1“. AT: „Beilage ./A“ (Buchstaben, übliche Klagsseite) oder „Beilage ./1“ (pre beginnt mit einer Ziffer). CH: „Beilage 1“ oder mit Kürzel „KB 1“. */
+  // i18n-aus
+  const ANL = { DE: { wort: 'Anlage', verz: 'Anlagenverzeichnis', pre: 'K' }, AT: { wort: 'Beilage', verz: 'Beilagenverzeichnis', pre: 'A' }, CH: { wort: 'Beilage', verz: 'Beilagenverzeichnis', pre: '' } };
+  // i18n-an
+  const buchst = n => { let s = ''; for (n = Math.max(1, n | 0); n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+  function anlage(land = get(), pre = '', n = 1, width = 1) {
+    const a = ANL[land] || ANL.DE, p = String(pre || '').trim(), pad = String(n).padStart(width, '0');
+    if (land === 'AT') { const ziff = /^\d/.test(p), k = ziff ? String(n) : buchst(n);
+      return { label: `${a.wort} ./${k}`, datei: `${a.wort}_${ziff ? pad : k}`, verzDatei: `${a.wort}_${'0'.repeat(width)}_${a.verz}`, verz: a.verz, wort: a.wort }; }
+    if (land === 'CH') return { label: p ? `${p} ${n}` : `${a.wort} ${n}`, datei: `${a.wort}_${p}${pad}`, verzDatei: `${a.wort}_${p}${'0'.repeat(width)}_${a.verz}`, verz: a.verz, wort: a.wort };
+    return { label: `${a.wort} ${p ? p + ' ' : ''}${n}`, datei: `${a.wort}_${p}${pad}`, verzDatei: `${a.wort}_${p}${'0'.repeat(width)}_${a.verz}`, verz: a.verz, wort: a.wort };
+  }
+  const anlageVorgabe = (land = get()) => (ANL[land] || ANL.DE).pre;
   // Fristenrechner: DE → zuletzt gewähltes Bundesland (Vorgabe Nordrhein-Westfalen), AT/CH → eigene Regeln
   const fristLand = (land = get()) => land === 'AT' || land === 'CH' ? land : 'NW';
 
@@ -109,6 +136,6 @@
     for (const el of doc.querySelectorAll('datalist[data-land-liste]')) { el.textContent = ''; for (const v of liste(el.dataset.landListe, land)) { const o = doc.createElement('option'); o.value = v; el.append(o); } }
     for (const el of doc.querySelectorAll('[data-land-text]')) { const t = text(el.dataset.landText, land); if (!t) continue; const span = el.querySelector(':scope > span') || el; span.textContent = root.I18N ? root.I18N.t(t) : t; }
   }
-  const api = { LAENDER, vermute, get, set, gibt, text, liste, verein, fristLand, apply, gewaehlt };
+  const api = { LAENDER, vermute, get, set, gibt, text, liste, verein, anlage, anlageVorgabe, fristLand, apply, gewaehlt };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Land = api;
 })(typeof self !== 'undefined' ? self : this);

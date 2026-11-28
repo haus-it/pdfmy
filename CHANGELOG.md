@@ -2,6 +2,13 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-11-29
+
+### Beilagen für Österreich und die Schweiz (app-v371)
+- „Anlagen nummerieren“ heißt bei Land Österreich „Beilagen nummerieren“: Stempel und Verzeichnis mit **Beilage ./A, ./B …** (Buchstaben) oder **./1, ./2 …** (Ziffern), Beilagenverzeichnis, Dateinamen Beilage_A_…; in der Schweiz **Beilage 1, 2 …** oder mit Kürzel **KB 1** (Klagebeilage), **BB 1** (Beklagtenbeilage).
+- Hinweise ohne beA-Bezug außerhalb Deutschlands (ERV bzw. elektronische Eingabe); Verzeichnis-PDF mit Sprache de-AT bzw. de-CH.
+- Bezeichnungen als reine Logik in js/land.js (anlage, anlageVorgabe); Test in tests/land.test.js; Texte in allen 48 Sprachen; Hilfe ergänzt.
+
 ## 2026-11-28
 
 ### Österreich und Schweiz: Hinweise und Vorschläge (app-v370)

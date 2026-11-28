@@ -3809,7 +3809,11 @@ function anlGroups() {
   return out;
 }
 let anlList = [];
-function anlLabel(i) { const pre = $('#anlPre').value.trim(), n = (+$('#anlStart').value || 1) + i; return `Anlage ${pre ? pre + ' ' : ''}${n}`; }
+// Anlagen (DE) bzw. Beilagen (AT ./A, CH 1) – Bezeichnungen aus js/land.js (app-v371)
+const anlLand = () => { const l = window.Land ? Land.get() : 'DE'; return l === 'AT' || l === 'CH' ? l : 'DE'; };
+const anlWidth = () => String((+$('#anlStart').value || 1) + anlList.length - 1).length;
+const anlInfo = i => Land.anlage(anlLand(), $('#anlPre').value, (+$('#anlStart').value || 1) + i, anlWidth());
+function anlLabel(i) { return anlInfo(i).label; }
 function anlRender() {
   $('#anlRows').innerHTML = anlList.map((g, i) => {
     const a = state.pages.indexOf(g.pages[0]) + 1, b = state.pages.indexOf(g.pages[g.pages.length - 1]) + 1;
@@ -4292,7 +4296,9 @@ $('#bewForm').onsubmit = async e => {
 $('#btnAnl').onclick = () => {
   if (!state.pages.length) return;
   anlList = anlGroups();
-  $('#anlPre').value = LS.get('anlPre', 'K'); anlRender(); $('#anlDlg').showModal();
+  const l = anlLand(), key = l === 'DE' ? 'anlPre' : 'anlPre' + l;
+  $('#anlPre').setAttribute('list', l === 'DE' ? 'anlPreL' : 'anlPre' + l);
+  $('#anlPre').value = LS.get(key, Land.anlageVorgabe(l)); anlRender(); $('#anlDlg').showModal();
 };
 ['anlPre', 'anlStart'].forEach(id => $('#' + id).oninput = anlRender);
 $('#anlCancel').onclick = () => $('#anlDlg').close();
@@ -4303,7 +4309,8 @@ async function anlIndexPdf(rows) {
   const W = 595.28, H = 841.89, L = mm(25), dark = rgb(0.1, 0.1, 0.1);
   let page = doc.addPage([W, H]), y = mm(30);
   const txt = (t, x, yy, s = 11) => page.drawText(safe(t), { x, y: H - yy, size: s, font, color: dark });
-  txt('Anlagenverzeichnis', L, y, 16); y += 12;
+  const verz = Land.anlage(anlLand()).verz;
+  txt(verz, L, y, 16); y += 12;
   if (state.meta?.reference) { y += 14; txt('Aktenzeichen: ' + state.meta.reference, L, y, 10); }
   y += 26;
   for (const r of rows) {
@@ -4313,13 +4320,12 @@ async function anlIndexPdf(rows) {
     if (line) txt(line, L + mm(35), yy);
     txt(r.pages, W - mm(20) - 50, y, 9); y = yy + 22;
   }
-  doc.setTitle('Anlagenverzeichnis'); doc.setLanguage('de-DE');
+  doc.setTitle(verz); doc.setLanguage({ AT: 'de-AT', CH: 'de-CH' }[anlLand()] || 'de-DE');
   return doc.save();
 }
 $('#anlForm').onsubmit = async e => {
   e.preventDefault();
-  const pre = $('#anlPre').value.trim(); LS.set('anlPre', pre); $('#anlDlg').close();
-  const start = +$('#anlStart').value || 1, width = String(start + anlList.length - 1).length;
+  const pre = $('#anlPre').value.trim(), land = anlLand(), wort = Land.anlage(land).wort; LS.set(land === 'DE' ? 'anlPre' : 'anlPre' + land, pre); $('#anlDlg').close();
   // Stempel: alte Anlagen-Stempel ersetzen
   await undoGroup(async () => {
     for (const p of state.pages) if (p.annots.some(a => a.anl)) { pushUndo(p); p.annots = p.annots.filter(a => !a.anl); }
@@ -4332,25 +4338,26 @@ $('#anlForm').onsubmit = async e => {
   const rows = anlList.map((g, i) => { const a = state.pages.indexOf(g.pages[0]) + 1, b = state.pages.indexOf(g.pages[g.pages.length - 1]) + 1; return { label: anlLabel(i), title: g.title, pages: g.pages.length === 1 ? '1 S.' : `${g.pages.length} S.`, from: a, to: b }; });
   if ($('#anlEach').checked) {
     const files = [];
-    if ($('#anlIndex').checked) files.push({ name: BeaCheck.safeName(`Anlage_${pre}${'0'.repeat(width)}_Anlagenverzeichnis`) + '.pdf', data: await anlIndexPdf(rows) });   // sortiert vor Anlage 1
+    if ($('#anlIndex').checked) files.push({ name: BeaCheck.safeName(anlInfo(0).verzDatei) + '.pdf', data: await anlIndexPdf(rows) });   // sortiert vor der ersten Anlage
     for (const [i, g] of anlList.entries()) {
       status(`Speichere ${anlLabel(i)} (${i + 1} von ${anlList.length}) …`, i / anlList.length);
-      const num = String(start + i).padStart(width, '0'), stem = BeaCheck.safeName(`Anlage_${pre}${num}_${g.title}`, BeaCheck.MAX_NAME - 4);
+      const stem = BeaCheck.safeName(`${anlInfo(i).datei}_${g.title}`, BeaCheck.MAX_NAME - 4);
       files.push({ name: stem + '.pdf', data: await buildPdf(g.pages, state.meta, { pdfa: true, bea: true, onPage: () => {}, noOcr: true }) });
     }
     const batch = BeaCheck.checkBatch(files.map(f => ({ name: f.name, size: f.data.length }))), bad = [];
     for (const f of files) { const r = await BeaCheck.checkPdf(f.data, { name: f.name }); if (!r.ok) bad.push(f.name); }
     let where;
     if (state.outDir) { for (const f of files) await writeUnique(state.outDir, f.name, f.data); where = state.outDir.name; }
-    else where = await deliver(Tools.zip(files), BeaCheck.safeName(`Anlagen_${pre}_${baseName()}`) + '.zip', 'application/zip');
-    status(!where ? 'Speichern abgebrochen.' : `${anlList.length} Anlage(n) gespeichert: ${where}${batch.ok && !bad.length ? ' – beA-tauglich (ERVB 2025).' : ' – bitte prüfen: ' + [...batch.items.map(i => i.text), ...bad].join('; ')}`);
+    else where = await deliver(Tools.zip(files), BeaCheck.safeName(`${wort}n_${pre}_${baseName()}`) + '.zip', 'application/zip');
+    const ok = batch.ok && !bad.length, tail = ok ? (land === 'DE' ? ' – beA-tauglich (ERVB 2025).' : '') : ' – bitte prüfen: ' + [...batch.items.map(i => i.text), ...bad].join('; ');
+    status(!where ? 'Speichern abgebrochen.' : land === 'DE' ? `${anlList.length} Anlage(n) gespeichert: ${where}${tail}` : `${anlList.length} Beilage(n) gespeichert: ${where}${tail}`);
   } else if ($('#anlIndex').checked) {
     const before = state.pages.length;
-    await importFiles([new File([await anlIndexPdf(rows)], 'Anlagenverzeichnis.pdf', { type: 'application/pdf' })]);
+    await importFiles([new File([await anlIndexPdf(rows)], Land.anlage(land).verz + '.pdf', { type: 'application/pdf' })]);
     const added = state.pages.splice(before);   // Verzeichnis an den Anfang
     state.pages.unshift(...added); state.sel = 0; refresh();
-    status(`${anlList.length} Anlage(n) nummeriert, Anlagenverzeichnis als erste Seite eingefügt.`);
-  } else status(`${anlList.length} Anlage(n) nummeriert.`);
+    status(land === 'DE' ? `${anlList.length} Anlage(n) nummeriert, Anlagenverzeichnis als erste Seite eingefügt.` : `${anlList.length} Beilage(n) nummeriert, Beilagenverzeichnis als erste Seite eingefügt.`);
+  } else status(land === 'DE' ? `${anlList.length} Anlage(n) nummeriert.` : `${anlList.length} Beilage(n) nummeriert.`);
 };
 
 

@@ -1236,7 +1236,7 @@ html.i18n-wait body{visibility:hidden}
           <button class="mi doc" id="btnImgOut" title="Fotos, Logos und Grafiken aus der PDF in Originalauflösung als Bilddateien speichern"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg><span>Bilder aus der PDF speichern …</span></button>
           <button class="mi doc" id="btnQrIns" title="GiroCode (Überweisung per Banking-App) oder QR-Code mit Link oder Text auf die Seite setzen – z. B. auf die eigene Rechnung"><svg class="ic" aria-hidden="true"><use href="#i-qr-code"/></svg><span>QR-Code einfügen …</span></button>
           <button class="mi doc" id="btnCompare"><svg class="ic" aria-hidden="true"><use href="#i-git-compare"/></svg><span>Mit anderer Fassung vergleichen …</span></button>
-          <button class="mi doc" id="btnAnl" title="Jede geöffnete Datei wird eine Anlage: Stempel „Anlage K 1“, Anlagenverzeichnis, einzelne Dateien für das beA"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span>Anlagen nummerieren …</span></button>
+          <button class="mi doc" id="btnAnl" data-land-text="anlMenu" data-land-title="anlTip" title="Jede geöffnete Datei wird eine Anlage: Stempel „Anlage K 1“, Anlagenverzeichnis, einzelne Dateien für das beA"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span>Anlagen nummerieren …</span></button>
         </div>
         <div class="mgrp docgrp" role="group" aria-labelledby="mgCheck"><div class="mgh" id="mgCheck">Prüfen & Formulare</div>
           <button class="mi doc" id="btnPreflight" title="Vor dem Versand prüfen: Gericht (beA), elektronische Patientenakte, barrierefrei (BITV), Archiv (GoBD) – mit Bericht"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Vorabprüfung …</span></button>
@@ -2601,14 +2601,14 @@ html.i18n-wait body{visibility:hidden}
   <div class="dlgrow"><button type="submit">Schließen</button></div>
 </form></dialog>
 <dialog id="anlDlg" class="sharedlg propdlg" aria-labelledby="anlT"><form id="anlForm">
-  <h3 class="dlgtitle" id="anlT">Anlagen nummerieren</h3>
-  <p class="hint" style="margin-top:0">Jede geöffnete Datei wird eine Anlage – in der Reihenfolge der Seitenübersicht.</p>
-  <div class="anlrow"><div class="field"><label for="anlPre">Kennbuchstabe</label><input id="anlPre" list="anlPreL" autocomplete="off" spellcheck="false"><datalist id="anlPreL"><option value="K">Kläger</option><option value="B">Beklagter</option><option value="AS">Antragsteller</option><option value="AG">Antragsgegner</option><option value="BK">Berufungskläger</option><option value="BB">Berufungsbeklagter</option></datalist></div>
+  <h3 class="dlgtitle" id="anlT" data-land-text="anlTitel">Anlagen nummerieren</h3>
+  <p class="hint" style="margin-top:0" data-land-text="anlHinweis">Jede geöffnete Datei wird eine Anlage – in der Reihenfolge der Seitenübersicht.</p>
+  <div class="anlrow"><div class="field"><label for="anlPre" data-land-text="anlPreLabel">Kennbuchstabe</label><input id="anlPre" list="anlPreL" autocomplete="off" spellcheck="false"><datalist id="anlPreL"><option value="K">Kläger</option><option value="B">Beklagter</option><option value="AS">Antragsteller</option><option value="AG">Antragsgegner</option><option value="BK">Berufungskläger</option><option value="BB">Berufungsbeklagter</option></datalist><datalist id="anlPreAT"><option value="A">Buchstaben ./A, ./B … (meist Klagsseite)</option><option value="1">Ziffern ./1, ./2 … (meist beklagte Partei)</option></datalist><datalist id="anlPreCH"><option value="KB">Klagebeilage</option><option value="BB">Beklagtenbeilage</option></datalist></div>
   <div class="field"><label for="anlStart">Beginnen mit</label><input id="anlStart" type="number" min="1" max="999" value="1"></div></div>
   <div class="anltable" id="anlRows"></div>
-  <label><input type="checkbox" id="anlStamp" checked> Stempel „Anlage …“ oben rechts auf die erste Seite jeder Anlage</label>
-  <label><input type="checkbox" id="anlIndex" checked> Anlagenverzeichnis erstellen</label>
-  <label><input type="checkbox" id="anlEach" checked> Jede Anlage als eigene Datei speichern (beA-tauglich, als ZIP oder in den Ablageordner)</label>
+  <label data-land-text="anlStampLabel"><input type="checkbox" id="anlStamp" checked> <span>Stempel „Anlage …“ oben rechts auf die erste Seite jeder Anlage</span></label>
+  <label data-land-text="anlIndexLabel"><input type="checkbox" id="anlIndex" checked> <span>Anlagenverzeichnis erstellen</span></label>
+  <label data-land-text="anlEachLabel"><input type="checkbox" id="anlEach" checked> <span>Jede Anlage als eigene Datei speichern (beA-tauglich, als ZIP oder in den Ablageordner)</span></label>
   <div class="dlgrow"><button type="button" id="anlCancel">Abbrechen</button><button type="submit" class="primary">Übernehmen</button></div>
 </form></dialog>
 <dialog id="flipDlg" class="sharedlg" aria-labelledby="flipT">

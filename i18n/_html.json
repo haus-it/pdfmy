@@ -1658,5 +1658,9 @@
  "Mitteilung (z. B. Rechnung 2026-0042)",
  "Zahlungspflichtiger (freiwillig)",
  "An die geöffnete Rechnung als letzte Seite anhängen",
- "Sprache des Zahlteils"
+ "Sprache des Zahlteils",
+ "Buchstaben ./A, ./B … (meist Klagsseite)",
+ "Ziffern ./1, ./2 … (meist beklagte Partei)",
+ "Klagebeilage",
+ "Beklagtenbeilage"
 ]

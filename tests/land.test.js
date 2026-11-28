@@ -82,3 +82,22 @@ test('Hinweise, Platzhalter und Vorschläge je Land: AMS, Job-Room/RAV statt Job
   for (const k of ['fristTip', 'nachweisTip', 'docLangTip']) assert.match(html, new RegExp(`data-land-title="${k}"`));
   assert.match(html, /<datalist id="bwgQuellen" data-land-liste="bwgQuellen">/);
 });
+
+test('Anlagen zu Schriftsätzen: DE Anlage K 1, AT Beilage ./A bzw. ./1, CH Beilage 1 bzw. KB 1 (app-v371)', () => {
+  assert.strictEqual(Land.anlage('DE', 'K', 3, 2).label, 'Anlage K 3');
+  assert.strictEqual(Land.anlage('DE', 'K', 3, 2).datei, 'Anlage_K03');
+  assert.strictEqual(Land.anlage('AT', 'A', 1).label, 'Beilage ./A');
+  assert.strictEqual(Land.anlage('AT', 'A', 27).label, 'Beilage ./AA');
+  assert.strictEqual(Land.anlage('AT', '1', 4, 2).label, 'Beilage ./4');
+  assert.strictEqual(Land.anlage('AT', '1', 4, 2).datei, 'Beilage_04');
+  assert.strictEqual(Land.anlage('CH', '', 2).label, 'Beilage 2');
+  assert.strictEqual(Land.anlage('CH', 'KB', 2).label, 'KB 2');
+  assert.strictEqual(Land.anlage('AT').verz, 'Beilagenverzeichnis');
+  assert.strictEqual(Land.anlage('DE').verz, 'Anlagenverzeichnis');
+  // Verzeichnis sortiert im ZIP vor der ersten Beilage
+  for (const [l, p] of [['DE', 'K'], ['AT', 'A'], ['AT', '1'], ['CH', 'KB']]) assert.ok(Land.anlage(l, p, 1, 2).verzDatei < Land.anlage(l, p, 1, 2).datei, l + p);
+  assert.deepStrictEqual(['DE', 'AT', 'CH'].map(l => Land.anlageVorgabe(l)), ['K', 'A', '']);
+  for (const l of ['AT', 'CH']) assert.doesNotMatch(Land.text('anlEachLabel', l) + Land.text('anlTip', l), /beA/, l);
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /<datalist id="anlPreAT">/); assert.match(html, /<datalist id="anlPreCH">/);
+});
