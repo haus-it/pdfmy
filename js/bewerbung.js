@@ -13,13 +13,37 @@
   'use strict';
   const T = s => String(s || '').replace(/\s+/g, ' ').trim();
   const KIND_LABEL = { deckblatt: 'Deckblatt', anschreiben: 'Anschreiben', lebenslauf: 'Lebenslauf', anlage: 'Anlage' };
-  // Sprache der Dokumente (app-v366): Bewerbungsunterlagen auf Deutsch (Standard) oder Englisch – unabhängig von der Sprache der Oberfläche.
-  // Der Nachweis der Eigenbemühungen bleibt immer deutsch (Jobcenter, Agentur für Arbeit).
+  // Sprache der Dokumente (app-v366): Bewerbungsunterlagen auf Deutsch (Standard), Englisch, Französisch oder Italienisch (app-v377) –
+  // unabhängig von der Sprache der Oberfläche. Der Nachweis bleibt in Deutschland und Österreich deutsch (Jobcenter, Agentur für Arbeit, AMS);
+  // in der Schweiz gibt es ihn auch auf Französisch und Italienisch, wie ihn die RAV/ORP/URC in der Romandie und im Tessin verlangen.
   const DOC = {
     de: { deckblatt: 'Deckblatt', anschreiben: 'Anschreiben', lebenslauf: 'Lebenslauf', anlage: 'Anlage', datei: 'Bewerbung', titel: 'Lebenslauf', Name: 'Name', Anschrift: 'Anschrift', Telefon: 'Telefon', 'E-Mail': 'E-Mail', Geburtsdatum: 'Geburtsdatum', 'Staatsangehörigkeit': 'Staatsangehörigkeit', Kenntnisse: 'Kenntnisse', Interessen: 'Interessen', Sprachen: 'Sprachen', Computer: 'Computer', 'Führerschein': 'Führerschein', Sonstiges: 'Sonstiges', Berufserfahrung: 'Berufserfahrung', 'Schule und Ausbildung': 'Schule und Ausbildung', Weiterbildung: 'Weiterbildung', Datum: 'Datum', heute: 'heute', lang: 'de-DE' },
     en: { deckblatt: 'Cover page', anschreiben: 'Cover letter', lebenslauf: 'CV', anlage: 'Attachment', datei: 'Application', titel: 'Curriculum Vitae', Name: 'Name', Anschrift: 'Address', Telefon: 'Phone', 'E-Mail': 'Email', Geburtsdatum: 'Date of birth', 'Staatsangehörigkeit': 'Nationality', Kenntnisse: 'Skills', Interessen: 'Interests', Sprachen: 'Languages', Computer: 'IT skills', 'Führerschein': 'Driving licence', Sonstiges: 'Other', Berufserfahrung: 'Work experience', 'Schule und Ausbildung': 'Education and training', Weiterbildung: 'Further training', Datum: 'Date', heute: 'present', lang: 'en-GB' },
+    fr: { deckblatt: 'Page de garde', anschreiben: 'Lettre de motivation', lebenslauf: 'CV', anlage: 'Annexe', datei: 'Candidature', titel: 'Curriculum vitae', Name: 'Nom', Anschrift: 'Adresse', Telefon: 'Téléphone', 'E-Mail': 'E-mail', Geburtsdatum: 'Date de naissance', 'Staatsangehörigkeit': 'Nationalité', Kenntnisse: 'Compétences', Interessen: 'Centres d’intérêt', Sprachen: 'Langues', Computer: 'Informatique', 'Führerschein': 'Permis de conduire', Sonstiges: 'Divers', Berufserfahrung: 'Expérience professionnelle', 'Schule und Ausbildung': 'Formation', Weiterbildung: 'Formation continue', Datum: 'Date', heute: 'aujourd’hui', lang: 'fr-CH' },
+    it: { deckblatt: 'Copertina', anschreiben: 'Lettera di presentazione', lebenslauf: 'CV', anlage: 'Allegato', datei: 'Candidatura', titel: 'Curriculum vitae', Name: 'Nome', Anschrift: 'Indirizzo', Telefon: 'Telefono', 'E-Mail': 'E-mail', Geburtsdatum: 'Data di nascita', 'Staatsangehörigkeit': 'Nazionalità', Kenntnisse: 'Competenze', Interessen: 'Interessi', Sprachen: 'Lingue', Computer: 'Informatica', 'Führerschein': 'Patente di guida', Sonstiges: 'Altro', Berufserfahrung: 'Esperienza professionale', 'Schule und Ausbildung': 'Formazione', Weiterbildung: 'Formazione continua', Datum: 'Data', heute: 'oggi', lang: 'it-CH' },
   };
   const DOC_LANGS = Object.keys(DOC), docT = (lang, k) => (DOC[lang] || DOC.de)[k] ?? k;
+  // Nachweis der persönlichen Arbeitsbemühungen für die Schweiz auf Französisch (ORP) und Italienisch (URC), app-v377.
+  // NW_CH[lang] = Titel, Nummernzeile und Dateiname; nachweisT(lang) übersetzt die festen deutschen Texte aus nachweisBlocks (unbekannte bleiben).
+  const NW_CH = {
+    fr: { titel: 'Preuves des recherches personnelles effectuées en vue de trouver un emploi', nummerText: 'N° de client ou N° personnel : {0}', datei: 'Recherches_emploi_ORP' },
+    it: { titel: 'Prova delle ricerche personali di lavoro', nummerText: 'Numero cliente o numero personale: {0}', datei: 'Ricerche_lavoro_URC' },
+  };
+  const NW_TEXT = {
+    fr: { 'Zeitraum: {0} bis {1}': 'Période : du {0} au {1}', 'Zeitraum: gesamt': 'Période : totale', 'Nr.': 'N°', Datum: 'Date', Arbeitgeber: 'Employeur', Stelle: 'Poste',
+      Art: 'Type', Ergebnis: 'Résultat', 'Name: {0}': 'Nom : {0}', 'Anzahl Bewerbungen: {0}': 'Nombre de candidatures : {0}',
+      'Ich versichere, dass die Angaben vollständig und richtig sind.': 'Je certifie que les informations sont complètes et exactes.', 'Ort, Datum': 'Lieu, date', Unterschrift: 'Signature',
+      'Erstellt am {0} mit PDFMy (pdfmy.de) – die Angaben stammen vom Antragsteller.': 'Établi le {0} avec PDFMy (pdfmy.de) – les informations proviennent de la personne requérante.',
+      'Online-Portal': 'Portail en ligne', 'E-Mail': 'E-mail', Post: 'Courrier', 'Persönlich': 'En personne', Telefonisch: 'Par téléphone',
+      offen: 'En attente', 'Einladung zum Gespräch': 'Invitation à un entretien', Absage: 'Refus', Zusage: 'Engagement', 'keine Antwort': 'Pas de réponse' },
+    it: { 'Zeitraum: {0} bis {1}': 'Periodo: dal {0} al {1}', 'Zeitraum: gesamt': 'Periodo: completo', 'Nr.': 'N.', Datum: 'Data', Arbeitgeber: 'Datore di lavoro', Stelle: 'Posto',
+      Art: 'Tipo', Ergebnis: 'Esito', 'Name: {0}': 'Nome: {0}', 'Anzahl Bewerbungen: {0}': 'Numero di candidature: {0}',
+      'Ich versichere, dass die Angaben vollständig und richtig sind.': 'Confermo che le indicazioni sono complete e corrette.', 'Ort, Datum': 'Luogo, data', Unterschrift: 'Firma',
+      'Erstellt am {0} mit PDFMy (pdfmy.de) – die Angaben stammen vom Antragsteller.': 'Creato il {0} con PDFMy (pdfmy.de) – le indicazioni provengono dalla persona richiedente.',
+      'Online-Portal': 'Portale online', 'E-Mail': 'E-mail', Post: 'Posta', 'Persönlich': 'Di persona', Telefonisch: 'Per telefono',
+      offen: 'In sospeso', 'Einladung zum Gespräch': 'Invito al colloquio', Absage: 'Risposta negativa', Zusage: 'Assunzione', 'keine Antwort': 'Nessuna risposta' },
+  };
+  const nachweisT = lang => s => (NW_TEXT[lang] || {})[s] ?? s;
 
   // Art eines Teils aus Text (erste Seite) und Dateiname. Punkte je Merkmal, die meisten gewinnen; nichts Eindeutiges = Anlage.
   function kindOf(text, name = '') {
@@ -188,6 +212,6 @@
     doc.setTitle(t('titel') + ' ' + T(d.name)); doc.setAuthor(T(d.name)); doc.setSubject(t('titel')); doc.setLanguage(t('lang')); doc.setCreator('PDFMy (pdfmy.de)'); doc.setProducer('PDFMy');
     return doc.save();
   }
-  const api = { kindOf, order, titles, fileName, employer, position, nachweisBlocks, toCsv, parseCsv, lebenslaufPdf, sortKey, DOC_LANGS, docT, LV_ABSCHNITTE, ARTEN, ERGEBNISSE, COLS, KIND_LABEL };
+  const api = { kindOf, order, titles, fileName, employer, position, nachweisBlocks, nachweisT, NW_CH, toCsv, parseCsv, lebenslaufPdf, sortKey, DOC_LANGS, docT, LV_ABSCHNITTE, ARTEN, ERGEBNISSE, COLS, KIND_LABEL };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Bewerbung = api;
 })(typeof self !== 'undefined' ? self : this);

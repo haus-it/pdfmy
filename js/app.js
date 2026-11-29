@@ -5827,12 +5827,15 @@ $('#bwgPdf').onclick = async () => {
   LS.set('bwgName', $('#bwgName').value.trim()); LS.set('bwgNr', $('#bwgNr').value.trim());
   try {
     const [fk, regular, bold, mono] = await Promise.all([loadFontkit(), asset('font', 'vendor/DejaVuSans.ttf'), asset('font:vendor/dejavu/DejaVuSans-Bold.ttf', 'vendor/dejavu/DejaVuSans-Bold.ttf'), asset('font:vendor/dejavu/DejaVuSansMono.ttf', 'vendor/dejavu/DejaVuSansMono.ttf')]);
-    // Der Nachweis geht an eine deutsche Behörde (Jobcenter, Agentur für Arbeit): immer auf Deutsch, unabhängig von der Oberflächensprache
+    // Der Nachweis geht an eine Behörde: in Deutschland und Österreich immer auf Deutsch (Jobcenter, Agentur für Arbeit, AMS), unabhängig von der
+    // Oberflächensprache. In der Schweiz in der Sprache der Dokumente, wenn Französisch (ORP) oder Italienisch (URC) gewählt ist (app-v377).
+    const chLang = Land.get() === 'CH' && Bewerbung.NW_CH[ausgabeSprache()] ? ausgabeSprache() : '';
     const NW = { von: $('#bwgVon').value, bis: $('#bwgBis').value, name: $('#bwgName').value.trim(), nummer: $('#bwgNr').value.trim(), titel: Land.text('nachweisTitel'), nummerText: Land.text('nummerText') };
-    const blocks = Bewerbung.nachweisBlocks(l, NW);
-    const pdf = await TextPdf.build(PDFLib, { blocks, title: NW.titel, fonts: { fontkit: fk, regular, bold, mono } });
+    const NWabgabe = chLang ? { ...NW, titel: Bewerbung.NW_CH[chLang].titel, nummerText: Bewerbung.NW_CH[chLang].nummerText, t: Bewerbung.nachweisT(chLang) } : NW;
+    const blocks = Bewerbung.nachweisBlocks(l, NWabgabe);
+    const pdf = await TextPdf.build(PDFLib, { blocks, title: NWabgabe.titel, fonts: { fontkit: fk, regular, bold, mono } });
     const stamp = $('#bwgBis').value || new Date().toISOString().slice(0, 10);
-    const where = await deliver(pdf, Land.text('nachweisDatei') + '_' + stamp + '.pdf', 'application/pdf');
+    const where = await deliver(pdf, (chLang ? Bewerbung.NW_CH[chLang].datei : Land.text('nachweisDatei')) + '_' + stamp + '.pdf', 'application/pdf');
     if (!where) return;
     $('#bwgMsg').textContent = I18N.t(`Gespeichert: ${where}`);
     // Zweite Fassung in der Sprache des Nutzers – zum Verstehen, nicht zum Einreichen
@@ -5936,7 +5939,7 @@ async function lvBuild() {
 }
 $('#lvSave').onclick = async () => {
   lvStore();
-  try { const pdf = await lvBuild(); if (!pdf) return; const where = await deliver(pdf, (ausgabeSprache() === 'en' ? 'CV_' : 'Lebenslauf_') + Bewerbung.fileName(lvRead().name).replace(/^Bewerbung_|\.pdf$/g, '') + '.pdf', 'application/pdf'); if (where) $('#lvMsg').textContent = I18N.t(`Gespeichert: ${where}`); }
+  try { const pdf = await lvBuild(); if (!pdf) return; const where = await deliver(pdf, (ausgabeSprache() !== 'de' ? 'CV_' : 'Lebenslauf_') + Bewerbung.fileName(lvRead().name).replace(/^Bewerbung_|\.pdf$/g, '') + '.pdf', 'application/pdf'); if (where) $('#lvMsg').textContent = I18N.t(`Gespeichert: ${where}`); }
   catch (e) { console.error(e); $('#lvMsg').textContent = I18N.t('Lebenslauf nicht möglich: ') + e.message; }
 };
 $('#lvForm').onsubmit = async ev => {

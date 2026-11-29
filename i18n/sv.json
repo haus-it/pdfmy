@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Siffror ./1, ./2 … (oftast svarandesidan)",
  "Link öffnen: {0}": "Öppna länk: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+klick öppnar länken",
- "Zur Seite springen": "Gå till sidan"
+ "Zur Seite springen": "Gå till sidan",
+ "Français": "Franska",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "På det här språket skapar PDFMy CV, ansökningsmapp och redovisningen till RAV – på franska för ORP, på italienska för URC. Vid engelska är redovisningen på tyska.",
+ "Italiano": "Italienska"
 }

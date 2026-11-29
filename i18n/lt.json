@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Skaitmenys ./1, ./2 … (dažniausiai atsakovo pusė)",
  "Link öffnen: {0}": "Atidaryti nuorodą: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+spustelėjimas atidaro nuorodą",
- "Zur Seite springen": "Pereiti į puslapį"
+ "Zur Seite springen": "Pereiti į puslapį",
+ "Français": "Prancūzų",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Šia kalba PDFMy sukuria gyvenimo aprašymą, prašymo dokumentų rinkinį ir RAV įrodymą – prancūziškai ORP, itališkai URC. Pasirinkus anglų kalbą, įrodymas yra vokiečių kalba.",
+ "Italiano": "Italų"
 }

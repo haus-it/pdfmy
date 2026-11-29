@@ -4780,5 +4780,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "اعداد ./1، ./2 … (بیشتر طرف خوانده)",
  "Link öffnen: {0}": "باز کردن پیوند: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+کلیک پیوند را باز می کند",
- "Zur Seite springen": "رفتن به صفحه"
+ "Zur Seite springen": "رفتن به صفحه",
+ "Français": "فرانسوی",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "PDFMy در این زبان رزومه، پرونده درخواست کار و مدرک RAV را می‌سازد – به فرانسوی برای ORP و به ایتالیایی برای URC. با انگلیسی، مدرک آلمانی است.",
+ "Italiano": "ایتالیایی"
 }

@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Rakamlar ./1, ./2 … (çoğunlukla davalı taraf)",
  "Link öffnen: {0}": "Bağlantıyı aç: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+tıklama bağlantıyı açar",
- "Zur Seite springen": "Sayfaya git"
+ "Zur Seite springen": "Sayfaya git",
+ "Français": "Fransızca",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "PDFMy bu dilde özgeçmişi, başvuru dosyasını ve RAV için belgeyi oluşturur – ORP için Fransızca, URC için İtalyanca. İngilizcede belge Almancadır.",
+ "Italiano": "İtalyanca"
 }

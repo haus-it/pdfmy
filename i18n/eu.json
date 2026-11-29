@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Zenbakiak ./1, ./2 … (normalean alderdi demandatua)",
  "Link öffnen: {0}": "Ireki esteka: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+klik eginda irekitzen da esteka",
- "Zur Seite springen": "Joan orrialdera"
+ "Zur Seite springen": "Joan orrialdera",
+ "Français": "Frantsesa",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Hizkuntza honetan PDFMy-k curriculuma, lan-eskaeraren karpeta eta RAV-erako egiaztagiria sortzen ditu – frantsesez ORP-rako, italieraz URC-rako. Ingelesarekin egiaztagiria alemanez dago.",
+ "Italiano": "Italiera"
 }

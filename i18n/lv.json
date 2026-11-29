@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cipari ./1, ./2 … (parasti atbildētāja puse)",
  "Link öffnen: {0}": "Atvērt saiti: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+klikšķis atver saiti",
- "Zur Seite springen": "Pāriet uz lapu"
+ "Zur Seite springen": "Pāriet uz lapu",
+ "Français": "Franču",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Šajā valodā PDFMy izveido CV, pieteikuma mapi un apliecinājumu RAV – franču valodā ORP, itāļu valodā URC. Angļu valodas gadījumā apliecinājums ir vācu valodā.",
+ "Italiano": "Itāļu"
 }

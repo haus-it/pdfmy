@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numbers ./1, ./2 … (usually the defendant)",
  "Link öffnen: {0}": "Open link: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+click opens the link",
- "Zur Seite springen": "Go to page"
+ "Zur Seite springen": "Go to page",
+ "Français": "French",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "In this language PDFMy creates the résumé, application packet and proof for the RAV – in French for the ORP, in Italian for the URC. With English, the proof is in German.",
+ "Italiano": "Italian"
 }

@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Uimhreacha ./1, ./2 … (an cosantóir de ghnáth)",
  "Link öffnen: {0}": "Oscail an nasc: {0}",
  "Strg+Klick öffnet den Link": "Osclaíonn Ctrl+cliceáil an nasc",
- "Zur Seite springen": "Téigh go dtí an leathanach"
+ "Zur Seite springen": "Téigh go dtí an leathanach",
+ "Français": "Fraincis",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Sa teanga seo cruthaíonn PDFMy an CV, an fillteán iarratais agus an cruthúnas don RAV – i bhFraincis don ORP, in Iodáilis don URC. Le Béarla, bíonn an cruthúnas i nGearmáinis.",
+ "Italiano": "Iodáilis"
 }

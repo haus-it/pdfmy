@@ -4780,5 +4780,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "أرقام ./1، ./2 … (غالبًا الطرف المدعى عليه)",
  "Link öffnen: {0}": "فتح الرابط: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+نقرة يفتح الرابط",
- "Zur Seite springen": "الانتقال إلى الصفحة"
+ "Zur Seite springen": "الانتقال إلى الصفحة",
+ "Français": "الفرنسية",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "بهذه اللغة ينشئ PDFMy السيرة الذاتية وملف طلب التوظيف وإثبات RAV – بالفرنسية لـ ORP، وبالإيطالية لـ URC. مع الإنجليزية يكون الإثبات بالألمانية.",
+ "Italiano": "الإيطالية"
 }

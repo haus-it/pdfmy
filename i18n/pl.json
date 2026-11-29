@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cyfry ./1, ./2 … (zwykle strona pozwana)",
  "Link öffnen: {0}": "Otwórz link: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+kliknięcie otwiera link",
- "Zur Seite springen": "Przejdź do strony"
+ "Zur Seite springen": "Przejdź do strony",
+ "Français": "Francuski",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "W tym języku PDFMy tworzy CV, dokumenty aplikacyjne i wykaz dla RAV – po francusku dla ORP, po włosku dla URC. Przy angielskim wykaz jest po niemiecku.",
+ "Italiano": "Włoski"
 }

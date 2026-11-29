@@ -503,6 +503,7 @@ Nachtrag 29.11.2026 (app-v374): Meldung 2026-0019 (QR-Codes aus Word fehlten) �
 Nachtrag 29.11.2026 (app-v375): Links aus Word bleiben im PDF anklickbar; Sicherheit: nur http(s)- und mailto-Ziele (ISO 27001 A.8.28 sichere Entwicklung, keine aktiven Inhalte); Nachweis tests/office.test.js.
 
 Nachtrag 29.11.2026 (app-v376): Meldung 2026-0020 – Links in der Seitenansicht anklickbar (ISO 9001 10.2; Gebrauchstauglichkeit), nur http(s)/mailto und Sprungziele (ISO 27001 A.8.28); Nachweis tests/kommentare.test.js.
+Nachtrag 29.11.2026 (app-v377): Nachweis der persönlichen Arbeitsbemühungen in der Schweiz auch auf Französisch und Italienisch, Dokumentsprachen FR/IT (ISO 9001 8.2.2 Anforderungen der Kunden – Sprachregionen der Schweiz); Nachweis tests/bewerbung.test.js.
 
 Nachtrag 28.11.2026 (app-v368): Rechtsgrundlagen und Fachbegriffe je Land (Fristen AT/CH, Statuten, Rechnungsprüfer/-revisoren, keine deutschen Steuerpauschalen und kein SEPA-Mandat dort, wo sie nicht gelten) – Vermeidung irreführender Angaben (ISO 9001 8.2.2, Anforderungen an Produkte); Nachweis tests/land.test.js.
 

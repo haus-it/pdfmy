@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Цифри ./1, ./2 … (обикновено ответната страна)",
  "Link öffnen: {0}": "Отваряне на връзката: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+щракване отваря връзката",
- "Zur Seite springen": "Преход към страницата"
+ "Zur Seite springen": "Преход към страницата",
+ "Français": "Френски",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "На този език PDFMy създава автобиографията, папката с документи за кандидатстване и доказателството за RAV – на френски за ORP, на италиански за URC. При английски доказателството е на немски.",
+ "Italiano": "Италиански"
 }

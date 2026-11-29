@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numbrid ./1, ./2 … (enamasti kostja)",
  "Link öffnen: {0}": "Ava link: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+klõps avab lingi",
- "Zur Seite springen": "Mine lehele"
+ "Zur Seite springen": "Mine lehele",
+ "Français": "Prantsuse",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Selles keeles koostab PDFMy CV, kandideerimiskausta ja RAV-i tõendi – prantsuse keeles ORP jaoks, itaalia keeles URC jaoks. Inglise keele puhul on tõend saksa keeles.",
+ "Italiano": "Itaalia"
 }

@@ -71,7 +71,7 @@
       CH: 'Liste Ihrer Bewerbungen führen und als Nachweis der persönlichen Arbeitsbemühungen für das RAV speichern' },
     docLangTip: { DE: 'In dieser Sprache erstellt PDFMy Lebenslauf und Bewerbungsmappe – unabhängig von der Sprache der Oberfläche. Der Nachweis für Jobcenter und Agentur für Arbeit ist immer deutsch.',
       AT: 'In dieser Sprache erstellt PDFMy Lebenslauf und Bewerbungsmappe – unabhängig von der Sprache der Oberfläche. Die Liste für das AMS ist immer deutsch.',
-      CH: 'In dieser Sprache erstellt PDFMy Lebenslauf und Bewerbungsdossier – unabhängig von der Sprache der Oberfläche. Der Nachweis für das RAV ist immer deutsch.' },
+      CH: 'In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.' },
     fristTip: { DE: 'Gerichts- und Behördenfristen berechnen – mit Vorfrist, Feiertagen des Bundeslands und Kalendereintrag',
       AT: 'Gerichts- und Behördenfristen berechnen – mit Vorfrist, Feiertagen und Kalendereintrag',
       CH: 'Gerichts- und Behördenfristen berechnen – mit Vorfrist, Feiertagen, Fristenstillstand und Kalendereintrag' },

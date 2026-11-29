@@ -158,3 +158,22 @@ test('Sprache der Dokumente: Lebenslauf und Mappe auf Deutsch (Standard) oder En
   assert.equal(nb[0].text, 'Nachweis der Eigenbemühungen');
   assert.ok(JSON.stringify(nb).includes('Absage'));
 });
+
+test('Schweiz: Nachweis der Arbeitsbemühungen auf Französisch (ORP) und Italienisch (URC), Unterlagen auf FR/IT (app-v377)', () => {
+  assert.ok(B.DOC_LANGS.includes('fr') && B.DOC_LANGS.includes('it'));
+  const teile = [{ kind: 'anschreiben' }, { kind: 'lebenslauf' }, { kind: 'anlage', name: 'Certificat.pdf' }];
+  assert.deepEqual(B.titles(teile, 'fr'), ['Lettre de motivation', 'CV', 'Annexe 1: Certificat']);
+  assert.deepEqual(B.titles(teile, 'it'), ['Lettera di presentazione', 'CV', 'Allegato 1: Certificat']);
+  assert.equal(B.fileName('Léa Müller', '', 'fr'), 'Candidature_Lea_Mueller.pdf');
+  assert.equal(B.fileName('Luca Rossi', '', 'it'), 'Candidatura_Luca_Rossi.pdf');
+  const liste = [{ datum: '2026-11-20', arbeitgeber: 'Exemple SA', ort: 'Genève', stelle: 'Vendeuse', art: 'E-Mail', ergebnis: 'Einladung zum Gespräch' }];
+  for (const [lang, titel, art, erg, unterschrift] of [['fr', 'Preuves des recherches personnelles', 'E-mail', 'Invitation à un entretien', 'Signature'], ['it', 'Prova delle ricerche personali di lavoro', 'E-mail', 'Invito al colloquio', 'Firma']]) {
+    const nb = B.nachweisBlocks(liste, { von: '2026-11-01', bis: '2026-11-30', name: 'Léa Müller', nummer: '756.1234', titel: B.NW_CH[lang].titel, nummerText: B.NW_CH[lang].nummerText, t: B.nachweisT(lang), heute: new Date(2026, 10, 29) });
+    const s = JSON.stringify(nb);
+    assert.ok(nb[0].text.startsWith(titel), lang + ' Titel');
+    assert.ok(s.includes(art) && s.includes(erg) && s.includes(unterschrift), lang + ' Tabelle und Unterschrift');
+    assert.ok(s.includes('756.1234') && s.includes('20.11.2026'), lang + ' Nummer und Datum');
+    assert.ok(!/Arbeitgeber|Unterschrift|Zeitraum|Ergebnis|Bewerbungen|versichere/.test(s), lang + ': kein deutscher Text übrig');
+  }
+  assert.equal(B.nachweisT('xx')('Datum'), 'Datum', 'unbekannte Sprache → unverändert');
+});

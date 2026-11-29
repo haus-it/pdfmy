@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numerot ./1, ./2 … (yleensä vastaaja)",
  "Link öffnen: {0}": "Avaa linkki: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+napsautus avaa linkin",
- "Zur Seite springen": "Siirry sivulle"
+ "Zur Seite springen": "Siirry sivulle",
+ "Français": "Ranska",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Tällä kielellä PDFMy luo ansioluettelon, hakemuskansion ja RAV:n selvityksen – ranskaksi ORP:lle, italiaksi URC:lle. Englannin kanssa selvitys on saksaksi.",
+ "Italiano": "Italia"
 }

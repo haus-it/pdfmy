@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Shifra ./1, ./2 … (zakonisht pala e paditur)",
  "Link öffnen: {0}": "Hap lidhjen: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+klikim hap lidhjen",
- "Zur Seite springen": "Kalo te faqja"
+ "Zur Seite springen": "Kalo te faqja",
+ "Français": "Frëngjisht",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Në këtë gjuhë PDFMy krijon CV-në, dosjen e aplikimit dhe dëshminë për RAV – në frëngjisht për ORP, në italisht për URC. Me anglishten, dëshmia është në gjermanisht.",
+ "Italiano": "Italisht"
 }

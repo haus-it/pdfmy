@@ -4,6 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-11-29
 
+### Schweiz: Nachweis für das RAV auf Französisch und Italienisch; Unterlagen auf FR/IT (app-v377)
+- *Sprache der Dokumente* bietet neben Deutsch und Englisch jetzt Französisch und Italienisch: Lebenslauf, Bewerbungsmappe/-dossier, Lesezeichen und Dateinamen (Candidature_…, Candidatura_…) in dieser Sprache.
+- Land Schweiz: Bei Französisch oder Italienisch entsteht auch der Nachweis der persönlichen Arbeitsbemühungen in dieser Sprache (ORP in der Romandie, URC im Tessin) – Titel, Spalten, Art und Ergebnis der Bewerbung, Versicherung und Unterschriftszeile; Datei Recherches_emploi_ORP_… bzw. Ricerche_lavoro_URC_…. In Deutschland und Österreich bleibt der Nachweis deutsch.
+- Hinweis zur Sprache der Dokumente (Schweiz) und Hilfe angepasst; Texte in allen 48 Sprachen; Test in tests/bewerbung.test.js.
+
 ### Links in der Seitenansicht anklickbar (app-v376, Meldung 2026-0020)
 - Links einer PDF (Webadressen, E-Mail, Verweise auf andere Seiten) öffnen in PDFMy mit einem Klick: Hand als Mauszeiger, Adresse im Hinweis, Markierung beim Überfahren; Webseiten in neuem Tab, Verweise springen zur Seite.
 - In Zeichen- und Markierwerkzeugen öffnet Strg+Klick (Mac: Cmd+Klick), damit Striche über einem Link keine Webseite öffnen.

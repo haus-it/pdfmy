@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Rhifau ./1, ./2 … (y diffynnydd fel arfer)",
  "Link öffnen: {0}": "Agor y ddolen: {0}",
  "Strg+Klick öffnet den Link": "Mae Ctrl+clic yn agor y ddolen",
- "Zur Seite springen": "Neidio i’r dudalen"
+ "Zur Seite springen": "Neidio i’r dudalen",
+ "Français": "Ffrangeg",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "Yn yr iaith hon mae PDFMy yn creu’r CV, y pecyn cais a’r dystiolaeth ar gyfer y RAV – yn Ffrangeg ar gyfer yr ORP, yn Eidaleg ar gyfer yr URC. Gyda Saesneg, mae’r dystiolaeth yn Almaeneg.",
+ "Italiano": "Eidaleg"
 }

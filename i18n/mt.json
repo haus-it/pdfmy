@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numri ./1, ./2 … (normalment il-parti konvenuta)",
  "Link öffnen: {0}": "Iftaħ il-link: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+klikk jiftaħ il-link",
- "Zur Seite springen": "Mur fil-paġna"
+ "Zur Seite springen": "Mur fil-paġna",
+ "Français": "Franċiż",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "F’din il-lingwa PDFMy joħloq is-CV, il-folder tal-applikazzjoni u l-prova għar-RAV – bil-Franċiż għall-ORP, bit-Taljan għall-URC. Bl-Ingliż, il-prova tkun bil-Ġermaniż.",
+ "Italiano": "Taljan"
 }

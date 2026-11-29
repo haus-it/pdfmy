@@ -4828,5 +4828,8 @@
  "Ziffern ./1, ./2 … (meist beklagte Partei)": "Цифры ./1, ./2 … (обычно сторона ответчика)",
  "Link öffnen: {0}": "Открыть ссылку: {0}",
  "Strg+Klick öffnet den Link": "Ctrl+щелчок открывает ссылку",
- "Zur Seite springen": "Перейти к странице"
+ "Zur Seite springen": "Перейти к странице",
+ "Français": "Французский",
+ "In dieser Sprache erstellt PDFMy Lebenslauf, Bewerbungsdossier und den Nachweis für das RAV – auf Französisch für das ORP, auf Italienisch für das URC. Bei Englisch ist der Nachweis deutsch.": "На этом языке PDFMy создаёт резюме, документы для заявки и подтверждение для RAV – по-французски для ORP, по-итальянски для URC. При английском подтверждение будет на немецком.",
+ "Italiano": "Итальянский"
 }
