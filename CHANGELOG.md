@@ -4,6 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-11-29
 
+### Word-Umwandlung: Links anklickbar (app-v375)
+- Links aus Word (Hyperlinks und HYPERLINK-Felder) sind im PDF anklickbar – blau und unterstrichen wie in Word, im Fließtext, in Aufzählungen und in Tabellenzellen. Nur Webadressen (http/https) und E-Mail (mailto), nie javascript: o. Ä.
+- Steht ein QR-Code in derselben Tabellenzeile wie genau ein Link, führt auch der QR-Code im PDF zum selben Ziel.
+- Links bleiben beim Speichern aus PDFMy erhalten; Test in tests/office.test.js.
+
 ### Word-Umwandlung: Bilder in Tabellen, z. B. QR-Codes (app-v374, Meldung 2026-0019)
 - Bilder in Tabellenzellen werden übernommen (bisher nur der Text) – z. B. QR-Code links, Titel rechts daneben, senkrecht mittig.
 - Rahmenlose Tabellen bleiben ohne Rahmen; feste Tabellenbreite aus Word (schmale Tabellen bleiben schmal).

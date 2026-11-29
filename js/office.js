@@ -260,11 +260,14 @@
       const w = ext ? +ext.attrs.cx / 12700 : 200, h = ext ? +ext.attrs.cy / 12700 : 150;   // EMU → pt
       return mime ? { type: 'img', bytes: data, mime, w, h } : { type: 'p', text: '[Bild]' };
     };
+    // Links (app-v375): nur Webadressen und E-Mail – kein javascript:, file: o. Ä. im PDF
+    const safeUrl = u => /^(https?:\/\/|mailto:)[^\s"<>]+$/i.test(String(u || '').trim());
+    const linkOf = h => { const u = h.attrs['r:id'] && rels.get(h.attrs['r:id']); return safeUrl(u) ? u.trim() : null; };
     // Absatz → Text (+ Bilder/Seitenumbruch als eigene Bausteine)
     const para = async p => {
       const pPr = kid(p, 'w:pPr'), st = styles.get(kid(pPr, 'w:pStyle')?.attrs['w:val']) || { h: 0 };
       const jc = kid(pPr, 'w:jc')?.attrs['w:val'], align = jc === 'center' ? 'center' : jc === 'right' || jc === 'end' ? 'right' : null;
-      let text = '', runs = 0, boldRuns = 0, fieldSkip = false; const extra = [], parts = []; let pageBreak = false, imgFirst = false, side = null, sideDone = false;
+      let text = '', runs = 0, boldRuns = 0, fieldSkip = false, href = null, fieldHref; const extra = [], parts = []; let pageBreak = false, imgFirst = false, side = null, sideDone = false;
       const field = instr => /\bNUMPAGES\b/.test(instr) ? '{NUMPAGES}' : /\bPAGE\b/.test(instr) ? '{PAGE}' : null;
       const walk = async el => {
         for (const k of els(el)) {
@@ -273,8 +276,8 @@
             let t = '';
             for (const c of els(k)) {
               // Felder: Seitenzahl/Seitenanzahl als Platzhalter, zwischengespeichertes Ergebnis überspringen
-              if (c.name === 'w:fldChar') { const ty = c.attrs['w:fldCharType']; if (ty === 'end') fieldSkip = false; continue; }
-              if (c.name === 'w:instrText') { const fd = field(txt(c)); if (fd) { t += fd; fieldSkip = true; } continue; }
+              if (c.name === 'w:fldChar') { const ty = c.attrs['w:fldCharType']; if (ty === 'end') { fieldSkip = false; if (fieldHref !== undefined) { href = fieldHref; fieldHref = undefined; } } continue; }
+              if (c.name === 'w:instrText') { const fd = field(txt(c)); if (fd) { t += fd; fieldSkip = true; } const hl = /HYPERLINK\s+"([^"]+)"/.exec(txt(c)); if (hl && safeUrl(hl[1])) { fieldHref = href; href = hl[1]; } continue; }
               if (fieldSkip) continue;
               if (c.name === 'w:t') t += txt(c);
               else if (c.name === 'w:tab') t += '\t';
@@ -291,10 +294,11 @@
             }
             const bo = on(kid(rPr, 'w:b')) || !!st.bold, it = on(kid(rPr, 'w:i'));
             if (t.trim()) { runs++; if (bo) boldRuns++; const sz = kid(rPr, 'w:sz')?.attrs['w:val'], col = kid(rPr, 'w:color')?.attrs['w:val']; side = { size: sz ? +sz / 2 : null, color: /^[0-9a-f]{6}$/i.test(col || '') ? col : null }; }
-            if (t) { const last = parts[parts.length - 1]; if (last && last.b === bo && last.i === it) last.t += t; else parts.push({ t, b: bo, i: it }); }
+            if (t) { const last = parts[parts.length - 1]; if (last && last.b === bo && last.i === it && last.h === href) last.t += t; else parts.push({ t, b: bo, i: it, ...(href ? { h: href } : {}) }); }
             text += t;
           } else if (k.name === 'w:fldSimple' && field(k.attrs['w:instr'] || '')) { const fd = field(k.attrs['w:instr']); text += fd; parts.push({ t: fd, b: false, i: false }); }
-          else if (['w:hyperlink', 'w:smartTag', 'w:ins', 'w:sdt', 'w:sdtContent', 'w:fldSimple', 'w:customXml'].includes(k.name)) await walk(k);
+          else if (k.name === 'w:hyperlink') { const save = href, u = linkOf(k); if (u) href = u; await walk(k); href = save; }   // anklickbar im PDF (app-v375)
+          else if (['w:smartTag', 'w:ins', 'w:sdt', 'w:sdtContent', 'w:fldSimple', 'w:customXml'].includes(k.name)) await walk(k);
           else if (k.name === 'w:del') continue;
         }
       };
@@ -315,10 +319,10 @@
           const fmt = nums.get(numId)?.get(ilvl) || 'bullet', key = numId + ':' + ilvl, ord = fmt !== 'bullet' && fmt !== 'none';
           const n = (counters.get(key) || 0) + 1; counters.set(key, n);
           for (const [k2] of counters) if (k2.startsWith(numId + ':') && +k2.split(':')[1] > +ilvl) counters.delete(k2);   // Unterebenen neu zählen
-          blocks.push({ type: 'li', ordered: ord, label: ord ? (fmt.includes('Letter') ? String.fromCharCode(96 + ((n - 1) % 26) + 1) + ')' : fmt.includes('Roman') ? ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'][(n - 1) % 10] + '.' : n + '.') : '•', depth: Math.min(3, +ilvl), text });
+          blocks.push({ type: 'li', ordered: ord, label: ord ? (fmt.includes('Letter') ? String.fromCharCode(96 + ((n - 1) % 26) + 1) + ')' : fmt.includes('Roman') ? ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'][(n - 1) % 10] + '.' : n + '.') : '•', depth: Math.min(3, +ilvl), text, ...(parts.some(x => x.h && x.t.trim()) ? { runs: parts.map(x => ({ ...x, t: x.t.replace(/[  ]+\n/g, '\n') })) } : {}) });
         } else {
           // gemischte Schnitte (fett/kursiv innerhalb des Absatzes): Textstücke mitgeben
-          const mixed = parts.some(x => x.i && x.t.trim()) || (boldRuns > 0 && boldRuns < runs);
+          const mixed = parts.some(x => x.i && x.t.trim()) || (boldRuns > 0 && boldRuns < runs) || parts.some(x => x.h && x.t.trim());
           // \u201eLinks \u21e5 rechts\u201c mit rechtem Tabstopp (z. B. Fu\u00dfzeile \u201eFirma \u21e5 Seite 1\u201c): rechter Teil rechtsb\u00fcndig, Gr\u00f6\u00dfe und Farbe wie im Original (app-v372)
           const rightTab = els(kid(pPr, 'w:tabs') || { kids: [] }).some(t => ['right', 'end'].includes(t.attrs['w:val'])), tabs = (text.match(/\t/g) || []).length;
           const tabRight = !mixed && rightTab && tabs === 1 && !/^\s*\t/.test(text) && !text.includes('\n');
@@ -343,7 +347,7 @@
         return;
       }
       const rows = [], aligns = [], imgs = [], tblW = kid(kid(t, 'w:tblPr'), 'w:tblW');
-      let head = false, firstBold = true, anyImg = false, allBare = true;
+      let head = false, firstBold = true, anyImg = false, allBare = true, anyLink = false; const links = [];
       const tblBare = bare(kid(kid(t, 'w:tblPr'), 'w:tblBorders')) && noLine(kid(kid(kid(t, 'w:tblPr'), 'w:tblBorders'), 'w:insideH')) && noLine(kid(kid(kid(t, 'w:tblPr'), 'w:tblBorders'), 'w:insideV'));
       for (const tr of els(t).filter(k => k.name === 'w:tr')) {
         if (!rows.length && kid(kid(tr, 'w:trPr'), 'w:tblHeader')) head = true;
@@ -355,6 +359,9 @@
           // Bilder in der Zelle (z. B. QR-Code neben dem Titel – app-v373, Meldung 2026-0019); auch aus verschachtelten Tabellen
           const pics = [];
           for (const d of all(tc, 'w:drawing')) { if (all(d, 'w:txbxContent').length) continue; const x = await image(d); if (x?.type === 'img') pics.push(x); }
+          // Links in der Zelle (Text und Ziel) – im PDF anklickbar (app-v375)
+          const lk = all(tc, 'w:hyperlink').map(h => ({ t: all(h, 'w:t').map(txt).join('').trim(), u: linkOf(h) })).filter(x => x.t && x.u);
+          if (lk.length) { anyLink = true; (links[rows.length] ||= [])[row.length] = lk; }
           if (pics.length) { anyImg = true; const first = ps.findIndex(p => all(p, 'w:drawing').length || all(p, 'w:t').some(e => txt(e).trim())); pics.before = first >= 0 && all(ps[first], 'w:drawing').length > 0; }
           if (!(tblBare && !kid(kid(tc, 'w:tcPr'), 'w:tcBorders')) && !bare(kid(kid(tc, 'w:tcPr'), 'w:tcBorders'))) allBare = false;
           // Kopfzeile auch erkennen, wenn sie nur fett formatiert ist (ohne „Überschrift wiederholen“)
@@ -371,6 +378,7 @@
       if (n) blocks.push({ type: 'table', rows: rows.map(r => Array.from({ length: n }, (_, i) => r[i] ?? '')), head: !allBare && (head || (rows.length > 1 && firstBold && rows[0].some(Boolean))),
         widths, aligns: aligns.map(a => Array.from({ length: n }, (_, i) => a[i] || 'left')),
         ...(anyImg ? { imgs: imgs.map(r => Array.from({ length: n }, (_, i) => r[i] || null)) } : {}), ...(allBare ? { bare: true } : {}),
+        ...(anyLink ? { links: rows.map((_, ri) => Array.from({ length: n }, (_, i) => links[ri]?.[i] || null)) } : {}),
         // feste Tabellenbreite aus Word (w:tblW in Twips) – schmale Tabellen bleiben schmal
         ...(tblW?.attrs['w:type'] === 'dxa' && +tblW.attrs['w:w'] > 0 ? { wpt: +tblW.attrs['w:w'] / 20 } : {}) });
     };

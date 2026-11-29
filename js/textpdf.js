@@ -159,9 +159,18 @@
       return out;
     };
     // Text mit wechselnden Schnitten: Wörter je Schnitt messen und zeilenweise setzen
+    /* Anklickbare Links (app-v375): Link-Anmerkung über der Textstelle; nur Webadressen und E-Mail. Blau und unterstrichen wie in Word. */
+    const LINK = L.rgb(0.02, 0.39, 0.76);
+    const addLink = (pg2, x, yb, w, h, url) => {
+      if (!/^(https?:\/\/|mailto:)/i.test(url || '') || w <= 0) return;
+      const ctx = doc.context, a = ctx.register(ctx.obj({ Type: 'Annot', Subtype: 'Link', Rect: [x, yb, x + w, yb + h], Border: [0, 0, 0], F: 4,
+        A: { Type: 'Action', S: 'URI', URI: L.PDFString.of(url) } }));
+      let arr = pg2.node.lookup(L.PDFName.of('Annots')); if (!arr) { arr = ctx.obj([]); pg2.node.set(L.PDFName.of('Annots'), arr); }
+      arr.push(a);
+    };
     const runs1 = (runs, { size = 10.5, x = M, width = W, color, lead = 1.38, align } = {}) => {
       const kOf = r => r.b && r.i ? 'bi' : r.b ? 'b' : r.i ? 'i' : 'r', toks = [];
-      for (const rn of runs) for (const part of String(rn.t).split(/(\n|\s+|[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF])/)) if (part) toks.push({ t: part === '\n' ? '\n' : safe(part, 'r'), k: kOf(rn) });
+      for (const rn of runs) for (const part of String(rn.t).split(/(\n|\s+|[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF])/)) if (part) toks.push({ t: part === '\n' ? '\n' : safe(part, 'r'), k: kOf(rn), ...(rn.h ? { h: rn.h } : {}) });
       const lines = [[]]; let wl = 0;
       for (const t of toks) {
         if (t.t === '\n') { lines.push([]); wl = 0; continue; }
@@ -176,8 +185,13 @@
         need(size * lead); y -= size * lead; x = M + dx;
         const tw = ln.reduce((a, t) => a + t.w, 0); let lx = align === 'center' ? x + (width - tw) / 2 : align === 'right' ? x + width - tw : x;
         // aufeinanderfolgende Wörter gleichen Schnitts als ein Stück (beim Kopieren bleiben die Leerzeichen erhalten)
-        const segs = []; for (const t of ln) { const g = segs[segs.length - 1]; if (g && g.k === t.k) { g.t += t.t; g.w += t.w; } else segs.push({ ...t }); }
-        for (const g of segs) { if (g.t.trim()) drawT(page, g.t, { x: lx, y: y + size * 0.25, size, font: F[g.k], color }); lx += g.w; }
+        const segs = []; for (const t of ln) { const g = segs[segs.length - 1]; if (g && g.k === t.k && g.h === t.h) { g.t += t.t; g.w += t.w; } else segs.push({ ...t }); }
+        for (const g of segs) {
+          if (g.t.trim()) drawT(page, g.t, { x: lx, y: y + size * 0.25, size, font: F[g.k], color: g.h ? LINK : color });
+          if (g.h && g.t.trim()) { const lead0 = g.t.length - g.t.trimStart().length ? wOf(F[g.k], g.t.slice(0, g.t.length - g.t.trimStart().length), size) : 0, tw0 = wOf(F[g.k], g.t.trim(), size);
+            addLink(page, lx + lead0, y, tw0, size * 1.25, g.h); page.drawLine({ start: { x: lx + lead0, y: y + size * 0.12 }, end: { x: lx + lead0 + tw0, y: y + size * 0.12 }, thickness: 0.5, color: LINK }); }
+          lx += g.w;
+        }
       }
     };
     const text1 = (s, { k = 'r', size = 10.5, x = M, width = W, color, lead = 1.38, align } = {}) => {
@@ -189,7 +203,7 @@
       }
     };
     // ims[r][c]: { list: [{ im, w, h }], before } – Bilder in Zellen (Word), before: Bild über dem Text; bare: ohne Rahmen
-    const table = (rows, head, widths, aligns, ims = null, bare = false, wpt = 0) => {
+    const table = (rows, head, widths, aligns, ims = null, bare = false, wpt = 0, lks = null) => {
       if (!rows.length) return;
       const n = rows[0].length, size = n > 10 ? 7.5 : n > 6 ? 8.5 : 9.5, pad = 3;
       const TW = wpt > 40 ? Math.min(W, wpt) : W;   // feste Breite aus Word (app-v374), höchstens Satzbreite
@@ -217,10 +231,22 @@
           const mid = bare && !pics.length && ims?.[ri]?.some(Boolean) ? Math.max(0, (h - 2 * pad - th) / 2) : 0;
           // Ausrichtung wie im Original (Word), sonst Zahlen rechtsbündig
           const al = aligns?.[ri]?.[c] || (!bold && /^-?[\d.,\s]+(?:€|EUR|%)?$/.test(r[c]) && /\d/.test(r[c]) ? 'right' : 'left');
+          const lk = lks?.[ri]?.[c] || [];
           lines[c].forEach((ln, j) => {
-            const tw = wOf(F[k], ln, size);
-            drawT(page, ln, { x: al === 'right' ? x + cw[c] - pad - tw : al === 'center' ? x + (cw[c] - tw) / 2 : x + pad, y: y - pad - ty - mid - (j + 1) * size * 1.3 + size * 0.3, size, font: F[k] });
+            const tw = wOf(F[k], ln, size), lx = al === 'right' ? x + cw[c] - pad - tw : al === 'center' ? x + (cw[c] - tw) / 2 : x + pad, ly = y - pad - ty - mid - (j + 1) * size * 1.3 + size * 0.3;
+            // Link in dieser Zeile: ganzer Linktext oder (bei Umbruch) ein Teil davon – blau, unterstrichen, anklickbar
+            let hit = null;
+            for (const l of lk) { const t = safe(l.t, k), i = ln.indexOf(t); if (i >= 0) { hit = { i, n: t.length, u: l.u }; break; } if (ln.trim() && t.includes(ln.trim())) { hit = { i: ln.indexOf(ln.trim()), n: ln.trim().length, u: l.u }; break; } }
+            if (!hit) { drawT(page, ln, { x: lx, y: ly, size, font: F[k] }); return; }
+            const pre = ln.slice(0, hit.i), mid0 = ln.slice(hit.i, hit.i + hit.n), post = ln.slice(hit.i + hit.n), wp = wOf(F[k], pre, size), wm = wOf(F[k], mid0, size);
+            if (pre) drawT(page, pre, { x: lx, y: ly, size, font: F[k] });
+            drawT(page, mid0, { x: lx + wp, y: ly, size, font: F[k], color: LINK });
+            if (post) drawT(page, post, { x: lx + wp + wm, y: ly, size, font: F[k] });
+            page.drawLine({ start: { x: lx + wp, y: ly - size * 0.13 }, end: { x: lx + wp + wm, y: ly - size * 0.13 }, thickness: 0.5, color: LINK });
+            addLink(page, lx + wp, ly - size * 0.25, wm, size * 1.25, hit.u);
           });
+          // QR-Code/Bild in derselben Zeile wie genau ein Link: das Bild führt zum selben Ziel (wie „Titel anklicken“)
+          if (pics.length && !lk.length) { const rowL = (lks?.[ri] || []).flat().filter(Boolean); if (rowL.length === 1) { let qy = y - pad - (before ? 0 : th); for (const p of pics) { const al0 = aligns?.[ri]?.[c]; addLink(page, al0 === 'center' ? x + (cw[c] - p.dw) / 2 : al0 === 'right' ? x + cw[c] - pad - p.dw : x + pad, qy - p.dh, p.dw, p.dh, rowL[0].u); qy -= p.dh + 2; } } }
           x += cw[c];
         }
         y -= h;
@@ -301,7 +327,7 @@
             for (const p of cell.list) { try { list.push({ im: p.mime === 'image/png' ? await doc.embedPng(p.bytes) : await doc.embedJpg(p.bytes), w: p.w, h: p.h }); } catch { /* Bild nicht lesbar */ } }
             row.push(list.length ? { list, before: cell.before } : null); } ims.push(row); }
         }
-        table(b.rows, b.head, b.widths, b.aligns, ims, !!b.bare, b.wpt);
+        table(b.rows, b.head, b.widths, b.aligns, ims, !!b.bare, b.wpt, b.links);
       }
     }
     }

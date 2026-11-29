@@ -418,3 +418,23 @@ test('Word: QR-Code in rahmenloser Tabellenzelle neben dem Titel, auch in versch
   assert.ok(n >= 3, 'QR-Codes im PDF: ' + n);
   const s = pdfText(pdf); for (const w of ['Anruf halten', 'Anruf übergeben', 'Telefonieren']) assert.ok(s.includes(w), w);
 });
+
+test('Word: Links bleiben anklickbar – im Absatz, in Tabellenzellen (QR-Code führt zum selben Ziel), nur http(s)/mailto (app-v375)', async () => {
+  const none = '<w:tcBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/></w:tcBorders>';
+  const pic = '<w:r><w:drawing><wp:inline><wp:extent cx="723900" cy="723900"/><a:graphic><a:graphicData><a:blip r:embed="rIdQ"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+  const body = p(r('Mehr unter ') + '<w:hyperlink r:id="rIdW"><w:r><w:t>pdfmy.de</w:t></w:r></w:hyperlink>' + r(' und ') + '<w:hyperlink r:id="rIdJ"><w:r><w:t>hier</w:t></w:r></w:hyperlink>')
+    + `<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="4699"/></w:tblPr><w:tblGrid><w:gridCol w:w="1300"/><w:gridCol w:w="3399"/></w:tblGrid><w:tr><w:tc><w:tcPr>${none}</w:tcPr>${p(pic)}</w:tc><w:tc><w:tcPr>${none}</w:tcPr>${p(r('▶ ') + '<w:hyperlink r:id="rIdV"><w:r><w:t>Video ansehen</w:t></w:r></w:hyperlink>')}</w:tc></w:tr></w:tbl><w:sectPr/>`;
+  const z = await zipDeflate({
+    'word/document.xml': `<w:document ${W}><w:body>${body}</w:body></w:document>`,
+    'word/_rels/document.xml.rels': '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdQ" Type="image" Target="media/qr.png"/>'
+      + '<Relationship Id="rIdW" Type="hyperlink" Target="https://www.pdfmy.de/" TargetMode="External"/><Relationship Id="rIdJ" Type="hyperlink" Target="javascript:alert(1)" TargetMode="External"/>'
+      + '<Relationship Id="rIdV" Type="hyperlink" Target="https://www.youtube.com/watch?v=abc" TargetMode="External"/></Relationships>',
+    'word/media/qr.png': PNG,
+  });
+  const { blocks, page } = await Office.docx(z);
+  assert.deepEqual(blocks[0].runs.filter(x => x.h).map(x => x.t + '→' + x.h), ['pdfmy.de→https://www.pdfmy.de/'], 'javascript: wird kein Link');
+  assert.deepEqual(blocks[1].links[0][1], [{ t: 'Video ansehen', u: 'https://www.youtube.com/watch?v=abc' }]);
+  const d = await L.PDFDocument.load(await TP.build(L, { blocks, page, fonts })), ziele = [];
+  for (const pg of d.getPages()) { const a = pg.node.lookup(L.PDFName.of('Annots')); if (a) for (let i = 0; i < a.size(); i++) ziele.push(a.lookup(i).lookup(L.PDFName.of('A')).lookup(L.PDFName.of('URI')).decodeText()); }
+  assert.deepEqual(ziele.sort(), ['https://www.pdfmy.de/', 'https://www.youtube.com/watch?v=abc', 'https://www.youtube.com/watch?v=abc'], 'Absatz-Link, Titel und QR-Code');
+});
