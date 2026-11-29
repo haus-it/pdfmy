@@ -4,6 +4,12 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-11-29
 
+### Word-Umwandlung: Bilder in Tabellen, z. B. QR-Codes (app-v374, Meldung 2026-0019)
+- Bilder in Tabellenzellen werden übernommen (bisher nur der Text) – z. B. QR-Code links, Titel rechts daneben, senkrecht mittig.
+- Rahmenlose Tabellen bleiben ohne Rahmen; feste Tabellenbreite aus Word (schmale Tabellen bleiben schmal).
+- Layout-Tabellen mit verschachtelten Tabellen werden aufgelöst (innere Tabellen als eigene Tabellen), statt alles in eine Zelle zu ziehen.
+- Test in tests/office.test.js; mit dem gemeldeten Dokument im Browser geprüft (alle 12 QR-Codes).
+
 ### Updates: offene Seite lädt nach, Fehlerbericht nennt den geladenen Stand (app-v373, Meldung 2026-0018)
 - Hat der Browser (z. B. über ein anderes Fenster) die neue Fassung schon aktiviert, lief eine länger offene Seite weiter mit dem alten Programmcode – die Korrektur aus v372 kam so nicht an. Die regelmäßige Update-Prüfung erkennt das jetzt und lädt im nächsten ruhigen Moment neu (js/app.js).
 - Fehlerbericht: Weicht der geladene Stand von der aktiven Fassung ab, steht das dabei („geladen ist noch Version …, neu laden steht aus“).

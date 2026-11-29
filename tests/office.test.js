@@ -392,3 +392,29 @@ test('Word: Kopfzeile „Logo ⇥ Titel“ mit Linie, höher als der Rand – Te
   const y = +s.match(/[\d.-]+ [\d.-]+ [\d.-]+ [\d.-]+ [\d.-]+ ([\d.-]+) Tm/)[1];
   assert.ok(H - y > 35.4 + 19.5 + 8 + 10, `Text beginnt ${Math.round(H - y)} pt unter der Oberkante`);
 });
+
+test('Word: QR-Code in rahmenloser Tabellenzelle neben dem Titel, auch in verschachtelter Layout-Tabelle (app-v374, Meldung 2026-0019)', async () => {
+  const none = '<w:tcBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/></w:tcBorders>';
+  const pic = '<w:r><w:drawing><wp:inline><wp:extent cx="723900" cy="723900"/><a:graphic><a:graphicData><a:blip r:embed="rIdQ"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+  const qr = t => `<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="4699"/></w:tblPr><w:tblGrid><w:gridCol w:w="1300"/><w:gridCol w:w="3399"/></w:tblGrid><w:tr><w:tc><w:tcPr>${none}</w:tcPr>${p(pic)}</w:tc><w:tc><w:tcPr>${none}</w:tcPr>${p(r('▶ ' + t))}${p(r('Placetel Academy'))}</w:tc></w:tr></w:tbl>`;
+  const outer = `<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="4800"/><w:gridCol w:w="4800"/></w:tblGrid><w:tr><w:tc>${qr('Anruf halten')}${p('')}</w:tc><w:tc>${qr('Anruf übergeben')}${p('')}</w:tc></w:tr></w:tbl>`;
+  const z = await zipDeflate({
+    'word/document.xml': `<w:document ${W}><w:body>${p(r('Video ansehen'))}${qr('Telefonieren')}${outer}<w:sectPr/></w:body></w:document>`,
+    'word/_rels/document.xml.rels': '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdQ" Type="image" Target="media/qr.png"/></Relationships>',
+    'word/media/qr.png': PNG,
+  });
+  const { blocks, page } = await Office.docx(z);
+  const t = blocks.filter(b => b.type === 'table');
+  assert.equal(t.length, 3, 'äußere Layout-Tabelle aufgelöst: drei QR-Tabellen');
+  for (const b of t) {
+    assert.ok(b.bare && !b.head, 'rahmenlos, keine Kopfzeile');
+    assert.equal(b.imgs[0][0].list.length, 1); assert.equal(b.imgs[0][1], null);
+    assert.equal(Math.round(b.wpt), 235, 'Breite wie in Word (4699 Twips)');
+    assert.match(b.rows[0][1], /^▶ /);
+  }
+  const pdf = await TP.build(L, { blocks, page, fonts });
+  const d = await L.PDFDocument.load(pdf); let n = 0;
+  for (const [, o] of d.context.enumerateIndirectObjects()) if (String(o?.dict?.get?.(L.PDFName.of('Subtype'))) === '/Image') n++;
+  assert.ok(n >= 3, 'QR-Codes im PDF: ' + n);
+  const s = pdfText(pdf); for (const w of ['Anruf halten', 'Anruf übergeben', 'Telefonieren']) assert.ok(s.includes(w), w);
+});

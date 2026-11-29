@@ -331,29 +331,48 @@
       for (const box of boxes.splice(0)) for (const k of els(box)) { if (k.name === 'w:p') await para(k); else if (k.name === 'w:tbl') await table(k); }
       if (pageBreak) blocks.push({ type: 'pagebreak' });
     };
+    // Rahmen „keiner“ (none/nil) – für rahmenlose Layout-Tabellen
+    const noLine = b => !b || ['none', 'nil'].includes(b.attrs['w:val']);
+    const bare = bd => !!bd && ['w:top', 'w:left', 'w:bottom', 'w:right'].every(s => noLine(kid(bd, s)));
     const table = async t => {
-      const rows = [], aligns = [];
-      let head = false, firstBold = true;
+      /* Layout-Tabelle mit verschachtelten Tabellen (z. B. zwei QR-Kästen nebeneinander – Meldung 2026-0019): statt alles in eine
+         Zelle zu ziehen, den Inhalt der Zellen der Reihe nach setzen – innere Tabellen als eigene Tabellen, Absätze als Absätze */
+      if (els(t).filter(k => k.name === 'w:tr').some(tr => els(tr).some(tc => tc.name === 'w:tc' && els(tc).some(k => k.name === 'w:tbl')))) {
+        for (const tr of els(t).filter(k => k.name === 'w:tr')) for (const tc of els(tr).filter(k => k.name === 'w:tc'))
+          for (const k of els(tc)) { if (k.name === 'w:tbl') await table(k); else if (k.name === 'w:p' && (all(k, 'w:t').some(e => txt(e).trim()) || all(k, 'w:drawing').length)) await para(k); }
+        return;
+      }
+      const rows = [], aligns = [], imgs = [], tblW = kid(kid(t, 'w:tblPr'), 'w:tblW');
+      let head = false, firstBold = true, anyImg = false, allBare = true;
+      const tblBare = bare(kid(kid(t, 'w:tblPr'), 'w:tblBorders')) && noLine(kid(kid(kid(t, 'w:tblPr'), 'w:tblBorders'), 'w:insideH')) && noLine(kid(kid(kid(t, 'w:tblPr'), 'w:tblBorders'), 'w:insideV'));
       for (const tr of els(t).filter(k => k.name === 'w:tr')) {
         if (!rows.length && kid(kid(tr, 'w:trPr'), 'w:tblHeader')) head = true;
-        const row = [], al = [];
+        const row = [], al = [], im = [];
         for (const tc of els(tr).filter(k => k.name === 'w:tc')) {
           const span = +(kid(kid(tc, 'w:tcPr'), 'w:gridSpan')?.attrs['w:val'] || 1);
           const ps = all(tc, 'w:p'), cell = ps.map(p => all(p, 'w:t').map(txt).join('')).join('\n').trim();
           const jc = kid(kid(ps[0], 'w:pPr'), 'w:jc')?.attrs['w:val'];   // Ausrichtung wie in Word
+          // Bilder in der Zelle (z. B. QR-Code neben dem Titel – app-v373, Meldung 2026-0019); auch aus verschachtelten Tabellen
+          const pics = [];
+          for (const d of all(tc, 'w:drawing')) { if (all(d, 'w:txbxContent').length) continue; const x = await image(d); if (x?.type === 'img') pics.push(x); }
+          if (pics.length) { anyImg = true; const first = ps.findIndex(p => all(p, 'w:drawing').length || all(p, 'w:t').some(e => txt(e).trim())); pics.before = first >= 0 && all(ps[first], 'w:drawing').length > 0; }
+          if (!(tblBare && !kid(kid(tc, 'w:tcPr'), 'w:tcBorders')) && !bare(kid(kid(tc, 'w:tcPr'), 'w:tcBorders'))) allBare = false;
           // Kopfzeile auch erkennen, wenn sie nur fett formatiert ist (ohne „Überschrift wiederholen“)
           if (!rows.length) for (const r of all(tc, 'w:r')) if (all(r, 'w:t').map(txt).join('').trim() && !on(kid(kid(r, 'w:rPr'), 'w:b'))) firstBold = false;
-          row.push(cell); al.push(jc === 'center' ? 'center' : jc === 'right' || jc === 'end' ? 'right' : 'left');
-          for (let i = 1; i < span; i++) { row.push(''); al.push('left'); }
+          row.push(cell); al.push(jc === 'center' ? 'center' : jc === 'right' || jc === 'end' ? 'right' : 'left'); im.push(pics.length ? { list: pics, before: pics.before } : null);
+          for (let i = 1; i < span; i++) { row.push(''); al.push('left'); im.push(null); }
         }
-        rows.push(row); aligns.push(al);
+        rows.push(row); aligns.push(al); imgs.push(im);
       }
       const n = Math.max(0, ...rows.map(r => r.length));
       // Spaltenbreiten aus dem Tabellenraster (Twips) als Anteile
       const grid = all(kid(t, 'w:tblGrid') || { kids: [] }, 'w:gridCol').map(g => +g.attrs['w:w'] || 0), gs = grid.reduce((a, b) => a + b, 0);
       const widths = grid.length === n && gs > 0 ? grid.map(w => w / gs) : null;
-      if (n) blocks.push({ type: 'table', rows: rows.map(r => Array.from({ length: n }, (_, i) => r[i] ?? '')), head: head || (rows.length > 1 && firstBold && rows[0].some(Boolean)),
-        widths, aligns: aligns.map(a => Array.from({ length: n }, (_, i) => a[i] || 'left')) });
+      if (n) blocks.push({ type: 'table', rows: rows.map(r => Array.from({ length: n }, (_, i) => r[i] ?? '')), head: !allBare && (head || (rows.length > 1 && firstBold && rows[0].some(Boolean))),
+        widths, aligns: aligns.map(a => Array.from({ length: n }, (_, i) => a[i] || 'left')),
+        ...(anyImg ? { imgs: imgs.map(r => Array.from({ length: n }, (_, i) => r[i] || null)) } : {}), ...(allBare ? { bare: true } : {}),
+        // feste Tabellenbreite aus Word (w:tblW in Twips) – schmale Tabellen bleiben schmal
+        ...(tblW?.attrs['w:type'] === 'dxa' && +tblW.attrs['w:w'] > 0 ? { wpt: +tblW.attrs['w:w'] / 20 } : {}) });
     };
     /* Abschnitte (app-v304): Ein Abschnitt endet mit dem Absatz, der w:sectPr trägt; die Angaben gelten für alles davor.
        Mehrspaltiger Satz (w:cols, z. B. Vereinszeitung, Flyer) → cols je Baustein; Abschnittswechsel „nächste Seite“ (Voreinstellung

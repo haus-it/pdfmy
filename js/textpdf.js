@@ -188,23 +188,38 @@
         drawT(page, ln, { x: lx, y: y + size * 0.25, size, font, color });
       }
     };
-    const table = (rows, head, widths, aligns) => {
+    // ims[r][c]: { list: [{ im, w, h }], before } – Bilder in Zellen (Word), before: Bild über dem Text; bare: ohne Rahmen
+    const table = (rows, head, widths, aligns, ims = null, bare = false, wpt = 0) => {
       if (!rows.length) return;
       const n = rows[0].length, size = n > 10 ? 7.5 : n > 6 ? 8.5 : 9.5, pad = 3;
+      const TW = wpt > 40 ? Math.min(W, wpt) : W;   // feste Breite aus Word (app-v374), höchstens Satzbreite
       // Spaltenbreite wie im Original (z. B. Word-Tabellenraster), sonst nach Inhalt (gekappt), mindestens 6 %
-      const want = widths?.length === n ? widths.map(f => f * W) : Array.from({ length: n }, (_, c) => Math.min(220, Math.max(24, ...rows.slice(0, 200).map(r => wOf(F[head && r === rows[0] ? 'b' : 'r'], safe(r[c], 'r'), size) + 2 * pad))));
-      const sum = want.reduce((a, b) => a + b, 0), cw = want.map(w => Math.max(W * 0.06, w * W / sum));
-      const scale = W / cw.reduce((a, b) => a + b, 0); for (let c = 0; c < n; c++) cw[c] *= scale;
-      const layout = (r, bold) => { const k = bold ? 'b' : 'r', lines = r.map((v, c) => wrap(safe(v, k), F[k], size, cw[c] - 2 * pad)); return { k, lines, h: Math.max(...lines.map(l => l.length)) * size * 1.3 + 2 * pad }; };
+      const want = widths?.length === n ? widths.map(f => f * TW) : Array.from({ length: n }, (_, c) => Math.min(220, Math.max(24, ...rows.slice(0, 200).map(r => wOf(F[head && r === rows[0] ? 'b' : 'r'], safe(r[c], 'r'), size) + 2 * pad))));
+      const sum = want.reduce((a, b) => a + b, 0), cw = want.map(w => Math.max(TW * 0.06, w * TW / sum));
+      const scale = TW / cw.reduce((a, b) => a + b, 0); for (let c = 0; c < n; c++) cw[c] *= scale;
+      // Bildgröße in der Zelle: höchstens Zellbreite und 200 pt hoch, Seitenverhältnis bleibt
+      const picsOf = (ri, c) => (ims?.[ri]?.[c]?.list || []).map(p => { const k = Math.min(1, (cw[c] - 2 * pad) / p.w, 200 / p.h); return { ...p, dw: p.w * k, dh: p.h * k }; });
+      const layout = (r, bold, ri = rows.indexOf(r)) => {
+        const k = bold ? 'b' : 'r', lines = r.map((v, c) => v ? wrap(safe(v, k), F[k], size, cw[c] - 2 * pad) : []);
+        const ph = r.map((_, c) => picsOf(ri, c).reduce((s, p) => s + p.dh + 2, 0));
+        return { k, lines, h: Math.max(1, ...lines.map((l, c) => l.length * size * 1.3 + ph[c])) * 1 + 2 * pad };
+      };
       const drawRow = (r, bold, lay = layout(r, bold), ri = rows.indexOf(r)) => {
         const { k, lines, h } = lay; let x = M;
         for (let c = 0; c < n; c++) {
-          page.drawRectangle({ x, y: y - h, width: cw[c], height: h, borderColor: L.rgb(0.7, 0.7, 0.7), borderWidth: 0.5, color: bold ? L.rgb(0.93, 0.93, 0.93) : undefined });
+          if (!bare) page.drawRectangle({ x, y: y - h, width: cw[c], height: h, borderColor: L.rgb(0.7, 0.7, 0.7), borderWidth: 0.5, color: bold ? L.rgb(0.93, 0.93, 0.93) : undefined });
+          // Bilder der Zelle (über oder unter dem Text, wie im Dokument), Text rückt entsprechend
+          const pics = picsOf(ri, c), before = !!ims?.[ri]?.[c]?.before, th = lines[c].length * size * 1.3;
+          let py = y - pad - (before ? 0 : th);
+          for (const p of pics) { const al0 = aligns?.[ri]?.[c]; page.drawImage(p.im, { x: al0 === 'center' ? x + (cw[c] - p.dw) / 2 : al0 === 'right' ? x + cw[c] - pad - p.dw : x + pad, y: py - p.dh, width: p.dw, height: p.dh }); py -= p.dh + 2; }
+          const ty = before ? pics.reduce((s, p) => s + p.dh + 2, 0) : 0;
+          // rahmenlose Zeile mit Bild (z. B. QR-Code ⇥ Titel): Text ohne Bild senkrecht mittig daneben, wie „zentriert“ in Word
+          const mid = bare && !pics.length && ims?.[ri]?.some(Boolean) ? Math.max(0, (h - 2 * pad - th) / 2) : 0;
           // Ausrichtung wie im Original (Word), sonst Zahlen rechtsbündig
           const al = aligns?.[ri]?.[c] || (!bold && /^-?[\d.,\s]+(?:€|EUR|%)?$/.test(r[c]) && /\d/.test(r[c]) ? 'right' : 'left');
           lines[c].forEach((ln, j) => {
             const tw = wOf(F[k], ln, size);
-            drawT(page, ln, { x: al === 'right' ? x + cw[c] - pad - tw : al === 'center' ? x + (cw[c] - tw) / 2 : x + pad, y: y - pad - (j + 1) * size * 1.3 + size * 0.3, size, font: F[k] });
+            drawT(page, ln, { x: al === 'right' ? x + cw[c] - pad - tw : al === 'center' ? x + (cw[c] - tw) / 2 : x + pad, y: y - pad - ty - mid - (j + 1) * size * 1.3 + size * 0.3, size, font: F[k] });
           });
           x += cw[c];
         }
@@ -277,7 +292,17 @@
       else if (b.type === 'quote') { const y0 = y, p0 = page; text1(b.text, { x: M + 14, width: W - 14, color: gray }); if (page === p0) page.drawLine({ start: { x: M + 4, y: y0 - 2 }, end: { x: M + 4, y: y + 2 }, thickness: 2, color: L.rgb(0.75, 0.75, 0.75) }); y -= 6; }
       else if (b.type === 'code' || b.type === 'pre') { text1(b.text, { k: 'm', size: b.type === 'pre' ? 9.5 : 9, lead: 1.3 }); y -= 6; }
       else if (b.type === 'hr') { const d = b.thin ? 4 : 7; need(2 * d); y -= d; page.drawLine({ start: { x: M, y }, end: { x: M + W, y }, thickness: b.thin ? 0.5 : 0.6, color: L.rgb(0.7, 0.7, 0.7) }); y -= d; }
-      else if (b.type === 'table') table(b.rows, b.head, b.widths, b.aligns);
+      else if (b.type === 'table') {
+        // Bilder in Zellen vorab einbetten (PNG/JPEG); was sich nicht einbetten lässt, entfällt
+        let ims = null;
+        if (b.imgs) {
+          ims = [];
+          for (const r of b.imgs) { const row = []; for (const cell of r || []) { if (!cell?.list?.length) { row.push(null); continue; } const list = [];
+            for (const p of cell.list) { try { list.push({ im: p.mime === 'image/png' ? await doc.embedPng(p.bytes) : await doc.embedJpg(p.bytes), w: p.w, h: p.h }); } catch { /* Bild nicht lesbar */ } }
+            row.push(list.length ? { list, before: cell.before } : null); } ims.push(row); }
+        }
+        table(b.rows, b.head, b.widths, b.aligns, ims, !!b.bare, b.wpt);
+      }
     }
     }
     await render(blocks);
