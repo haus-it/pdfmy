@@ -121,7 +121,7 @@
     const sz = pg?.size && pg.size[0] > 100 && pg.size[1] > 100 ? pg.size : null, land = !sz && cols > 6;
     const PW = sz ? sz[0] : land ? 841.89 : 595.28, PH = sz ? sz[1] : land ? 595.28 : 841.89, M0 = pg?.margin || 56.7, W0 = PW - 2 * M0, gray = L.rgb(0.45, 0.45, 0.45);
     let M = M0, W = W0;   // linker Rand und Breite des Satzes – bei mehrspaltigem Satz die der aktuellen Spalte
-    const Mt = pg?.top || M0, Mb = pg?.bottom || M0;   // Rand oben/unten (Word: getrennt einstellbar)
+    let Mt = pg?.top || M0; const Mb = pg?.bottom || M0;   // Rand oben/unten (Word: getrennt einstellbar); oben ggf. unter die Kopfzeile verschoben
     let paginate = true;   // Kopf-/Fußzeilen: ohne Seitenumbruch
     let page, y;
     /* Mehrspaltiger Satz (app-v304, Word w:cols): Bausteine mit cols > 1 laufen von oben nach unten durch die Spalten;
@@ -219,11 +219,34 @@
       }
       y -= 8;
     };
+    /* Kopfzeile höher als der obere Rand (app-v372, Meldung 2026-0017): wie Word beginnt der Text dann unter der Kopfzeile,
+       statt dass Logo und Überschrift übereinanderliegen. Höhe der Kopfzeile aus ihren Bausteinen geschätzt. */
+    const hfHeight = list => list.reduce((s, b) => {
+      if (b.type === 'img') { const k = Math.min(1, W0 / b.w), h = b.h * k; return s + h + 6; }
+      if (b.type === 'hr') return s + (b.thin ? 8 : 14);
+      if (b.type === 'gap') return s + 10.5 * 1.1;
+      if (b.type === 'p' || b.type === 'h') { const size = b.type === 'h' ? [0, 20, 16, 13.5, 12, 11, 10.5][b.level] : b.small ? 8.5 : 10.5; return s + wrap(b.text || '', F.r, size, W0).length * size * 1.38 + 2; }
+      if (b.type === 'table') return s + b.rows.length * 14 + 8;
+      return s + 14;
+    }, 0);
+    if (pg?.header?.length) {
+      const unter = (pg.headerY || Math.max(20, Mt * 0.45)) + hfHeight(pg.header) + 6;
+      if (unter > Mt) { Mt = Math.min(unter, PH / 3); y = PH - Mt; }
+    }
     if (title && kind !== 'md' && !given) { text1(title, { k: 'b', size: 15 }); y -= 6; }
     async function render(list) {
     for (const b of list) {
       if (paginate) setCols(Math.max(1, Math.min(4, +b.cols || 1)), b.colGap);
       if (b.type === 'h') { const size = [0, 20, 16, 13.5, 12, 11, 10.5][b.level]; y -= b.level <= 2 ? 10 : 6; need(size * 2.4); text1(b.text, { k: 'b', size, lead: 1.25 }); y -= 4; }
+      else if (b.type === 'p' && b.tabRight) {
+        // „links ⇥ rechts“ in einer Zeile (rechter Tabstopp); passt es nicht, wie ein normaler Absatz
+        const size = Math.max(6, Math.min(20, b.size || 10.5)), [l, r] = b.text.split('\t').map(s => safe(s.trim(), b.bold ? 'b' : 'r')), font = b.bold ? F.b : F.r;
+        const c = /^[0-9a-f]{6}$/i.test(b.color || '') ? L.rgb(parseInt(b.color.slice(0, 2), 16) / 255, parseInt(b.color.slice(2, 4), 16) / 255, parseInt(b.color.slice(4, 6), 16) / 255) : undefined;
+        const wl = wOf(font, l, size), wr = wOf(font, r, size);
+        if (wl + wr + 12 <= W) { need(size * 1.38); y -= size * 1.38; drawT(page, l, { x: M, y: y + size * 0.25, size, font, color: c }); drawT(page, r, { x: M + W - wr, y: y + size * 0.25, size, font, color: c }); }
+        else text1(l + ' ' + r, { k: b.bold ? 'b' : 'r', size, color: c });
+        y -= b.tight ? 2 : 6;
+      }
       else if (b.type === 'p') { const size = b.small ? 8.5 : 10.5; if (b.runs?.length) runs1(b.runs, { align: b.align, size }); else text1(b.text, { k: b.bold ? 'b' : 'r', align: b.align, size }); y -= b.tight ? 2 : 6; }   // small: Fußnoten
       else if (b.type === 'gap') { y -= 10.5 * 1.1; if (paginate && y < Mb) newPage(); }
       else if (b.type === 'pagebreak') { if (paginate && y < PH - Mt - 1) newPage(); }
@@ -232,7 +255,13 @@
         let im; try { im = b.mime === 'image/png' ? await doc.embedPng(b.bytes) : await doc.embedJpg(b.bytes); } catch { text1('[Bild]', { color: gray }); continue; }
         const k = Math.min(1, W / b.w, (PH - Mt - Mb) / b.h), w = b.w * k, h = b.h * k;
         need(h + 4); y -= h + 2;
-        page.drawImage(im, { x: b.align === 'center' ? M + (W - w) / 2 : b.align === 'right' ? M + W - w : M, y, width: w, height: h }); y -= 4;
+        page.drawImage(im, { x: b.align === 'center' ? M + (W - w) / 2 : b.align === 'right' ? M + W - w : M, y, width: w, height: h });
+        // Text rechts neben dem Bild (Kopfzeile „Logo ⇥ Titel“), senkrecht mittig zum Bild
+        if (b.side?.text) {
+          const size = Math.max(6, Math.min(20, b.side.size || 10.5)), t = safe(b.side.text, 'r'), tw = wOf(F.r, t, size), c = b.side.color;
+          drawT(page, t, { x: Math.max(M + w + 8, M + W - tw), y: y + (h - size * 0.7) / 2, size, font: F.r, color: c ? L.rgb(parseInt(c.slice(0, 2), 16) / 255, parseInt(c.slice(2, 4), 16) / 255, parseInt(c.slice(4, 6), 16) / 255) : undefined });
+        }
+        y -= 4;
       }
       else if (b.type === 'chart') {
         // Diagramm aus Word (app-v353): Vektorgrafik mit dem Zeichner der Folien (js/slides.js), Größe wie im Dokument, höchstens Satzbreite
@@ -247,7 +276,7 @@
       else if (b.type === 'li') { const ind = 14 + b.depth * 16; need(16); drawT(page, safe(b.label, 'r'), { x: M + ind - (b.ordered ? 14 : 9), y: y - 10.5 * 1.38 + 10.5 * 0.25, size: 10.5, font: F.r }); if (b.runs?.length) runs1(b.runs, { x: M + ind, width: W - ind }); else text1(b.text, { x: M + ind, width: W - ind }); y -= 2; }   // Aufzählungszeichen zuerst (Lesereihenfolge)
       else if (b.type === 'quote') { const y0 = y, p0 = page; text1(b.text, { x: M + 14, width: W - 14, color: gray }); if (page === p0) page.drawLine({ start: { x: M + 4, y: y0 - 2 }, end: { x: M + 4, y: y + 2 }, thickness: 2, color: L.rgb(0.75, 0.75, 0.75) }); y -= 6; }
       else if (b.type === 'code' || b.type === 'pre') { text1(b.text, { k: 'm', size: b.type === 'pre' ? 9.5 : 9, lead: 1.3 }); y -= 6; }
-      else if (b.type === 'hr') { need(14); y -= 7; page.drawLine({ start: { x: M, y }, end: { x: M + W, y }, thickness: 0.6, color: L.rgb(0.7, 0.7, 0.7) }); y -= 7; }
+      else if (b.type === 'hr') { const d = b.thin ? 4 : 7; need(2 * d); y -= d; page.drawLine({ start: { x: M, y }, end: { x: M + W, y }, thickness: b.thin ? 0.5 : 0.6, color: L.rgb(0.7, 0.7, 0.7) }); y -= d; }
       else if (b.type === 'table') table(b.rows, b.head, b.widths, b.aligns);
     }
     }

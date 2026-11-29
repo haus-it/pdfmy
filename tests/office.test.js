@@ -366,3 +366,29 @@ print(json.dumps(out))`, f]).toString());
   assert.ok(xs['Weiter'][1] > 595 / 2 || xs['Weiter'][0] > 0 || xs['ENDE-SPALTEN'][1] > 595 / 2, 'Text läuft in die zweite Spalte: ' + JSON.stringify(xs));
   assert.ok(xs['Nach dem Abschnitt'][1] < 100 && xs['Nach dem Abschnitt'][0] > xs['ENDE-SPALTEN'][0], 'nach dem Abschnittswechsel: neue Seite, volle Breite');
 });
+
+test('Word: Kopfzeile „Logo ⇥ Titel“ mit Linie, höher als der Rand – Text beginnt darunter; Fußzeile „Firma ⇥ Seite“ (app-v372, Meldung 2026-0017)', async () => {
+  const tabR = '<w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs>', grau = '<w:color w:val="7A7A7A"/><w:sz w:val="18"/>';
+  const body = p(r('Erster Absatz')) + '<w:sectPr><w:headerReference w:type="default" r:id="rIdH"/><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:bottom="1000" w:left="1134" w:right="1134" w:header="708" w:footer="708"/></w:sectPr>';
+  const hdr = `<w:hdr ${W}>${p('<w:r><w:drawing><wp:inline><wp:extent cx="1123950" cy="247650"/><a:graphic><a:graphicData><a:blip r:embed="rIdLogo"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>' + r('\tWebex Kurzanleitung', grau), '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="DDDDDD"/></w:pBdr>' + tabR)}</w:hdr>`;
+  const ftr = `<w:ftr ${W}>${p(r('Haus iT · Webex', grau) + r('\tSeite ', grau) + '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText>PAGE</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>', tabR)}</w:ftr>`;
+  const z = await zipDeflate({
+    'word/document.xml': `<w:document ${W}><w:body>${body}</w:body></w:document>`,
+    'word/_rels/document.xml.rels': '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdH" Type="header" Target="header1.xml"/><Relationship Id="rIdF" Type="footer" Target="footer1.xml"/></Relationships>',
+    'word/header1.xml': hdr, 'word/footer1.xml': ftr,
+    'word/_rels/header1.xml.rels': '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdLogo" Type="image" Target="media/logo.png"/></Relationships>',
+    'word/media/logo.png': PNG,
+  });
+  const { blocks, page } = await Office.docx(z);
+  assert.deepEqual(page.header.map(b => b.type), ['img', 'hr'], 'Logo mit Text daneben, dann Linie – nicht Text und Bild untereinander');
+  assert.deepEqual(page.header[0].side, { text: 'Webex Kurzanleitung', size: 9, color: '7A7A7A' });
+  assert.ok(page.footer[0].tabRight && page.footer[0].text === 'Haus iT · Webex\tSeite {PAGE}');
+  const pdf = await TP.build(L, { blocks, page, fonts });
+  const t = pdfText(pdf); for (const w of ['Webex Kurzanleitung', 'Seite 1', 'Erster Absatz']) assert.ok(t.includes(w), w);
+  // erster Textbaustein im Inhaltsstrom ist der Haupttext: er muss unter Kopfzeile (35,4 pt + Logo 19,5 pt + Linie) stehen, nicht am Rand 56,7 pt
+  const d = await L.PDFDocument.load(pdf), pg1 = d.getPage(0), H = pg1.getHeight();
+  const c = pg1.node.Contents(), raw = c instanceof L.PDFArray ? d.context.lookup(c.get(0)) : c;
+  const s = require('node:zlib').inflateSync(Buffer.from(raw.contents)).toString('latin1');
+  const y = +s.match(/[\d.-]+ [\d.-]+ [\d.-]+ [\d.-]+ [\d.-]+ ([\d.-]+) Tm/)[1];
+  assert.ok(H - y > 35.4 + 19.5 + 8 + 10, `Text beginnt ${Math.round(H - y)} pt unter der Oberkante`);
+});

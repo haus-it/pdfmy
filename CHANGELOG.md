@@ -4,6 +4,12 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-11-29
 
+### Word-Umwandlung: Kopfzeile mit Logo (app-v372, Meldung 2026-0017)
+- Kopfzeile höher als der obere Rand (z. B. Logo unter dem Kopfzeilenabstand): Der Text beginnt wie in Word unter der Kopfzeile – Logo und Überschrift bzw. Titelbild liegen nicht mehr übereinander (js/textpdf.js).
+- „Logo ⇥ Titel“ in einer Zeile: Logo links, Text rechts daneben in Größe und Farbe des Originals; Linie unter dem Absatz (Absatzrahmen unten) wird gezeichnet (js/office.js).
+- „Links ⇥ rechts“ mit rechtem Tabstopp (z. B. Fußzeile „Firma ⇥ Seite 1“): rechter Teil rechtsbündig.
+- Test in tests/office.test.js; im Browser mit dem gemeldeten Dokument geprüft.
+
 ### Beilagen für Österreich und die Schweiz (app-v371)
 - „Anlagen nummerieren“ heißt bei Land Österreich „Beilagen nummerieren“: Stempel und Verzeichnis mit **Beilage ./A, ./B …** (Buchstaben) oder **./1, ./2 …** (Ziffern), Beilagenverzeichnis, Dateinamen Beilage_A_…; in der Schweiz **Beilage 1, 2 …** oder mit Kürzel **KB 1** (Klagebeilage), **BB 1** (Beklagtenbeilage).
 - Hinweise ohne beA-Bezug außerhalb Deutschlands (ERV bzw. elektronische Eingabe); Verzeichnis-PDF mit Sprache de-AT bzw. de-CH.

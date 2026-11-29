@@ -264,7 +264,7 @@
     const para = async p => {
       const pPr = kid(p, 'w:pPr'), st = styles.get(kid(pPr, 'w:pStyle')?.attrs['w:val']) || { h: 0 };
       const jc = kid(pPr, 'w:jc')?.attrs['w:val'], align = jc === 'center' ? 'center' : jc === 'right' || jc === 'end' ? 'right' : null;
-      let text = '', runs = 0, boldRuns = 0, fieldSkip = false; const extra = [], parts = []; let pageBreak = false;
+      let text = '', runs = 0, boldRuns = 0, fieldSkip = false; const extra = [], parts = []; let pageBreak = false, imgFirst = false, side = null, sideDone = false;
       const field = instr => /\bNUMPAGES\b/.test(instr) ? '{NUMPAGES}' : /\bPAGE\b/.test(instr) ? '{PAGE}' : null;
       const walk = async el => {
         for (const k of els(el)) {
@@ -283,14 +283,14 @@
                 // Neuere Word-Fassungen legen Formen doppelt ab (mc:Choice für Word 2010+, mc:Fallback als VML) – nur eine Fassung nehmen
                 const d = c.name === 'mc:AlternateContent' ? (kid(c, 'mc:Choice') || kid(c, 'mc:Fallback')) : c; if (!d) continue;
                 const tb = all(d, 'w:txbxContent');
-                if (tb.length) boxes.push(...tb); else { const im = await image(d); if (im) extra.push(im); }
+                if (tb.length) boxes.push(...tb); else { const im = await image(d); if (im) { if (!extra.length && !(text + t).trim()) imgFirst = true; extra.push(im); } }
               }
               else if (c.name === 'w:footnoteReference') t += noteRef(c, fnUsed, fnText);
               else if (c.name === 'w:endnoteReference') t += noteRef(c, enUsed, enText);
               else if (c.name === 'w:lastRenderedPageBreak') { /* nur Anzeige */ }
             }
             const bo = on(kid(rPr, 'w:b')) || !!st.bold, it = on(kid(rPr, 'w:i'));
-            if (t.trim()) { runs++; if (bo) boldRuns++; }
+            if (t.trim()) { runs++; if (bo) boldRuns++; const sz = kid(rPr, 'w:sz')?.attrs['w:val'], col = kid(rPr, 'w:color')?.attrs['w:val']; side = { size: sz ? +sz / 2 : null, color: /^[0-9a-f]{6}$/i.test(col || '') ? col : null }; }
             if (t) { const last = parts[parts.length - 1]; if (last && last.b === bo && last.i === it) last.t += t; else parts.push({ t, b: bo, i: it }); }
             text += t;
           } else if (k.name === 'w:fldSimple' && field(k.attrs['w:instr'] || '')) { const fd = field(k.attrs['w:instr']); text += fd; parts.push({ t: fd, b: false, i: false }); }
@@ -302,6 +302,13 @@
       if (kid(pPr, 'w:pageBreakBefore')) blocks.push({ type: 'pagebreak' });
       text = text.replace(/[ \u00a0]+\n/g, '\n').replace(/\s+$/, '');
       const numPr = kid(pPr, 'w:numPr'), numId = kid(numPr, 'w:numId')?.attrs['w:val'], ilvl = kid(numPr, 'w:ilvl')?.attrs['w:val'] || '0';
+      const rule = ['single', 'thick', 'double', 'dotted', 'dashed'].includes(kid(kid(pPr, 'w:pBdr'), 'w:bottom')?.attrs['w:val']);   // Linie unter dem Absatz (z. B. Kopfzeile)
+      /* Bild, Tabulator, Text in einer Zeile (typische Kopfzeile: Logo links, Titel rechts – app-v372, Meldung 2026-0017):
+         ein Baustein „Bild mit Text daneben“ statt Text und Bild untereinander */
+      if (imgFirst && extra.length === 1 && extra[0].type === 'img' && /^\t/.test(text) && text.trim() && !/\n/.test(text.trim()) && !st.h && !(numId && numId !== '0')) {
+        blocks.push({ ...extra.pop(), align: 'left', side: { text: text.replace(/\t+/g, ' ').trim(), ...side } });
+        text = ''; sideDone = true;
+      }
       if (text.trim()) {
         if (st.h) blocks.push({ type: 'h', level: st.h, text });
         else if (numId && numId !== '0') {
@@ -312,10 +319,14 @@
         } else {
           // gemischte Schnitte (fett/kursiv innerhalb des Absatzes): Textstücke mitgeben
           const mixed = parts.some(x => x.i && x.t.trim()) || (boldRuns > 0 && boldRuns < runs);
-          blocks.push({ type: 'p', text, align, bold: runs > 0 && boldRuns === runs, ...(mixed ? { runs: parts.map(x => ({ ...x, t: x.t.replace(/[ \u00a0]+\n/g, '\n') })) } : {}) });
+          // \u201eLinks \u21e5 rechts\u201c mit rechtem Tabstopp (z. B. Fu\u00dfzeile \u201eFirma \u21e5 Seite 1\u201c): rechter Teil rechtsb\u00fcndig, Gr\u00f6\u00dfe und Farbe wie im Original (app-v372)
+          const rightTab = els(kid(pPr, 'w:tabs') || { kids: [] }).some(t => ['right', 'end'].includes(t.attrs['w:val'])), tabs = (text.match(/\t/g) || []).length;
+          const tabRight = !mixed && rightTab && tabs === 1 && !/^\s*\t/.test(text) && !text.includes('\n');
+          blocks.push({ type: 'p', text, align, bold: runs > 0 && boldRuns === runs, ...(mixed ? { runs: parts.map(x => ({ ...x, t: x.t.replace(/[ \u00a0]+\n/g, '\n') })) } : {}), ...(tabRight ? { tabRight: true, ...(side?.size ? { size: side.size } : {}), ...(side?.color ? { color: side.color } : {}) } : {}) });
         }
-      } else if (!extra.length && !pageBreak && !boxes.length && !kid(pPr, 'w:sectPr')) blocks.push({ type: 'gap' });   // leere Zeile im Dokument (nicht: reiner Abschnittswechsel)
+      } else if (!sideDone && !extra.length && !pageBreak && !boxes.length && !kid(pPr, 'w:sectPr')) blocks.push({ type: 'gap' });   // leere Zeile im Dokument (nicht: reiner Abschnittswechsel)
       for (const x of extra) blocks.push({ ...x, align: align || 'left' });
+      if (rule && blocks.length && blocks[blocks.length - 1].type !== 'gap') blocks.push({ type: 'hr', thin: true });
       // Textfelder: Inhalt als eigene Absätze (verschachtelte Textfelder werden dabei ebenfalls aufgelöst)
       for (const box of boxes.splice(0)) for (const k of els(box)) { if (k.name === 'w:p') await para(k); else if (k.name === 'w:tbl') await table(k); }
       if (pageBreak) blocks.push({ type: 'pagebreak' });
