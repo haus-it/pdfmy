@@ -496,6 +496,8 @@ Nachtrag 29.11.2026 (app-v371): Anlagen zu Schriftsätzen nach den Gepflogenheit
 
 Nachtrag 29.11.2026 (app-v372): Meldung 2026-0017 (Word-Umwandlung: Logo der Kopfzeile über dem Text) über den Meldeweg aufgenommen, Ursache ermittelt (Kopfzeile höher als oberer Rand) und behoben (ISO 9001 10.2 Nichtkonformität und Korrekturmaßnahme); Nachweis tests/office.test.js, Prüfung mit dem gemeldeten Dokument im Browser.
 
+Nachtrag 29.11.2026 (app-v373): Meldung 2026-0018 – die Korrektur aus v372 erreichte eine seit Stunden offene Seite nicht, der Fehlerbericht zeigte trotzdem den neuen Stand. Ursache (alte Seite mit neuer aktiver Fassung) behoben und Rückverfolgbarkeit des Berichts verbessert (ISO 9001 10.2, 7.5.3 Lenkung dokumentierter Information).
+
 Nachtrag 28.11.2026 (app-v368): Rechtsgrundlagen und Fachbegriffe je Land (Fristen AT/CH, Statuten, Rechnungsprüfer/-revisoren, keine deutschen Steuerpauschalen und kein SEPA-Mandat dort, wo sie nicht gelten) – Vermeidung irreführender Angaben (ISO 9001 8.2.2, Anforderungen an Produkte); Nachweis tests/land.test.js.
 
 Nachtrag 28.11.2026 (app-v367): QR-Rechnung Schweiz nach Swiss Implementation Guidelines QR-bill 2.4 (SIX) – Prüfziffern IBAN/QR-Referenz/ISO 11649, Inhalt mit 31 Zeilen und strukturierten Adressen, Maße des Zahlteils (210 × 105 mm, QR 46 mm, Schweizer Kreuz 7 mm); Nachweis tests/qrrechnung.test.js mit den SIX-Beispielwerten und Rücklesen des QR-Codes; Daten nur lokal (ISO 27001 A.8.10/A.8.12).

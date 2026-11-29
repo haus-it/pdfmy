@@ -2679,7 +2679,7 @@ async function buildReport(context) {
     `Fehlerbericht ${APP.name} – ${new Date().toLocaleString('de-DE')}`,
     context ? `Anlass: ${context}` : '',
     '',
-    `${APP.name}: ${v || 'unbekannt'} (${location.host || 'lokal'})`,
+    `${APP.name}: ${v || 'unbekannt'} (${location.host || 'lokal'})${await loadedVersionNote()}`,
     `pdfmy Scan: ${running ? state.scanVersion + (scanOutdated() ? ` (veraltet, aktuell ${scanLatest()})` : ' (aktuell)') + (state.scanConvert ? ' · Office-Umwandlung: LibreOffice bereit' : ' · Office-Umwandlung: ohne LibreOffice (im Browser)') : IS_MOBILE ? 'Handy – nicht verwendet' : 'nicht gestartet'}`,
     `Browser: ${navigator.userAgent}`,
     `Bildschirm: ${screen.width}×${screen.height}, Kürzel: ${S.author || '–'}`,

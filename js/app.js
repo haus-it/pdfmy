@@ -6422,6 +6422,18 @@ async function versionKey() {
   versionKey.sw ??= fetch('sw.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(t => (t.match(/const VERSION = '([^']+)'/) || [])[1] || '').catch(() => '');
   return versionKey.sw;
 }
+/* Stand, mit dem diese Seite geladen wurde (app-v373, Meldung 2026-0018): Der Service Worker kann im Hintergrund schon eine neuere
+   Fassung aktiviert haben, während die offene Seite noch mit dem alten Programmcode läuft. Dann muss die Seite neu laden – und der
+   Fehlerbericht nennt beide Stände, statt nur den neuen. */
+const loadedVersion = (async () => { try { return await versionKey(); } catch { return ''; } })();
+// i18n-aus
+async function loadedVersionNote() {   // nur für den (immer deutschen) Fehlerbericht
+  try {
+    const was = await loadedVersion, jetzt = await versionKey(), nr = k => (String(k).match(/(?:^app-|-)v(\d+)$/) || [])[1];
+    return was && jetzt && was !== jetzt ? ` – geladen ist noch Version ${nr(was) || was}, neu laden steht aus` : '';
+  } catch { return ''; }
+}
+// i18n-an
 async function versionNo() { try { return ((await versionKey()).match(/(?:^app-|-)(v\d+)$/) || [])[1] || ''; } catch { return ''; } }
 async function versionLabel(report) {   // report: für Fehlerberichte immer deutsch, sonst im Format der Oberfläche
   try {
@@ -6506,6 +6518,9 @@ async function checkUpdates(manual) {
   if (upd.ready) { newVersionActive(); return; }
   if (manual) status('Suche nach Updates …');
   try { await upd.reg.update(); } catch { if (manual) toast('Keine Verbindung zum Server – bitte später erneut versuchen.'); return; }
+  // Neue Fassung ist schon aktiv (z. B. von einem anderen Tab oder vom Browser übernommen), diese Seite läuft aber noch mit der alten:
+  // wie ein gefundenes Update behandeln – neu laden, sobald nichts in Arbeit ist (Meldung 2026-0018)
+  try { const was = await loadedVersion, jetzt = await versionKey(); if (was && jetzt && was !== jetzt && !upd.reg.installing && !upd.reg.waiting) { newVersionActive(); return; } } catch {}
   if (!manual) return;
   const scanOld = scanOutdated() ? ` · pdfmy Scan ${scanLatest()} ist verfügbar (installiert: ${state.scanVersion}) – unter „Scannen“ aktualisieren` : '';
   if (upd.reg.installing || upd.reg.waiting) { status(`Update gefunden – wird geladen …${scanOld}`); toast('Update gefunden – wird geladen …'); }

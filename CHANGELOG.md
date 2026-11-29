@@ -4,6 +4,10 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-11-29
 
+### Updates: offene Seite lädt nach, Fehlerbericht nennt den geladenen Stand (app-v373, Meldung 2026-0018)
+- Hat der Browser (z. B. über ein anderes Fenster) die neue Fassung schon aktiviert, lief eine länger offene Seite weiter mit dem alten Programmcode – die Korrektur aus v372 kam so nicht an. Die regelmäßige Update-Prüfung erkennt das jetzt und lädt im nächsten ruhigen Moment neu (js/app.js).
+- Fehlerbericht: Weicht der geladene Stand von der aktiven Fassung ab, steht das dabei („geladen ist noch Version …, neu laden steht aus“).
+
 ### Word-Umwandlung: Kopfzeile mit Logo (app-v372, Meldung 2026-0017)
 - Kopfzeile höher als der obere Rand (z. B. Logo unter dem Kopfzeilenabstand): Der Text beginnt wie in Word unter der Kopfzeile – Logo und Überschrift bzw. Titelbild liegen nicht mehr übereinander (js/textpdf.js).
 - „Logo ⇥ Titel“ in einer Zeile: Logo links, Text rechts daneben in Größe und Farbe des Originals; Linie unter dem Absatz (Absatzrahmen unten) wird gezeichnet (js/office.js).
