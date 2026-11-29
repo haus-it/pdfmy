@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Παράρτημα του ενάγοντος",
  "Kürzel (freiwillig)": "Συντομογραφία (προαιρετικά)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Σφραγίδα «Beilage …» πάνω δεξιά στην πρώτη σελίδα κάθε παραρτήματος",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Αριθμοί ./1, ./2 … (συνήθως εναγόμενη πλευρά)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Αριθμοί ./1, ./2 … (συνήθως εναγόμενη πλευρά)",
+ "Link öffnen: {0}": "Άνοιγμα συνδέσμου: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+κλικ ανοίγει τον σύνδεσμο",
+ "Zur Seite springen": "Μετάβαση στη σελίδα"
 }

@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Anexa reclamantului",
  "Kürzel (freiwillig)": "Abreviere (opțional)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Ștampila „Beilage …” în dreapta sus pe prima pagină a fiecărei anexe",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cifre ./1, ./2 … (de obicei partea pârâtă)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cifre ./1, ./2 … (de obicei partea pârâtă)",
+ "Link öffnen: {0}": "Deschide linkul: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+clic deschide linkul",
+ "Zur Seite springen": "Salt la pagină"
 }

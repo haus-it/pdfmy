@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Felperesi melléklet",
  "Kürzel (freiwillig)": "Rövidítés (nem kötelező)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "„Beilage …” bélyegző az egyes mellékletek első oldalának jobb felső sarkába",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Számjegyek ./1, ./2 … (többnyire az alperes)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Számjegyek ./1, ./2 … (többnyire az alperes)",
+ "Link öffnen: {0}": "Hivatkozás megnyitása: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+kattintás megnyitja a hivatkozást",
+ "Zur Seite springen": "Ugrás az oldalra"
 }

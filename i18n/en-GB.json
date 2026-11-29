@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Claimant’s exhibit",
  "Kürzel (freiwillig)": "Abbreviation (optional)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Stamp “Beilage …” at the top right of the first page of each exhibit",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numbers ./1, ./2 … (usually the defendant)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numbers ./1, ./2 … (usually the defendant)",
+ "Link öffnen: {0}": "Open link: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+click opens the link",
+ "Zur Seite springen": "Go to page"
 }

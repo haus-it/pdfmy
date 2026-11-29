@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Prasītāja pielikums",
  "Kürzel (freiwillig)": "Saīsinājums (neobligāti)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Zīmogs „Beilage …“ katra pielikuma pirmās lapas augšējā labajā stūrī",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cipari ./1, ./2 … (parasti atbildētāja puse)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cipari ./1, ./2 … (parasti atbildētāja puse)",
+ "Link öffnen: {0}": "Atvērt saiti: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klikšķis atver saiti",
+ "Zur Seite springen": "Pāriet uz lapu"
 }

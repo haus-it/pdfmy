@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Davacının eki (Klagebeilage)",
  "Kürzel (freiwillig)": "Kısaltma (isteğe bağlı)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Her ekin ilk sayfasının sağ üstüne “Beilage …” damgası",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Rakamlar ./1, ./2 … (çoğunlukla davalı taraf)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Rakamlar ./1, ./2 … (çoğunlukla davalı taraf)",
+ "Link öffnen: {0}": "Bağlantıyı aç: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+tıklama bağlantıyı açar",
+ "Zur Seite springen": "Sayfaya git"
 }

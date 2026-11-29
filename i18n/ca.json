@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Annex de la part demandant",
  "Kürzel (freiwillig)": "Abreviatura (opcional)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Segell «Beilage …» a dalt a la dreta de la primera pàgina de cada annex",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Xifres ./1, ./2 … (normalment la part demandada)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Xifres ./1, ./2 … (normalment la part demandada)",
+ "Link öffnen: {0}": "Obre l’enllaç: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+clic obre l’enllaç",
+ "Zur Seite springen": "Vés a la pàgina"
 }

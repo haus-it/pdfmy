@@ -4777,5 +4777,8 @@
  "Klagebeilage": "پاشکۆی سکاڵاکار (Klagebeilage)",
  "Kürzel (freiwillig)": "کورتکراوە (ئارەزوومەندانە)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "مۆری „Beilage …“ لە سەرەوەی لای ڕاستی پەڕەی یەکەمی هەر پاشکۆیەک",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "ژمارەکان ./1، ./2 … (زۆرجار لایەنی سکاڵالێکراو)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "ژمارەکان ./1، ./2 … (زۆرجار لایەنی سکاڵالێکراو)",
+ "Link öffnen: {0}": "کردنەوەی بەستەر: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+کرتە بەستەرەکە دەکاتەوە",
+ "Zur Seite springen": "بڕۆ بۆ پەڕە"
 }

@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Príloha žalobcu",
  "Kürzel (freiwillig)": "Skratka (voliteľné)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Pečiatka „Beilage …“ vpravo hore na prvej strane každej prílohy",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Číslice ./1, ./2 … (väčšinou žalovaná strana)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Číslice ./1, ./2 … (väčšinou žalovaná strana)",
+ "Link öffnen: {0}": "Otvoriť odkaz: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+kliknutie otvorí odkaz",
+ "Zur Seite springen": "Prejsť na stranu"
 }

@@ -69,3 +69,19 @@ test('Klartext für die Zwischenablage', () => {
   const a = { replies: [{ text: 'Ok', by: 'WM', at: '05.11.2026' }], state: 'Rejected' };
   assert.deepEqual(K.plain(a), ['    ↳ 05.11.2026 · WM: Ok', '    Status: Abgelehnt']);
 });
+
+test('Links der Seitenansicht: Flächen in Anteilen der Seite, nur http(s)/mailto oder Sprungziel, Ausgeblendetes nicht (app-v376, Meldung 2026-0020)', () => {
+  const K = require('../js/kommentare.js');
+  const H = 842, toView = r => [r[0], H - r[1], r[2], H - r[3]];   // wie pdf.js ohne Drehung: y nach unten
+  const l = K.links([
+    { subtype: 'Link', url: 'https://www.youtube.com/watch?v=x', rect: [59.5, 313, 116.5, 370], annotationFlags: 4 },
+    { subtype: 'Link', url: 'javascript:alert(1)', rect: [0, 0, 10, 10] },
+    { subtype: 'Link', dest: [{ num: 5, gen: 0 }, { name: 'XYZ' }], rect: [100, 700, 200, 712] },
+    { subtype: 'Link', url: 'https://versteckt.example', rect: [0, 0, 10, 10], annotationFlags: 2 },
+    { subtype: 'Text', contents: 'Notiz', rect: [0, 0, 10, 10] },
+  ], toView, 595.3, H);
+  assert.equal(l.length, 2);
+  assert.equal(l[0].url, 'https://www.youtube.com/watch?v=x');
+  assert.ok(Math.abs(l[0].x - 59.5 / 595.3) < 1e-9 && Math.abs(l[0].y - (H - 370) / H) < 1e-9 && Math.abs(l[0].h - 57 / H) < 1e-9);
+  assert.ok(l[1].dest && !l[1].url, 'Sprungziel im Dokument');
+});

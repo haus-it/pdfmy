@@ -4777,5 +4777,8 @@
  "Klagebeilage": "پیوست خواهان (Klagebeilage)",
  "Kürzel (freiwillig)": "حروف کوتاه (اختیاری)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "مهر «Beilage …» (پیوست) بالا سمت راست صفحه اول هر پیوست",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "اعداد ./1، ./2 … (بیشتر طرف خوانده)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "اعداد ./1، ./2 … (بیشتر طرف خوانده)",
+ "Link öffnen: {0}": "باز کردن پیوند: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+کلیک پیوند را باز می کند",
+ "Zur Seite springen": "رفتن به صفحه"
 }

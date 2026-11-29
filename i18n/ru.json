@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Приложение истца",
  "Kürzel (freiwillig)": "Сокращение (необязательно)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Штамп «Beilage …» в правом верхнем углу первой страницы каждого приложения",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Цифры ./1, ./2 … (обычно сторона ответчика)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Цифры ./1, ./2 … (обычно сторона ответчика)",
+ "Link öffnen: {0}": "Открыть ссылку: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+щелчок открывает ссылку",
+ "Zur Seite springen": "Перейти к странице"
 }

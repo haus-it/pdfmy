@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Arddangosyn yr hawlydd",
  "Kürzel (freiwillig)": "Byrfodd (dewisol)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Stamp “Beilage …” ar y dde uchaf ar dudalen gyntaf pob arddangosyn",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Rhifau ./1, ./2 … (y diffynnydd fel arfer)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Rhifau ./1, ./2 … (y diffynnydd fel arfer)",
+ "Link öffnen: {0}": "Agor y ddolen: {0}",
+ "Strg+Klick öffnet den Link": "Mae Ctrl+clic yn agor y ddolen",
+ "Zur Seite springen": "Neidio i’r dudalen"
 }

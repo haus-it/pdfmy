@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Klobeilag",
  "Kürzel (freiwillig)": "Kierzel (fräiwëlleg)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Stempel „Beilage …“ uewe riets op déi éischt Säit vun all Beilag",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Zifferen ./1, ./2 … (meeschtens beklote Partei)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Zifferen ./1, ./2 … (meeschtens beklote Partei)",
+ "Link öffnen: {0}": "Link opmaachen: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+Klick mécht de Link op",
+ "Zur Seite springen": "Op d’Säit sprangen"
 }

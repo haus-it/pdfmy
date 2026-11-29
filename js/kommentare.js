@@ -96,5 +96,21 @@
     });
   }
 
-  return { STATES, label, reply, setState, hasThread, replyLines, plain, pdfDate, parsePdfDate, threads, fromPdfJs };
+  /* Links einer Seite für die Seitenansicht (app-v376, Meldung 2026-0020): Link-Anmerkungen aus pdf.js (page.getAnnotations())
+     → Flächen in Anteilen der Seite (0…1, oben links) mit Ziel. toView(rect) rechnet ein PDF-Rechteck in Bildpunkte der
+     Ansicht um (pdf.js viewport.convertToViewportRectangle), vw/vh ist deren Größe. Nur Webadressen und E-Mail als externe
+     Ziele; Sprungziele im Dokument (dest) werden mitgegeben. Ausgeblendete Anmerkungen zählen nicht. */
+  function links(annots, toView, vw, vh) {
+    const out = [];
+    for (const a of annots || []) {
+      if (a.subtype !== 'Link' || (a.annotationFlags & 2) || !a.rect) continue;
+      const url = typeof a.url === 'string' && /^(https?:\/\/|mailto:)/i.test(a.url.trim()) ? a.url.trim() : null;
+      if (!url && !a.dest) continue;
+      const [x1, y1, x2, y2] = toView(a.rect), l = Math.min(x1, x2), t = Math.min(y1, y2), w = Math.abs(x2 - x1), h = Math.abs(y2 - y1);
+      if (!(w > 0 && h > 0 && vw > 0 && vh > 0)) continue;
+      out.push({ x: l / vw, y: t / vh, w: w / vw, h: h / vh, ...(url ? { url } : { dest: a.dest }) });
+    }
+    return out;
+  }
+  return { STATES, label, reply, setState, hasThread, replyLines, plain, pdfDate, parsePdfDate, threads, fromPdfJs, links };
 });

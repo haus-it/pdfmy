@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Прилог тужиоца",
  "Kürzel (freiwillig)": "Скраћеница (необавезно)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Печат „Beilage …“ горе десно на првој страници сваког прилога",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Бројеви ./1, ./2 … (обично тужена страна)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Бројеви ./1, ./2 … (обично тужена страна)",
+ "Link öffnen: {0}": "Отвори везу: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+клик отвара везу",
+ "Zur Seite springen": "Скочи на страницу"
 }

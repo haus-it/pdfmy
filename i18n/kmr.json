@@ -4777,5 +4777,8 @@
  "Klagebeilage": "Pêveka dozvekir (Klagebeilage)",
  "Kürzel (freiwillig)": "Kurtenav (ne mecbûrî)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Mohra „Beilage …“ li jor rastê li ser rûpela yekem a her pêvekê",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Hejmar ./1, ./2 … (bi piranî aliyê dozlêkirî)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Hejmar ./1, ./2 … (bi piranî aliyê dozlêkirî)",
+ "Link öffnen: {0}": "Girêdanê veke: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+tikandin girêdanê vedike",
+ "Zur Seite springen": "Here rûpelê"
 }

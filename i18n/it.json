@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Allegato dell’attore",
  "Kürzel (freiwillig)": "Sigla (facoltativa)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Timbro «Beilage …» in alto a destra sulla prima pagina di ogni allegato",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cifre ./1, ./2 … (di solito parte convenuta)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cifre ./1, ./2 … (di solito parte convenuta)",
+ "Link öffnen: {0}": "Apri link: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+clic apre il link",
+ "Zur Seite springen": "Vai alla pagina"
 }

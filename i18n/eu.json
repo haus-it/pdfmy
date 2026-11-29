@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Demandatzailearen eranskina",
  "Kürzel (freiwillig)": "Laburdura (aukerakoa)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "«Beilage …» zigilua eranskin bakoitzaren lehen orrialdeko goiko eskuinaldean",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Zenbakiak ./1, ./2 … (normalean alderdi demandatua)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Zenbakiak ./1, ./2 … (normalean alderdi demandatua)",
+ "Link öffnen: {0}": "Ireki esteka: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klik eginda irekitzen da esteka",
+ "Zur Seite springen": "Joan orrialdera"
 }

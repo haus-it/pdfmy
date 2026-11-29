@@ -4777,5 +4777,8 @@
  "Klagebeilage": "مرفق المدعي (Klagebeilage)",
  "Kürzel (freiwillig)": "اختصار (اختياري)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "ختم «Beilage …» (مرفق) في الأعلى على اليمين في الصفحة الأولى من كل مرفق",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "أرقام ./1، ./2 … (غالبًا الطرف المدعى عليه)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "أرقام ./1، ./2 … (غالبًا الطرف المدعى عليه)",
+ "Link öffnen: {0}": "فتح الرابط: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+نقرة يفتح الرابط",
+ "Zur Seite springen": "الانتقال إلى الصفحة"
 }

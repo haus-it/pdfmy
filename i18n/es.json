@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Anexo de la parte demandante",
  "Kürzel (freiwillig)": "Abreviatura (opcional)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Sello «Beilage …» arriba a la derecha en la primera página de cada anexo",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Números ./1, ./2 … (normalmente la parte demandada)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Números ./1, ./2 … (normalmente la parte demandada)",
+ "Link öffnen: {0}": "Abrir enlace: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+clic abre el enlace",
+ "Zur Seite springen": "Ir a la página"
 }

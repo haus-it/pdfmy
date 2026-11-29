@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Прилог на тужителот",
  "Kürzel (freiwillig)": "Кратенка (незадолжително)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Печат „Beilage …“ горе десно на првата страница од секој прилог",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Бројки ./1, ./2 … (најчесто тужената страна)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Бројки ./1, ./2 … (најчесто тужената страна)",
+ "Link öffnen: {0}": "Отвори ја врската: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+клик ја отвора врската",
+ "Zur Seite springen": "Скокни на страницата"
 }

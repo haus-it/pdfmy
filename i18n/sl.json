@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Priloga tožeče stranke",
  "Kürzel (freiwillig)": "Kratica (neobvezno)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Žig „Beilage …“ zgoraj desno na prvo stran vsake priloge",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Številke ./1, ./2 … (običajno tožena stranka)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Številke ./1, ./2 … (običajno tožena stranka)",
+ "Link öffnen: {0}": "Odpri povezavo: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klik odpre povezavo",
+ "Zur Seite springen": "Skoči na stran"
 }

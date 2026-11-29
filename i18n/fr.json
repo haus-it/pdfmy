@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Pièce du demandeur",
  "Kürzel (freiwillig)": "Abréviation (facultatif)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Tampon « Beilage … » en haut à droite de la première page de chaque pièce",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Chiffres ./1, ./2 … (le plus souvent partie défenderesse)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Chiffres ./1, ./2 … (le plus souvent partie défenderesse)",
+ "Link öffnen: {0}": "Ouvrir le lien : {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+clic ouvre le lien",
+ "Zur Seite springen": "Aller à la page"
 }

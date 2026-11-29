@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Ieškovo priedas",
  "Kürzel (freiwillig)": "Trumpinys (neprivaloma)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Spaudas „Beilage …“ kiekvieno priedo pirmo puslapio viršutiniame dešiniajame kampe",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Skaitmenys ./1, ./2 … (dažniausiai atsakovo pusė)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Skaitmenys ./1, ./2 … (dažniausiai atsakovo pusė)",
+ "Link öffnen: {0}": "Atidaryti nuorodą: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+spustelėjimas atidaro nuorodą",
+ "Zur Seite springen": "Pereiti į puslapį"
 }

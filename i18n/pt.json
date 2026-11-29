@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Anexo do autor",
  "Kürzel (freiwillig)": "Sigla (opcional)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Carimbo «Beilage …» no canto superior direito da primeira página de cada anexo",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Algarismos ./1, ./2 … (normalmente a parte ré)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Algarismos ./1, ./2 … (normalmente a parte ré)",
+ "Link öffnen: {0}": "Abrir ligação: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+clique abre a ligação",
+ "Zur Seite springen": "Ir para a página"
 }

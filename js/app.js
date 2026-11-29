@@ -1308,6 +1308,57 @@ function hlPaint(el, a) {
     el.append(d);
   }
 }
+/* Links in der Seitenansicht (app-v376, Meldung 2026-0020): Webadressen und Verweise einer PDF-Seite sind mit einem Klick zu öffnen –
+   wie im Browser. Mauszeiger Hand, die Adresse steht im Hinweis. Beim Zeichnen oder Markieren öffnet Strg+Klick, damit ein Strich
+   über einen Link nicht versehentlich eine Webseite öffnet. Webadressen öffnen in einem neuen Tab, Verweise springen zur Seite. */
+// i18n-aus
+async function pageLinks(p) {
+  if (p.kind !== 'pdf') return [];
+  if (p._links && p._links.rot === (p.rotation || 0)) return p._links.list;
+  const d = state.docs[p.docIdx]; if (!d?.js) return [];
+  let list = [];
+  try {
+    const pg = await d.js.getPage(p.pageIdx + 1), vp = pg.getViewport({ scale: 1, rotation: p.rotation || 0 });
+    // Ecken einzeln umrechnen (diese pdf.js-Fassung hat nur convertToViewportPoint) – berücksichtigt Drehung und Seitenursprung
+    const toView = r => { const a = vp.convertToViewportPoint(r[0], r[1]), b = vp.convertToViewportPoint(r[2], r[3]); return [a[0], a[1], b[0], b[1]]; };
+    list = Kommentare.links(await pg.getAnnotations(), toView, vp.width, vp.height);
+  } catch (e) { console.warn('Links lesen:', e); }
+  p._links = { rot: p.rotation || 0, list };
+  return list;
+}
+// i18n-an
+async function linkTarget(p, dest) {   // Sprungziel im Dokument → Seitennummer in PDFMy
+  try {
+    const js = state.docs[p.docIdx].js, arr = typeof dest === 'string' ? await js.getDestination(dest) : dest;
+    if (!Array.isArray(arr) || !arr[0]) return -1;
+    const idx = typeof arr[0] === 'number' ? arr[0] : await js.getPageIndex(arr[0]);
+    return state.pages.findIndex(q => q.kind === 'pdf' && q.docIdx === p.docIdx && q.pageIdx === idx);
+  } catch { return -1; }
+}
+// Strg (Mac: Cmd) gedrückt: Links auch in Zeichen-/Markierwerkzeugen anklickbar
+for (const ev of ['keydown', 'keyup']) addEventListener(ev, e => document.body.classList.toggle('ctrl-down', e.ctrlKey || e.metaKey));
+addEventListener('blur', () => document.body.classList.remove('ctrl-down'));
+function renderLinks(ov, p) {
+  if (p.kind !== 'pdf') return;
+  pageLinks(p).then(list => {
+    if (cur() !== p || !list.length) return;
+    for (const l of list) {
+      const a = document.createElement('a');
+      a.className = 'pdflink'; Object.assign(a.style, { left: l.x * 100 + '%', top: l.y * 100 + '%', width: l.w * 100 + '%', height: l.h * 100 + '%' });
+      if (l.url) { a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = l.url.replace(/^mailto:/i, '') + (state.tool === 'select' ? '' : ' – ' + I18N.t('Strg+Klick öffnet den Link')); }
+      else { a.href = '#'; a.title = I18N.t('Zur Seite springen'); }
+      a.setAttribute('aria-label', l.url ? I18N.t(`Link öffnen: ${l.url}`) : I18N.t('Zur Seite springen'));
+      a.addEventListener('pointerdown', e => { if (state.tool === 'select' || e.ctrlKey || e.metaKey) e.stopPropagation(); });
+      a.addEventListener('click', async e => {
+        if (state.tool !== 'select' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); return; }
+        if (l.url) return;   // Browser öffnet den neuen Tab
+        e.preventDefault(); const i = await linkTarget(p, l.dest);
+        if (i >= 0) { state.sel = i; renderThumbs(); renderStage(); }
+      });
+      ov.append(a);
+    }
+  });
+}
 function renderAnns() {
   const ov = $('#overlay'), p = cur(); ov.innerHTML = ''; if (!p) return;
   if (state.crop && state.crop.id === p.id) { renderCrop(ov); return; }
@@ -1353,6 +1404,7 @@ function renderAnns() {
   window.renderSignSpots?.(ov, p);   // „Hier unterschreiben“-Schilder beim Werkzeug „Unterschrift“
   window.reqRender?.(ov, p);   // Felder einer Unterschriftsanfrage (js/pro.js)
   window.renderSigFields?.(ov, p);   // sichtbare Signaturstempel anklickbar → Signaturdetails (js/pro.js)
+  renderLinks(ov, p);   // Links der PDF-Seite anklickbar (app-v376)
   if (state.docs.some(d => d.sigs?.length)) window.renderSigBar?.();   // Signaturleiste: „unverändert“/„Mitunterzeichnen“ aktuell halten
   // Notizen wachsen mit dem Text – Höhe für Auswahl, Drehen und Export merken
   for (const a of p.annots) if (a.type === 'note') { const el = ov.querySelector(`[data-id="${a.id}"]`); if (el && ov.clientHeight) a.h = el.offsetHeight / ov.clientHeight; }

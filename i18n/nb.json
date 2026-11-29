@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Saksøkers bilag",
  "Kürzel (freiwillig)": "Forkortelse (valgfritt)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Stempel «Beilage …» øverst til høyre på første side av hvert bilag",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Sifre ./1, ./2 … (som regel saksøkte part)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Sifre ./1, ./2 … (som regel saksøkte part)",
+ "Link öffnen: {0}": "Åpne lenke: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klikk åpner lenken",
+ "Zur Seite springen": "Gå til siden"
 }

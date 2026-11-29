@@ -4,6 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-11-29
 
+### Links in der Seitenansicht anklickbar (app-v376, Meldung 2026-0020)
+- Links einer PDF (Webadressen, E-Mail, Verweise auf andere Seiten) öffnen in PDFMy mit einem Klick: Hand als Mauszeiger, Adresse im Hinweis, Markierung beim Überfahren; Webseiten in neuem Tab, Verweise springen zur Seite.
+- In Zeichen- und Markierwerkzeugen öffnet Strg+Klick (Mac: Cmd+Klick), damit Striche über einem Link keine Webseite öffnen.
+- Nur http(s)- und mailto-Ziele; Logik in js/kommentare.js (links), Test in tests/kommentare.test.js; im Browser mit dem gemeldeten Dokument geprüft.
+
 ### Word-Umwandlung: Links anklickbar (app-v375)
 - Links aus Word (Hyperlinks und HYPERLINK-Felder) sind im PDF anklickbar – blau und unterstrichen wie in Word, im Fließtext, in Aufzählungen und in Tabellenzellen. Nur Webadressen (http/https) und E-Mail (mailto), nie javascript: o. Ä.
 - Steht ein QR-Code in derselben Tabellenzeile wie genau ein Link, führt auch der QR-Code im PDF zum selben Ziel.

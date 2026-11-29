@@ -4777,5 +4777,8 @@
  "Klagebeilage": "ተቐጽላ ከሳሲ (Klagebeilage)",
  "Kürzel (freiwillig)": "ሕጽር መለለዪ (ብድሌት)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "ማሕተም „Beilage …“ ኣብ ላዕሊ የማን ናይ ቀዳማይ ገጽ ናይ ነፍሲ ወከፍ ተቐጽላ",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "ኣሃዛት ./1, ./2 … (መብዛሕትኡ ግዜ ወገን ተኸሳሲ)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "ኣሃዛት ./1, ./2 … (መብዛሕትኡ ግዜ ወገን ተኸሳሲ)",
+ "Link öffnen: {0}": "ሊንክ ክፈት: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+ጠውቒ ነቲ ሊንክ ይኸፍቶ",
+ "Zur Seite springen": "ናብ ገጽ ኪድ"
 }

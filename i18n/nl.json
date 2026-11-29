@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Productie van eiser",
  "Kürzel (freiwillig)": "Afkorting (optioneel)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Stempel „Beilage …” rechtsboven op de eerste pagina van elke productie",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cijfers ./1, ./2 … (meestal gedaagde partij)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cijfers ./1, ./2 … (meestal gedaagde partij)",
+ "Link öffnen: {0}": "Link openen: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klik opent de link",
+ "Zur Seite springen": "Naar pagina gaan"
 }

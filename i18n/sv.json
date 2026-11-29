@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Kärandens bilaga",
  "Kürzel (freiwillig)": "Förkortning (valfritt)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Stämpel ”Beilage …” uppe till höger på första sidan av varje bilaga",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Siffror ./1, ./2 … (oftast svarandesidan)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Siffror ./1, ./2 … (oftast svarandesidan)",
+ "Link öffnen: {0}": "Öppna länk: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klick öppnar länken",
+ "Zur Seite springen": "Gå till sidan"
 }

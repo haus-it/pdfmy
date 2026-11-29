@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Дадатак істца",
  "Kürzel (freiwillig)": "Скарачэнне (неабавязкова)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Штамп «Beilage …» у правым верхнім куце першай старонкі кожнага дадатку",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Лічбы ./1, ./2 … (звычайна бок адказчыка)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Лічбы ./1, ./2 … (звычайна бок адказчыка)",
+ "Link öffnen: {0}": "Адкрыць спасылку: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+пстрычка адкрывае спасылку",
+ "Zur Seite springen": "Перайсці на старонку"
 }

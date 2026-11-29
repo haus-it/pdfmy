@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Додаток позивача",
  "Kürzel (freiwillig)": "Скорочення (необов’язково)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Штамп «Beilage …» у правому верхньому куті першої сторінки кожного додатка",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Цифри ./1, ./2 … (зазвичай сторона відповідача)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Цифри ./1, ./2 … (зазвичай сторона відповідача)",
+ "Link öffnen: {0}": "Відкрити посилання: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+клацання відкриває посилання",
+ "Zur Seite springen": "Перейти до сторінки"
 }

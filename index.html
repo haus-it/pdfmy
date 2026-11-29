@@ -128,6 +128,10 @@ select{border:1px solid var(--line);background:var(--panel);border-radius:7px;pa
 /* Ansehen/Auswählen: Wischen scrollt durchs Dokument (Handy); Anmerkungen selbst bleiben greifbar zum Verschieben */
 #overlay.t-select{touch-action:pan-x pan-y pinch-zoom}
 #overlay .ann{touch-action:none}
+#overlay .pdflink{position:absolute;z-index:4;cursor:pointer;border-radius:2px}
+#overlay .pdflink:hover,#overlay .pdflink:focus-visible{background:rgba(37,99,235,.12);outline:1px solid rgba(37,99,235,.45)}
+#overlay:not(.t-select) .pdflink{pointer-events:none}
+body.ctrl-down #overlay .pdflink{pointer-events:auto}
 #overlay.t-text{cursor:text} #overlay.t-hl,#overlay.t-rd,#overlay.t-wo{cursor:crosshair} #overlay.t-sign{cursor:copy}
 .ann{position:absolute}
 .ann.hl{background:var(--hl);mix-blend-mode:multiply}.ann.hl.rects{background:none!important}.ann.hl .hr{position:absolute;mix-blend-mode:multiply;pointer-events:none}.hlsw{display:inline-flex;gap:4px;align-items:center}.hlsw button{width:24px;height:24px;min-width:24px;padding:0;border-radius:50%;border:2px solid var(--line);cursor:pointer}.hlsw button[aria-checked="true"]{border-color:var(--text);box-shadow:0 0 0 2px var(--panel) inset}

@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Fylgiskjal stefnanda",
  "Kürzel (freiwillig)": "Skammstöfun (valfrjálst)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Stimpill „Beilage …“ efst til hægri á fyrstu síðu hvers fylgiskjals",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Tölustafir ./1, ./2 … (oftast stefndi)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Tölustafir ./1, ./2 … (oftast stefndi)",
+ "Link öffnen: {0}": "Opna tengil: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+smellur opnar tengilinn",
+ "Zur Seite springen": "Fara á síðuna"
 }

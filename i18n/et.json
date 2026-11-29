@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Hageja lisa",
  "Kürzel (freiwillig)": "Lühend (valikuline)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Tempel „Beilage …“ iga lisa esimese lehekülje paremasse ülanurka",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numbrid ./1, ./2 … (enamasti kostja)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numbrid ./1, ./2 … (enamasti kostja)",
+ "Link öffnen: {0}": "Ava link: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klõps avab lingi",
+ "Zur Seite springen": "Mine lehele"
 }

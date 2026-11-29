@@ -4777,5 +4777,8 @@
  "Klagebeilage": "د مدعي ضمیمه (Klagebeilage)",
  "Kürzel (freiwillig)": "لنډ نوم (اختیاري)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "مهر „Beilage …“ (ضمیمه) د هرې ضمیمې د لومړۍ پاڼې پورته ښي لور ته",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "عددونه ./1، ./2 … (اکثره د مدعا علیه لوری)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "عددونه ./1، ./2 … (اکثره د مدعا علیه لوری)",
+ "Link öffnen: {0}": "لینک پرانیزئ: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+کلیک لینک پرانیزي",
+ "Zur Seite springen": "پاڼې ته ورشئ"
 }

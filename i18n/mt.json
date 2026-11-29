@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Esebit tal-attur (Klagebeilage)",
  "Kürzel (freiwillig)": "Abbrevjazzjoni (mhux obbligatorja)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Timbru “Beilage …” fuq nett fuq il-lemin tal-ewwel paġna ta' kull esebit",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numri ./1, ./2 … (normalment il-parti konvenuta)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Numri ./1, ./2 … (normalment il-parti konvenuta)",
+ "Link öffnen: {0}": "Iftaħ il-link: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+klikk jiftaħ il-link",
+ "Zur Seite springen": "Mur fil-paġna"
 }

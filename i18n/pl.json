@@ -4825,5 +4825,8 @@
  "Klagebeilage": "Załącznik powoda",
  "Kürzel (freiwillig)": "Skrót (opcjonalnie)",
  "Stempel „Beilage …“ oben rechts auf die erste Seite jeder Beilage": "Pieczątka „Beilage …” w prawym górnym rogu pierwszej strony każdego załącznika",
- "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cyfry ./1, ./2 … (zwykle strona pozwana)"
+ "Ziffern ./1, ./2 … (meist beklagte Partei)": "Cyfry ./1, ./2 … (zwykle strona pozwana)",
+ "Link öffnen: {0}": "Otwórz link: {0}",
+ "Strg+Klick öffnet den Link": "Ctrl+kliknięcie otwiera link",
+ "Zur Seite springen": "Przejdź do strony"
 }
