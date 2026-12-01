@@ -2,6 +2,14 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-01
+
+### Website: Merkblatt für Bewerberinnen und Bewerber in 47 Sprachen (app-v378)
+- Neue Seite https://pdfmy.de/merkblatt/ mit dem einseitigen Merkblatt (A4, PDF) in allen Sprachen der App – zum Ausdrucken, Auslegen und Weiterleiten in Jobcentern, Agenturen für Arbeit und Beratungsstellen.
+- Amtliche Begriffe („Nachweis der Eigenbemühungen“, Jobcenter, Agentur für Arbeit) stehen in jeder Fassung zusätzlich auf Deutsch; Arabisch, Persisch, Paschtu und Sorani von rechts nach links mit sauber isolierten deutschen Einschüben.
+- Erzeugt mit `node tools/merkblatt/erzeugen.js` (Vorlage + Texte je Sprache); längere Sprachen werden stufenweise enger gesetzt, nie abgeschnitten. QR-Code je Sprache mit Herkunft `?von=merkblatt-<sprache>`.
+- Hilfe (Bewerbungen) verweist auf das Merkblatt; Hinweis in allen 48 Sprachen.
+
 ## 2026-11-29
 
 ### Schweiz: Nachweis für das RAV auf Französisch und Italienisch; Unterlagen auf FR/IT (app-v377)

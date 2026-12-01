@@ -381,3 +381,4 @@ Automatisch geschrieben von tools\deploy.ps1 bei jeder Veröffentlichung.
 | 2026-11-29 12:56 | pdfmy-202611291150-v375 | 1.24.0 | 065b86623c620288… | 607/607 Tests bestanden, Probelauf bestanden | 158 | Administrator | 4d48143bf685bbca |
 | 2026-11-29 13:33 | pdfmy-202611291226-v376 | 1.24.0 | 065b86623c620288… | 608/608 Tests bestanden, Probelauf bestanden | 207 | Administrator | da22840ed2ecaf5a |
 | 2026-11-29 18:57 | pdfmy-202611291751-v377 | 1.24.0 | 065b86623c620288… | 609/609 Tests bestanden, Probelauf bestanden | 207 | Administrator | 1197859f5d967b0b |
+| 2026-12-01 13:56 | pdfmy-202612011247-v378 | 1.24.0 | 065b86623c620288… | 610/610 Tests bestanden, Probelauf bestanden | 256 | Administrator | d982bd676095c01d |
