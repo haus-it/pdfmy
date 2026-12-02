@@ -13,6 +13,8 @@
   const now = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const clean = s => String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 200);
   const isMail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim());
+  // Sprache der unterschreibenden Person (P2, app-v379): Sprachcode wie in der App (de, en-GB, ar …); leer = Sprache des Absenders
+  const langOk = c => typeof c === 'string' && /^[a-z]{2,3}(-[A-Z]{2})?$/.test(c);
   // Unterschriftsbild in der Anfrage (nur bei gleichzeitigen Stufen, zum Zusammenführen): PNG als data-URL, höchstens 300 KB
   const isImg = s => typeof s === 'string' && s.length <= 300000 && /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(s);
 
@@ -41,7 +43,7 @@
     let g = -1; return list.map(({ par, ...s }, i) => ({ ...s, g: i > 0 && par ? g : ++g }));
   }
   function create({ title, requester = {}, signers = [], message = '', id, due = '', cc = '', expires = '', lock = false, pay = null, attach = '' } = {}) {
-    const list = withStages(signers.map(s => ({ name: clean(s.name), email: clean(s.email).toLowerCase(), par: !!s.par })).filter(s => s.name || s.email));
+    const list = withStages(signers.map(s => ({ name: clean(s.name), email: clean(s.email).toLowerCase(), par: !!s.par, ...(langOk(s.lang) ? { lang: s.lang } : {}) })).filter(s => s.name || s.email));
     const kn = ccList(cc), py = cleanPay(pay);
     return {
       v: 1, id: id || Date.now().toString(36) + Math.random().toString(36).slice(2, 8), title: clean(title) || 'Dokument', created: now(),
@@ -72,7 +74,7 @@
       if (r.pay) { r.pay = cleanPay(r.pay); if (!r.pay) delete r.pay; }
       if (r.cc) { r.cc = ccList(r.cc).filter(isMail); if (!r.cc.length) delete r.cc; }
       if (r.attach != null) { r.attach = clean(r.attach); if (!r.attach) delete r.attach; }
-      r.signers = r.signers.map(x => { if (!x || typeof x !== 'object') return x; const y = { ...x }; if (y.att != null) { y.att = cleanAtt(y.att); if (!y.att.length) delete y.att; } if (y.ret != null && !/^[0-9a-f]{64}$/.test(y.ret)) delete y.ret; return y; });
+      r.signers = r.signers.map(x => { if (!x || typeof x !== 'object') return x; const y = { ...x }; if (y.att != null) { y.att = cleanAtt(y.att); if (!y.att.length) delete y.att; } if (y.ret != null && !/^[0-9a-f]{64}$/.test(y.ret)) delete y.ret; if (y.lang != null && !langOk(y.lang)) delete y.lang; return y; });
       // Stufen: ganze Zahlen ab 0, nicht fallend, lückenlos – sonst (beschädigt, von Hand geändert) wieder nacheinander
       const gs = r.signers.map(s => s?.g);
       if (gs.some(g => g != null) && !(Number.isInteger(gs[0]) && gs[0] === 0 && gs.every((g, i) => Number.isInteger(g) && (i === 0 || g === gs[i - 1] || g === gs[i - 1] + 1)))) r.signers = r.signers.map(s => { if (!s || typeof s !== 'object') return s; const { g, ...y } = s; return y; });
@@ -224,6 +226,14 @@
   const para = (...p) => p.filter(x => x != null && x !== '').join('\n\n');
   const hello = (tr, name) => name ? say(tr, 'Guten Tag {0},', name) : say(tr, 'Guten Tag,');
   const bye = (tr, sig) => say(tr, 'Viele Grüße') + (sig ? '\n' + sig : '');
+  /* In welcher Sprache geht die nächste E-Mail hinaus (P2)? Nur Anfragen an unterschreibende Personen – nicht zurück an den Absender,
+     nicht Abschluss oder Ablehnung: haben alle Empfänger dieselbe Sprache gewählt, diese, sonst '' (Sprache des Absenders). */
+  function mailLang(r, { back = -1, who = null } = {}) {
+    if (back >= 0 || r.withdrawn || declined(r) >= 0 || next(r) < 0) return '';
+    const o = (who || open(r)).filter(j => r.signers[j] && r.signers[j].status !== DONE);
+    const l = [...new Set((o.length ? o : [next(r)]).map(j => r.signers[j]?.lang || ''))];
+    return l.length === 1 ? l[0] : '';
+  }
   // E-Mail an die nächste Person bzw. – wenn alle unterschrieben haben – zurück an den Absender
   /* back: Index der Person, die gleichzeitig mit anderen unterschrieben hat – die Fassung geht zurück an den Absender, der zusammenführt.
      who: an wen (Indizes; Voreinstellung: alle offenen Personen der aktuellen Stufe – nacheinander also genau die nächste Person). */
@@ -258,11 +268,13 @@
         r.lock ? say(tr, 'Die PDF ist mit einem Zugangscode geschützt. Den Code bekommen Sie von {0} auf einem anderen Weg, z. B. per Telefon oder SMS – er steht bewusst nicht in dieser E-Mail.', req) : '',
         payText(r, tr),
         [say(tr, 'So geht’s – kostenlos, ohne Anmeldung, die Datei wird nicht hochgeladen:'),
-          say(tr, '1. https://pdfmy.de öffnen und die angehängte PDF ins Fenster ziehen. Ihr Unterschriftsfeld ist markiert.'),
+          say(tr, '1. Die angehängte PDF speichern, https://pdfmy.de/#unterschreiben öffnen und die PDF mit „Öffnen“ wählen (am PC auch ins Fenster ziehen). Ihr Unterschriftsfeld ist markiert.'),
+          say(tr, 'Am Handy: den Anhang antippen, „Teilen“ oder „Öffnen mit“ wählen und PDFMy antippen – oder die PDF speichern und auf https://pdfmy.de/#unterschreiben öffnen.'),
           say(tr, '2. Auf „Hier unterschreiben“ klicken und unterschreiben.'),
           par && open(r).filter(j => stageOf(r, j) === stageOf(r, i)).length > 1 ? say(tr, '3. Auf „Unterschrieben – zurücksenden“ klicken. PDFMy bereitet die E-Mail zurück an {0} vor; dort werden die Unterschriften zusammengeführt.', req)
             : after ? say(tr, '3. Auf „Unterschrieben – weitersenden“ klicken. PDFMy bereitet die E-Mail an {0} vor.', after.name || after.email)
             : say(tr, '3. Auf „Unterschrieben – weitersenden“ klicken. PDFMy bereitet die E-Mail zurück an {0} vor.', req)].join('\n'),
+        say(tr, 'Kurze Anleitung in Ihrer Sprache: https://pdfmy.de/unterschreiben.html'),
         say(tr, 'Ohne PDFMy geht es auch: die PDF in Ihrem PDF-Programm öffnen (z. B. Adobe Acrobat Reader, Vorschau am Mac, Microsoft Edge), die markierten Felder ausfüllen und unterschreiben, speichern und an {0} zurücksenden.', req + (r.requester.email && r.requester.name ? ` (${r.requester.email})` : '')),
         r.signers.some(x => x.status === DONE) ? say(tr, 'Bereits unterschrieben: {0}.', r.signers.filter(x => x.status === DONE).map(x => x.name).join(', ')) : '',
         bye(tr, sig)) };
@@ -353,7 +365,7 @@
   function signerIcs(r, i, { tr = s => s, at = new Date() } = {}) {
     if (!isDay(r.due) || !r.signers[i]) return '';
     return ics([{ uid: `${r.id}-s${i}`, date: r.due, trigger: '-PT15H', summary: say(tr, 'Unterschreiben: {0}', r.title),
-      desc: say(tr, '{0} bittet um Ihre Unterschrift bis {1}. Die PDF steckt in der E-Mail – auf https://pdfmy.de öffnen.', r.requester.name || r.requester.email, day(r.due)) }], at);
+      desc: say(tr, '{0} bittet um Ihre Unterschrift bis {1}. Die PDF steckt in der E-Mail – auf https://pdfmy.de/#unterschreiben öffnen.', r.requester.name || r.requester.email, day(r.due)) }], at);
   }
   // Zugangscode: 12 Zeichen ohne verwechselbare Zeichen (kein 0/O, 1/I/L), ≈ 59 Bit; zum Vorlesen in Vierergruppen
   function newCode() {
@@ -369,7 +381,7 @@
       body: para(hello(tr, name),
         say(tr, 'ich möchte freundlich an „{0}“ erinnern – Ihre Unterschrift fehlt noch.', title) + (isDay(due) ? ' ' + say(tr, 'Bitte bis {0}.', day(due)) : ''),
         (attached ? say(tr, 'Das Dokument hänge ich zur Sicherheit noch einmal an.') : say(tr, 'Das Dokument haben Sie mit der ersten E-Mail bekommen.')) + ' ' +
-          say(tr, 'Zum Unterschreiben die PDF auf https://pdfmy.de öffnen (oder in Ihrem PDF-Programm), im markierten Feld unterschreiben und weitersenden.'),
+          say(tr, 'Zum Unterschreiben die PDF auf https://pdfmy.de/#unterschreiben öffnen (oder in Ihrem PDF-Programm), im markierten Feld unterschreiben und weitersenden.'),
         bye(tr, from)) };
   }
   // Echte PDF-Formularfelder (für andere PDF-Programme): Name „pdfmy_<Anfrage>_<Feld>“
@@ -378,7 +390,7 @@
   // Vorlagen: Personen, Felder, Nachricht und Frist (in Tagen) für wiederkehrende Dokumente
     function template(r, name, pageIndex = f => f.page, today = new Date()) {
     const days = isDay(r.due) ? Math.max(0, Math.round((new Date(r.due + 'T00:00:00Z') - utcDay(today)) / 86400000)) : 0;
-    return { name: clean(name).slice(0, 80) || r.title, title: r.title, message: r.message, days, ...(r.cc ? { cc: r.cc.slice() } : {}), signers: r.signers.map((s, i) => ({ name: s.name, email: s.email, ...(i > 0 && stageOf(r, i) === stageOf(r, i - 1) ? { par: true } : {}) })),
+    return { name: clean(name).slice(0, 80) || r.title, title: r.title, message: r.message, days, ...(r.cc ? { cc: r.cc.slice() } : {}), signers: r.signers.map((s, i) => ({ name: s.name, email: s.email, ...(s.lang ? { lang: s.lang } : {}), ...(i > 0 && stageOf(r, i) === stageOf(r, i - 1) ? { par: true } : {}) })),
       fields: r.fields.map(f => ({ s: f.s, t: f.t || 'sign', label: f.label || '', page: pageIndex(f), x: f.x, y: f.y, w: f.w, h: f.h })).filter(f => f.page >= 0) };
   }
   const dueIn = (days, today = new Date()) => days > 0 ? new Date(utcDay(today) + days * 86400000).toISOString().slice(0, 10) : '';
@@ -414,9 +426,22 @@
     // Zahlung: Text und Platz für den GiroCode (Zeile „q“ zeichnet PDFMy als QR-Code)
     if (r.pay && complete(r)) L.push(['g', ''], ['s', say(tr, 'Zahlung')], ...payText(r, tr, true).split('\n').map(t => ['p', t]), ['q', '']);
     if (docHash) L.push(['g', ''], ['m', say(tr, 'SHA-256 der letzten Fassung vor dieser Seite: {0}', docHash)]);
+    // Prüfcode (P4): QR-Code „k“ mit pdfmy.de/#pruefen=<Prüfsumme> – jeder kann ohne Upload nachrechnen, auch von Papier aus
+    const ck = checkHash(r);
+    if (ck) L.push(['g', ''], ['s', say(tr, 'Echtheit prüfen')], ['p', say(tr, 'QR-Code scannen und die fertige PDF wählen: PDFMy rechnet auf Ihrem Gerät nach, ob die Fassung, die zuletzt unterschrieben wurde, unverändert in der Datei steckt. Nichts wird hochgeladen.')], ['k', checkUrl(r)], ['m', say(tr, 'Prüfsumme: {0}', ck)]);
     L.push(['g', ''], ['n', say(tr, 'Erstellt mit PDFMy (pdfmy.de) – ohne Server: Die Angaben stehen auch als Anlage „pdfmy-unterschriften.json“ in dieser PDF. Gezeichnete Unterschriften sind einfache elektronische Signaturen (eIDAS Art. 3 Nr. 10); die Prüfsummen machen spätere Änderungen erkennbar. PDFMy hängt jede Unterschrift an, statt die Datei neu zu schreiben – unter „Übersicht“ prüft PDFMy, dass jede unterschriebene Fassung unverändert enthalten ist.')]);
     return L;
   }
+  /* Prüfcode (P4, app-v379): Prüfsumme der Fassung, die zuletzt unterschrieben wurde. Weil PDFMy Unterschrift und Prüfprotokoll
+     ANHÄNGT, steckt diese Fassung Byte für Byte am Anfang der fertigen Datei (PdfInc.contains). Nicht bei Zugangscode (für jede Person
+     neu verschlüsselt) und nicht vor dem Abschluss. */
+  function checkHash(r) {
+    if (!complete(r) || r.lock) return '';
+    const s = r.signers.filter(x => /^[0-9a-f]{64}$/.test(x.hash || '')).sort((a, b) => String(a.signedAt) < String(b.signedAt) ? -1 : String(a.signedAt) > String(b.signedAt) ? 1 : 0);
+    return s.length ? s[s.length - 1].hash : '';
+  }
+  const checkUrl = (r, base = 'https://pdfmy.de/') => { const h = checkHash(r); return h ? `${base}#pruefen=${h}` : ''; };
+  const parseCheck = hash => { const m = /^#pruefen=([0-9a-f]{64})$/.exec(String(hash || '')); return m ? m[1] : ''; };
   // Vorschlag für Felder aus erkannten Unterschriftsstellen: Unterschriften der Reihe nach den Personen zuordnen,
   // ein Datum der Person, deren Unterschrift in derselben Zeile steht
   function suggest(spots, n) {
@@ -485,6 +510,6 @@
   }
   async function verifyRead(rt, p) { return !!(rt && p) && await readMac(rt, p.id, p.i, p.t, p.name) === p.mac; }
 
-  const api = { stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
+  const api = { checkHash, checkUrl, parseCheck, mailLang, langOk, stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.SigReq = api;
 })(typeof self !== 'undefined' ? self : globalThis);

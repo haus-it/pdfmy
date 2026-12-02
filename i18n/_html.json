@@ -1664,5 +1664,9 @@
  "Klagebeilage",
  "Beklagtenbeilage",
  "Français",
- "Italiano"
+ "Italiano",
+ "Unterschriebene PDF prüfen",
+ "Sie haben den Prüfcode von einem Prüfprotokoll gescannt. Wählen Sie die fertige PDF: PDFMy vergleicht die Prüfsumme auf diesem Gerät – die Datei wird nicht hochgeladen.",
+ "Prüfsumme aus dem Code:",
+ "PDF wählen …"
 ]

@@ -2,6 +2,17 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-03
+
+### Unterschriftsanfragen: Sprache je Person, leichter Einstieg, Prüfcode, neue Seiten (app-v379)
+Aus dem Wettbewerbsvergleich `docs/Wettbewerb-Signatur.md` (P2, P3, P4, P7, V2, V5):
+- **Sprache je Person:** Im Dialog „Zur Unterschrift senden“ steht neben jeder E-Mail-Adresse eine Sprachauswahl (alle 48 Sprachen). Anfrage-E-Mail, Frist-Termin (.ics), Erinnerung und Zurückziehen gehen in dieser Sprache hinaus; das Prüfprotokoll bleibt in der Sprache des Absenders. Gleichzeitige Personen mit verschiedenen Sprachen bekommen die gemeinsame E-Mail in der Sprache des Absenders. Wörterbuch wird bei Bedarf geladen (`I18N.dictFor`), offline mit Hinweis.
+- **Einstieg für Unterzeichnende:** Die Anfrage-E-Mail verlinkt `pdfmy.de/#unterschreiben` (hebt „Öffnen“ hervor, mit Hinweis), nennt den Weg am Handy (Anhang → Teilen/Öffnen mit → PDFMy) und die neue Seite `pdfmy.de/unterschreiben.html` – Ablauf am PC und Handy, echte Anfrage erkennen (eigenes Postfach statt Signaturdienst), ohne PDFMy, Rechtsgültigkeit.
+- **Prüfcode auf dem Prüfprotokoll:** QR-Code mit `pdfmy.de/#pruefen=<SHA-256 der zuletzt unterschriebenen Fassung>`. PDFMy öffnet ein Prüffenster; die gewählte PDF wird lokal geprüft (Fassungen bis jedem %%EOF, `PdfInc.contains`) – „Echt“ oder „Nicht nachweisbar“. Kein Prüfcode bei Zugangscode.
+- **Neue Werkzeugseiten:** „PDF zur Unterschrift senden“, „Unterschrift anfordern ohne Konto“, „PDF-Signatur prüfen“ (`tools/site/werkzeuge.json`); Sprung `#werkzeug=sigreq`.
+- **Hilfe:** Sprache je Person, „Aus Ihrem eigenen Postfach“, Prüfcode. **Merkblatt:** Karte „Formulare ausfüllen und unterschreiben“ nennt `pdfmy.de/#unterschreiben` (47 Sprachen).
+- Tests in `tests/sigreq.test.js`; im Browser geprüft (Dialog am PC und Handy, Prüffenster echt/verändert, Protokollseite mit QR-Code).
+
 ## 2026-12-01
 
 ### Website: Merkblatt für Bewerberinnen und Bewerber in 47 Sprachen (app-v378)

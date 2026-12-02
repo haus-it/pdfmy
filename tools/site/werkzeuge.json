@@ -92,6 +92,91 @@
     ]
   },
   {
+    "slug": "pdf-zur-unterschrift-senden",
+    "target": "sigreq",
+    "label": "Zur Unterschrift senden",
+    "title": "PDF zur Unterschrift senden – mehrere Personen, ohne Konto",
+    "description": "PDF kostenlos von mehreren Personen unterschreiben lassen: Reihenfolge festlegen, Felder setzen, per E-Mail versenden, mit Prüfprotokoll. Ohne Konto, ohne Upload.",
+    "intro": "Verträge, Vereinbarungen und Anträge von anderen unterschreiben lassen – nacheinander oder gleichzeitig, aus Ihrem eigenen E-Mail-Postfach. Nach der letzten Unterschrift kommt die PDF mit Prüfprotokoll zu Ihnen zurück.",
+    "steps": [
+      "Die PDF öffnen und „Mehr → Büro → Zur Unterschrift senden …“ wählen.",
+      "Personen mit E-Mail-Adresse und Sprache eintragen, Unterschriftsfelder prüfen.",
+      "„Senden …“: PDFMy bereitet die E-Mail an die erste Person vor – absenden, fertig."
+    ],
+    "faq": [
+      [
+        "Wie viele Anfragen kann ich senden?",
+        "So viele Sie möchten – ohne Monatsgrenze und auch als Serienversand an viele Empfänger. PDFMy ist dauerhaft kostenlos."
+      ],
+      [
+        "Brauchen die Unterzeichner PDFMy?",
+        "Nein. Sie können in PDFMy im Browser unterschreiben – oder in Adobe Acrobat Reader, Vorschau am Mac oder Microsoft Edge, denn die Felder sind echte PDF-Formularfelder."
+      ],
+      [
+        "In welcher Sprache bekommen die Personen die E-Mail?",
+        "Für jede Person wählen Sie eine der 48 Sprachen von PDFMy, zum Beispiel Arabisch, Ukrainisch oder Türkisch. Das Prüfprotokoll bleibt in Ihrer Sprache."
+      ],
+      [
+        "Wo liegt mein Dokument?",
+        "Nur bei Ihnen und den Personen, denen Sie es schicken. PDFMy hat keinen Server, der Dokumente speichert."
+      ]
+    ]
+  },
+  {
+    "slug": "unterschrift-anfordern-ohne-konto",
+    "target": "sigreq",
+    "label": "Unterschrift anfordern",
+    "title": "Unterschrift anfordern ohne Konto – kostenlos und ohne Upload",
+    "description": "Elektronische Unterschrift anfordern, ohne Konto und ohne Abo: Erinnerungen, Frist, Zugangscode und Prüfprotokoll – die Datei bleibt auf Ihrem Gerät.",
+    "intro": "Andere Signaturdienste verlangen ein Konto, begrenzen die Zahl der kostenlosen Anfragen und speichern Ihr Dokument auf ihren Servern. PDFMy nicht: Die Anfrage reist als PDF per E-Mail, der Stand steht in Ihrem Posteingangsbuch.",
+    "steps": [
+      "Die PDF öffnen und „Mehr → Büro → Zur Unterschrift senden …“ wählen.",
+      "Frist, Zugangscode oder Zahlung unter „Mehr“ festlegen, wenn nötig.",
+      "Senden – Erinnerungen bereitet PDFMy mit einem Klick vor, Kalendertermine zum Nachfassen gibt es dazu."
+    ],
+    "faq": [
+      [
+        "Ist das rechtsgültig?",
+        "Eine gezeichnete Unterschrift ist eine einfache elektronische Signatur und genügt für viele Vereinbarungen. Wo das Gesetz die Schriftform verlangt, braucht es Papier oder eine qualifizierte elektronische Signatur – die erstellt PDFMy unter Windows mit Ihrer eigenen Signaturkarte."
+      ],
+      [
+        "Sehe ich, wer schon unterschrieben hat?",
+        "Ja, sobald eine Fassung zu Ihnen zurückkommt: im Posteingangsbuch und in der Übersicht der PDF. Einen Live-Stand gibt es bewusst nicht, weil PDFMy keine Lesebestätigungen über einen Server sammelt."
+      ],
+      [
+        "Wie schütze ich vertrauliche Dokumente?",
+        "Mit dem Zugangscode verschlüsselt PDFMy die PDF mit AES-256. Den Code teilen Sie auf einem zweiten Weg mit, zum Beispiel am Telefon."
+      ]
+    ]
+  },
+  {
+    "slug": "pdf-signatur-pruefen",
+    "target": "open",
+    "label": "Signatur prüfen",
+    "title": "PDF-Signatur prüfen – mit EU-Vertrauensliste, ohne Upload",
+    "description": "Digitale Signaturen in PDFs kostenlos prüfen: gültig, verändert oder ungültig, Aussteller laut EU-Vertrauensliste, Art nach eIDAS. Direkt im Browser, ohne Upload.",
+    "intro": "Öffnen Sie eine signierte PDF – etwa einen Vertrag, Bescheid oder eine Rechnung – und PDFMy zeigt sofort, ob die Signatur gültig ist und ob das Dokument danach verändert wurde. Die Prüfung läuft auf Ihrem Gerät.",
+    "steps": [
+      "Auf „Öffnen“ klicken und die signierte PDF wählen.",
+      "Die Leiste über dem Dokument zeigt: grün unverändert, gelb ergänzt, rot ungültig.",
+      "„Signaturdetails“ nennt Unterzeichner, Zeitpunkt, Aussteller und die Art der Signatur nach eIDAS."
+    ],
+    "faq": [
+      [
+        "Wird geprüft, ob die Signatur qualifiziert ist?",
+        "Ja. PDFMy gleicht den Aussteller rechnerisch mit der Vertrauensliste der EU ab und nennt die Art: qualifizierte, fortgeschrittene oder einfache Signatur."
+      ],
+      [
+        "Muss ich die Datei hochladen?",
+        "Nein. Anders als viele Prüfdienste rechnet PDFMy im Browser. Nur die Vertrauensliste lädt PDFMy von pdfmy.de."
+      ],
+      [
+        "Und Unterschriftsanfragen aus PDFMy?",
+        "Auf dem Prüfprotokoll steht ein QR-Code. Scannen, PDF wählen – PDFMy zeigt, ob die unterschriebene Fassung unverändert enthalten ist."
+      ]
+    ]
+  },
+  {
     "slug": "pdf-in-word",
     "target": "docx",
     "label": "PDF in Word",

@@ -303,6 +303,23 @@
     try { const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); } catch (e) { location.reload(); }
   }
 
-  const api = { missing: () => dictMissing, LANGS, OCR_EXTRA, lang, info, t, fmtDate, fmtTime, fmtDateTime, fmtNum, fmtMoney, picker, ready: () => ready, apply, translateTree, collect, setLang, byCode, byOcr, ocrName, pick, _compile: compile };
+  /* Übersetzer für eine andere Sprache als die Oberfläche (z. B. E-Mail an eine unterschreibende Person in ihrer Sprache, app-v379):
+     lädt i18n/<code>.json (App-Wörterbuch, offline aus dem Zwischenspeicher, sofern schon einmal geladen) und liefert s => Übersetzung.
+     Nur exakte Schlüssel (die E-Mail-Vorlagen haben Platzhalter {0} und werden erst danach befüllt). Fehlt das Wörterbuch: null. */
+  const foreign = new Map();
+  function dictFor(code) {
+    if (!byCode(code)) return Promise.resolve(null);
+    if (code === 'de') return Promise.resolve(s => s);
+    if (code === lang && dict) return Promise.resolve(s => t(s));
+    if (!foreign.has(code)) {
+      const cs = typeof document !== 'undefined' && document.querySelector('script[src*="i18n.js"]');
+      const base = cs && cs.src ? new URL('../i18n/', cs.src).href : 'i18n/';
+      foreign.set(code, fetch(base + code + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => s => {
+        if (s == null) return s; const k = norm(s); return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : s;
+      }).catch(() => { foreign.delete(code); return null; }));
+    }
+    return foreign.get(code);
+  }
+  const api = { dictFor, missing: () => dictMissing, LANGS, OCR_EXTRA, lang, info, t, fmtDate, fmtTime, fmtDateTime, fmtNum, fmtMoney, picker, ready: () => ready, apply, translateTree, collect, setLang, byCode, byOcr, ocrName, pick, _compile: compile };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.I18N = api;
 })(typeof self !== 'undefined' ? self : this);

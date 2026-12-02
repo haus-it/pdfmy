@@ -1178,7 +1178,8 @@ html.i18n-wait body{visibility:hidden}
 .jtags .tagw{display:inline-flex;align-items:center}.jtags .tagw .tag{border-radius:999px 0 0 999px;border-right:0}.jtags .untag{border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--panel-2);color:var(--muted);font-size:13px;line-height:20px;padding:0 6px;cursor:pointer}.jtags .untag:hover{color:var(--bad)}
 .jtab td #cfDlg{width:min(480px,94vw)}#reqDlg{width:min(620px,94vw)}#reqDecDlg{width:min(520px,94vw)}#reqInfoDlg{width:min(680px,94vw)}
 .reqsig{border:1px solid var(--line);border-radius:8px;padding:8px 12px 10px;margin:0 0 12px}.reqsig legend{font-size:13px;font-weight:600;padding:0 4px}
-.reqrow{display:grid;grid-template-columns:1.6em 1fr 1.3fr auto;gap:8px;align-items:center;margin:6px 0}.reqrow b{color:var(--muted);text-align:right}.reqrow input{min-width:0}
+.reqrow{display:grid;grid-template-columns:1.6em 1fr 1.3fr minmax(0,9em) auto;gap:8px;align-items:center;margin:6px 0}.reqrow b{color:var(--muted);text-align:right}.reqrow input,.reqrow select{min-width:0}
+@media (max-width:560px){.reqrow{grid-template-columns:1.6em 1fr 1.3fr auto}.reqrow .reqlang{grid-column:2/-2;grid-row:2}}
 .reqrow .reqpar{grid-column:2/-1;display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);margin:-4px 0 0;cursor:pointer}.reqrow .reqpar[hidden]{display:none}.reqrow .reqpar input{margin:0}.reqrow.par b{color:var(--accent)}
 .reqbtns [data-rq="send"],.reqbtns [data-rq="sign"],.reqbtns [data-rq="fwd"]{font-weight:700}.reqbtns{display:inline-flex;flex-wrap:wrap;gap:6px 12px;margin-left:8px}.sigbar.req{flex-wrap:wrap}
 .reqf{position:absolute;border:2px dashed var(--accent);background:rgba(15,110,140,.10);border-radius:4px;display:flex;align-items:flex-end;justify-content:space-between;gap:4px;padding:2px 4px;font-size:12px;line-height:1.2;color:var(--accent);box-sizing:border-box;pointer-events:auto;overflow:hidden}
@@ -2780,6 +2781,13 @@ html.i18n-wait body{visibility:hidden}
   <p class="reqcode" id="reqCode" translate="no"></p>
   <p class="hint">Der Code steht auf diesem Gerät auch im Posteingangsbuch bei der Anfrage. In PDFMy spielen Groß- und Kleinschreibung und Leerzeichen beim Eingeben keine Rolle; in anderen PDF-Programmen den Code genau so eingeben (Großbuchstaben, ohne Leerzeichen).</p>
   <div class="dlgrow"><button type="button" id="reqCodeCopy">Kopieren</button><a id="reqCodeSms" class="btn" hidden>Per SMS senden …</a><button type="button" id="reqCodeOk" class="primary">Fertig</button></div>
+</dialog>
+<dialog id="pruefDlg" aria-labelledby="pruefT">
+  <h3 class="dlgtitle" id="pruefT">Unterschriebene PDF prüfen</h3>
+  <p>Sie haben den Prüfcode von einem Prüfprotokoll gescannt. Wählen Sie die fertige PDF: PDFMy vergleicht die Prüfsumme auf diesem Gerät – die Datei wird nicht hochgeladen.</p>
+  <p class="hint">Prüfsumme aus dem Code: <code id="pruefHash" translate="no"></code></p>
+  <p id="pruefErg" role="status"></p>
+  <div class="dlgrow"><label class="btn primary">PDF wählen …<input type="file" id="pruefIn" accept="application/pdf,.pdf" hidden></label><button type="button" id="pruefClose">Schließen</button></div>
 </dialog>
 <dialog id="reqInfoDlg" aria-labelledby="reqInfoT">
   <h3 class="dlgtitle" id="reqInfoT">Wer hat unterschrieben?</h3>

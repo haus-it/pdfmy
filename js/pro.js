@@ -447,10 +447,16 @@ let reqPw = '', reqHere = false, reqPin = '', reqWantIcs = false;
 const reqAttNew = new Map();
 window.reqReset = () => { reqWho = -1; reqPar = null; reqAttNew.clear(); reqPw = ''; reqHere = false; reqPin = ''; reqFromMe = false; reqConfirmed = false; reqTrack = -1; reqSeen = new Set(); req = null; reqDoc = -1; reqArm = -1; reqDraft = false; reqHash = ''; reqSigned = false; reqExt = false; reqBytes = null; reqBase = null; reqIsSealed = false; renderReqBar(); };
 const RQ_PAR = 'Gleichzeitig mit der vorherigen Person';
+/* Sprache je Person (P2, app-v379): E-Mail, Frist-Termin und Erinnerung gehen in dieser Sprache hinaus; leer = Sprache der Oberfläche.
+   Das Prüfprotokoll bleibt in der Sprache des Absenders. Sprachnamen in Eigenbezeichnung (nicht übersetzen). */
+function reqLangSel(cur = '') {
+  const opts = I18N.LANGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')).map(l => `<option value="${l.code}" lang="${l.code}" translate="no"${l.code === cur ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
+  return `<select data-rl class="reqlang" aria-label="${esc(I18N.t('Sprache der E-Mail an diese Person'))}" title="${esc(I18N.t('Sprache der E-Mail an diese Person'))}"><option value="">${esc(I18N.t('Sprache: wie ich'))}</option>${opts}</select>`;
+}
 // Zeile je Person; ab der zweiten „gleichzeitig mit der vorherigen Person“ (Stufen, app-v247). s.par aus Vorlagen, s.g aus einer Anfrage im Entwurf
 function reqRow(s = {}, i = 0, all = []) {
   const par = s.par || (i > 0 && Number.isInteger(s.g) && s.g === all[i - 1]?.g);
-  return `<div class="reqrow"><b>${i + 1}.</b><input data-rn aria-label="Name" placeholder="Name" list="teamList" autocomplete="off" value="${esc(s.name || '')}"><input data-rm type="email" aria-label="E-Mail-Adresse" placeholder="E-Mail-Adresse" value="${esc(s.email || '')}"><button type="button" class="linkbtn" data-rdel aria-label="Person entfernen" title="Person entfernen">✕</button><label class="reqpar" translate="no"><input type="checkbox" data-rp${par ? ' checked' : ''}> ${esc(I18N.t(RQ_PAR))}</label></div>`;
+  return `<div class="reqrow"><b>${i + 1}.</b><input data-rn aria-label="Name" placeholder="Name" list="teamList" autocomplete="off" value="${esc(s.name || '')}"><input data-rm type="email" aria-label="E-Mail-Adresse" placeholder="E-Mail-Adresse" value="${esc(s.email || '')}">${reqLangSel(s.lang)}<button type="button" class="linkbtn" data-rdel aria-label="Person entfernen" title="Person entfernen">✕</button><label class="reqpar" translate="no"><input type="checkbox" data-rp${par ? ' checked' : ''}> ${esc(I18N.t(RQ_PAR))}</label></div>`;
 }
 // Nummern zeigen die Stufe: gleichzeitige Personen tragen dieselbe Nummer; die erste Zeile hat keinen Haken
 function reqRenumber() {
@@ -528,7 +534,7 @@ $('#reqForm').onsubmit = ev => {
   ev.preventDefault();
   const serial = $('#reqSerial').checked ? SigReq.recipients($('#reqList').value).list : null;
   if (serial && !serial.length) { $('#reqErr').textContent = 'Bitte mindestens einen Empfänger mit E-Mail-Adresse eintragen.'; return; }
-  const signers = serial ? [serial[0]] : [...$('#reqRows').children].map((r, i) => ({ name: r.querySelector('[data-rn]').value, email: r.querySelector('[data-rm]').value, par: i > 0 && r.querySelector('[data-rp]').checked }));
+  const signers = serial ? [serial[0]] : [...$('#reqRows').children].map((r, i) => ({ name: r.querySelector('[data-rn]').value, email: r.querySelector('[data-rm]').value, lang: r.querySelector('[data-rl]').value, par: i > 0 && r.querySelector('[data-rp]').checked }));
   let pay = null;
   if ($('#reqPay').checked) {
     try { const e = QrStempel.epc({ name: $('#reqPayName').value, iban: $('#reqPayIban').value, amount: $('#reqPayAmt').value, purpose: $('#reqPayPurp').value }); pay = { name: $('#reqPayName').value, iban: e.iban, amount: e.amount, purpose: $('#reqPayPurp').value }; }
@@ -787,6 +793,18 @@ async function reqAuditPage(out) {
       } catch (e) { console.warn('GiroCode im Prüfprotokoll:', e); }
       continue;
     }
+    if (k === 'k') {   // Prüfcode (P4): QR-Code mit pdfmy.de/#pruefen=<Prüfsumme>, 3 cm, daneben die Adresse
+      try {
+        await loadQrcode();
+        const q = qrMatrix(text), n = q.getModuleCount(), size = 85, cell = size / n;
+        if (y - size - 12 < 60) { page = out.addPage([W, H]); y = H - 64; }
+        const x0 = L, y0 = y - size - 2;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) page.drawRectangle({ x: x0 + c * cell, y: y0 + size - (r + 1) * cell, width: cell + 0.15, height: cell + 0.15, color: rgb(0, 0, 0) });
+        page.drawText('pdfmy.de/#pruefen', { x: x0 + size + 12, y: y0 + size / 2 - 4, size: 9, font: bold, color: rgb(0.1, 0.1, 0.1) });
+        y = y0 - 14;
+      } catch (e) { console.warn('Prüfcode im Prüfprotokoll:', e); }
+      continue;
+    }
     const [size, f, lh] = style[k] || style.p;
     for (const line of k === 'g' ? [''] : wrapLines(safe(text), RW, x => f.widthOfTextAtSize(x, size))) {
       if (y < 60) { page = out.addPage([W, H]); y = H - 64; }
@@ -935,11 +953,19 @@ function reqShowCode(code, r) {
 $('#reqCodeCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#reqCode').textContent); status('Zugangscode kopiert.'); } catch { status('Kopieren nicht möglich – bitte den Code markieren und kopieren.'); } };
 $('#reqCodeOk').onclick = () => $('#reqCodeDlg').close();
 // opts: { back: Index } = zurück an den Absender (gleichzeitige Stufe), { who: [Index] } = nur an diese Personen
+// Übersetzer für die Sprache der Empfänger (P2); nicht ladbar (offline, nie geöffnet) → Sprache der Oberfläche mit Hinweis
+async function reqTr(code) {
+  if (!code) return s => I18N.t(s);
+  const f = await I18N.dictFor(code); if (f) return f;
+  status(`Die Sprache ${I18N.byCode(code)?.name || code} ist gerade nicht verfügbar (offline?) – die E-Mail ist in der Sprache der Oberfläche vorbereitet.`);
+  return s => I18N.t(s);
+}
 async function reqMail(r, bytes, pdfName, opts = {}) {
-  const m = SigReq.mail(r, { from: S.author, tr: s => I18N.t(s), ...opts });   // E-Mail in der Sprache der Oberfläche
+  const tr = await reqTr(SigReq.mailLang(r, opts));   // E-Mail in der Sprache der Empfänger, sonst der Oberfläche
+  const m = SigReq.mail(r, { from: S.author, tr, ...opts });
   const att = [{ name: pdfName, mime: 'application/pdf', bytes }], nx = opts.back >= 0 ? -1 : SigReq.next(r);
   // Frist als Kalendertermin für die Person, die unterschreiben soll (öffnet ihr eigener Kalender, Erinnerung am Vortag)
-  if (nx >= 0 && r.due) { const c = SigReq.signerIcs(r, nx, { tr: s => I18N.t(s) }); if (c) att.push({ name: I18N.t('Frist') + '.ics', mime: 'text/calendar', bytes: new TextEncoder().encode(c) }); }
+  if (nx >= 0 && r.due) { const c = SigReq.signerIcs(r, nx, { tr }); if (c) att.push({ name: tr('Frist') + '.ics', mime: 'text/calendar', bytes: new TextEncoder().encode(c) }); }
   const eml = Journal.emlDraft({ to: m.to, cc: m.cc, notify: m.notify, subject: m.subject, body: m.body, attachments: att });
   m.opened = await openEml(new TextEncoder().encode(eml), pdfName.replace(/\.pdf$/i, '') + '.eml');
   return m;
@@ -950,7 +976,7 @@ async function reqJournal(r, add) {
   const nx = SigReq.next(r), o = SigReq.open(r), cur = o.length > 1 ? { email: o.map(j => r.signers[j].email).join(', '), name: o.map(j => r.signers[j].name || r.signers[j].email).join(', ') } : r.signers[nx];   // gleichzeitige Stufe: alle offenen Personen
   // Frist erscheint unter „Fristen“ (erledigt → erledigt sich mit); wer gerade dran ist, für „Erinnern“
   const patch = { sigs: SigReq.summaryText(r) + (r.withdrawn ? ` · ${I18N.t('zurückgezogen')}` : ''), status: SigReq.complete(r) || r.withdrawn ? 'erledigt' : SigReq.declined(r) >= 0 ? 'offen' : 'in Arbeit', upd: updStamp(),
-    deadline: nx >= 0 && r.due ? r.due : '', ...(r.rt ? { sigRt: r.rt } : {}), ...(r.lock && reqPw && reqFromMe ? { sigCode: reqPw } : {}), ...(r.expires ? { sigExp: r.expires } : {}), sigSince: SigReq.waiting(r)?.since || '', sigTo: cur?.email || '', sigName: cur?.name || '', sigN: SigReq.doneCount(r) };
+    deadline: nx >= 0 && r.due ? r.due : '', ...(r.rt ? { sigRt: r.rt } : {}), ...(r.lock && reqPw && reqFromMe ? { sigCode: reqPw } : {}), ...(r.expires ? { sigExp: r.expires } : {}), sigSince: SigReq.waiting(r)?.since || '', sigTo: cur?.email || '', sigName: cur?.name || '', sigLang: SigReq.mailLang(r), sigN: SigReq.doneCount(r) };
   let list;
   if (has) list = all.map(x => x.sigreq === r.id ? { ...x, ...patch } : x);
   else if (add) {
@@ -965,7 +991,7 @@ async function reqJournal(r, add) {
 async function reqRemind(e) {
   let bytes = null;
   if (!+e.sigN && e.file && state.outDir) try { bytes = new Uint8Array(await (await archiveFile(e.file)).arrayBuffer()); if (e.sigCode) bytes = await encryptPdf(bytes, { password: e.sigCode, allowPrint: true, allowCopy: true }); } catch { bytes = null; }
-  const m = SigReq.reminder({ title: e.subject, to: e.sigTo, name: e.sigName, due: e.deadline, from: S.author, attached: !!bytes, tr: s => I18N.t(s) });
+  const m = SigReq.reminder({ title: e.subject, to: e.sigTo, name: e.sigName, due: e.deadline, from: S.author, attached: !!bytes, tr: await reqTr(SigReq.langOk(e.sigLang) ? e.sigLang : '') });
   const name = (e.file || 'Dokument.pdf').split('\\').pop();
   const opened = await openEml(new TextEncoder().encode(Journal.emlDraft({ ...m, notify: LS.get('reqMail', '') || '', attachments: bytes ? [{ name, mime: 'application/pdf', bytes }] : [] })), `Erinnerung – ${String(e.subject || 'Dokument').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60)}.eml`);
   try { await updateEntry(e.id, { remN: (+e.remN || 0) + 1, remAt: stamp() }); renderJournal(); } catch {}
@@ -977,7 +1003,7 @@ async function reqRemind(e) {
 async function reqWithdraw(e) {
   const why = prompt(I18N.t(`Anfrage „${e.subject}“ zurückziehen? ${e.sigName || e.sigTo} bekommt eine vorbereitete E-Mail. Begründung (optional):`), '');
   if (why == null) return;
-  const m = SigReq.withdrawMail({ title: e.subject, to: e.sigTo, name: e.sigName, from: S.author, reason: why, tr: s => I18N.t(s) });
+  const m = SigReq.withdrawMail({ title: e.subject, to: e.sigTo, name: e.sigName, from: S.author, reason: why, tr: await reqTr(SigReq.langOk(e.sigLang) ? e.sigLang : '') });
   const opened = await openEml(new TextEncoder().encode(Journal.emlDraft(m)), `Zurückgezogen – ${String(e.subject || 'Dokument').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60)}.eml`);
   const at = new Date().toISOString();
   LS.set('reqWithdrawn', [{ id: e.sigreq, at }, ...(LS.get('reqWithdrawn', []) || []).filter(x => x.id !== e.sigreq)].slice(0, 500));
@@ -1000,7 +1026,7 @@ async function reqSendSerial() {
       r.fields = base.fields.filter(f => f.s === 0).map(f => ({ ...f, v: '', s: 0 }));
       req = SigReq.markSent(r, 0);
       const bytes = await reqPdf(), name = reqFile(r, ` – ${safe(rc.name)} – zur Unterschrift.pdf`);
-      const m = SigReq.mail(r, { from: S.author, tr: s => I18N.t(s) });
+      const m = SigReq.mail(r, { from: S.author, tr: await reqTr(SigReq.mailLang(r)) });
       const eml = new TextEncoder().encode(Journal.emlDraft({ to: m.to, cc: m.cc, subject: m.subject, body: m.body, attachments: [{ name, mime: 'application/pdf', bytes }] }));
       let rel = '', sha = '';
       if (state.outDir) { const w = await deliver(bytes, name, 'application/pdf'); rel = w?.slice(state.outDir.name.length + 1) || ''; sha = await sha256(bytes); }
@@ -5574,10 +5600,26 @@ window.pdfmyStart = () => {
 };
 function showTool(name) {
   if (typeof name !== 'string') {
+    // #pruefen=<SHA-256>: Prüfcode vom Prüfprotokoll (P4, app-v379) – PDF wählen, PDFMy rechnet lokal nach
+    const ck = SigReq.parseCheck(location.hash);
+    if (ck) { history.replaceState(null, '', location.pathname + location.search); return pruefOpen(ck); }
+    // #unterschreiben: Link aus der Anfrage-E-Mail (P3, app-v379) – „PDF öffnen“ hervorheben, mit Satz für Unterzeichnende
+    if (location.hash === '#unterschreiben') {
+      history.replaceState(null, '', location.pathname + location.search);
+      const t = $('#fileIn')?.closest('label'); if (!t || state.pages.length) return;
+      t.scrollIntoView({ block: 'center' }); t.classList.add('tile-hi'); setTimeout(() => t.classList.remove('tile-hi'), 8000); t.focus({ preventScroll: true });
+      return status('Sie sollen etwas unterschreiben? Auf „Öffnen“ klicken und die PDF aus der E-Mail wählen – Ihr Unterschriftsfeld ist markiert. Nichts wird hochgeladen.');
+    }
     const m = location.hash.match(/^#werkzeug=([a-z0-9]+)$/); if (!m) return;
     history.replaceState(null, '', location.pathname + location.search); name = m[1];
   }
   // open: Knopf „Öffnen“ (Office, beliebige PDF bearbeiten), printer: Menü „Mehr“ aufklappen → „Drucker „PDFMy“ einrichten …“
+  // sigreq (Werkzeugseiten „Unterschrift anfordern“, app-v379): zuerst die PDF öffnen, dann Mehr → Büro → Zur Unterschrift senden
+  if (name === 'sigreq') {
+    const t = $('#fileIn')?.closest('label'); if (!t || state.pages.length) return;
+    t.scrollIntoView({ block: 'center' }); t.classList.add('tile-hi'); setTimeout(() => t.classList.remove('tile-hi'), 6000); t.focus({ preventScroll: true });
+    return status('Hier geht\'s los: die PDF mit „Öffnen“ wählen, dann „Mehr → Büro → Zur Unterschrift senden …“.');
+  }
   const special = { open: () => $('#fileIn')?.closest('label'), printer: () => { const d = $('#btnPrinter')?.closest('details'); if (d) d.open = true; return $('#btnPrinter'); } };
   const t = name === 'einv' ? $('#tileEinv') : special[name] ? special[name]() : document.querySelector(`.tile[data-intent="${name}"]`);
   if (!t || state.pages.length) return;
@@ -5586,6 +5628,26 @@ function showTool(name) {
   t.focus({ preventScroll: true });
   status(`Hier geht's los: auf „${(t.querySelector('b') || t.querySelector('span'))?.textContent || ''}“ klicken.`);
 }
+/* Prüfcode (P4): Steckt die zuletzt unterschriebene Fassung unverändert in der gewählten Datei? Ganz ohne Upload: Prüfsummen aller
+   Fassungen der Datei (jede endet mit %%EOF) werden lokal berechnet (PdfInc.contains); die Datei selbst zählt auch. */
+let pruefHash = '';
+function pruefOpen(h) {
+  pruefHash = h; $('#pruefHash').textContent = h; $('#pruefErg').textContent = ''; $('#pruefErg').className = '';
+  $('#pruefDlg').showModal();
+}
+$('#pruefClose').onclick = () => $('#pruefDlg').close();
+$('#pruefIn').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !pruefHash) return;
+  const erg = $('#pruefErg'); erg.className = ''; erg.textContent = I18N.t('Prüfe …');
+  try {
+    const b = new Uint8Array(await f.arrayBuffer());
+    const ganz = await sha256(b) === pruefHash, drin = ganz || (window.PdfInc && (await PdfInc.contains(b, [pruefHash]))[0]);
+    erg.className = drin ? 'reqok' : 'reqwarn';
+    erg.textContent = I18N.t(drin
+      ? '✓ Echt: Die Fassung, die zuletzt unterschrieben wurde, steckt unverändert in dieser Datei. Danach wurde nur ergänzt (Unterschrift, Prüfprotokoll, ggf. Siegel).'
+      : '✕ Nicht nachweisbar: Diese Datei enthält die unterschriebene Fassung nicht unverändert – sie wurde verändert, neu gespeichert (z. B. in einem anderen PDF-Programm) oder es ist eine andere Datei.');
+  } catch (err) { erg.className = 'reqwarn'; erg.textContent = I18N.t('Die Datei lässt sich nicht lesen.') + ' ' + err.message; }
+};
 showTool(); addEventListener('hashchange', () => showTool()); window.pdfmyStart();
 
 /* ---------- Zuletzt geöffnet: Verweise auf die letzten Dateien (nur im Browser, keine Inhalte), Klick öffnet erneut ---------- */

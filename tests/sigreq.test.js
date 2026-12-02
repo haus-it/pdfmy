@@ -190,3 +190,45 @@ test('Lesebestätigung per Messenger: Link erzeugen, lesen, prüfen', async () =
   assert.equal(await SigReq.verifyRead(r.rt, { ...p, name: 'Jemand anders' }), false);   // Name verändert
   assert.equal(SigReq.parseRead('#gelesen=kaputt'), null);
 });
+
+test('Sprache je Person (P2): gespeichert, geprüft, in Vorlagen; E-Mail-Sprache nur für Anfragen an Unterzeichner', () => {
+  const r = R.create({ title: 'Vertrag', requester: { name: 'A', email: 'a@x.de' },
+    signers: [{ name: 'B', email: 'b@x.de', lang: 'ar' }, { name: 'C', email: 'c@x.de', lang: 'kaputt!' }, { name: 'D', email: 'd@x.de', lang: 'uk', par: true }] });
+  assert.equal(r.signers[0].lang, 'ar'); assert.equal(r.signers[1].lang, undefined); assert.equal(r.signers[2].lang, 'uk');
+  assert.equal(R.mailLang(r), 'ar');                                     // erste Person dran
+  const p = R.parse(JSON.stringify({ ...r, signers: r.signers.map(s => ({ ...s, lang: s.lang === 'uk' ? '<x>' : s.lang })) }));
+  assert.equal(p.signers[2].lang, undefined);                            // beschädigt → entfernt
+  assert.equal(R.template(r, 'T').signers[0].lang, 'ar');
+  let s = R.markSigned(r, 0, { hash: 'a'.repeat(64) });
+  assert.equal(R.mailLang(s), '');                                       // C (ohne Sprache) und D (uk) gleichzeitig → Sprache des Absenders
+  assert.equal(R.mailLang(s, { who: [2] }), 'uk');                       // nur an D
+  assert.equal(R.mailLang(s, { back: 0 }), '');                          // zurück an den Absender
+  s = R.markSigned(R.markSigned(s, 1, { hash: 'b'.repeat(64) }), 2, { hash: 'c'.repeat(64) });
+  assert.equal(R.mailLang(s), '');                                       // abgeschlossen → an den Absender
+  // Übersetzer wird für die Anfrage-E-Mail benutzt
+  const m = R.mail(r, { tr: k => k === 'Bitte unterschreiben: {0}' ? 'يرجى التوقيع: {0}' : k });
+  assert.equal(m.subject, 'يرجى التوقيع: Vertrag');
+});
+
+test('Prüfcode (P4): erst nach Abschluss, Prüfsumme der zuletzt unterschriebenen Fassung, nicht mit Zugangscode', () => {
+  let r = mk();
+  assert.equal(R.checkHash(r), ''); assert.equal(R.checkUrl(r), '');
+  r = R.markSigned(r, 0, { hash: 'a'.repeat(64), at: '2026-12-01T10:00:00Z' });
+  assert.equal(R.checkHash(r), '');
+  r = R.markSigned(r, 1, { hash: 'b'.repeat(64), at: '2026-12-01T11:00:00Z' });
+  assert.equal(R.checkHash(r), 'b'.repeat(64));
+  assert.equal(R.checkUrl(r), 'https://pdfmy.de/#pruefen=' + 'b'.repeat(64));
+  assert.equal(R.parseCheck('#pruefen=' + 'b'.repeat(64)), 'b'.repeat(64));
+  assert.equal(R.parseCheck('#pruefen=xyz'), '');
+  const L = R.auditLines(r);
+  assert.ok(L.some(([k, t]) => k === 'k' && t === R.checkUrl(r)));
+  assert.equal(R.checkHash({ ...r, lock: true }), '');
+  assert.ok(!R.auditLines({ ...r, lock: true }).some(([k]) => k === 'k'));
+});
+
+test('Anfrage-E-Mail (P3): Einstieg pdfmy.de/#unterschreiben, Handy-Weg und Anleitung für Unterzeichnende', () => {
+  const m = R.mail(mk());
+  assert.match(m.body, /https:\/\/pdfmy\.de\/#unterschreiben/);
+  assert.match(m.body, /Am Handy:/);
+  assert.match(m.body, /https:\/\/pdfmy\.de\/unterschreiben\.html/);
+});
