@@ -2,7 +2,7 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
-## 2026-12-04
+## 2026-12-03
 
 ### Unterschriftsanfragen: Auswahl- und Formatfelder, Vorlagen als Datei, QES-Wegweiser (app-v380)
 Weitere Lücken aus `docs/Wettbewerb-Signatur.md` (P5, P8, P6a):
@@ -12,7 +12,6 @@ Weitere Lücken aus `docs/Wettbewerb-Signatur.md` (P5, P8, P6a):
 - **Werkzeuge:** Tests löschen ihre temporären Ordner wieder (`tests/_tmp.js`); die Browser-Hilfe räumt liegengebliebene Profile weg.
 - Tests in `tests/sigreq.test.js`; im Browser geprüft (Vorlage einlesen, fremde Datei abgewiesen, Sprache übernommen).
 
-## 2026-12-03
 
 ### Unterschriftsanfragen: Sprache je Person, leichter Einstieg, Prüfcode, neue Seiten (app-v379)
 Aus dem Wettbewerbsvergleich `docs/Wettbewerb-Signatur.md` (P2, P3, P4, P7, V2, V5):
