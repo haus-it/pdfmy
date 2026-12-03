@@ -12,6 +12,7 @@ Aus dem Wettbewerbsvergleich `docs/Wettbewerb-Signatur.md` (P2, P3, P4, P7, V2, 
 - **Neue Werkzeugseiten:** „PDF zur Unterschrift senden“, „Unterschrift anfordern ohne Konto“, „PDF-Signatur prüfen“ (`tools/site/werkzeuge.json`); Sprung `#werkzeug=sigreq`.
 - **Hilfe:** Sprache je Person, „Aus Ihrem eigenen Postfach“, Prüfcode. **Merkblatt:** Karte „Formulare ausfüllen und unterschreiben“ nennt `pdfmy.de/#unterschreiben` (47 Sprachen).
 - Tests in `tests/sigreq.test.js`; im Browser geprüft (Dialog am PC und Handy, Prüffenster echt/verändert, Protokollseite mit QR-Code).
+- **Startseite:** Hinweis auf eigene Angebote um **Partner Connect** (partner-connect.app, Mentor GmbH – Geschäftsbereich OnDev) ergänzt – statisch, ohne Zählung, Aussagen von der Website; Datenschutzerklärung (6c) nennt die Adresse.
 
 ## 2026-12-01
 
