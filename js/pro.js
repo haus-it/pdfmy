@@ -3526,8 +3526,42 @@ async function sigLook({ name, reason, when = new Date(), bytes = null }) {
     rows.forEach(([font, t, size, col], k) => { body += `${col} rg\n` + line(font, t, Math.min(size, lh * 0.9), h - pad - lh * (k + 1) + lh * 0.25) + 'f\n'; });
     return `q 0.94 0.98 0.95 rg 0.13 0.55 0.29 RG 0.8 w 0.4 0.4 ${w - 0.8} ${h - 0.8} re B Q\n` + icon + `q\n${body}Q\n`;
   };
+  // Selbst gewählter Platz (app-v381) hat Vorrang – nur wenn die fertige PDF Seite für Seite der Arbeitsansicht entspricht
+  const slotI = sigSlot ? pages.indexOf(sigSlot.pg) : -1;
+  if (slotI >= 0) {
+    const sf = bytes ? await sigPageFacts(bytes, slotI).catch(() => null) : null;
+    if (!bytes || (sf && sf.n === pages.length)) { const s = sigSlot; sigSlot = null; return { pageIndex: slotI, at: [{ x: s.x, y: s.y }, ...(slotI === pi ? at : [])], w: SIGLOOK_W, h: SIGLOOK_H, draw, alt }; }
+    toast('Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.', 7000);
+  }
   return { pageIndex: pi, at, w: SIGLOOK_W, h: SIGLOOK_H, draw, alt };
 }
+/* Platz für den Signaturstempel selbst wählen (app-v381, Lücke aus docs/Wettbewerb-2026-11.md): Menü „Unterschreiben“ →
+   „Platz für den Stempel der digitalen Signatur …“, dann ein Klick auf die Seite. Gestrichelter Rahmen in Stempelgröße, ✕ entfernt ihn.
+   Gilt für die nächste digitale Signatur (sichtbarer Stempel); ohne Wahl bleibt die automatische Platzsuche. */
+let sigSlot = null, sigSlotArm = false;
+const slotSize = p => { const W = p?.w || 595.28, H = p?.h || 841.89; return { fw: SIGLOOK_W / W, fh: SIGLOOK_H / H }; };
+window.sigSlotClick = (p, s) => {
+  if (!sigSlotArm) return false;
+  sigSlotArm = false;
+  const { fw, fh } = slotSize(p);
+  sigSlot = { pg: p, x: clamp(s.x - fw / 2, 0.01, 0.99 - fw), y: clamp(s.y - fh / 2, 0.01, 0.99 - fh) };
+  renderAnns();
+  status('Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.');
+  return true;
+};
+window.renderSigSlot = (ov, p) => {
+  if (!sigSlot || sigSlot.pg !== p) return;
+  const { fw, fh } = slotSize(p), el = document.createElement('div');
+  el.className = 'sigslot'; Object.assign(el.style, { left: sigSlot.x * 100 + '%', top: sigSlot.y * 100 + '%', width: fw * 100 + '%', height: fh * 100 + '%' });
+  el.innerHTML = `<span>${esc(I18N.t('Platz für den Stempel der digitalen Signatur'))}</span><button type="button" aria-label="${esc(I18N.t('Platz entfernen'))}" title="${esc(I18N.t('Platz entfernen'))}">✕</button>`;
+  el.querySelector('button').addEventListener('pointerdown', ev => { ev.stopPropagation(); ev.preventDefault(); sigSlot = null; renderAnns(); status('Platz entfernt – PDFMy wählt selbst einen freien Platz.'); });
+  ov.append(el);
+};
+$('#smSlot').onclick = () => {
+  if (!state.pages.length) return status('Zuerst ein Dokument öffnen.');
+  closeSignMenu(); sigSlotArm = true;
+  status('Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.');
+};
 // Zeitstempel (RFC 3161) über pdfmy Scan – Zeitstempeldienste erlauben keine direkten Anfragen aus dem Browser (kein CORS).
 // Übertragen wird nur der Hashwert der Signatur (32 Byte in der Anfrage), nicht das Dokument. Bei Ausfall nächster Dienst.
 const tsaFetch = () => !$('#x-sign-ts').checked || !state.scanTsa ? undefined : tsaCall;

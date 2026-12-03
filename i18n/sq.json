@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Shablloni „{0}“ u ruajt si skedar – jepeni më tej dhe atje ngarkojeni me „Merr shabllon nga skedari …“.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Shablloni „{0}“ u mor – personat, fushat, mesazhi dhe afati janë plotësuar.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Ruaj shabllonin si skedar – p.sh. për kryesinë ose një disk të përbashkët",
- "Vorlage aus Datei übernehmen …": "Merr shabllon nga skedari …"
+ "Vorlage aus Datei übernehmen …": "Merr shabllon nga skedari …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Klikoni në vendin ku duhet të jetë vula „Nënshkruar dixhitalisht nga …“.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Vendi i zgjedhur për vulën nuk përputhet me versionin e ruajtur (faqe të përzgjedhura ose të rirenditura) – PDFMy zgjedh vetë një vend të lirë.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Për „Nënshkruaj dixhitalisht“: zgjidhni vendin ku duhet të jetë vula „Nënshkruar dixhitalisht nga …“",
+ "Platz entfernen": "Hiq vendin",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Vendi u hoq – PDFMy zgjedh vetë një vend të lirë.",
+ "Platz für den Stempel der digitalen Signatur": "Vendi për vulën e nënshkrimit dixhital",
+ "Platz für den Stempel der digitalen Signatur …": "Vendi për vulën e nënshkrimit dixhital …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Vendi i vulës u zgjodh – në „Nënshkruaj dixhitalisht“ e radhës (me vulë të dukshme) ajo do të jetë aty. ✕ e heq vendin.",
+ "Zuerst ein Dokument öffnen.": "Hapni fillimisht një dokument."
 }

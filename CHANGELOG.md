@@ -4,10 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-04
 
-### Kostenlos belegt, Merkblatt für Behörden, Signaturen unabhängig geprüft (app-v381)
+### Kostenlos belegt, Merkblatt für Behörden, Signaturen unabhängig geprüft, Stempelplatz selbst wählen (app-v381)
 Weitere Lücken aus `docs/Wettbewerb-Signatur.md` (V8, V4, P10):
 - **Hilfe „Wo ist der Haken?“ (V8):** warum PDFMy dauerhaft kostenlos ist – Projekt der Mentor GmbH, keine Dokumente beim Anbieter, kein Konto, kein Tracking, gekennzeichneter Hinweis auf eigene Angebote ohne Zählung, Quellcode auf GitHub. In allen Sprachen.
 - **Merkblatt „Unterschriftsabläufe ohne Cloud“ für Kommunen und Behörden (V4):** eine Seite (PDF) unter pdfmy.de/merkblatt/PDFMy-Unterschriften-Behoerden.pdf – Umlauf, Prüfprotokoll, welche Signatur wofür (§ 3a VwVfG, § 126a, § 623 BGB), QES und Siegel, Datenschutz, Selbstbetrieb, Barrierefreiheit; verlinkt auf der Seite „Sicherheit und Compliance“. Erzeugt mit `tools/merkblatt/erzeugen.js` (neu: Sonder-Merkblätter in `tools/merkblatt/sonder/`).
+- **Platz für den Signaturstempel selbst wählen:** Menü „Unterschreiben“ → „Platz für den Stempel der digitalen Signatur …“, dann ein Klick auf die Seite; gestrichelter Rahmen, ✕ entfernt ihn. Der nächste sichtbare Stempel steht genau dort (im Browser geprüft: Rechteck der signierten PDF an der gewählten Stelle). Passt die gespeicherte Fassung nicht zur Ansicht (Seiten ausgewählt), sucht PDFMy wie bisher selbst einen freien Platz. Offene Lücke aus `docs/Wettbewerb-2026-11.md`.
 - **Interoperabilität (P10):** Test prüft jede PDFMy-Signatur zusätzlich mit dem unabhängigen Prüfer pyHanko – unverändert, kryptografisch gültig, ganze Datei abgedeckt (PAdES).
 
 ## 2026-12-03

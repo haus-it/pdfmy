@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Virlag „{0}“ als Fichier gespäichert – weiderginn an do mat „Virlag aus Fichier iwwerhuelen …“ aliesen.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Virlag „{0}“ iwwerholl – Persounen, Felder, Message an Delai sinn agedroen.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Virlag als Fichier späicheren – z. B. fir de Comité oder e gemeinsame Lafwierk",
- "Vorlage aus Datei übernehmen …": "Virlag aus Fichier iwwerhuelen …"
+ "Vorlage aus Datei übernehmen …": "Virlag aus Fichier iwwerhuelen …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Op déi Plaz klicken, wou de Stempel „Digital ënnerschriwwen vun …“ stoe soll.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Déi gewielte Plaz fir de Stempel passt net zur gespäicherter Versioun (Säite gewielt oder ëmgestallt) – PDFMy wielt selwer eng fräi Plaz.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Fir „Digital signéieren“: d’Plaz wielen, wou de Stempel „Digital ënnerschriwwen vun …“ stoe soll",
+ "Platz entfernen": "Plaz ewechhuelen",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Plaz ewechgeholl – PDFMy wielt selwer eng fräi Plaz.",
+ "Platz für den Stempel der digitalen Signatur": "Plaz fir de Stempel vun der digitaler Signatur",
+ "Platz für den Stempel der digitalen Signatur …": "Plaz fir de Stempel vun der digitaler Signatur …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Plaz fir de Stempel gewielt – beim nächsten „Digital signéieren“ (mat siichtbarem Stempel) steet en do. ✕ hëlt d’Plaz ewech.",
+ "Zuerst ein Dokument öffnen.": "Fir d’éischt en Dokument opmaachen."
 }

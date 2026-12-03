@@ -1404,6 +1404,7 @@ function renderAnns() {
   window.renderSignSpots?.(ov, p);   // „Hier unterschreiben“-Schilder beim Werkzeug „Unterschrift“
   window.reqRender?.(ov, p);   // Felder einer Unterschriftsanfrage (js/pro.js)
   window.renderSigFields?.(ov, p);   // sichtbare Signaturstempel anklickbar → Signaturdetails (js/pro.js)
+  window.renderSigSlot?.(ov, p);   // gewählter Platz für den Signaturstempel (js/pro.js)
   renderLinks(ov, p);   // Links der PDF-Seite anklickbar (app-v376)
   if (state.docs.some(d => d.sigs?.length)) window.renderSigBar?.();   // Signaturleiste: „unverändert“/„Mitunterzeichnen“ aktuell halten
   // Notizen wachsen mit dem Text – Höhe für Auswahl, Drehen und Export merken
@@ -1551,6 +1552,7 @@ $('#overlay').addEventListener('pointerdown', e => {
   const pt = ev => ({ x: clamp((ev.clientX - r.left) / r.width), y: clamp((ev.clientY - r.top) / r.height) });
   const s = pt(e);
   if (window.reqPlaceClick?.(p, s)) { e.preventDefault(); return; }   // Unterschriftsanfrage: Feld für eine Person setzen (js/pro.js)
+  if (window.sigSlotClick?.(p, s)) { e.preventDefault(); return; }   // Platz für den Signaturstempel wählen (js/pro.js, app-v381)
   if (state.crop) {
     const h = e.target.closest('.ch'); if (!h) return;
     const i = +h.dataset.i;

@@ -1677,5 +1677,7 @@
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk",
  "Eine weitergegebene Vorlage (.json) übernehmen",
  "Als Datei weitergeben …",
- "Vorlage aus Datei übernehmen …"
+ "Vorlage aus Datei übernehmen …",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll",
+ "Platz für den Stempel der digitalen Signatur …"
 ]

@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Mallipohja ”{0}” tallennettu tiedostoksi – jaa se ja lue se siellä toiminnolla ”Ota mallipohja tiedostosta …”.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Mallipohja ”{0}” otettu käyttöön – henkilöt, kentät, viesti ja määräaika on täytetty.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Tallenna mallipohja tiedostoksi – esim. hallitukselle tai yhteiselle levylle",
- "Vorlage aus Datei übernehmen …": "Ota mallipohja tiedostosta …"
+ "Vorlage aus Datei übernehmen …": "Ota mallipohja tiedostosta …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Napsauta kohtaa, johon leiman ”Digitaalisesti allekirjoittanut …” pitää tulla.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Leimalle valittu paikka ei sovi tallennettuun versioon (sivuja valittu tai järjestetty uudelleen) – PDFMy valitsee itse vapaan paikan.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Toiminnolle ”Allekirjoita digitaalisesti”: valitse kohta, johon leiman ”Digitaalisesti allekirjoittanut …” pitää tulla",
+ "Platz entfernen": "Poista paikka",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Paikka poistettu – PDFMy valitsee itse vapaan paikan.",
+ "Platz für den Stempel der digitalen Signatur": "Digitaalisen allekirjoituksen leiman paikka",
+ "Platz für den Stempel der digitalen Signatur …": "Digitaalisen allekirjoituksen leiman paikka …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Leiman paikka valittu – seuraavalla ”Allekirjoita digitaalisesti” -kerralla (näkyvällä leimalla) se tulee siihen. ✕ poistaa paikan.",
+ "Zuerst ein Dokument öffnen.": "Avaa ensin asiakirja."
 }

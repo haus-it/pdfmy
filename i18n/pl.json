@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Szablon „{0}” zapisano jako plik – przekaż go dalej i wczytaj tam za pomocą „Przejmij szablon z pliku …”.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Przejęto szablon „{0}” – osoby, pola, wiadomość i termin są wpisane.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Zapisz szablon jako plik – np. dla zarządu lub na wspólny dysk",
- "Vorlage aus Datei übernehmen …": "Przejmij szablon z pliku …"
+ "Vorlage aus Datei übernehmen …": "Przejmij szablon z pliku …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Kliknij miejsce, w którym ma się znaleźć pieczęć „Podpisano cyfrowo przez …”.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Wybrane miejsce na pieczęć nie pasuje do zapisanej wersji (strony zaznaczone lub przestawione) – PDFMy sam wybierze wolne miejsce.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Dla „Podpisz cyfrowo”: wybierz miejsce, w którym ma się znaleźć pieczęć „Podpisano cyfrowo przez …”",
+ "Platz entfernen": "Usuń miejsce",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Miejsce usunięte – PDFMy sam wybierze wolne miejsce.",
+ "Platz für den Stempel der digitalen Signatur": "Miejsce na pieczęć podpisu cyfrowego",
+ "Platz für den Stempel der digitalen Signatur …": "Miejsce na pieczęć podpisu cyfrowego …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Miejsce na pieczęć wybrane – przy następnym „Podpisz cyfrowo” (z widoczną pieczęcią) znajdzie się tam. ✕ usuwa miejsce.",
+ "Zuerst ein Dokument öffnen.": "Najpierw otwórz dokument."
 }

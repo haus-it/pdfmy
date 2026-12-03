@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Skabelonen »{0}« er gemt som fil – giv den videre, og indlæs den dér med »Overtag skabelon fra fil …«.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Skabelonen »{0}« er overtaget – personer, felter, besked og frist er udfyldt.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Gem skabelon som fil – f.eks. til bestyrelsen eller et fælles drev",
- "Vorlage aus Datei übernehmen …": "Overtag skabelon fra fil …"
+ "Vorlage aus Datei übernehmen …": "Overtag skabelon fra fil …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Klik på det sted, hvor stemplet »Digitalt signeret af …« skal stå.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Den valgte plads til stemplet passer ikke til den gemte version (sider valgt eller flyttet) – PDFMy vælger selv en ledig plads.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Til »Signér digitalt«: vælg det sted, hvor stemplet »Digitalt signeret af …« skal stå",
+ "Platz entfernen": "Fjern plads",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Plads fjernet – PDFMy vælger selv en ledig plads.",
+ "Platz für den Stempel der digitalen Signatur": "Plads til stemplet for den digitale signatur",
+ "Platz für den Stempel der digitalen Signatur …": "Plads til stemplet for den digitale signatur …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Plads til stemplet valgt – ved næste »Signér digitalt« (med synligt stempel) står det dér. ✕ fjerner pladsen.",
+ "Zuerst ein Dokument öffnen.": "Åbn først et dokument."
 }

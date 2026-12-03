@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Sniðmátið „{0}“ vistað sem skrá – deilið því og lesið það inn annars staðar með „Taka sniðmát úr skrá …“.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Tekið við sniðmátinu „{0}“ – aðilar, reitir, skilaboð og frestur eru skráð.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Vista sniðmát sem skrá – t.d. fyrir stjórnina eða sameiginlegt drif",
- "Vorlage aus Datei übernehmen …": "Taka sniðmát úr skrá …"
+ "Vorlage aus Datei übernehmen …": "Taka sniðmát úr skrá …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Smelltu á staðinn þar sem stimpillinn „Stafrænt undirritað af …“ á að vera.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Valinn staður fyrir stimpilinn passar ekki við vistuðu útgáfuna (síður valdar eða endurraðaðar) – PDFMy velur sjálft lausan stað.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Fyrir „Undirrita stafrænt“: veldu staðinn þar sem stimpillinn „Stafrænt undirritað af …“ á að vera",
+ "Platz entfernen": "Fjarlægja stað",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Staður fjarlægður – PDFMy velur sjálft lausan stað.",
+ "Platz für den Stempel der digitalen Signatur": "Staður fyrir stimpil stafrænu undirskriftarinnar",
+ "Platz für den Stempel der digitalen Signatur …": "Staður fyrir stimpil stafrænu undirskriftarinnar …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Staður stimpilsins valinn – við næstu „Undirrita stafrænt“ (með sýnilegum stimpli) verður hann þar. ✕ fjarlægir staðinn.",
+ "Zuerst ein Dokument öffnen.": "Opnaðu fyrst skjal."
 }

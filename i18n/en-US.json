@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Template “{0}” saved as a file – share it and load it there with “Import template from file …”.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Template “{0}” imported – people, fields, message and deadline have been filled in.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Save template as a file – e.g. for the board or a shared drive",
- "Vorlage aus Datei übernehmen …": "Import template from file …"
+ "Vorlage aus Datei übernehmen …": "Import template from file …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Click the spot where the “Digitally signed by …” stamp should appear.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "The chosen stamp position doesn’t match the saved version (pages selected or rearranged) – PDFMy picks a free spot itself.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "For “Digitally sign”: choose the spot where the “Digitally signed by …” stamp should appear",
+ "Platz entfernen": "Remove position",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Position removed – PDFMy picks a free spot itself.",
+ "Platz für den Stempel der digitalen Signatur": "Position for the digital signature stamp",
+ "Platz für den Stempel der digitalen Signatur …": "Position for the digital signature stamp …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Stamp position chosen – the next “Digitally sign” (with visible stamp) places it there. ✕ removes the position.",
+ "Zuerst ein Dokument öffnen.": "Open a document first."
 }

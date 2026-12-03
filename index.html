@@ -235,6 +235,7 @@ code.sel{user-select:all;-webkit-user-select:all}
 .smitem > span{flex:1;min-width:0}
 .smitem.add{background:var(--bg);color:var(--text);min-height:48px;border-style:dashed}
 .smitem.add small{color:var(--muted)}
+#overlay .sigslot{position:absolute;border:2px dashed #15803d;background:rgba(21,128,61,.08);border-radius:4px;display:flex;align-items:center;justify-content:center;font:600 11px/1.2 system-ui,sans-serif;color:#14532d;text-align:center;z-index:5;pointer-events:none}#overlay .sigslot button{pointer-events:auto;position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-radius:50%;border:1px solid #15803d;background:#fff;color:#14532d;padding:0;line-height:1;cursor:pointer}
 #overlay .signspot{position:absolute;transform:translateY(-100%);display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px 6px 6px 0;background:#ffd84d;color:#3a2e00;font:700 12.5px/1.25 system-ui,sans-serif;border:1px solid #c9a200;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap;z-index:6;touch-action:manipulation}
 #overlay .signspot:hover,#overlay .signspot:focus-visible{background:#ffe680;outline:2px solid #3a2e00;outline-offset:1px}
 #overlay .signspot.date{background:#d7ecff;border-color:#4d8cc9;color:#0b2a4d}
@@ -1768,7 +1769,7 @@ html.i18n-wait body{visibility:hidden}
   <p class="smspots" id="smSpots" hidden></p>
   <div class="smdate"><label for="smDate" class="hint">Dazusetzen:</label><select id="smDate"><option value="">Nichts</option><option value="date">Nur Datum</option><option value="placedate">Ort und Datum</option></select>
     <input id="smPlace" placeholder="Ort, z. B. Paderborn" aria-label="Ort für „Ort, Datum“" autocomplete="address-level2"></div>
-  <div class="smfoot"><button type="button" id="smNew"><svg class="ic" aria-hidden="true"><use href="#i-pen-line"/></svg>Neu anlegen oder ändern …</button><button type="button" id="smAll"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Kürzel auf alle Seiten</button></div>
+  <div class="smfoot"><button type="button" id="smNew"><svg class="ic" aria-hidden="true"><use href="#i-pen-line"/></svg>Neu anlegen oder ändern …</button><button type="button" id="smAll"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Kürzel auf alle Seiten</button><button type="button" id="smSlot" title="Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Platz für den Stempel der digitalen Signatur …</button></div>
 </div>
 <dialog id="signDlg" class="sharedlg signdlg" aria-labelledby="signT">
   <h3 class="dlgtitle" id="signT">Unterschrift</h3>

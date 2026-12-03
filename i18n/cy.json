@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Templed “{0}” wedi’i gadw fel ffeil – rhannwch ef a’i ddarllen i mewn yno gyda “Mabwysiadu templed o ffeil …”.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Templed “{0}” wedi’i fabwysiadu – mae pobl, meysydd, neges a therfyn amser wedi’u llenwi.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Cadw’r templed fel ffeil – e.e. ar gyfer y pwyllgor neu yriant a rennir",
- "Vorlage aus Datei übernehmen …": "Mabwysiadu templed o ffeil …"
+ "Vorlage aus Datei übernehmen …": "Mabwysiadu templed o ffeil …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Cliciwch y man lle dylai’r stamp “Llofnodwyd yn ddigidol gan …” fod.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Nid yw’r man a ddewiswyd ar gyfer y stamp yn cyfateb i’r fersiwn a gadwyd (tudalennau wedi’u dewis neu eu haildrefnu) – mae PDFMy yn dewis man rhydd ei hun.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Ar gyfer “Llofnodi’n ddigidol”: dewiswch y man lle dylai’r stamp “Llofnodwyd yn ddigidol gan …” fod",
+ "Platz entfernen": "Tynnu’r man",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Man wedi’i dynnu – mae PDFMy yn dewis man rhydd ei hun.",
+ "Platz für den Stempel der digitalen Signatur": "Man ar gyfer stamp y llofnod digidol",
+ "Platz für den Stempel der digitalen Signatur …": "Man ar gyfer stamp y llofnod digidol …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Man y stamp wedi’i ddewis – gyda’r “Llofnodi’n ddigidol” nesaf (gyda stamp gweladwy) bydd yno. Mae ✕ yn tynnu’r man.",
+ "Zuerst ein Dokument öffnen.": "Agorwch ddogfen yn gyntaf."
 }

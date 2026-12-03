@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Mall „{0}“ salvestati failina – jagage seda ja lugege see teises kohas sisse nupuga „Võta mall failist …“.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Mall „{0}“ võeti üle – isikud, väljad, sõnum ja tähtaeg on sisestatud.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Salvesta mall failina – nt juhatuse või ühise võrgukausta jaoks",
- "Vorlage aus Datei übernehmen …": "Võta mall failist …"
+ "Vorlage aus Datei übernehmen …": "Võta mall failist …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Klõpsake kohal, kuhu peab tulema tempel „Digitaalselt allkirjastanud …“.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Templi jaoks valitud koht ei sobi salvestatud versiooniga (lehed valitud või ümber paigutatud) – PDFMy valib ise vaba koha.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "„Allkirjasta digitaalselt“ jaoks: valige koht, kuhu peab tulema tempel „Digitaalselt allkirjastanud …“",
+ "Platz entfernen": "Eemalda koht",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Koht eemaldatud – PDFMy valib ise vaba koha.",
+ "Platz für den Stempel der digitalen Signatur": "Digitaalallkirja templi koht",
+ "Platz für den Stempel der digitalen Signatur …": "Digitaalallkirja templi koht …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Templi koht valitud – järgmisel „Allkirjasta digitaalselt“ korral (nähtava templiga) on see seal. ✕ eemaldab koha.",
+ "Zuerst ein Dokument öffnen.": "Avage kõigepealt dokument."
 }

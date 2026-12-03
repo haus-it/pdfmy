@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "«{0}» txantiloia fitxategi gisa gorde da; partekatu eta beste tokian kargatu «Hartu txantiloia fitxategitik…» erabiliz.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "«{0}» txantiloia hartu da: pertsonak, eremuak, mezua eta epea beteta daude.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Gorde txantiloia fitxategi gisa, adib. zuzendaritzarako edo unitate partekatu baterako",
- "Vorlage aus Datei übernehmen …": "Hartu txantiloia fitxategitik…"
+ "Vorlage aus Datei übernehmen …": "Hartu txantiloia fitxategitik…",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Egin klik «Digitalki sinatu duena …» zigilua egon behar den lekuan.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Zigilurako aukeratutako lekua ez dator bat gordetako bertsioarekin (orriak hautatuta edo berrantolatuta) – PDFMy-k berak aukeratzen du leku libre bat.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "«Sinatu digitalki» egiteko: aukeratu «Digitalki sinatu duena …» zigilua egon behar den lekua",
+ "Platz entfernen": "Kendu lekua",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Lekua kendu da – PDFMy-k berak aukeratzen du leku libre bat.",
+ "Platz für den Stempel der digitalen Signatur": "Sinadura digitalaren zigiluaren lekua",
+ "Platz für den Stempel der digitalen Signatur …": "Sinadura digitalaren zigiluaren lekua …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Zigiluaren lekua aukeratuta – hurrengo «Sinatu digitalki» egitean (zigilu ikusgaiarekin) han egongo da. ✕ ikurrak lekua kentzen du.",
+ "Zuerst ein Dokument öffnen.": "Ireki lehenik dokumentu bat."
 }

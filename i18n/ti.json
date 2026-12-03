@@ -4825,5 +4825,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "ቅጥዒ «{0}» ከም ፋይል ተዓቂቡ – ኣካፍልዎ እሞ ኣብኡ ብ «ቅጥዒ ካብ ፋይል ተቐበል …» ኣእትውዎ።",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "ቅጥዒ «{0}» ተቐቢሉ – ሰባት፡ ቦታታት፡ መልእኽትን ናይ መወዳእታ ዕለትን ኣትዮም ኣለዉ።",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "ቅጥዒ ከም ፋይል ዓቅብ – ንኣብነት ንቦርድ ወይ ንሓባራዊ ድራይቭ",
- "Vorlage aus Datei übernehmen …": "ቅጥዒ ካብ ፋይል ተቐበል …"
+ "Vorlage aus Datei übernehmen …": "ቅጥዒ ካብ ፋይል ተቐበል …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "እቲ ማሕተም „ብዲጂታል ዝፈረሞ …“ ክህልዎ ዘለዎ ቦታ ጠውቑ።",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "ንማሕተም ዝተመርጸ ቦታ ምስቲ ዝተዓቀበ ስሪት ኣይሰማማዕን (ገጻት ተመሪጾም ወይ ዳግማይ ተሰሪዖም) – PDFMy ባዕሉ ባዶ ቦታ ይመርጽ።",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "ን„ብዲጂታል ፈርም“: እቲ ማሕተም „ብዲጂታል ዝፈረሞ …“ ክህልዎ ዘለዎ ቦታ ምረጹ",
+ "Platz entfernen": "ቦታ ኣልግስ",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "ቦታ ተኣልዩ – PDFMy ባዕሉ ባዶ ቦታ ይመርጽ።",
+ "Platz für den Stempel der digitalen Signatur": "ቦታ ማሕተም ዲጂታላዊ ፌርማ",
+ "Platz für den Stempel der digitalen Signatur …": "ቦታ ማሕተም ዲጂታላዊ ፌርማ …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "ቦታ ማሕተም ተመሪጹ – ኣብ ዝቕጽል „ብዲጂታል ፈርም“ (ምስ ዝረአ ማሕተም) ኣብኡ ክኸውን እዩ። ✕ ነቲ ቦታ የልግሶ።",
+ "Zuerst ein Dokument öffnen.": "መጀመርያ ሰነድ ክፈቱ።"
 }

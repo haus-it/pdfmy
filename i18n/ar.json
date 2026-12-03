@@ -4825,5 +4825,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "تم حفظ القالب «{0}» كملف – شاركه ثم افتحه هناك عبر «اعتماد قالب من ملف …».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "تم اعتماد القالب «{0}» – الأشخاص والحقول والرسالة والمهلة مُدخلة.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "حفظ القالب كملف – مثلًا لمجلس الإدارة أو لمحرك أقراص مشترك",
- "Vorlage aus Datei übernehmen …": "اعتماد قالب من ملف …"
+ "Vorlage aus Datei übernehmen …": "اعتماد قالب من ملف …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "انقر على الموضع الذي يجب أن يظهر فيه ختم «موقَّع رقميًا من …».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "الموضع المختار للختم لا يتوافق مع النسخة المحفوظة (صفحات محددة أو معاد ترتيبها) – يختار PDFMy موضعًا فارغًا بنفسه.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "لـ«التوقيع الرقمي»: اختر الموضع الذي يجب أن يظهر فيه ختم «موقَّع رقميًا من …»",
+ "Platz entfernen": "إزالة الموضع",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "أزيل الموضع – يختار PDFMy موضعًا فارغًا بنفسه.",
+ "Platz für den Stempel der digitalen Signatur": "موضع ختم التوقيع الرقمي",
+ "Platz für den Stempel der digitalen Signatur …": "موضع ختم التوقيع الرقمي …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "تم اختيار موضع الختم – عند «التوقيع الرقمي» التالي (مع ختم مرئي) سيظهر هناك. ✕ يزيل الموضع.",
+ "Zuerst ein Dokument öffnen.": "افتح مستندًا أولًا."
 }

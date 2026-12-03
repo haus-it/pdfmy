@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "A(z) „{0}” sablon fájlként mentve – adja tovább, és ott töltse be a „Sablon átvétele fájlból …” gombbal.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "A(z) „{0}” sablon átvéve – a személyek, mezők, üzenet és határidő ki vannak töltve.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Sablon mentése fájlként – pl. az elnökség vagy egy közös meghajtó számára",
- "Vorlage aus Datei übernehmen …": "Sablon átvétele fájlból …"
+ "Vorlage aus Datei übernehmen …": "Sablon átvétele fájlból …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Kattintson arra a helyre, ahová a „Digitálisan aláírta …” bélyegzőnek kerülnie kell.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "A bélyegző kiválasztott helye nem illik a mentett változathoz (kijelölt vagy átrendezett oldalak) – a PDFMy maga választ szabad helyet.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "A „Digitális aláírás” funkcióhoz: válassza ki a helyet, ahová a „Digitálisan aláírta …” bélyegzőnek kerülnie kell",
+ "Platz entfernen": "Hely eltávolítása",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Hely eltávolítva – a PDFMy maga választ szabad helyet.",
+ "Platz für den Stempel der digitalen Signatur": "A digitális aláírás bélyegzőjének helye",
+ "Platz für den Stempel der digitalen Signatur …": "A digitális aláírás bélyegzőjének helye …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "A bélyegző helye kiválasztva – a következő „Digitális aláírás” (látható bélyegzővel) oda helyezi. A ✕ eltávolítja a helyet.",
+ "Zuerst ein Dokument öffnen.": "Először nyisson meg egy dokumentumot."
 }

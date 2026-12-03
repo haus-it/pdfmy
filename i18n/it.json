@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Modello «{0}» salvato come file – lo condivida e lo carichi lì con «Importa modello da file …».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Modello «{0}» importato – persone, campi, messaggio e scadenza sono inseriti.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Salva il modello come file – ad es. per il consiglio direttivo o un’unità condivisa",
- "Vorlage aus Datei übernehmen …": "Importa modello da file …"
+ "Vorlage aus Datei übernehmen …": "Importa modello da file …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Fare clic nel punto in cui deve comparire il timbro «Firmato digitalmente da …».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "La posizione scelta per il timbro non corrisponde alla versione salvata (pagine selezionate o riordinate) – PDFMy sceglie da solo una posizione libera.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Per «Firma digitalmente»: scegliere il punto in cui deve comparire il timbro «Firmato digitalmente da …»",
+ "Platz entfernen": "Rimuovi posizione",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Posizione rimossa – PDFMy sceglie da solo una posizione libera.",
+ "Platz für den Stempel der digitalen Signatur": "Posizione del timbro della firma digitale",
+ "Platz für den Stempel der digitalen Signatur …": "Posizione del timbro della firma digitale …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Posizione del timbro scelta – alla prossima «Firma digitalmente» (con timbro visibile) comparirà lì. ✕ rimuove la posizione.",
+ "Zuerst ein Dokument öffnen.": "Aprire prima un documento."
 }

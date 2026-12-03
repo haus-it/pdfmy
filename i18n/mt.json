@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Il-mudell “{0}” issejvjat bħala fajl – aqsmu u hemmhekk aqrah b’“Ħu mudell minn fajl …”.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Il-mudell “{0}” ittieħed – il-persuni, l-oqsma, il-messaġġ u l-iskadenza huma mdaħħla.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Issejvja l-mudell bħala fajl – eż. għall-kumitat jew għal drive komuni",
- "Vorlage aus Datei übernehmen …": "Ħu mudell minn fajl …"
+ "Vorlage aus Datei übernehmen …": "Ħu mudell minn fajl …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Ikklikkja fuq il-post fejn għandu jkun it-timbru “Iffirmat diġitalment minn …”.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Il-post magħżul għat-timbru ma jaqbilx mal-verżjoni ssejvjata (paġni magħżula jew irranġati mill-ġdid) – PDFMy jagħżel post liberu waħdu.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Għal “Iffirma diġitalment”: agħżel il-post fejn għandu jkun it-timbru “Iffirmat diġitalment minn …”",
+ "Platz entfernen": "Neħħi l-post",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Post imneħħi – PDFMy jagħżel post liberu waħdu.",
+ "Platz für den Stempel der digitalen Signatur": "Post għat-timbru tal-firma diġitali",
+ "Platz für den Stempel der digitalen Signatur …": "Post għat-timbru tal-firma diġitali …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Post tat-timbru magħżul – fl-“Iffirma diġitalment” li jmiss (b’timbru viżibbli) ikun hemm. ✕ ineħħi l-post.",
+ "Zuerst ein Dokument öffnen.": "L-ewwel iftaħ dokument."
 }

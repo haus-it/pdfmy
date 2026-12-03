@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Šablóna „{0}“ uložená ako súbor – odovzdajte ju ďalej a tam ju načítajte pomocou „Prevziať šablónu zo súboru …“.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Šablóna „{0}“ prevzatá – osoby, polia, správa a lehota sú vyplnené.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Uložiť šablónu ako súbor – napr. pre výbor alebo zdieľaný disk",
- "Vorlage aus Datei übernehmen …": "Prevziať šablónu zo súboru …"
+ "Vorlage aus Datei übernehmen …": "Prevziať šablónu zo súboru …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Kliknite na miesto, kde má byť pečiatka „Digitálne podpísal(a) …“.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Zvolené miesto pre pečiatku nezodpovedá uloženej verzii (vybrané alebo preskupené strany) – PDFMy zvolí voľné miesto sám.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Pre „Digitálne podpísať“: zvoľte miesto, kde má byť pečiatka „Digitálne podpísal(a) …“",
+ "Platz entfernen": "Odstrániť miesto",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Miesto odstránené – PDFMy zvolí voľné miesto sám.",
+ "Platz für den Stempel der digitalen Signatur": "Miesto pre pečiatku digitálneho podpisu",
+ "Platz für den Stempel der digitalen Signatur …": "Miesto pre pečiatku digitálneho podpisu …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Miesto pre pečiatku zvolené – pri ďalšom „Digitálne podpísať“ (s viditeľnou pečiatkou) bude tam. ✕ miesto odstráni.",
+ "Zuerst ein Dokument öffnen.": "Najprv otvorte dokument."
 }

@@ -4825,5 +4825,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Şablona „{0}“ wekî pel hat tomarkirin – parve bikin û li wir bi „Şablonê ji pelê bistîne …“ vekin.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Şablona „{0}“ hat stendin – kes, qad, peyam û mohlet hatin nivîsîn.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Şablonê wekî pel tomar bike – wek ji bo desteya rêveberiyê an ajokareke hevpar",
- "Vorlage aus Datei übernehmen …": "Şablonê ji pelê bistîne …"
+ "Vorlage aus Datei übernehmen …": "Şablonê ji pelê bistîne …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Li cihê ku mora „Bi dîjîtalî îmzekirî ji aliyê …“ divê lê be bitikînin.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Cihê ji bo morê hatî hilbijartin li gorî guhertoya tomarkirî nayê (rûpel hatine hilbijartin an ji nû ve rêzkirin) – PDFMy bi xwe cihekî vala hildibijêre.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Ji bo „Bi dîjîtalî îmze bike“: cihê ku mora „Bi dîjîtalî îmzekirî ji aliyê …“ divê lê be hilbijêrin",
+ "Platz entfernen": "Cih rake",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Cih hate rakirin – PDFMy bi xwe cihekî vala hildibijêre.",
+ "Platz für den Stempel der digitalen Signatur": "Cihê mora îmzeya dîjîtal",
+ "Platz für den Stempel der digitalen Signatur …": "Cihê mora îmzeya dîjîtal …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Cihê morê hate hilbijartin – di „Bi dîjîtalî îmze bike“ ya pêş de (bi mora xuya) ew ê li wir be. ✕ cih radike.",
+ "Zuerst ein Dokument öffnen.": "Pêşî belgeyekê vekin."
 }

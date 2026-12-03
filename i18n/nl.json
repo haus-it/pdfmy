@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Sjabloon „{0}” als bestand opgeslagen – deel het en lees het daar in met „Sjabloon uit bestand overnemen …”.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Sjabloon „{0}” overgenomen – personen, velden, bericht en termijn zijn ingevuld.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Sjabloon als bestand opslaan – bijv. voor het bestuur of een gedeelde schijf",
- "Vorlage aus Datei übernehmen …": "Sjabloon uit bestand overnemen …"
+ "Vorlage aus Datei übernehmen …": "Sjabloon uit bestand overnemen …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Klik op de plek waar het stempel „Digitaal ondertekend door …” moet komen.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "De gekozen plek voor het stempel past niet bij de opgeslagen versie (pagina’s geselecteerd of verplaatst) – PDFMy kiest zelf een vrije plek.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Voor „Digitaal ondertekenen”: kies de plek waar het stempel „Digitaal ondertekend door …” moet komen",
+ "Platz entfernen": "Plek verwijderen",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Plek verwijderd – PDFMy kiest zelf een vrije plek.",
+ "Platz für den Stempel der digitalen Signatur": "Plek voor het stempel van de digitale handtekening",
+ "Platz für den Stempel der digitalen Signatur …": "Plek voor het stempel van de digitale handtekening …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Plek voor het stempel gekozen – bij de volgende „Digitaal ondertekenen” (met zichtbaar stempel) komt het daar. ✕ verwijdert de plek.",
+ "Zuerst ein Dokument öffnen.": "Open eerst een document."
 }

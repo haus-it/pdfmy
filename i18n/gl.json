@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Modelo «{0}» gardado como ficheiro: compártao e, no outro lugar, cárgueo con «Adoptar modelo dun ficheiro …».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Modelo «{0}» adoptado: as persoas, os campos, a mensaxe e o prazo xa están cubertos.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Gardar o modelo como ficheiro, p. ex. para a directiva ou unha unidade compartida",
- "Vorlage aus Datei übernehmen …": "Adoptar modelo dun ficheiro …"
+ "Vorlage aus Datei übernehmen …": "Adoptar modelo dun ficheiro …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Prema no lugar onde debe aparecer o selo «Asinado dixitalmente por …».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "O lugar elixido para o selo non coincide coa versión gardada (páxinas seleccionadas ou reordenadas): PDFMy elixe el mesmo un lugar libre.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Para «Asinar dixitalmente»: elixa o lugar onde debe aparecer o selo «Asinado dixitalmente por …»",
+ "Platz entfernen": "Quitar lugar",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Lugar quitado: PDFMy elixe el mesmo un lugar libre.",
+ "Platz für den Stempel der digitalen Signatur": "Lugar para o selo da sinatura dixital",
+ "Platz für den Stempel der digitalen Signatur …": "Lugar para o selo da sinatura dixital …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Lugar do selo elixido: na próxima «Asinar dixitalmente» (con selo visible) aparecerá alí. ✕ quita o lugar.",
+ "Zuerst ein Dokument öffnen.": "Abra primeiro un documento."
 }

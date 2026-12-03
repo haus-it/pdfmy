@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Modelo «{0}» guardado como ficheiro – partilhe-o e carregue-o lá com «Importar modelo de ficheiro …».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Modelo «{0}» importado – pessoas, campos, mensagem e prazo estão preenchidos.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Guardar o modelo como ficheiro – p. ex. para a direção ou uma unidade partilhada",
- "Vorlage aus Datei übernehmen …": "Importar modelo de ficheiro …"
+ "Vorlage aus Datei übernehmen …": "Importar modelo de ficheiro …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Clique no local onde deve ficar o carimbo «Assinado digitalmente por …».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "O local escolhido para o carimbo não corresponde à versão guardada (páginas selecionadas ou reordenadas) – o PDFMy escolhe sozinho um local livre.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Para «Assinar digitalmente»: escolha o local onde deve ficar o carimbo «Assinado digitalmente por …»",
+ "Platz entfernen": "Remover local",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Local removido – o PDFMy escolhe sozinho um local livre.",
+ "Platz für den Stempel der digitalen Signatur": "Local para o carimbo da assinatura digital",
+ "Platz für den Stempel der digitalen Signatur …": "Local para o carimbo da assinatura digital …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Local do carimbo escolhido – na próxima «Assinar digitalmente» (com carimbo visível) ficará aí. ✕ remove o local.",
+ "Zuerst ein Dokument öffnen.": "Abra primeiro um documento."
 }

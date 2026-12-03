@@ -4825,5 +4825,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "قالب «{0}» به‌صورت فایل ذخیره شد – آن را به اشتراک بگذارید و آنجا با «پذیرفتن قالب از فایل …» بارگذاری کنید.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "قالب «{0}» پذیرفته شد – افراد، فیلدها، پیام و مهلت وارد شده‌اند.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "ذخیرهٔ قالب به‌صورت فایل – مثلاً برای هیئت‌مدیره یا یک درایو مشترک",
- "Vorlage aus Datei übernehmen …": "پذیرفتن قالب از فایل …"
+ "Vorlage aus Datei übernehmen …": "پذیرفتن قالب از فایل …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "روی جایی کلیک کنید که مهر «امضای دیجیتال شده توسط …» باید آنجا باشد.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "جای انتخاب‌شده برای مهر با نسخهٔ ذخیره‌شده جور نیست (صفحه‌ها انتخاب یا جابه‌جا شده‌اند) – PDFMy خودش یک جای خالی انتخاب می‌کند.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "برای «امضای دیجیتال»: جایی را انتخاب کنید که مهر «امضای دیجیتال شده توسط …» باید آنجا باشد",
+ "Platz entfernen": "حذف جا",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "جا حذف شد – PDFMy خودش یک جای خالی انتخاب می‌کند.",
+ "Platz für den Stempel der digitalen Signatur": "جای مهر امضای دیجیتال",
+ "Platz für den Stempel der digitalen Signatur …": "جای مهر امضای دیجیتال …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "جای مهر انتخاب شد – در «امضای دیجیتال» بعدی (با مهر قابل مشاهده) آنجا قرار می‌گیرد. ✕ جا را حذف می‌کند.",
+ "Zuerst ein Dokument öffnen.": "ابتدا یک سند باز کنید."
 }

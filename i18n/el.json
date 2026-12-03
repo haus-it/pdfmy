@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Το πρότυπο «{0}» αποθηκεύτηκε ως αρχείο – δώστε το παρακάτω και φορτώστε το εκεί με «Εισαγωγή προτύπου από αρχείο …».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Το πρότυπο «{0}» εισήχθη – πρόσωπα, πεδία, μήνυμα και προθεσμία έχουν συμπληρωθεί.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Αποθήκευση προτύπου ως αρχείο – π.χ. για το διοικητικό συμβούλιο ή έναν κοινόχρηστο δίσκο",
- "Vorlage aus Datei übernehmen …": "Εισαγωγή προτύπου από αρχείο …"
+ "Vorlage aus Datei übernehmen …": "Εισαγωγή προτύπου από αρχείο …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Κάντε κλικ στο σημείο όπου θα μπει η σφραγίδα «Ψηφιακά υπογεγραμμένο από …».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Η επιλεγμένη θέση της σφραγίδας δεν ταιριάζει με την αποθηκευμένη έκδοση (επιλεγμένες ή αναδιαταγμένες σελίδες) – το PDFMy επιλέγει μόνο του ελεύθερη θέση.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Για «Ψηφιακή υπογραφή»: επιλέξτε το σημείο όπου θα μπει η σφραγίδα «Ψηφιακά υπογεγραμμένο από …»",
+ "Platz entfernen": "Αφαίρεση θέσης",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Η θέση αφαιρέθηκε – το PDFMy επιλέγει μόνο του ελεύθερη θέση.",
+ "Platz für den Stempel der digitalen Signatur": "Θέση για τη σφραγίδα της ψηφιακής υπογραφής",
+ "Platz für den Stempel der digitalen Signatur …": "Θέση για τη σφραγίδα της ψηφιακής υπογραφής …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Η θέση της σφραγίδας επιλέχθηκε – στην επόμενη «Ψηφιακή υπογραφή» (με ορατή σφραγίδα) θα μπει εκεί. Το ✕ αφαιρεί τη θέση.",
+ "Zuerst ein Dokument öffnen.": "Ανοίξτε πρώτα ένα έγγραφο."
 }

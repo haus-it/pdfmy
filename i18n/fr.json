@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Modèle « {0} » enregistré comme fichier – partagez-le, puis chargez-le avec « Reprendre un modèle depuis un fichier… ».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Modèle « {0} » repris – personnes, champs, message et délai sont renseignés.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Enregistrer le modèle comme fichier – p. ex. pour le comité ou un lecteur partagé",
- "Vorlage aus Datei übernehmen …": "Reprendre un modèle depuis un fichier…"
+ "Vorlage aus Datei übernehmen …": "Reprendre un modèle depuis un fichier…",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Cliquez à l’endroit où doit figurer le tampon « Signé numériquement par… ».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "L’emplacement choisi pour le tampon ne correspond pas à la version enregistrée (pages sélectionnées ou réorganisées) – PDFMy choisit lui-même un emplacement libre.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Pour « Signer numériquement » : choisir l’endroit où doit figurer le tampon « Signé numériquement par… »",
+ "Platz entfernen": "Supprimer l’emplacement",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Emplacement supprimé – PDFMy choisit lui-même un emplacement libre.",
+ "Platz für den Stempel der digitalen Signatur": "Emplacement du tampon de la signature numérique",
+ "Platz für den Stempel der digitalen Signatur …": "Emplacement du tampon de la signature numérique…",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Emplacement du tampon choisi – lors du prochain « Signer numériquement » (avec tampon visible), il figurera là. ✕ supprime l’emplacement.",
+ "Zuerst ein Dokument öffnen.": "Ouvrez d’abord un document."
 }

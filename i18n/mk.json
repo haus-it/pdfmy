@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Шаблонот „{0}“ е зачуван како датотека – препратете го и таму вчитајте го со „Преземи шаблон од датотека …“.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Шаблонот „{0}“ е преземен – лицата, полињата, пораката и рокот се внесени.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Зачувај го шаблонот како датотека – на пр. за управниот одбор или заеднички диск",
- "Vorlage aus Datei übernehmen …": "Преземи шаблон од датотека …"
+ "Vorlage aus Datei übernehmen …": "Преземи шаблон од датотека …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Кликнете на местото каде што треба да стои печатот „Дигитално потпишано од …“.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Избраното место за печатот не одговара на зачуваната верзија (избрани или преуредени страници) – PDFMy сам избира слободно место.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "За „Потпиши дигитално“: изберете го местото каде што треба да стои печатот „Дигитално потпишано од …“",
+ "Platz entfernen": "Отстрани место",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Местото е отстрането – PDFMy сам избира слободно место.",
+ "Platz für den Stempel der digitalen Signatur": "Место за печатот на дигиталниот потпис",
+ "Platz für den Stempel der digitalen Signatur …": "Место за печатот на дигиталниот потпис …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Местото за печатот е избрано – при следното „Потпиши дигитално“ (со видлив печат) ќе стои таму. ✕ го отстранува местото.",
+ "Zuerst ein Dokument öffnen.": "Прво отворете документ."
 }

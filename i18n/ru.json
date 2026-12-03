@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Шаблон «{0}» сохранён как файл – передайте его и там загрузите через «Принять шаблон из файла …».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Шаблон «{0}» принят – участники, поля, сообщение и срок заполнены.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Сохранить шаблон как файл – например, для правления или общего диска",
- "Vorlage aus Datei übernehmen …": "Принять шаблон из файла …"
+ "Vorlage aus Datei übernehmen …": "Принять шаблон из файла …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Щёлкните в месте, где должен стоять штамп «Подписано цифровой подписью …».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Выбранное место для штампа не подходит к сохранённой версии (страницы выбраны или переставлены) – PDFMy сам выберет свободное место.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Для «Поставить цифровую подпись»: выберите место, где должен стоять штамп «Подписано цифровой подписью …»",
+ "Platz entfernen": "Удалить место",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Место удалено – PDFMy сам выберет свободное место.",
+ "Platz für den Stempel der digitalen Signatur": "Место для штампа цифровой подписи",
+ "Platz für den Stempel der digitalen Signatur …": "Место для штампа цифровой подписи …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Место для штампа выбрано – при следующем «Поставить цифровую подпись» (с видимым штампом) он будет там. ✕ удаляет место.",
+ "Zuerst ein Dokument öffnen.": "Сначала откройте документ."
 }

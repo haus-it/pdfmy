@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Plantilla «{0}» desada com a fitxer: compartiu-la i, a l’altre lloc, carregueu-la amb «Adopta una plantilla d’un fitxer …».",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Plantilla «{0}» adoptada: les persones, els camps, el missatge i el termini ja hi són.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Desa la plantilla com a fitxer, p. ex. per a la junta o una unitat compartida",
- "Vorlage aus Datei übernehmen …": "Adopta una plantilla d’un fitxer …"
+ "Vorlage aus Datei übernehmen …": "Adopta una plantilla d’un fitxer …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Feu clic al lloc on ha d’aparèixer el segell «Signat digitalment per …».",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "El lloc triat per al segell no coincideix amb la versió desada (pàgines seleccionades o reordenades): PDFMy tria ell mateix un lloc lliure.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "Per a «Signa digitalment»: trieu el lloc on ha d’aparèixer el segell «Signat digitalment per …»",
+ "Platz entfernen": "Elimina el lloc",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Lloc eliminat: PDFMy tria ell mateix un lloc lliure.",
+ "Platz für den Stempel der digitalen Signatur": "Lloc per al segell de la signatura digital",
+ "Platz für den Stempel der digitalen Signatur …": "Lloc per al segell de la signatura digital …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Lloc del segell triat: en la propera «Signa digitalment» (amb segell visible) hi apareixerà. ✕ elimina el lloc.",
+ "Zuerst ein Dokument öffnen.": "Obriu primer un document."
 }

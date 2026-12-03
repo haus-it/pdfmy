@@ -4873,5 +4873,14 @@
  "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Шаблонът „{0}“ е записан като файл – предайте го нататък и там го заредете с „Приемане на шаблон от файл …“.",
  "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Шаблонът „{0}“ е приет – лицата, полетата, съобщението и срокът са попълнени.",
  "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Запазване на шаблона като файл – напр. за управителния съвет или споделено устройство",
- "Vorlage aus Datei übernehmen …": "Приемане на шаблон от файл …"
+ "Vorlage aus Datei übernehmen …": "Приемане на шаблон от файл …",
+ "Auf die Stelle klicken, an der der Stempel „Digital signiert von …“ stehen soll.": "Щракнете върху мястото, където да стои печатът „Цифрово подписано от …“.",
+ "Der gewählte Platz für den Stempel passt nicht zur gespeicherten Fassung (Seiten ausgewählt oder umgestellt) – PDFMy wählt selbst einen freien Platz.": "Избраното място за печата не съответства на запазената версия (избрани или пренаредени страници) – PDFMy сам избира свободно място.",
+ "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll": "За „Цифров подпис“: изберете мястото, където да стои печатът „Цифрово подписано от …“",
+ "Platz entfernen": "Премахни мястото",
+ "Platz entfernt – PDFMy wählt selbst einen freien Platz.": "Мястото е премахнато – PDFMy сам избира свободно място.",
+ "Platz für den Stempel der digitalen Signatur": "Място за печата на цифровия подпис",
+ "Platz für den Stempel der digitalen Signatur …": "Място за печата на цифровия подпис …",
+ "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Мястото за печата е избрано – при следващия „Цифров подпис“ (с видим печат) той ще стои там. ✕ премахва мястото.",
+ "Zuerst ein Dokument öffnen.": "Първо отворете документ."
 }
