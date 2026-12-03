@@ -79,7 +79,7 @@ test('pain.008.001.08 gültig nach amtlichem ISO-20022-Schema (Python/lxml, sons
   const { spawnSync } = require('node:child_process'), os = require('node:os');
   const py = ['python', 'py', 'python3'].find(c => spawnSync(c, ['-I', '-c', 'import lxml'], { stdio: 'ignore' }).status === 0);
   if (!py) { t.skip('Python mit lxml nicht installiert'); return; }
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pain008-')), lang = 'Ä'.repeat(90), datei = [];
+  const dir = require('./_tmp.js')('pain008-'), lang = 'Ä'.repeat(90), datei = [];
   const liste = [rows[0], ...rows.slice(1, 3), ['Łukasz', 'Żółć ' + lang, 'AT611904300234573201', '', '0,01', 'M/2026/3', '01.01.2025', '', 'x'.repeat(200)]];
   for (let i = 0; i < 30; i++) liste.push(['Mitglied', String(i), 'DE02120300000000202051', i % 2 ? 'BYLADEM1001' : '', String(10 + i), 'M-1' + i, '01.01.2025', i % 3 ? '' : 'FRST', '']);
   const { posten, fehler } = S.ausTabelle(liste, { heute, zweck: 'Mitgliedsbeitrag 2027' });

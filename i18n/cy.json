@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Hysbyseb: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Data yn yr Almaen, heb dracio",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Y cerdyn busnes wedi’i wirio ar gyfer partneriaid gwerthu",
- "Mehr auf partner-connect.app": "Mwy ar partner-connect.app"
+ "Mehr auf partner-connect.app": "Mwy ar partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "“{0}”: Rhowch {1}.",
+ "Als Datei weitergeben …": "Rhannu fel ffeil …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Nid templed PDFMy ar gyfer ceisiadau am lofnod yw’r ffeil hon.",
+ "ein Datum (TT.MM.JJJJ)": "ddyddiad (DD.MM.BBBB)",
+ "eine gültige E-Mail-Adresse": "gyfeiriad e-bost dilys",
+ "eine gültige IBAN": "IBAN dilys",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "god post (4 neu 5 digid)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Mabwysiadu templed a rannwyd (.json)",
+ "eine Zahl": "rif",
+ "einen Wert aus der Auswahl": "werth o’r rhestr",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Dewis sefydlog? Gwahanwch werthoedd â hanner colon, e.e. “Ie; Na” neu “Aelod; Aelod cefnogol”. Gadewch yn wag ar gyfer mewnbwn rhydd.",
+ "PDFMy-Vorlage – {0}.json": "Templed PDFMy – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Templed “{0}” wedi’i gadw fel ffeil – rhannwch ef a’i ddarllen i mewn yno gyda “Mabwysiadu templed o ffeil …”.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Templed “{0}” wedi’i fabwysiadu – mae pobl, meysydd, neges a therfyn amser wedi’u llenwi.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Cadw’r templed fel ffeil – e.e. ar gyfer y pwyllgor neu yriant a rennir",
+ "Vorlage aus Datei übernehmen …": "Mabwysiadu templed o ffeil …"
 }

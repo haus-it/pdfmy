@@ -504,8 +504,23 @@ const reqTpls = () => LS.get('reqTpl', []);
 function reqTplFill(sel) {
   const list = reqTpls(); $('#reqTplRow').hidden = !list.length;
   $('#reqTpl').innerHTML = '<option value="">– keine –</option>' + list.map((t, i) => `<option value="${i}" translate="no">${esc(t.name)}</option>`).join('');
-  $('#reqTpl').value = sel ?? ''; $('#reqTplDel').hidden = !$('#reqTpl').value;
+  $('#reqTpl').value = sel ?? ''; $('#reqTplDel').hidden = $('#reqTplOut').hidden = !$('#reqTpl').value;
 }
+// Vorlage als Datei weitergeben und übernehmen (P8, app-v380) – ohne Konto: die Datei per E-Mail, USB-Stick oder gemeinsamem Laufwerk
+$('#reqTplOut').onclick = () => {
+  const t = reqTpls()[+$('#reqTpl').value]; if (!t) return;
+  download(new TextEncoder().encode(SigReq.templateFile(t)), `PDFMy-Vorlage – ${t.name.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60)}.json`, 'application/json');
+  status(`Vorlage „${t.name}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.`);
+};
+$('#reqTplIn').onclick = () => $('#reqTplFile').click();
+$('#reqTplFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const t = f.size < 2e6 ? SigReq.parseTemplate(await f.text()) : null;
+  if (!t) { $('#reqErr').textContent = I18N.t('Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.'); return; }
+  const list = reqTpls().filter(x => x.name.toLowerCase() !== t.name.toLowerCase());
+  LS.set('reqTpl', [t, ...list].slice(0, 30)); reqTplFill('0'); $('#reqTpl').onchange();
+  status(`Vorlage „${t.name}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.`);
+};
 $('#reqTpl').onchange = () => {
   const t = reqTpls()[+$('#reqTpl').value]; $('#reqTplDel').hidden = !t; if (!t) return;
   $('#reqTitle').value = t.title || $('#reqTitle').value; $('#reqMsg').value = t.message || '';
@@ -577,9 +592,14 @@ window.reqPlaceClick = (p, s) => {
   if (!req || !reqDraft || reqArm < 0) return false;
   const t = reqType; let [w, h] = SigReq.SIZE[t]; if (t === 'check') h = w * (p.w || 1) / (p.h || 1.414);
   let label = '';
-  if (t === 'text') { label = (prompt('Was soll die Person hier eintragen? (z. B. Anschrift, IBAN)', '') || '').trim(); if (!label) return true; }
+  let opts = [];
+  if (t === 'text') {
+    label = (prompt('Was soll die Person hier eintragen? (z. B. Anschrift, IBAN)', '') || '').trim(); if (!label) return true;
+    // Auswahl (P5): feste Werte, mit Semikolon getrennt – leer = freie Eingabe (IBAN, E-Mail, PLZ, Datum, Betrag prüft PDFMy dann am Format)
+    opts = SigReq.cleanOpts(prompt('Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.', '') || '');
+  }
   if (t === 'check') { label = (prompt('Text zum Ankreuzen (z. B. „Ich habe die AGB gelesen“)', '') || '').trim(); if (!label) return true; }
-  req.fields.push({ s: reqArm, t, label, v: '', pg: p, x: clamp(s.x - w / 2, 0, 1 - w), y: clamp(s.y - h / 2, 0, 1 - h), w, h });
+  req.fields.push({ s: reqArm, t, label, ...(opts.length ? { opts } : {}), v: '', pg: p, x: clamp(s.x - w / 2, 0, 1 - w), y: clamp(s.y - h / 2, 0, 1 - h), w, h });
   const nxt = t === 'sign' ? req.signers.findIndex((x, i) => !req.fields.some(f => f.s === i)) : reqArm;   // nach einer Unterschrift weiter zur nächsten Person ohne Feld
   reqArm = nxt;
   renderAnns(); renderReqBar();
@@ -597,7 +617,8 @@ window.reqRender = (ov, p) => {
     const lb = document.createElement('span'); lb.className = 'rfl'; lb.setAttribute('translate', 'no');
     lb.textContent = `${RQ_ICON[t]} ${t === 'sign' ? '' : (f.label || SigReq.TYPES[t]) + ' – '}${sg.name}`;
     if (reqDraft) { lb.dataset.rfcycle = k; lb.title = 'Klick: anderer Person zuordnen'; }
-    if (f.s === mine && !reqSigned && t === 'text') { el.insertAdjacentHTML('beforeend', `<input type="text" data-rfval="${k}" aria-label="${esc(f.label || 'Text')}" placeholder="${esc(f.label || '')}" value="${esc(f.v || '')}">`); el.title = f.label || ''; }
+    if (f.s === mine && !reqSigned && t === 'text' && f.opts?.length) { el.insertAdjacentHTML('beforeend', `<select data-rfval="${k}" aria-label="${esc(f.label || 'Text')}" translate="no"><option value="">${esc(f.label || '')} …</option>${f.opts.map(o => `<option${o === f.v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`); el.title = f.label || ''; }
+    else if (f.s === mine && !reqSigned && t === 'text') { const im = { iban: 'text', email: 'email', plz: 'numeric', zahl: 'decimal' }[SigReq.fmtOf(f)] || 'text'; el.insertAdjacentHTML('beforeend', `<input type="text" inputmode="${im}" data-rfval="${k}" aria-label="${esc(f.label || 'Text')}" placeholder="${esc(f.label || '')}" value="${esc(f.v || '')}">`); el.title = f.label || ''; }
     else if (f.s === mine && !reqSigned && t === 'check') el.insertAdjacentHTML('beforeend', `<label translate="no"><input type="checkbox" data-rfchk="${k}"${f.v ? ' checked' : ''}> ${esc(f.label || '')}</label>`);
     else el.append(lb);
     if (reqDraft) el.insertAdjacentHTML('beforeend', `<button type="button" data-rfdel="${k}" aria-label="Feld entfernen" title="Feld entfernen">✕</button>`);
@@ -637,6 +658,9 @@ async function reqSignNow() {
   const mine = req.fields.filter(f => f.s === i && f.pg); if (!mine.length) return status('Für Sie ist in diesem Dokument kein Unterschriftsfeld gesetzt.');
   const miss = SigReq.missing(req, i).filter(f => f.pg);
   if (miss.length) { reqGoto(miss[0]); renderAnns(); document.querySelector(`#overlay [data-rfval="${req.fields.indexOf(miss[0])}"]`)?.focus(); return status(`Bitte zuerst ausfüllen: ${miss.map(f => f.label || 'Text').join(', ')}.`); }
+  // Formatprüfung (P5): falsche IBAN, E-Mail, PLZ, Datum oder Zahl – vor dem Unterschreiben, nicht erst beim Empfänger
+  const bad = SigReq.invalid(req, i).filter(f => f.pg);
+  if (bad.length) { const f = bad[0]; reqGoto(f); renderAnns(); document.querySelector(`#overlay [data-rfval="${req.fields.indexOf(f)}"]`)?.focus(); return status(`„${f.label || 'Text'}“: Bitte ${I18N.t(SigReq.fmtHint(f))} eintragen.`); }
   // gezeichnete Unterschrift bzw. Kürzel holen (gespeichert oder neu zeichnen).
   // Vor Ort: immer neu zeichnen lassen – die gespeicherte Unterschrift des Absenders darf hier nie erscheinen und bleibt unverändert.
   const own = reqHere ? { sigs: state.sigs, signature: state.signature } : null;

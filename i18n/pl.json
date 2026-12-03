@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Reklama: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Dane w Niemczech, bez śledzenia",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Zweryfikowana wizytówka dla partnerów handlowych",
- "Mehr auf partner-connect.app": "Więcej na partner-connect.app"
+ "Mehr auf partner-connect.app": "Więcej na partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "„{0}”: wpisz {1}.",
+ "Als Datei weitergeben …": "Udostępnij jako plik …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Ten plik nie jest szablonem PDFMy dla próśb o podpis.",
+ "ein Datum (TT.MM.JJJJ)": "datę (DD.MM.RRRR)",
+ "eine gültige E-Mail-Adresse": "prawidłowy adres e-mail",
+ "eine gültige IBAN": "prawidłowy numer IBAN",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "kod pocztowy (4 lub 5 cyfr)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Przejmij udostępniony szablon (.json)",
+ "eine Zahl": "liczbę",
+ "einen Wert aus der Auswahl": "wartość z listy",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Stały wybór? Oddziel wartości średnikiem, np. „Tak; Nie” lub „Członek; Członek wspierający”. Pozostaw puste dla dowolnego wpisu.",
+ "PDFMy-Vorlage – {0}.json": "Szablon PDFMy – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Szablon „{0}” zapisano jako plik – przekaż go dalej i wczytaj tam za pomocą „Przejmij szablon z pliku …”.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Przejęto szablon „{0}” – osoby, pola, wiadomość i termin są wpisane.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Zapisz szablon jako plik – np. dla zarządu lub na wspólny dysk",
+ "Vorlage aus Datei übernehmen …": "Przejmij szablon z pliku …"
 }

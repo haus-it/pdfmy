@@ -4809,5 +4809,21 @@
  "Anzeige: Partner Connect": "Xayeysiis: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Xog ku jirta Jarmalka, raad-raac la’aan",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Kaarka ganacsi ee la xaqiijiyay ee la-hawlgalayaasha iibka",
- "Mehr auf partner-connect.app": "Wax badan partner-connect.app"
+ "Mehr auf partner-connect.app": "Wax badan partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "“{0}”: Fadlan geli {1}.",
+ "Als Datei weitergeben …": "U wadaag fayl ahaan …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Faylkan ma aha qaab PDFMy oo loogu talagalay codsiyada saxiixa.",
+ "ein Datum (TT.MM.JJJJ)": "taariikh (MM.BB.SSSS)",
+ "eine gültige E-Mail-Adresse": "ciwaan iimayl oo sax ah",
+ "eine gültige IBAN": "IBAN sax ah",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "koodh boosto (4 ama 5 lambar)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Qaado qaab la wadaagay (.json)",
+ "eine Zahl": "nambar",
+ "einen Wert aus der Auswahl": "qiime ka mid ah liiska",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Doorashooyin go’an? Qiimayaasha ku kala saar calaamadda (;), tusaale “Haa; Maya” ama “Xubin; Xubin taageere”. Bannaan u daa si xor ah wax loo qoro.",
+ "PDFMy-Vorlage – {0}.json": "Qaabka PDFMy – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Qaabka “{0}” waxaa loo kaydiyay fayl ahaan – wadaag oo halkaas ku fur “Ka qaado qaab fayl …”.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Qaabka “{0}” waa la qaatay – dadka, goobaha, fariinta iyo waqtiga kama dambaysta ah waa la geliyay.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "U kaydi qaabka fayl ahaan – tusaale guddiga ama darawal la wadaago",
+ "Vorlage aus Datei übernehmen …": "Ka qaado qaab fayl …"
 }

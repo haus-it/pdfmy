@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Reklāma: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Dati Vācijā, bez izsekošanas",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Pārbaudītā vizītkarte tirdzniecības partneriem",
- "Mehr auf partner-connect.app": "Vairāk partner-connect.app"
+ "Mehr auf partner-connect.app": "Vairāk partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "„{0}“: lūdzu, ievadiet {1}.",
+ "Als Datei weitergeben …": "Kopīgot kā failu …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Šis fails nav PDFMy paraksta pieprasījumu veidne.",
+ "ein Datum (TT.MM.JJJJ)": "datumu (DD.MM.GGGG)",
+ "eine gültige E-Mail-Adresse": "derīgu e-pasta adresi",
+ "eine gültige IBAN": "derīgu IBAN",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "pasta indeksu (4 vai 5 cipari)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Pārņemt kopīgotu veidni (.json)",
+ "eine Zahl": "skaitli",
+ "einen Wert aus der Auswahl": "vērtību no saraksta",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Fiksēta izvēle? Atdaliet vērtības ar semikolu, piem., „Jā; Nē“ vai „Biedrs; Atbalstošais biedrs“. Brīvai ievadei atstājiet tukšu.",
+ "PDFMy-Vorlage – {0}.json": "PDFMy veidne – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Veidne „{0}“ saglabāta kā fails – kopīgojiet to un citur ielasiet ar „Pārņemt veidni no faila …“.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Veidne „{0}“ pārņemta – personas, lauki, ziņojums un termiņš ir ievadīti.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Saglabāt veidni kā failu – piem., valdei vai koplietojamam diskam",
+ "Vorlage aus Datei übernehmen …": "Pārņemt veidni no faila …"
 }

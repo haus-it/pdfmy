@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Annonce: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Daten an Däitschland, ouni Tracking",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Déi gepréift Visittekaart fir Vertriebspartner",
- "Mehr auf partner-connect.app": "Méi op partner-connect.app"
+ "Mehr auf partner-connect.app": "Méi op partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "„{0}“: W.e.g. {1} aginn.",
+ "Als Datei weitergeben …": "Als Fichier weiderginn …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Dëse Fichier ass keng PDFMy-Virlag fir Ënnerschrëftufroen.",
+ "ein Datum (TT.MM.JJJJ)": "en Datum (DD.MM.JJJJ)",
+ "eine gültige E-Mail-Adresse": "eng gëlteg E-Mail-Adress",
+ "eine gültige IBAN": "eng gëlteg IBAN",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "eng Postleitzuel (4 oder 5 Zifferen)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Eng weidergi Virlag (.json) iwwerhuelen",
+ "eine Zahl": "eng Zuel",
+ "einen Wert aus der Auswahl": "e Wäert aus der Auswiel",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Fix Auswiel? Wäerter mat Semikolon trennen, z. B. „Jo; Nee“ oder „Member; Ënnerstëtzend Member“. Eidel loosse fir fräi Agab.",
+ "PDFMy-Vorlage – {0}.json": "PDFMy-Virlag – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Virlag „{0}“ als Fichier gespäichert – weiderginn an do mat „Virlag aus Fichier iwwerhuelen …“ aliesen.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Virlag „{0}“ iwwerholl – Persounen, Felder, Message an Delai sinn agedroen.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Virlag als Fichier späicheren – z. B. fir de Comité oder e gemeinsame Lafwierk",
+ "Vorlage aus Datei übernehmen …": "Virlag aus Fichier iwwerhuelen …"
 }

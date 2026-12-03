@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Reklama: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Dáta v Nemecku, bez sledovania",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Overená vizitka pre obchodných partnerov",
- "Mehr auf partner-connect.app": "Viac na partner-connect.app"
+ "Mehr auf partner-connect.app": "Viac na partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "„{0}“: Zadajte, prosím, {1}.",
+ "Als Datei weitergeben …": "Zdieľať ako súbor …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Tento súbor nie je šablónou PDFMy pre žiadosti o podpis.",
+ "ein Datum (TT.MM.JJJJ)": "dátum (DD.MM.RRRR)",
+ "eine gültige E-Mail-Adresse": "platnú e-mailovú adresu",
+ "eine gültige IBAN": "platný IBAN",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "PSČ (4 alebo 5 číslic)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Prevziať zdieľanú šablónu (.json)",
+ "eine Zahl": "číslo",
+ "einen Wert aus der Auswahl": "hodnotu z ponuky",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Pevný výber? Hodnoty oddeľte bodkočiarkou, napr. „Áno; Nie“ alebo „Člen; Podporujúci člen“. Pre voľné zadanie nechajte prázdne.",
+ "PDFMy-Vorlage – {0}.json": "Šablóna PDFMy – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Šablóna „{0}“ uložená ako súbor – odovzdajte ju ďalej a tam ju načítajte pomocou „Prevziať šablónu zo súboru …“.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Šablóna „{0}“ prevzatá – osoby, polia, správa a lehota sú vyplnené.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Uložiť šablónu ako súbor – napr. pre výbor alebo zdieľaný disk",
+ "Vorlage aus Datei übernehmen …": "Prevziať šablónu zo súboru …"
 }

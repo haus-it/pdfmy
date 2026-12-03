@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Annons: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Data i Tyskland, utan spårning",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Det verifierade visitkortet för säljpartner",
- "Mehr auf partner-connect.app": "Mer på partner-connect.app"
+ "Mehr auf partner-connect.app": "Mer på partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "”{0}”: Ange {1}.",
+ "Als Datei weitergeben …": "Dela som fil …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Den här filen är inte en PDFMy-mall för underskriftsbegäranden.",
+ "ein Datum (TT.MM.JJJJ)": "ett datum (DD.MM.ÅÅÅÅ)",
+ "eine gültige E-Mail-Adresse": "en giltig e-postadress",
+ "eine gültige IBAN": "ett giltigt IBAN",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "ett postnummer (4 eller 5 siffror)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Ta över en delad mall (.json)",
+ "eine Zahl": "ett tal",
+ "einen Wert aus der Auswahl": "ett värde från listan",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Fasta val? Skilj värden åt med semikolon, t.ex. ”Ja; Nej” eller ”Medlem; Stödmedlem”. Lämna tomt för fri inmatning.",
+ "PDFMy-Vorlage – {0}.json": "PDFMy-mall – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Mallen ”{0}” har sparats som fil – dela den och läs in den där med ”Ta över mall från fil …”.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Mallen ”{0}” har tagits över – personer, fält, meddelande och tidsfrist är ifyllda.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Spara mallen som fil – t.ex. för styrelsen eller en delad enhet",
+ "Vorlage aus Datei übernehmen …": "Ta över mall från fil …"
 }

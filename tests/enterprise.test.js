@@ -56,7 +56,7 @@ test('ADMX/ADML: jede Richtlinie mit Texten in Deutsch und Englisch, Schlüssel 
 });
 
 test('Erzeugte Dateien: security.txt, SBOM, ADMX-Paket', () => {
-  const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-ent-')), files = {};
+  const OUT = require('./_tmp.js')('pdfmy-ent-'), files = {};
   const write = (rel, data) => { files[rel] = data; };
   const r = E({ write, zip: require('../js/tools.js').zip, domain: 'pdfmy.de', company: 'Mentor GmbH', email: 'a@b.de', webVersion: 'v1', scanVersion: '1.0.0' });
   assert.ok(files['.well-known/security.txt']);

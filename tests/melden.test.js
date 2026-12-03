@@ -10,7 +10,7 @@ const php = (() => { try { return cp.spawnSync('php', ['-v'], { encoding: 'utf8'
 const SRC = path.join(__dirname, '..', 'tools', 'site', 'melden.php');
 
 test('melden.php: Annahme, Stand, Betreiber, Grenzen', { skip: !php && 'PHP nicht installiert' }, async () => {
-  const web = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-melden-')), ablage = path.join(web, 'meldungen');
+  const web = require('./_tmp.js')('pdfmy-melden-'), ablage = path.join(web, 'meldungen');
   // Testschlüssel statt des echten: Hash im Skript für den Test ersetzen
   const key = crypto.randomBytes(16).toString('hex');
   fs.writeFileSync(path.join(web, 'melden.php'), fs.readFileSync(SRC, 'utf8').replace(/const ADMIN_HASH = '[0-9a-f]{64}';/, `const ADMIN_HASH = '${crypto.createHash('sha256').update(key).digest('hex')}';`));

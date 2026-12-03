@@ -54,7 +54,7 @@ function bashExe() {
   return ['C:/Program Files/Git/bin/bash.exe', 'C:/Program Files (x86)/Git/bin/bash.exe'].find(p => fs.existsSync(p)) || null;   // nicht WSL-bash
 }
 function spiegel() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-spiegel-'));
+  const dir = require('./_tmp.js')('pdfmy-spiegel-');
   const srv = http.createServer((q, s) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '')); if (!f.startsWith(dir) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.end(fs.readFileSync(f)); });
   return new Promise(res => srv.listen(0, '127.0.0.1', () => res({ dir, url: `http://127.0.0.1:${srv.address().port}`, close: () => srv.close() })));
 }
@@ -80,7 +80,7 @@ const titel = ziel => (fs.readFileSync(path.join(ziel, 'index.html'), 'utf8').ma
 
 function ablauf(name, run) {
   test(`Aktualisierer ${name}: Installation, Update mit eigenen Dateien, Fälschungen, kein Rückschritt, zurück`, { skip: !run.ok && `${name} nicht verfügbar` }, async () => {
-    const sp = await spiegel(), base = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-ziel-')), ziel = path.join(base, 'pdfmy');
+    const sp = await spiegel(), base = require('./_tmp.js')('pdfmy-ziel-'), ziel = path.join(base, 'pdfmy');
     try {
       lege(sp, 290);
       let r = await run('aktualisieren', ziel, sp.url); assert.equal(r.status, 0, r.out);
@@ -131,14 +131,14 @@ const lauf = (exe, args, env) => new Promise(res => {
   p.on('close', status => { clearTimeout(t); res({ status, out }); });
 });
 const runBash = (cmd, ziel, url) => {
-  const f = path.join(os.tmpdir(), `pdfmy-selfhost-${process.pid}.sh`); fs.writeFileSync(f, sk.sh);
+  const f = path.join(require('./_tmp.js')('pdfmy-selfhost-'), 'pruef.sh'); fs.writeFileSync(f, sk.sh);
   return lauf(bash, [f, cmd, ziel.replace(/\\/g, '/')], { PDFMY_QUELLE: url });
 };
 runBash.ok = !!bash && cp.spawnSync(bash, ['-c', 'command -v curl && command -v openssl && command -v tar'], { encoding: 'utf8' }).status === 0;
 ablauf('Linux (bash)', runBash);
 
 test('Aktualisierer Linux: Tippfehler im Pfad (übergeordneter Ordner fehlt) bricht ab, statt woanders zu installieren', { skip: !runBash.ok && 'bash nicht verfügbar' }, async () => {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-tipp-')), ziel = path.join(base, 'gibtsnicht', 'pdfmy');
+  const base = require('./_tmp.js')('pdfmy-tipp-'), ziel = path.join(base, 'gibtsnicht', 'pdfmy');
   try {
     const r = await runBash('aktualisieren', ziel, 'http://127.0.0.1:9');
     assert.notEqual(r.status, 0); assert.match(r.out, /übergeordneter Ordner .* fehlt/);
@@ -147,7 +147,7 @@ test('Aktualisierer Linux: Tippfehler im Pfad (übergeordneter Ordner fehlt) bri
 });
 
 const runPs = (cmd, ziel, url) => {
-  const f = path.join(os.tmpdir(), `pdfmy-selfhost-${process.pid}.ps1`); fs.writeFileSync(f, sk.ps1);
+  const f = path.join(require('./_tmp.js')('pdfmy-selfhost-'), 'pruef.ps1'); fs.writeFileSync(f, sk.ps1);
   return lauf('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', f, cmd, ziel, '-Quelle', url], {});
 };
 runPs.ok = process.platform === 'win32' && fs.existsSync(path.join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe'));
@@ -155,7 +155,7 @@ ablauf('Windows (PowerShell)', runPs);
 
 for (const [name, run] of [['Linux (bash)', runBash], ['Windows (PowerShell)', runPs]]) {
   test(`Kanal „stabil“ rechnet selbst nach – ${name}: 7 Tage alt oder Sicherheitsfassung aus „aktuell“, sonst „stabil“`, { skip: !run.ok && 'nicht verfügbar' }, async () => {
-    const sp = await spiegel(), base = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-kanal-')), ziel = path.join(base, 'pdfmy');
+    const sp = await spiegel(), base = require('./_tmp.js')('pdfmy-kanal-'), ziel = path.join(base, 'pdfmy');
     try {
       legeKanal(sp, 'stabil', 300, { datum: '2026-11-01T08:00:00Z' });
       legeKanal(sp, 'aktuell', 301, { datum: new Date(Date.now() - 2 * 864e5).toISOString() });   // erst 2 Tage alt

@@ -35,7 +35,7 @@ function scanner(adf) {
   return new Promise(res => srv.listen(0, '127.0.0.1', () => res({ srv, calls, url: `http://127.0.0.1:${srv.address().port}/scan` })));
 }
 function run(url, auto) {
-  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wsd-')), 'ergebnis.txt');
+  const out = path.join(require('./_tmp.js')('wsd-'), 'ergebnis.txt');
   return new Promise((res, rej) => {
     const { execFile } = require('node:child_process');
     execFile(EXE, ['--wsd-test', url, out, ...(auto ? ['--auto'] : [])], { timeout: 90000 }, err => {

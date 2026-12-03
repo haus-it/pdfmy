@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Рэклама: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Даныя ў Германіі, без адсочвання",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Правераная візітоўка для гандлёвых партнёраў",
- "Mehr auf partner-connect.app": "Больш на partner-connect.app"
+ "Mehr auf partner-connect.app": "Больш на partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "«{0}»: калі ласка, увядзіце {1}.",
+ "Als Datei weitergeben …": "Перадаць як файл …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Гэты файл не з’яўляецца шаблонам PDFMy для запытаў на подпіс.",
+ "ein Datum (TT.MM.JJJJ)": "дату (ДД.ММ.ГГГГ)",
+ "eine gültige E-Mail-Adresse": "сапраўдны адрас электроннай пошты",
+ "eine gültige IBAN": "сапраўдны IBAN",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "паштовы індэкс (4 або 5 лічбаў)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Прыняць перададзены шаблон (.json)",
+ "eine Zahl": "лік",
+ "einen Wert aus der Auswahl": "значэнне са спіса",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Фіксаваны выбар? Раздзяляйце значэнні кропкай з коскай, напрыклад «Так; Не» або «Член; Член-спонсар». Пакіньце пустым для свабоднага ўводу.",
+ "PDFMy-Vorlage – {0}.json": "Шаблон PDFMy – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Шаблон «{0}» захаваны як файл – перадайце яго і там загрузіце праз «Прыняць шаблон з файла …».",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Шаблон «{0}» прыняты – асобы, палі, паведамленне і тэрмін запоўнены.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Захаваць шаблон як файл – напрыклад, для праўлення або агульнага дыска",
+ "Vorlage aus Datei übernehmen …": "Прыняць шаблон з файла …"
 }

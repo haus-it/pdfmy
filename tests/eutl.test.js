@@ -105,7 +105,7 @@ test('Signaturprüfung der Listen: Entscheidungsregel und Zertifikate aus der LO
 
 test('XML-Signatur echt prüfen (Windows, .NET): gültig, ganzes Dokument; ein geändertes Zeichen → ungültig', { skip: process.platform !== 'win32' }, () => {
   const os = require('os'), { execFileSync } = require('child_process');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xmlsig-')), good = path.join(dir, 'gut.xml'), bad = path.join(dir, 'boese.xml'), list = path.join(dir, 'l.txt');
+  const dir = require('./_tmp.js')('xmlsig-'), good = path.join(dir, 'gut.xml'), bad = path.join(dir, 'boese.xml'), list = path.join(dir, 'l.txt');
   const xml = fs.readFileSync(path.join(__dirname, 'fixtures', 'tl-signiert.xml'), 'utf8');
   fs.writeFileSync(good, xml); fs.writeFileSync(bad, xml.replace('Vertrauen GmbH', 'Vertrauen GmbX')); fs.writeFileSync(list, good + '\n' + bad + '\n');
   try {

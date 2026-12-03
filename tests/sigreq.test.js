@@ -232,3 +232,36 @@ test('Anfrage-E-Mail (P3): Einstieg pdfmy.de/#unterschreiben, Handy-Weg und Anle
   assert.match(m.body, /Am Handy:/);
   assert.match(m.body, /https:\/\/pdfmy\.de\/unterschreiben\.html/);
 });
+
+test('Vorlage als Datei (P8): hin und zurück, fremde und beschädigte Dateien werden abgewiesen bzw. bereinigt', () => {
+  const r = { ...mk(), fields: [{ s: 0, t: 'sign', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.06, label: 'Mieter' }, { s: 1, t: 'text', page: 1, x: 0.1, y: 0.5, w: 0.3, h: 0.03 }] };
+  r.signers[0].lang = 'tr';
+  const t = R.template(r, 'Mietvertrag'), f = R.templateFile(t), back = R.parseTemplate(f);
+  assert.equal(back.name, 'Mietvertrag'); assert.equal(back.signers.length, 2); assert.equal(back.signers[0].lang, 'tr');
+  assert.equal(back.fields.length, 2); assert.equal(back.fields[0].label, 'Mieter');
+  assert.equal(R.parseTemplate('{"kind":"etwas anderes","v":1,"signers":[],"fields":[]}'), null);
+  assert.equal(R.parseTemplate('kein json'), null);
+  const bad = JSON.parse(f); bad.fields.push({ s: 9, t: 'sign', page: 0, x: 0, y: 0, w: 2, h: 0 }); bad.signers[0].email = '<script>'; bad.days = 9999;
+  const c = R.parseTemplate(JSON.stringify(bad));
+  assert.equal(c.fields.length, 2); assert.equal(c.signers[0].email, ''); assert.equal(c.days, 0);
+});
+
+test('Felder (P5): Format aus der Beschriftung, Auswahl, Prüfung vor dem Unterschreiben, Auswahl reist mit', () => {
+  const r = { ...mk(), fields: [
+    { s: 0, t: 'text', label: 'IBAN', v: 'DE89 3704 0044 0532 0130 00', page: 0, x: 0, y: 0, w: 0.3, h: 0.03 },
+    { s: 0, t: 'text', label: 'E-Mail', v: 'kaputt', page: 0, x: 0, y: 0.1, w: 0.3, h: 0.03 },
+    { s: 0, t: 'text', label: 'PLZ', v: '33104', page: 0, x: 0, y: 0.2, w: 0.3, h: 0.03 },
+    { s: 0, t: 'text', label: 'Mitgliedsart', opts: ['Mitglied', 'Fördermitglied'], v: 'Gast', page: 0, x: 0, y: 0.3, w: 0.3, h: 0.03 },
+    { s: 0, t: 'text', label: 'Geburtsdatum', v: '', page: 0, x: 0, y: 0.4, w: 0.3, h: 0.03 },
+    { s: 0, t: 'text', label: 'Anschrift', v: 'irgendwas', page: 0, x: 0, y: 0.5, w: 0.3, h: 0.03 }] };
+  assert.equal(R.fmtOf(r.fields[0]), 'iban'); assert.equal(R.fmtOf(r.fields[3]), ''); assert.equal(R.fmtOf(r.fields[5]), '');
+  assert.ok(R.ibanOk('DE89370400440532013000')); assert.ok(!R.ibanOk('DE89370400440532013001'));
+  assert.deepEqual(R.invalid(r, 0).map(f => f.label), ['E-Mail', 'Mitgliedsart']);   // leeres Datum meldet missing, nicht invalid
+  assert.match(R.fmtHint(r.fields[1]), /E-Mail/); assert.match(R.fmtHint(r.fields[3]), /Auswahl/);
+  r.fields[3].v = 'Fördermitglied'; r.fields[1].v = 'max@example.com';
+  assert.deepEqual(R.invalid(r, 0), []);
+  const p = R.parse(R.serialize(r));
+  assert.deepEqual(p.fields[3].opts, ['Mitglied', 'Fördermitglied']); assert.equal(p.fields[0].opts, undefined);
+  assert.deepEqual(R.cleanOpts('Ja; Nein ;; '), ['Ja', 'Nein']);
+  assert.deepEqual(R.template(r, 'T').fields[3].opts, ['Mitglied', 'Fördermitglied']);
+});

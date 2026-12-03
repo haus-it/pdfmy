@@ -4857,5 +4857,21 @@
  "Anzeige: Partner Connect": "Annuncio: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "Dati in Germania, senza tracciamento",
  "Die geprüfte Visitenkarte für Vertriebspartner": "Il biglietto da visita verificato per i partner commerciali",
- "Mehr auf partner-connect.app": "Altre informazioni su partner-connect.app"
+ "Mehr auf partner-connect.app": "Altre informazioni su partner-connect.app",
+ "„{0}“: Bitte {1} eintragen.": "«{0}»: inserisca {1}.",
+ "Als Datei weitergeben …": "Condividi come file …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "Questo file non è un modello PDFMy per richieste di firma.",
+ "ein Datum (TT.MM.JJJJ)": "una data (GG.MM.AAAA)",
+ "eine gültige E-Mail-Adresse": "un indirizzo e-mail valido",
+ "eine gültige IBAN": "un IBAN valido",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "un codice postale (4 o 5 cifre)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "Importa un modello condiviso (.json)",
+ "eine Zahl": "un numero",
+ "einen Wert aus der Auswahl": "un valore dall’elenco",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "Scelta fissa? Separi i valori con un punto e virgola, ad es. «Sì; No» oppure «Socio; Socio sostenitore». Lasci vuoto per l’inserimento libero.",
+ "PDFMy-Vorlage – {0}.json": "Modello PDFMy – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "Modello «{0}» salvato come file – lo condivida e lo carichi lì con «Importa modello da file …».",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "Modello «{0}» importato – persone, campi, messaggio e scadenza sono inseriti.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "Salva il modello come file – ad es. per il consiglio direttivo o un’unità condivisa",
+ "Vorlage aus Datei übernehmen …": "Importa modello da file …"
 }

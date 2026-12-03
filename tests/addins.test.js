@@ -25,7 +25,7 @@ test('Übergabe: Datei in Stücken hin und zurück, unvollständige Übertragung
 });
 
 test('Pakete: Office-Manifeste, Teams-App, Thunderbird – gültig und vollständig', async () => {
-  const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-addins-'));
+  const OUT = require('./_tmp.js')('pdfmy-addins-');
   fs.writeFileSync(path.join(OUT, 'index.html'), '<!doctype html><html><head><link rel="canonical" href="https://pdfmy.de/"></head><body></body></html>');
   const write = (rel, data) => { fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true }); fs.writeFileSync(path.join(OUT, rel), data); };
   const A = require('../tools/addins.js')({ ROOT, OUT, write, zip: require('../js/tools.js').zip, domain: 'pdfmy.de' });
@@ -86,7 +86,7 @@ test('Browser-Erweiterung: Viewer-Adressen von Chrome- und Firefox-Erweiterungen
 });
 
 test('LibreOffice, Nextcloud, ONLYOFFICE: Pakete vollständig und in allen Sprachen (app-v256)', async () => {
-  const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-addins3-'));
+  const OUT = require('./_tmp.js')('pdfmy-addins3-');
   fs.writeFileSync(path.join(OUT, 'index.html'), '<!doctype html><html><head></head><body></body></html>');
   const write = (rel, data) => { fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true }); fs.writeFileSync(path.join(OUT, rel), data); };
   const A = require('../tools/addins.js')({ ROOT, OUT, write, zip: require('../js/tools.js').zip, domain: 'pdfmy.de' });
@@ -142,7 +142,7 @@ test('Gastgeber Nextcloud/ONLYOFFICE: Seite kommt vom Server, damit das öffnend
 });
 
 test('Outlook-Manifest: Handy-Knopf beim Lesen, Übersetzungen als bt:Override (Microsoft-Schema) (app-v256)', () => {
-  const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-addins4-'));
+  const OUT = require('./_tmp.js')('pdfmy-addins4-');
   fs.writeFileSync(path.join(OUT, 'index.html'), '<!doctype html><html><head></head><body></body></html>');
   const write = (rel, data) => { fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true }); fs.writeFileSync(path.join(OUT, rel), data); };
   require('../tools/addins.js')({ ROOT, OUT, write, zip: require('../js/tools.js').zip, domain: 'pdfmy.de' });

@@ -55,7 +55,7 @@ test('Ohne Signatur: nichts gefunden', async () => {
 // Fremde Signaturen: dieselbe PDF, die CMS-Signatur aber von OpenSSL erzeugt (anderer Kodierer, mit signierten Attributen)
 const hasOpenssl = (() => { try { cp.execFileSync('openssl', ['version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 async function opensslSigned(kind) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-verify-')), f = n => path.join(dir, n);
+  const dir = require('./_tmp.js')('pdfmy-verify-'), f = n => path.join(dir, n);
   const keyArgs = kind === 'ec' ? ['-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:P-256'] : ['-newkey', 'rsa:2048'];
   cp.execFileSync('openssl', ['req', '-x509', ...keyArgs, '-nodes', '-keyout', f('k.pem'), '-out', f('c.pem'), '-days', '30', '-subj', `/CN=OpenSSL ${kind.toUpperCase()} Test/O=Fremd AG`], { stdio: 'ignore' });
   const pdf = Buffer.from(await signedPdf()), s = pdf.toString('latin1');

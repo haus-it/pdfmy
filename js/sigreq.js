@@ -79,13 +79,13 @@
       const gs = r.signers.map(s => s?.g);
       if (gs.some(g => g != null) && !(Number.isInteger(gs[0]) && gs[0] === 0 && gs.every((g, i) => Number.isInteger(g) && (i === 0 || g === gs[i - 1] || g === gs[i - 1] + 1)))) r.signers = r.signers.map(s => { if (!s || typeof s !== 'object') return s; const { g, ...y } = s; return y; });
       r.fields = r.fields.filter(f => Number.isInteger(f.s) && f.s >= 0 && f.s < r.signers.length && Number.isInteger(f.page) && [f.x, f.y, f.w, f.h].every(v => typeof v === 'number' && v >= 0 && v <= 1))
-        .map(f => { const { img, ...o } = f; return { ...o, t: TYPES[f.t] ? f.t : 'sign', label: clean(f.label).slice(0, 80), v: f.v == null ? '' : String(f.v).slice(0, 500), ...(isImg(img) && f.t !== 'date' && f.t !== 'name' && f.t !== 'text' && f.t !== 'check' ? { img } : {}) }; });
+        .map(f => { const { img, opts, ...o } = f; const op = f.t === 'text' ? cleanOpts(opts) : []; return { ...o, ...(op.length ? { opts: op } : {}), t: TYPES[f.t] ? f.t : 'sign', label: clean(f.label).slice(0, 80), v: f.v == null ? '' : String(f.v).slice(0, 500), ...(isImg(img) && f.t !== 'date' && f.t !== 'name' && f.t !== 'text' && f.t !== 'check' ? { img } : {}) }; });
       return r;
     } catch { return null; }
   }
   // Für die PDF: nur die gespeicherten Angaben, ohne Verweise auf Seiten im Speicher
   function serialize(r, pageIndex = f => f.page) {
-    const out = { ...r, fields: r.fields.map(f => ({ s: f.s, t: f.t || 'sign', ...(f.label ? { label: f.label } : {}), ...(f.v ? { v: String(f.v) } : {}), ...(isImg(f.img) ? { img: f.img } : {}), page: pageIndex(f), x: +f.x.toFixed(4), y: +f.y.toFixed(4), w: +f.w.toFixed(4), h: +f.h.toFixed(4) })).filter(f => f.page >= 0) };
+    const out = { ...r, fields: r.fields.map(f => ({ s: f.s, t: f.t || 'sign', ...(f.label ? { label: f.label } : {}), ...(f.opts?.length ? { opts: f.opts.slice() } : {}), ...(f.v ? { v: String(f.v) } : {}), ...(isImg(f.img) ? { img: f.img } : {}), page: pageIndex(f), x: +f.x.toFixed(4), y: +f.y.toFixed(4), w: +f.w.toFixed(4), h: +f.h.toFixed(4) })).filter(f => f.page >= 0) };
     return JSON.stringify(out);
   }
   // Abgelehnt? Dann ist die Anfrage beendet (Index der Person, sonst -1)
@@ -215,6 +215,26 @@
   }
   // Felder einer Person, die vor dem Unterschreiben noch ausgefüllt werden müssen (Textfelder ohne Eintrag)
   const missing = (r, i) => r.fields.filter(f => f.s === i && f.t === 'text' && !String(f.v || '').trim());
+  /* Formatprüfung und Auswahl für Textfelder (P5, app-v380). Das Format ergibt sich aus der Beschriftung (IBAN, E-Mail, PLZ, Datum,
+     Betrag/Anzahl) – keine zusätzliche Frage beim Setzen; opts: feste Auswahl (z. B. „Ja; Nein“), dann nur diese Werte. */
+  // Beschriftungen auch in anderen Sprachen der Oberfläche (Absender setzt Felder z. B. auf Englisch, Französisch, Türkisch, Ukrainisch)
+  const FMT = [['iban', /iban/i], ['email', /e-?mail|courriel|correo|posta elettronica|e-posta|почт/i],
+    ['plz', /\bplz\b|postleitzahl|post ?code|\bzip\b|code postal|c[oó]digo postal|\bcap\b|posta kodu|kod pocztowy|індекс|индекс/i],
+    ['datum', /datum|geburtstag|geboren|\bdate\b|date de naissance|fecha|\bdata\b|tarih|дата|birth/i],
+    ['zahl', /betrag|anzahl|summe|euro|€|amount|montant|importe|importo|tutar|kwota|сума|сумма/i]];
+  const fmtOf = f => f && f.t === 'text' && !f.opts?.length ? (FMT.find(([, re]) => re.test(f.label || '')) || [''])[0] : '';
+  const ibanOk = v => { const s = String(v).replace(/\s+/g, '').toUpperCase(); if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) return false;
+    const n = (s.slice(4) + s.slice(0, 4)).replace(/[A-Z]/g, c => c.charCodeAt(0) - 55); let m = 0; for (const d of n) m = (m * 10 + +d) % 97; return m === 1; };
+  const CHECK = { iban: ibanOk, email: isMail, plz: v => /^\d{4,5}$/.test(String(v).trim()), datum: v => /^\d{1,2}[./-]\d{1,2}[./-](\d{2}|\d{4})$/.test(String(v).trim()) || isDay(String(v).trim()), zahl: v => /^-?\d{1,3}([.\s]?\d{3})*(,\d+)?$|^-?\d+([.,]\d+)?$/.test(String(v).trim().replace(/\s*(€|EUR)$/i, '')) };
+  const FMT_HINT = { iban: 'eine gültige IBAN', email: 'eine gültige E-Mail-Adresse', plz: 'eine Postleitzahl (4 oder 5 Ziffern)', datum: 'ein Datum (TT.MM.JJJJ)', zahl: 'eine Zahl' };
+  const cleanOpts = o => (Array.isArray(o) ? o : String(o || '').split(/\s*;\s*/)).map(x => clean(x).slice(0, 60)).filter(Boolean).slice(0, 20);
+  // Felder der Person i mit Wert, der nicht zum Format bzw. zur Auswahl passt (leere Felder meldet missing)
+  const invalid = (r, i) => r.fields.filter(f => {
+    if (f.s !== i || f.t !== 'text') return false; const v = String(f.v || '').trim(); if (!v) return false;
+    if (f.opts?.length) return !f.opts.includes(v);
+    const k = fmtOf(f); return !!k && !CHECK[k](v);
+  });
+  const fmtHint = f => f.opts?.length ? 'einen Wert aus der Auswahl' : FMT_HINT[fmtOf(f)] || '';
   const fmt = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
   // Kurzfassung fürs Posteingangsbuch (Excel-Spalte „Unterschriften“)
   function summaryText(r) {
@@ -391,7 +411,22 @@
     function template(r, name, pageIndex = f => f.page, today = new Date()) {
     const days = isDay(r.due) ? Math.max(0, Math.round((new Date(r.due + 'T00:00:00Z') - utcDay(today)) / 86400000)) : 0;
     return { name: clean(name).slice(0, 80) || r.title, title: r.title, message: r.message, days, ...(r.cc ? { cc: r.cc.slice() } : {}), signers: r.signers.map((s, i) => ({ name: s.name, email: s.email, ...(s.lang ? { lang: s.lang } : {}), ...(i > 0 && stageOf(r, i) === stageOf(r, i - 1) ? { par: true } : {}) })),
-      fields: r.fields.map(f => ({ s: f.s, t: f.t || 'sign', label: f.label || '', page: pageIndex(f), x: f.x, y: f.y, w: f.w, h: f.h })).filter(f => f.page >= 0) };
+      fields: r.fields.map(f => ({ s: f.s, t: f.t || 'sign', label: f.label || '', ...(f.opts?.length ? { opts: f.opts.slice() } : {}), page: pageIndex(f), x: f.x, y: f.y, w: f.w, h: f.h })).filter(f => f.page >= 0) };
+  }
+  /* Vorlage als Datei weitergeben (P8, app-v380): „PDFMy-Vorlage“ mit Kennung und Version; beim Einlesen alles prüfen und
+     bereinigen wie bei parse() – eine fremde Datei darf nichts Unerwartetes einschleusen. Liefert die Vorlage oder null. */
+  const TPL_KIND = 'pdfmy-unterschriftsvorlage';
+  const templateFile = t => JSON.stringify({ kind: TPL_KIND, v: 1, ...t }, null, 1);
+  function parseTemplate(json) {
+    try {
+      const t = typeof json === 'string' ? JSON.parse(json) : json;
+      if (!t || t.kind !== TPL_KIND || t.v !== 1 || !Array.isArray(t.signers) || !Array.isArray(t.fields)) return null;
+      const signers = t.signers.slice(0, 10).map(s => ({ name: clean(s?.name), email: isMail(s?.email) ? clean(s.email).toLowerCase() : '', ...(langOk(s?.lang) ? { lang: s.lang } : {}), ...(s?.par ? { par: true } : {}) }));
+      const fields = t.fields.filter(f => f && Number.isInteger(f.s) && f.s >= 0 && f.s < signers.length && Number.isInteger(f.page) && f.page >= 0 && [f.x, f.y, f.w, f.h].every(v => typeof v === 'number' && v >= 0 && v <= 1))
+        .slice(0, 200).map(f => ({ s: f.s, t: TYPES[f.t] ? f.t : 'sign', label: clean(f.label).slice(0, 80), ...(f.t === 'text' && cleanOpts(f.opts).length ? { opts: cleanOpts(f.opts) } : {}), page: f.page, x: f.x, y: f.y, w: f.w, h: f.h }));
+      const days = Number.isInteger(t.days) && t.days >= 0 && t.days <= 365 ? t.days : 0;
+      return { name: clean(t.name).slice(0, 80) || 'Vorlage', title: clean(t.title), message: String(t.message || '').slice(0, 2000), days, ...(Array.isArray(t.cc) && ccList(t.cc).filter(isMail).length ? { cc: ccList(t.cc).filter(isMail) } : {}), signers, fields };
+    } catch { return null; }
   }
   const dueIn = (days, today = new Date()) => days > 0 ? new Date(utcDay(today) + days * 86400000).toISOString().slice(0, 10) : '';
   // Zeilen der Prüfprotokoll-Seite (wird nach der letzten Unterschrift an die PDF angehängt)
@@ -510,6 +545,6 @@
   }
   async function verifyRead(rt, p) { return !!(rt && p) && await readMac(rt, p.id, p.i, p.t, p.name) === p.mac; }
 
-  const api = { checkHash, checkUrl, parseCheck, mailLang, langOk, stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
+  const api = { invalid, fmtOf, fmtHint, cleanOpts, ibanOk, templateFile, parseTemplate, checkHash, checkUrl, parseCheck, mailLang, langOk, stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.SigReq = api;
 })(typeof self !== 'undefined' ? self : globalThis);

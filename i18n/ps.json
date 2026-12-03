@@ -4809,5 +4809,21 @@
  "Anzeige: Partner Connect": "اعلان: Partner Connect",
  "Daten in Deutschland, ohne Tracking": "معلومات په آلمان کې، له تعقیب پرته",
  "Die geprüfte Visitenkarte für Vertriebspartner": "د پلور شریکانو لپاره تایید شوی ویزیټ کارت",
- "Mehr auf partner-connect.app": "نور په partner-connect.app کې"
+ "Mehr auf partner-connect.app": "نور په partner-connect.app کې",
+ "„{0}“: Bitte {1} eintragen.": "«{0}»: مهرباني وکړئ {1} ولیکئ.",
+ "Als Datei weitergeben …": "د فایل په توګه شریک کړئ …",
+ "Diese Datei ist keine PDFMy-Vorlage für Unterschriftsanfragen.": "دا فایل د لاسلیک غوښتنو لپاره د PDFMy نمونه نه ده.",
+ "ein Datum (TT.MM.JJJJ)": "نېټه (ورځ.میاشت.کال – DD.MM.YYYY)",
+ "eine gültige E-Mail-Adresse": "سم برېښنالیک پته",
+ "eine gültige IBAN": "سم IBAN",
+ "eine Postleitzahl (4 oder 5 Ziffern)": "پوستي کوډ (4 یا 5 عددونه)",
+ "Eine weitergegebene Vorlage (.json) übernehmen": "شریکه شوې نمونه (.json) واخلئ",
+ "eine Zahl": "یوه شمېره",
+ "einen Wert aus der Auswahl": "له لیست څخه یو ارزښت",
+ "Feste Auswahl? Werte mit Semikolon trennen, z. B. „Ja; Nein“ oder „Mitglied; Fördermitglied“. Leer lassen für freie Eingabe.": "ټاکلي انتخابونه؟ ارزښتونه په سیمي‌کولن (;) جلا کړئ، لکه «هو; نه» یا «غړی; ملاتړی غړی». د آزاد لیکلو لپاره یې خالي پرېږدئ.",
+ "PDFMy-Vorlage – {0}.json": "د PDFMy نمونه – {0}.json",
+ "Vorlage „{0}“ als Datei gespeichert – weitergeben und dort mit „Vorlage aus Datei übernehmen …“ einlesen.": "نمونه «{0}» د فایل په توګه خوندي شوه – شریکه یې کړئ او هلته یې په «له فایل څخه نمونه واخلئ …» سره پرانیزئ.",
+ "Vorlage „{0}“ übernommen – Personen, Felder, Nachricht und Frist sind eingetragen.": "نمونه «{0}» واخیستل شوه – کسان، ساحې، پیغام او موده ولیکل شول.",
+ "Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk": "نمونه د فایل په توګه خوندي کړئ – لکه د مشرتابه بورډ یا ګډ ډرایو لپاره",
+ "Vorlage aus Datei übernehmen …": "له فایل څخه نمونه واخلئ …"
 }

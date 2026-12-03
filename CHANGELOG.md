@@ -2,6 +2,16 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-04
+
+### Unterschriftsanfragen: Auswahl- und Formatfelder, Vorlagen als Datei, QES-Wegweiser (app-v380)
+Weitere Lücken aus `docs/Wettbewerb-Signatur.md` (P5, P8, P6a):
+- **Auswahl und Formatprüfung (P5):** Beim Setzen eines Textfelds optional eine feste Auswahl („Ja; Nein“) – die Person wählt aus einer Liste. Heißt das Feld IBAN, E-Mail, PLZ, Geburtsdatum/Datum oder Betrag/Anzahl (auch auf Englisch, Französisch, Spanisch, Italienisch, Polnisch, Türkisch, Russisch, Ukrainisch), prüft PDFMy die Eingabe vor dem Unterschreiben (IBAN mit Prüfziffer); passende Handy-Tastatur (inputmode). Auswahl reist in der PDF und in Vorlagen mit.
+- **Vorlagen weitergeben (P8):** „Als Datei weitergeben …“ speichert eine Vorlage als .json; „Vorlage aus Datei übernehmen …“ liest sie ein – geprüft und bereinigt wie eine Anfrage, fremde Dateien werden abgewiesen. Ohne Konto.
+- **QES-Wegweiser (P6a):** Hilfe-Abschnitt „Wann reicht eine elektronische Unterschrift – und wann braucht es eine QES?“ (§ 623, § 766, § 126a BGB, § 3a VwVfG), QES mit eigener Signaturkarte, Fernsignatur-Dienste, EUDI-Wallet ab 2027; als Überblick, keine Rechtsberatung. Die Seite für Unterzeichnende verweist darauf.
+- **Werkzeuge:** Tests löschen ihre temporären Ordner wieder (`tests/_tmp.js`); die Browser-Hilfe räumt liegengebliebene Profile weg.
+- Tests in `tests/sigreq.test.js`; im Browser geprüft (Vorlage einlesen, fremde Datei abgewiesen, Sprache übernommen).
+
 ## 2026-12-03
 
 ### Unterschriftsanfragen: Sprache je Person, leichter Einstieg, Prüfcode, neue Seiten (app-v379)
