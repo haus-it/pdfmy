@@ -16,6 +16,8 @@ const BROWSERS = [
 async function launch({ W = 1280, H = 800, mobile = false } = {}) {
   const exe = BROWSERS.find(p => fs.existsSync(p));
   if (!exe) throw new Error('Kein Chrome/Edge gefunden (PDFMY_CHROME setzen).');
+  // Liegengebliebene eigene Profile (abgebrochene Läufe, Chrome hielt Dateien fest) älter als 6 Stunden wegräumen – füllten sonst die Platte (12/2026: 284 Profile, 9,8 GB)
+  try { for (const d of fs.readdirSync(os.tmpdir())) if (d.startsWith('pdfmy-cdp-')) { const p = path.join(os.tmpdir(), d); try { if (Date.now() - fs.statSync(p).mtimeMs > 6 * 3600e3) fs.rmSync(p, { recursive: true, force: true }); } catch {} } } catch {}
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmy-cdp-')), port = 9400 + Math.floor(Math.random() * 500);
   const ch = spawn(exe, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, `--window-size=${W},${H}`, '--hide-scrollbars', '--no-first-run', 'about:blank'], { stdio: 'ignore' });
   let ws;
@@ -40,7 +42,7 @@ async function launch({ W = 1280, H = 800, mobile = false } = {}) {
   const shot = async file => { const r = await cmd('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(file, Buffer.from(r.result.data, 'base64')); };
   const nav = async (url, wait = 2500) => { await cmd('Page.navigate', { url }); await sleep(wait); };
   // Profil nach dem Lauf löschen; Chrome braucht kurz, um die Dateien freizugeben
-  const rm = () => { for (let i = 0; i < 30; i++) { try { fs.rmSync(prof, { recursive: true, force: true }); if (!fs.existsSync(prof)) return; } catch {} Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); } };
+  const rm = () => { for (let i = 0; i < 60; i++) { try { fs.rmSync(prof, { recursive: true, force: true }); if (!fs.existsSync(prof)) return; } catch {} Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); } };
   const close = () => { try { ws.close(); } catch {} ch.kill(); rm(); };
   process.once('exit', () => { try { ch.kill(); } catch {} rm(); });
   return { cmd, ev, shot, nav, close, sleep, errors };
