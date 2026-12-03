@@ -19,6 +19,9 @@ const vorlage = fs.readFileSync(path.join(dir, 'vorlage.html'), 'utf8');
 const de = JSON.parse(fs.readFileSync(path.join(dir, 'texte', 'de.json'), 'utf8'));
 const wahl = process.argv.slice(2);
 const sprachen = fs.readdirSync(path.join(dir, 'texte')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).filter(s => !wahl.length || wahl.includes(s));
+// Aufträge: je Sprache das Merkblatt für Bewerber; dazu Sonder-Merkblätter (tools/merkblatt/sonder/<name>.json mit _datei, _von, _lang) – z. B. für Behörden
+const auftraege = [...sprachen.map(s => ({ key: s, file: path.join(dir, 'texte', s + '.json'), lang: s, out: `PDFMy-Merkblatt-${s}.pdf`, von: `merkblatt-${s}` })),
+  ...fs.readdirSync(path.join(dir, 'sonder')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).filter(n => !wahl.length || wahl.includes(n)).map(n => { const t = JSON.parse(fs.readFileSync(path.join(dir, 'sonder', n + '.json'), 'utf8')); return { key: n, file: path.join(dir, 'sonder', n + '.json'), lang: t._lang || 'de', out: t._datei, von: t._von }; })];
 // Übersichtsseite https://pdfmy.de/merkblatt/ – alle vorhandenen Fassungen, Sprachname in Eigenbezeichnung und auf Deutsch.
 const NAMEN = { de: ['Deutsch', 'Deutsch'], en: ['English', 'Englisch'], fr: ['Français', 'Französisch'], it: ['Italiano', 'Italienisch'], es: ['Español', 'Spanisch'],
   pt: ['Português', 'Portugiesisch'], nl: ['Nederlands', 'Niederländisch'], pl: ['Polski', 'Polnisch'], cs: ['Čeština', 'Tschechisch'], sk: ['Slovenčina', 'Slowakisch'],
@@ -62,11 +65,11 @@ ${li}
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch({ W: 794, H: 1123 });
   try {
-    for (const s of sprachen) {
-      const t = JSON.parse(fs.readFileSync(path.join(dir, 'texte', s + '.json'), 'utf8'));
+    for (const a of auftraege) {
+      const s = a.lang, t = JSON.parse(fs.readFileSync(a.file, 'utf8'));
       const fehlt = Object.keys(de).filter(k => !t[k]);
       if (fehlt.length) throw new Error(`${s}: es fehlen ${fehlt.join(', ')}`);
-      let html = vorlage.replace('{{LANG}}', s).replace('{{DIR}}', RTL.has(s) ? 'rtl' : 'ltr').replace('{{QR}}', qrSvg(`https://pdfmy.de/?von=merkblatt-${s}`));
+      let html = vorlage.replace('{{LANG}}', s).replace('{{DIR}}', RTL.has(s) ? 'rtl' : 'ltr').replace('{{QR}}', qrSvg(`https://pdfmy.de/?von=${a.von}`));
       // Rechts-nach-links: lateinische/kyrillische Einschübe (z. B. „Nachweis der Eigenbemühungen“) isolieren, sonst springen Klammern und Wortfolge.
       const iso = RTL.has(s) ? v => v.replace(/[\p{Script=Latin}\p{Script=Cyrillic}][\p{Script=Latin}\p{Script=Cyrillic}0-9 .,\-]*[\p{Script=Latin}\p{Script=Cyrillic}]/gu, '<bdi dir="ltr">$&</bdi>') : v => v;
       html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => k in t ? (k === 'titel' ? esc(t[k]) : iso(esc(t[k]))) : m);
@@ -87,10 +90,10 @@ ${li}
       }
       const r = await b.cmd('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
       if (!r.result?.data) throw new Error(JSON.stringify(r.error || r));
-      fs.writeFileSync(path.join(OUT, `PDFMy-Merkblatt-${s}.pdf`), Buffer.from(r.result.data, 'base64'));
-      if (process.env.MERKBLATT_BILD) await b.shot(path.join(process.env.MERKBLATT_BILD, `merkblatt-${s}.png`));
+      fs.writeFileSync(path.join(OUT, a.out), Buffer.from(r.result.data, 'base64'));
+      if (process.env.MERKBLATT_BILD) await b.shot(path.join(process.env.MERKBLATT_BILD, `merkblatt-${a.key}.png`));
       fs.rmSync(tmp, { force: true });
-      console.log('ok', s, stufe ? `(enger gesetzt, Stufe ${stufe})` : '');
+      console.log('ok', a.key, stufe ? `(enger gesetzt, Stufe ${stufe})` : '');
     }
   } finally { await b.close?.(); }
   uebersicht();

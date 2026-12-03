@@ -47,6 +47,32 @@ test('PDF signieren: Bytebereiche decken alles außer der Signatur ab, Prüfsumm
   require('node:fs').writeFileSync(require('node:path').join(require('node:os').tmpdir(), 'pdfmy-signiert.pdf'), signed);
 });
 
+/* Interoperabilität (P10, app-v381): ein unabhängiger Prüfer – pyHanko, Python – muss die PDFMy-Signatur als unverändert, kryptografisch
+   gültig und die ganze Datei abdeckend erkennen. Das Vertrauen in das Zertifikat prüft dieser Test bewusst nicht (selbst signiert).
+   Ohne Python/pyHanko wird der Test übersprungen. */
+test('Interoperabilität: pyHanko erkennt die PDFMy-Signatur als intakt und gültig (PAdES)', async t => {
+  const cp = require('node:child_process'), fs = require('node:fs'), path = require('node:path');
+  if (cp.spawnSync('python', ['-I', '-c', 'import pyhanko.sign.validation'], { encoding: 'utf8' }).status !== 0) return t.skip('pyHanko nicht installiert');
+  const doc = await PDFLib.PDFDocument.create(); doc.addPage([595, 842]).drawText('Vertrag', { x: 50, y: 780, size: 20 });
+  const signed = await Sign.signPdf(await doc.save(), Sign.readP12(p12, 'Geheim-123'), { reason: 'Freigabe', location: 'Paderborn' });
+  const f = path.join(require('./_tmp.js')('pdfmy-interop-'), 'signiert.pdf'); fs.writeFileSync(f, signed);
+  const py = `import sys
+from pyhanko.pdf_utils.reader import PdfFileReader
+from pyhanko.sign.validation import validate_pdf_signature
+from pyhanko_certvalidator import ValidationContext
+with open(sys.argv[1], 'rb') as fh:
+    s = PdfFileReader(fh).embedded_signatures[0]
+    try:
+        st = validate_pdf_signature(s, ValidationContext(allow_fetching=False))
+        print(st.intact, st.valid, st.coverage.name)
+    except Exception as e:
+        # Selbst signiertes Zertifikat: pyHanko bricht die Vertrauensprüfung ab – die Integritätsprüfung separat
+        print('nur-integritaet', type(e).__name__)`;
+  const r = cp.spawnSync('python', ['-I', '-c', py, f], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout.trim(), /^True True ENTIRE_FILE$/, r.stdout + r.stderr);
+});
+
 test('Abgelaufenes Zertifikat wird abgelehnt', async () => {
   const old = makeP12('x', '3des', -1), doc = await PDFLib.PDFDocument.create(); doc.addPage();
   await assert.rejects(Sign.signPdf(await doc.save(), Sign.readP12(old, 'x')), /abgelaufen/);

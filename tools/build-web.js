@@ -716,7 +716,7 @@ const ENT = require(path.join(ROOT, 'tools', 'enterprise.js'))({ write, zip: req
 fs.appendFileSync(path.join(OUT, '.htaccess'), ENT.htaccess);
 // Steckbrief für IT-Sicherheit, Datenschutz und Beschaffung – nur deutsch (Prüfunterlage wie die Rechtstexte), ohne Sprachwahl
 write('sicherheit.html', page('Sicherheit und Compliance', `
-<p><b>Für IT-Sicherheit, Datenschutzbeauftragte und Beschaffung in Unternehmen und Behörden.</b> Diese Seite fasst zusammen, was für die Freigabe von PDFMy geprüft wird. Verteilung und Richtlinien: <a href="firmen.html">PDFMy in Firmen verteilen</a>.</p>
+<p><b>Für IT-Sicherheit, Datenschutzbeauftragte und Beschaffung in Unternehmen und Behörden.</b> Diese Seite fasst zusammen, was für die Freigabe von PDFMy geprüft wird. Verteilung und Richtlinien: <a href="firmen.html">PDFMy in Firmen verteilen</a>. Für Kommunen: Merkblatt <a href="merkblatt/PDFMy-Unterschriften-Behoerden.pdf">Unterschriftsabläufe ohne Cloud</a> (PDF, eine Seite).</p>
 <h2>Auf einen Blick</h2>
 <table class="facts">
 <tr><th scope="row">Verarbeitung der Dokumente</th><td>ausschließlich auf dem Gerät (Browser bzw. pdfmy Scan auf 127.0.0.1) – kein Upload, auch nicht an uns</td></tr>
