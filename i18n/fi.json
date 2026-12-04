@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Digitaalisen allekirjoituksen leiman paikka",
  "Platz für den Stempel der digitalen Signatur …": "Digitaalisen allekirjoituksen leiman paikka …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Leiman paikka valittu – seuraavalla ”Allekirjoita digitaalisesti” -kerralla (näkyvällä leimalla) se tulee siihen. ✕ poistaa paikan.",
- "Zuerst ein Dokument öffnen.": "Avaa ensin asiakirja."
+ "Zuerst ein Dokument öffnen.": "Avaa ensin asiakirja.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Allekirjoita puhelimella pdfmy.de-sivulla, valitse ”Siirrä tietokoneelle” ja näytä QR-koodi kameralle",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Allekirjoita puhelimella pdfmy.de-sivulla, valitse <i>”Siirrä tietokoneelle (QR-koodi) …”</i> ja näytä koodi kameralle. Kuva pysyy tällä laitteella.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Piirsitkö puhelimella? Näytä allekirjoitus QR-koodina ja hae se tietokoneen kameralla – ilman pilveä",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Tämä ei ole PDFMy-allekirjoituskoodi.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kameraa ei voi käynnistää – salli käyttö tai liitä kamera.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Näytä tämä QR-koodi tietokoneen kameralle. Siellä: <i>”Hae puhelimesta (kamera) …”</i>. Mitään muuta kuin tämä kuva ei siirretä.",
+ "Kamera wird gestartet …": "Kamera käynnistyy …",
+ "QR-Code mit Ihrer Unterschrift": "QR-koodi, jossa on allekirjoituksesi",
+ "QR-Code vom Handy vor die Kamera halten …": "Näytä puhelimen QR-koodi kameralle …",
+ "Unterschrift vom Handy": "Allekirjoitus puhelimesta",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Allekirjoitus haettu puhelimesta – tarkista ja napsauta ”Käytä”.",
+ "Vom Handy übernehmen (Kamera) …": "Hae puhelimesta (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Siirrä tietokoneelle (QR-koodi) …"
 }

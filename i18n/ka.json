@@ -4833,5 +4833,18 @@
  "Platz für den Stempel der digitalen Signatur": "ციფრული ხელმოწერის ბეჭდის ადგილი",
  "Platz für den Stempel der digitalen Signatur …": "ციფრული ხელმოწერის ბეჭდის ადგილი …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "ბეჭდის ადგილი არჩეულია – შემდეგი „ციფრული ხელმოწერისას“ (ხილული ბეჭდით) ის იქ იქნება. ✕ შლის ადგილს.",
- "Zuerst ein Dokument öffnen.": "ჯერ გახსენით დოკუმენტი."
+ "Zuerst ein Dokument öffnen.": "ჯერ გახსენით დოკუმენტი.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "მოაწერეთ ხელი pdfmy.de-ზე ტელეფონში, აირჩიეთ „PC-ზე გადატანა“ და QR კოდი კამერასთან მიიტანეთ",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "მოაწერეთ ხელი pdfmy.de-ზე ტელეფონში, აირჩიეთ <i>„PC-ზე გადატანა (QR კოდი) …“</i> და კოდი კამერასთან მიიტანეთ. სურათი ამ მოწყობილობაზე რჩება.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "ტელეფონში მოაწერეთ ხელი? აჩვენეთ ხელმოწერა QR კოდად და მიიღეთ PC-ის კამერით – ღრუბლის გარეშე",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "ეს არ არის PDFMy-ის ხელმოწერის კოდი.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "კამერის ჩართვა ვერ ხერხდება – დაუშვით წვდომა ან შეაერთეთ კამერა.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "მიიტანეთ ეს QR კოდი PC-ის კამერასთან. იქ: <i>„ტელეფონიდან მიღება (კამერა) …“</i>. ამ სურათის გარდა არაფერი გადაიცემა.",
+ "Kamera wird gestartet …": "კამერა ირთვება …",
+ "QR-Code mit Ihrer Unterschrift": "QR კოდი თქვენი ხელმოწერით",
+ "QR-Code vom Handy vor die Kamera halten …": "ტელეფონის QR კოდი კამერასთან მიიტანეთ …",
+ "Unterschrift vom Handy": "ხელმოწერა ტელეფონიდან",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "ხელმოწერა მიღებულია ტელეფონიდან – შეამოწმეთ და დააწკაპუნეთ „მიღება“.",
+ "Vom Handy übernehmen (Kamera) …": "ტელეფონიდან მიღება (კამერა) …",
+ "Zum PC übertragen (QR-Code) …": "PC-ზე გადატანა (QR კოდი) …"
 }

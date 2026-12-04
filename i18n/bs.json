@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Mjesto za pečat digitalnog potpisa",
  "Platz für den Stempel der digitalen Signatur …": "Mjesto za pečat digitalnog potpisa …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Mjesto za pečat odabrano – pri sljedećem „Digitalno potpiši“ (s vidljivim pečatom) stajat će tamo. ✕ uklanja mjesto.",
- "Zuerst ein Dokument öffnen.": "Prvo otvorite dokument."
+ "Zuerst ein Dokument öffnen.": "Prvo otvorite dokument.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Potpišite se na pdfmy.de na mobitelu, odaberite „Prenesi na PC“ i držite QR kod ispred kamere",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Potpišite se na pdfmy.de na mobitelu, odaberite <i>„Prenesi na PC (QR kod) …“</i> i držite kod ispred kamere. Slika ostaje na ovom uređaju.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Potpisali ste se na mobitelu? Prikažite potpis kao QR kod i preuzmite ga kamerom računara – bez oblaka",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Ovo nije PDFMy kod potpisa.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kamera se ne može pokrenuti – dozvolite pristup ili priključite kameru.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Držite ovaj QR kod ispred kamere računara. Tamo: <i>„Preuzmi s mobitela (kamera) …“</i>. Ne prenosi se ništa osim ove slike.",
+ "Kamera wird gestartet …": "Pokretanje kamere …",
+ "QR-Code mit Ihrer Unterschrift": "QR kod s vašim potpisom",
+ "QR-Code vom Handy vor die Kamera halten …": "Držite QR kod s mobitela ispred kamere …",
+ "Unterschrift vom Handy": "Potpis s mobitela",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Potpis preuzet s mobitela – provjerite ga i kliknite „Primijeni“.",
+ "Vom Handy übernehmen (Kamera) …": "Preuzmi s mobitela (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Prenesi na PC (QR kod) …"
 }

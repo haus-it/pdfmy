@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Plads til stemplet for den digitale signatur",
  "Platz für den Stempel der digitalen Signatur …": "Plads til stemplet for den digitale signatur …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Plads til stemplet valgt – ved næste »Signér digitalt« (med synligt stempel) står det dér. ✕ fjerner pladsen.",
- "Zuerst ein Dokument öffnen.": "Åbn først et dokument."
+ "Zuerst ein Dokument öffnen.": "Åbn først et dokument.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Skriv under på pdfmy.de på mobilen, vælg »Overfør til pc« og hold QR-koden op foran kameraet",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Skriv under på pdfmy.de på mobilen, vælg <i>»Overfør til pc (QR-kode) …«</i> og hold koden op foran kameraet. Billedet bliver på denne enhed.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Tegnet på mobilen? Vis underskriften som QR-kode og hent den med pc’ens kamera – uden sky",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Dette er ikke en underskriftskode fra PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kameraet kan ikke startes – tillad adgang, eller tilslut et kamera.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Hold denne QR-kode op foran pc’ens kamera. Dér: <i>»Hent fra mobilen (kamera) …«</i>. Der overføres intet andet end dette billede.",
+ "Kamera wird gestartet …": "Kameraet startes …",
+ "QR-Code mit Ihrer Unterschrift": "QR-kode med din underskrift",
+ "QR-Code vom Handy vor die Kamera halten …": "Hold QR-koden fra mobilen op foran kameraet …",
+ "Unterschrift vom Handy": "Underskrift fra mobilen",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Underskrift hentet fra mobilen – kontrollér den, og klik på »Anvend«.",
+ "Vom Handy übernehmen (Kamera) …": "Hent fra mobilen (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Overfør til pc (QR-kode) …"
 }

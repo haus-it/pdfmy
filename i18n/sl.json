@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Mesto za žig digitalnega podpisa",
  "Platz für den Stempel der digitalen Signatur …": "Mesto za žig digitalnega podpisa …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Mesto za žig izbrano – pri naslednjem „Digitalno podpiši“ (z vidnim žigom) bo tam. ✕ odstrani mesto.",
- "Zuerst ein Dokument öffnen.": "Najprej odprite dokument."
+ "Zuerst ein Dokument öffnen.": "Najprej odprite dokument.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Podpišite se na pdfmy.de v telefonu, izberite »Prenesi v računalnik« in podržite kodo QR pred kamero",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Podpišite se na pdfmy.de v telefonu, izberite <i>»Prenesi v računalnik (koda QR) …«</i> in podržite kodo pred kamero. Slika ostane v tej napravi.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Podpisali ste se v telefonu? Prikažite podpis kot kodo QR in ga prevzemite s kamero računalnika – brez oblaka",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "To ni koda podpisa PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kamere ni mogoče zagnati – dovolite dostop ali priključite kamero.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Podržite to kodo QR pred kamero računalnika. Tam: <i>»Prevzemi s telefona (kamera) …«</i>. Prenese se samo ta slika.",
+ "Kamera wird gestartet …": "Zaganjanje kamere …",
+ "QR-Code mit Ihrer Unterschrift": "Koda QR z vašim podpisom",
+ "QR-Code vom Handy vor die Kamera halten …": "Podržite kodo QR s telefona pred kamero …",
+ "Unterschrift vom Handy": "Podpis s telefona",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Podpis prevzet s telefona – preverite ga in kliknite »Uporabi«.",
+ "Vom Handy übernehmen (Kamera) …": "Prevzemi s telefona (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Prenesi v računalnik (koda QR) …"
 }

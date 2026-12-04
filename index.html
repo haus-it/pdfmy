@@ -235,6 +235,7 @@ code.sel{user-select:all;-webkit-user-select:all}
 .smitem > span{flex:1;min-width:0}
 .smitem.add{background:var(--bg);color:var(--text);min-height:48px;border-style:dashed}
 .smitem.add small{color:var(--muted)}
+#sgQrDlg .sgqrcode{display:flex;justify-content:center;margin:10px 0}#sgQrDlg .sgqrcode svg{width:min(80vw,340px);height:auto;background:#fff;padding:8px;border-radius:6px}#sgQrDlg video{width:min(80vw,420px);border-radius:8px;background:#000;display:block;margin:8px auto}
 #overlay .sigslot{position:absolute;border:2px dashed #15803d;background:rgba(21,128,61,.08);border-radius:4px;display:flex;align-items:center;justify-content:center;font:600 11px/1.2 system-ui,sans-serif;color:#14532d;text-align:center;z-index:5;pointer-events:none}#overlay .sigslot button{pointer-events:auto;position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-radius:50%;border:1px solid #15803d;background:#fff;color:#14532d;padding:0;line-height:1;cursor:pointer}
 #overlay .signspot{position:absolute;transform:translateY(-100%);display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px 6px 6px 0;background:#ffd84d;color:#3a2e00;font:700 12.5px/1.25 system-ui,sans-serif;border:1px solid #c9a200;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap;z-index:6;touch-action:manipulation}
 #overlay .signspot:hover,#overlay .signspot:focus-visible{background:#ffe680;outline:2px solid #3a2e00;outline-offset:1px}
@@ -1771,6 +1772,12 @@ html.i18n-wait body{visibility:hidden}
     <input id="smPlace" placeholder="Ort, z. B. Paderborn" aria-label="Ort für „Ort, Datum“" autocomplete="address-level2"></div>
   <div class="smfoot"><button type="button" id="smNew"><svg class="ic" aria-hidden="true"><use href="#i-pen-line"/></svg>Neu anlegen oder ändern …</button><button type="button" id="smAll"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Kürzel auf alle Seiten</button><button type="button" id="smSlot" title="Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Platz für den Stempel der digitalen Signatur …</button></div>
 </div>
+<dialog id="sgQrDlg" aria-labelledby="sgQrT">
+  <h3 class="dlgtitle" id="sgQrT">Unterschrift vom Handy</h3>
+  <div id="sgQrShowBox" hidden><p>Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.</p><div id="sgQrCode" class="sgqrcode" translate="no"></div></div>
+  <div id="sgQrScanBox" hidden><p>Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.</p><video id="sgQrVideo" playsinline muted></video><p id="sgQrMsg" role="status" class="hint"></p></div>
+  <div class="dlgrow"><button type="button" id="sgQrClose" class="primary">Schließen</button></div>
+</dialog>
 <dialog id="signDlg" class="sharedlg signdlg" aria-labelledby="signT">
   <h3 class="dlgtitle" id="signT">Unterschrift</h3>
   <div class="sgrow" role="radiogroup" aria-label="Was möchten Sie anlegen?">
@@ -1787,6 +1794,7 @@ html.i18n-wait body{visibility:hidden}
   <div id="sgDraw" role="tabpanel" aria-labelledby="sgTabDraw">
     <canvas id="signPad" width="1040" height="380" aria-label="Zeichenfeld für die Unterschrift"></canvas>
     <div class="sgtools"><span class="hint">Mit Maus, Finger oder Stift schreiben. Am Handy quer halten – mehr Platz.</span><span><button type="button" id="signUndo">Letzten Strich zurück</button> <button type="button" id="signClear">Löschen</button></span></div>
+    <p class="hint sgqr"><button type="button" class="linkbtn" id="sgQrShow" title="Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud">Zum PC übertragen (QR-Code) …</button> · <button type="button" class="linkbtn" id="sgQrScan" title="Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten">Vom Handy übernehmen (Kamera) …</button></p>
   </div>
   <div id="sgType" role="tabpanel" aria-labelledby="sgTabType" hidden>
     <div class="field"><label for="sgName">Name</label><input id="sgName" autocomplete="name" placeholder="z. B. Erika Muster"></div>
@@ -2937,6 +2945,7 @@ html.i18n-wait body{visibility:hidden}
 <script src="js/email.js"></script>
 <script src="js/journal.js"></script>
 <script src="js/sigreq.js"></script>
+<script src="js/sigqr.js"></script>
 <script src="js/formcalc.js"></script>
 <script src="js/formprofile.js"></script>
 <script src="js/reflow.js"></script>

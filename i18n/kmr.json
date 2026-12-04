@@ -4834,5 +4834,18 @@
  "Platz für den Stempel der digitalen Signatur": "Cihê mora îmzeya dîjîtal",
  "Platz für den Stempel der digitalen Signatur …": "Cihê mora îmzeya dîjîtal …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Cihê morê hate hilbijartin – di „Bi dîjîtalî îmze bike“ ya pêş de (bi mora xuya) ew ê li wir be. ✕ cih radike.",
- "Zuerst ein Dokument öffnen.": "Pêşî belgeyekê vekin."
+ "Zuerst ein Dokument öffnen.": "Pêşî belgeyekê vekin.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Li ser telefonê li pdfmy.de îmze bike, “Veguhezîne PC’yê” hilbijêre û koda QR li ber kamerayê bigire",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Li ser telefonê li pdfmy.de îmze bike, <i>“Veguhezîne PC’yê (koda QR) …”</i> hilbijêre û kodê li ber kamerayê bigire. Wêne li ser vê cîhazê dimîne.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Li ser telefonê îmze kir? Îmzeyê wek koda QR nîşan bide û bi kameraya PC’yê bistîne – bê cloud",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Ev ne koda îmzeyê ya PDFMy ye.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kamera dest pê nake – ji kerema xwe destûra gihîştinê bide an kamerayekê girê bide.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Vê koda QR li ber kameraya PC’yê bigire. Li wir: <i>“Ji telefonê bistîne (kamera) …”</i>. Ji bilî vî wêneyî tiştek nayê veguhestin.",
+ "Kamera wird gestartet …": "Kamera dest pê dike …",
+ "QR-Code mit Ihrer Unterschrift": "Koda QR bi îmzeya te",
+ "QR-Code vom Handy vor die Kamera halten …": "Koda QR ya telefonê li ber kamerayê bigire …",
+ "Unterschrift vom Handy": "Îmze ji telefonê",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Îmze ji telefonê hat stendin – kontrol bike û li “Bipejirîne” bitikîne.",
+ "Vom Handy übernehmen (Kamera) …": "Ji telefonê bistîne (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Veguhezîne PC’yê (koda QR) …"
 }

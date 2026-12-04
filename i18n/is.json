@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Staður fyrir stimpil stafrænu undirskriftarinnar",
  "Platz für den Stempel der digitalen Signatur …": "Staður fyrir stimpil stafrænu undirskriftarinnar …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Staður stimpilsins valinn – við næstu „Undirrita stafrænt“ (með sýnilegum stimpli) verður hann þar. ✕ fjarlægir staðinn.",
- "Zuerst ein Dokument öffnen.": "Opnaðu fyrst skjal."
+ "Zuerst ein Dokument öffnen.": "Opnaðu fyrst skjal.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Skrifaðu undir á pdfmy.de í símanum, veldu „Senda í tölvu“ og haltu QR-kóðanum fyrir framan myndavélina",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Skrifaðu undir á pdfmy.de í símanum, veldu <i>„Senda í tölvu (QR-kóði) …“</i> og haltu kóðanum fyrir framan myndavélina. Myndin verður eftir á þessu tæki.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Teiknað í símanum? Sýndu undirskriftina sem QR-kóða og sæktu hana með myndavél tölvunnar – án skýs",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Þetta er ekki undirskriftarkóði frá PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Ekki er hægt að ræsa myndavélina – leyfðu aðgang eða tengdu myndavél.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Haltu þessum QR-kóða fyrir framan myndavél tölvunnar. Þar: <i>„Sækja úr síma (myndavél) …“</i>. Ekkert er flutt nema þessi mynd.",
+ "Kamera wird gestartet …": "Ræsi myndavél …",
+ "QR-Code mit Ihrer Unterschrift": "QR-kóði með undirskriftinni þinni",
+ "QR-Code vom Handy vor die Kamera halten …": "Haltu QR-kóðanum úr símanum fyrir framan myndavélina …",
+ "Unterschrift vom Handy": "Undirskrift úr síma",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Undirskrift sótt úr síma – athugaðu hana og smelltu á „Nota“.",
+ "Vom Handy übernehmen (Kamera) …": "Sækja úr síma (myndavél) …",
+ "Zum PC übertragen (QR-Code) …": "Senda í tölvu (QR-kóði) …"
 }

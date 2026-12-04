@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Loc pentru ștampila semnăturii digitale",
  "Platz für den Stempel der digitalen Signatur …": "Loc pentru ștampila semnăturii digitale …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Locul ștampilei a fost ales – la următoarea „Semnare digitală” (cu ștampilă vizibilă) va apărea acolo. ✕ elimină locul.",
- "Zuerst ein Dokument öffnen.": "Deschideți mai întâi un document."
+ "Zuerst ein Dokument öffnen.": "Deschideți mai întâi un document.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Semnați pe pdfmy.de pe telefon, alegeți „Transferă pe PC” și țineți codul QR în fața camerei",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Semnați pe pdfmy.de pe telefon, alegeți <i>„Transferă pe PC (cod QR) …”</i> și țineți codul în fața camerei. Imaginea rămâne pe acest dispozitiv.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Ați semnat pe telefon? Afișați semnătura ca cod QR și preluați-o cu camera PC-ului – fără cloud",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Acesta nu este un cod de semnătură PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Camera nu poate fi pornită – permiteți accesul sau conectați o cameră.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Țineți acest cod QR în fața camerei PC-ului. Acolo: <i>„Preia de pe telefon (cameră) …”</i>. Nu se transferă nimic în afară de această imagine.",
+ "Kamera wird gestartet …": "Se pornește camera …",
+ "QR-Code mit Ihrer Unterschrift": "Cod QR cu semnătura dvs.",
+ "QR-Code vom Handy vor die Kamera halten …": "Țineți codul QR de pe telefon în fața camerei …",
+ "Unterschrift vom Handy": "Semnătură de pe telefon",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Semnătură preluată de pe telefon – verificați și faceți clic pe „Aplicare”.",
+ "Vom Handy übernehmen (Kamera) …": "Preia de pe telefon (cameră) …",
+ "Zum PC übertragen (QR-Code) …": "Transferă pe PC (cod QR) …"
 }

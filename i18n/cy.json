@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Man ar gyfer stamp y llofnod digidol",
  "Platz für den Stempel der digitalen Signatur …": "Man ar gyfer stamp y llofnod digidol …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Man y stamp wedi’i ddewis – gyda’r “Llofnodi’n ddigidol” nesaf (gyda stamp gweladwy) bydd yno. Mae ✕ yn tynnu’r man.",
- "Zuerst ein Dokument öffnen.": "Agorwch ddogfen yn gyntaf."
+ "Zuerst ein Dokument öffnen.": "Agorwch ddogfen yn gyntaf.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Llofnodwch ar pdfmy.de ar y ffôn, dewiswch ‘Trosglwyddo i’r PC’ a daliwch y cod QR o flaen y camera",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Llofnodwch ar pdfmy.de ar y ffôn, dewiswch <i>‘Trosglwyddo i’r PC (cod QR) …’</i> a daliwch y cod o flaen y camera. Mae’r ddelwedd yn aros ar y ddyfais hon.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Wedi llofnodi ar y ffôn? Dangoswch y llofnod fel cod QR a’i dderbyn gyda chamera’r PC – heb gwmwl",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Nid cod llofnod PDFMy yw hwn.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Nid oes modd cychwyn y camera – caniatewch fynediad neu cysylltwch gamera.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Daliwch y cod QR hwn o flaen camera’r PC. Yno: <i>‘Derbyn o’r ffôn (camera) …’</i>. Does dim yn cael ei drosglwyddo ond y ddelwedd hon.",
+ "Kamera wird gestartet …": "Yn cychwyn y camera …",
+ "QR-Code mit Ihrer Unterschrift": "Cod QR gyda’ch llofnod",
+ "QR-Code vom Handy vor die Kamera halten …": "Daliwch y cod QR o’r ffôn o flaen y camera …",
+ "Unterschrift vom Handy": "Llofnod o’r ffôn",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Llofnod wedi’i dderbyn o’r ffôn – gwiriwch ef a chliciwch ‘Derbyn’.",
+ "Vom Handy übernehmen (Kamera) …": "Derbyn o’r ffôn (camera) …",
+ "Zum PC übertragen (QR-Code) …": "Trosglwyddo i’r PC (cod QR) …"
 }

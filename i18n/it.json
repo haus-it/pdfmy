@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Posizione del timbro della firma digitale",
  "Platz für den Stempel der digitalen Signatur …": "Posizione del timbro della firma digitale …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Posizione del timbro scelta – alla prossima «Firma digitalmente» (con timbro visibile) comparirà lì. ✕ rimuove la posizione.",
- "Zuerst ein Dokument öffnen.": "Aprire prima un documento."
+ "Zuerst ein Dokument öffnen.": "Aprire prima un documento.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Firma su pdfmy.de con il telefono, scegli «Trasferisci al PC» e mostra il codice QR alla fotocamera",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Firma su pdfmy.de con il telefono, scegli <i>«Trasferisci al PC (codice QR) …»</i> e mostra il codice alla fotocamera. L’immagine resta su questo dispositivo.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Firmato sul telefono? Mostra la firma come codice QR e acquisiscila con la fotocamera del PC, senza cloud",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Questo non è un codice firma di PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Impossibile avviare la fotocamera: consenti l’accesso o collega una fotocamera.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Mostra questo codice QR alla fotocamera del PC. Lì: <i>«Prendi dal telefono (fotocamera) …»</i>. Non viene trasferito nulla oltre a questa immagine.",
+ "Kamera wird gestartet …": "Avvio della fotocamera …",
+ "QR-Code mit Ihrer Unterschrift": "Codice QR con la tua firma",
+ "QR-Code vom Handy vor die Kamera halten …": "Mostra il codice QR del telefono alla fotocamera …",
+ "Unterschrift vom Handy": "Firma dal telefono",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Firma presa dal telefono: controlla e fai clic su «Applica».",
+ "Vom Handy übernehmen (Kamera) …": "Prendi dal telefono (fotocamera) …",
+ "Zum PC übertragen (QR-Code) …": "Trasferisci al PC (codice QR) …"
 }

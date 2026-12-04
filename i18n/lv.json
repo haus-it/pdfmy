@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Digitālā paraksta zīmoga vieta",
  "Platz für den Stempel der digitalen Signatur …": "Digitālā paraksta zīmoga vieta …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Zīmoga vieta izvēlēta – nākamajā „Digitāli parakstīt” (ar redzamu zīmogu) tas būs tur. ✕ noņem vietu.",
- "Zuerst ein Dokument öffnen.": "Vispirms atveriet dokumentu."
+ "Zuerst ein Dokument öffnen.": "Vispirms atveriet dokumentu.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Parakstieties pdfmy.de tālrunī, izvēlieties “Pārsūtīt uz datoru” un turiet QR kodu kameras priekšā",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Parakstieties pdfmy.de tālrunī, izvēlieties <i>“Pārsūtīt uz datoru (QR kods) …”</i> un turiet kodu kameras priekšā. Attēls paliek šajā ierīcē.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Parakstījāties tālrunī? Parādiet parakstu kā QR kodu un pārņemiet to ar datora kameru – bez mākoņa",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Šis nav PDFMy paraksta kods.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kameru nevar palaist – atļaujiet piekļuvi vai pievienojiet kameru.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Turiet šo QR kodu datora kameras priekšā. Tur: <i>“Pārņemt no tālruņa (kamera) …”</i>. Netiek pārsūtīts nekas cits kā šis attēls.",
+ "Kamera wird gestartet …": "Kamera tiek palaista …",
+ "QR-Code mit Ihrer Unterschrift": "QR kods ar jūsu parakstu",
+ "QR-Code vom Handy vor die Kamera halten …": "Turiet tālruņa QR kodu kameras priekšā …",
+ "Unterschrift vom Handy": "Paraksts no tālruņa",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Paraksts pārņemts no tālruņa – pārbaudiet un noklikšķiniet uz “Pārņemt”.",
+ "Vom Handy übernehmen (Kamera) …": "Pārņemt no tālruņa (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Pārsūtīt uz datoru (QR kods) …"
 }

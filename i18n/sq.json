@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Vendi për vulën e nënshkrimit dixhital",
  "Platz für den Stempel der digitalen Signatur …": "Vendi për vulën e nënshkrimit dixhital …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Vendi i vulës u zgjodh – në „Nënshkruaj dixhitalisht“ e radhës (me vulë të dukshme) ajo do të jetë aty. ✕ e heq vendin.",
- "Zuerst ein Dokument öffnen.": "Hapni fillimisht një dokument."
+ "Zuerst ein Dokument öffnen.": "Hapni fillimisht një dokument.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Nënshkruani në pdfmy.de në celular, zgjidhni „Transfero në PC“ dhe mbajeni kodin QR para kamerës",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Nënshkruani në pdfmy.de në celular, zgjidhni <i>„Transfero në PC (kod QR) …“</i> dhe mbajeni kodin para kamerës. Imazhi mbetet në këtë pajisje.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "E keni vizatuar në celular? Shfaqeni nënshkrimin si kod QR dhe merreni me kamerën e PC-së – pa cloud",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Ky nuk është kod nënshkrimi i PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kamera nuk mund të niset – lejoni qasjen ose lidhni një kamerë.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Mbajeni këtë kod QR para kamerës së PC-së. Atje: <i>„Merr nga celulari (kamera) …“</i>. Nuk transferohet asgjë tjetër përveç këtij imazhi.",
+ "Kamera wird gestartet …": "Po niset kamera …",
+ "QR-Code mit Ihrer Unterschrift": "Kod QR me nënshkrimin tuaj",
+ "QR-Code vom Handy vor die Kamera halten …": "Mbajeni kodin QR të celularit para kamerës …",
+ "Unterschrift vom Handy": "Nënshkrim nga celulari",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Nënshkrimi u mor nga celulari – kontrollojeni dhe klikoni „Prano“.",
+ "Vom Handy übernehmen (Kamera) …": "Merr nga celulari (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Transfero në PC (kod QR) …"
 }

@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Plaz fir de Stempel vun der digitaler Signatur",
  "Platz für den Stempel der digitalen Signatur …": "Plaz fir de Stempel vun der digitaler Signatur …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Plaz fir de Stempel gewielt – beim nächsten „Digital signéieren“ (mat siichtbarem Stempel) steet en do. ✕ hëlt d’Plaz ewech.",
- "Zuerst ein Dokument öffnen.": "Fir d’éischt en Dokument opmaachen."
+ "Zuerst ein Dokument öffnen.": "Fir d’éischt en Dokument opmaachen.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Um Handy op pdfmy.de ënnerschreiwen, „Op de PC iwwerdroen“ wielen an de QR-Code virun d’Kamera halen",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Um Handy op pdfmy.de ënnerschreiwen, <i>„Op de PC iwwerdroen (QR-Code) …“</i> wielen an de Code virun d’Kamera halen. D’Bild bleift op dësem Apparat.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Um Handy gezeechent? D’Ënnerschrëft als QR-Code weisen a mat der Kamera vum PC iwwerhuelen – ouni Cloud",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Dat ass keen Ënnerschrëften-Code vu PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "D’Kamera léisst sech net starten – w.e.g. den Accès erlaben oder eng Kamera uschléissen.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Halt dëse QR-Code virun d’Kamera vum PC. Do: <i>„Vum Handy iwwerhuelen (Kamera) …“</i>. Näischt gëtt iwwerdroen ausser dësem Bild.",
+ "Kamera wird gestartet …": "Kamera gëtt gestart …",
+ "QR-Code mit Ihrer Unterschrift": "QR-Code mat Ärer Ënnerschrëft",
+ "QR-Code vom Handy vor die Kamera halten …": "QR-Code vum Handy virun d’Kamera halen …",
+ "Unterschrift vom Handy": "Ënnerschrëft vum Handy",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Ënnerschrëft vum Handy iwwerholl – kontrolléieren an op „Iwwerhuelen“ klicken.",
+ "Vom Handy übernehmen (Kamera) …": "Vum Handy iwwerhuelen (Kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Op de PC iwwerdroen (QR-Code) …"
 }

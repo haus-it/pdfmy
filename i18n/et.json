@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Digitaalallkirja templi koht",
  "Platz für den Stempel der digitalen Signatur …": "Digitaalallkirja templi koht …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Templi koht valitud – järgmisel „Allkirjasta digitaalselt“ korral (nähtava templiga) on see seal. ✕ eemaldab koha.",
- "Zuerst ein Dokument öffnen.": "Avage kõigepealt dokument."
+ "Zuerst ein Dokument öffnen.": "Avage kõigepealt dokument.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Allkirjasta telefonis pdfmy.de-s, vali „Saada arvutisse“ ja hoia QR-koodi kaamera ees",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Allkirjasta telefonis pdfmy.de-s, vali <i>„Saada arvutisse (QR-kood) …“</i> ja hoia koodi kaamera ees. Pilt jääb sellesse seadmesse.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Joonistasid telefonis? Näita allkirja QR-koodina ja võta see arvuti kaameraga üle – ilma pilveta",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "See ei ole PDFMy allkirjakood.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kaamerat ei saa käivitada – luba juurdepääs või ühenda kaamera.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Hoia seda QR-koodi arvuti kaamera ees. Seal: <i>„Võta telefonist (kaamera) …“</i>. Peale selle pildi ei edastata midagi.",
+ "Kamera wird gestartet …": "Kaamera käivitub …",
+ "QR-Code mit Ihrer Unterschrift": "QR-kood sinu allkirjaga",
+ "QR-Code vom Handy vor die Kamera halten …": "Hoia telefoni QR-koodi kaamera ees …",
+ "Unterschrift vom Handy": "Allkiri telefonist",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Allkiri võeti telefonist – kontrolli ja klõpsa „Rakenda“.",
+ "Vom Handy übernehmen (Kamera) …": "Võta telefonist (kaamera) …",
+ "Zum PC übertragen (QR-Code) …": "Saada arvutisse (QR-kood) …"
 }

@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Místo pro razítko digitálního podpisu",
  "Platz für den Stempel der digitalen Signatur …": "Místo pro razítko digitálního podpisu …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Místo pro razítko zvoleno – při příštím „Digitálně podepsat“ (s viditelným razítkem) bude tam. ✕ místo odebere.",
- "Zuerst ein Dokument öffnen.": "Nejprve otevřete dokument."
+ "Zuerst ein Dokument öffnen.": "Nejprve otevřete dokument.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Podepište se na pdfmy.de v mobilu, zvolte „Přenést do PC“ a podržte QR kód před kamerou",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Podepište se na pdfmy.de v mobilu, zvolte <i>„Přenést do PC (QR kód) …“</i> a podržte kód před kamerou. Obrázek zůstane v tomto zařízení.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Podepsáno v mobilu? Zobrazte podpis jako QR kód a převezměte ho kamerou počítače – bez cloudu",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Toto není podpisový kód PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kameru nelze spustit – povolte přístup nebo připojte kameru.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Podržte tento QR kód před kamerou počítače. Tam: <i>„Převzít z mobilu (kamera) …“</i>. Nepřenáší se nic kromě tohoto obrázku.",
+ "Kamera wird gestartet …": "Spouští se kamera …",
+ "QR-Code mit Ihrer Unterschrift": "QR kód s vaším podpisem",
+ "QR-Code vom Handy vor die Kamera halten …": "Podržte QR kód z mobilu před kamerou …",
+ "Unterschrift vom Handy": "Podpis z mobilu",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Podpis převzat z mobilu – zkontrolujte ho a klikněte na „Použít“.",
+ "Vom Handy übernehmen (Kamera) …": "Převzít z mobilu (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Přenést do PC (QR kód) …"
 }

@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Dijital imza damgasının yeri",
  "Platz für den Stempel der digitalen Signatur …": "Dijital imza damgasının yeri …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Damganın yeri seçildi – sonraki “Dijital imzala” işleminde (görünür damgayla) orada yer alır. ✕ yeri kaldırır.",
- "Zuerst ein Dokument öffnen.": "Önce bir belge açın."
+ "Zuerst ein Dokument öffnen.": "Önce bir belge açın.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Telefonda pdfmy.de üzerinde imzalayın, “PC’ye aktar” seçeneğini seçin ve QR kodu kameraya tutun",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Telefonda pdfmy.de üzerinde imzalayın, <i>“PC’ye aktar (QR kod) …”</i> seçeneğini seçin ve kodu kameraya tutun. Görüntü bu cihazda kalır.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Telefonda mı çizdiniz? İmzayı QR kod olarak gösterin ve PC’nin kamerasıyla alın – bulut olmadan",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Bu bir PDFMy imza kodu değil.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Kamera başlatılamıyor – lütfen erişime izin verin veya bir kamera bağlayın.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Bu QR kodu PC’nin kamerasına tutun. Orada: <i>“Telefondan al (kamera) …”</i>. Bu görüntü dışında hiçbir şey aktarılmaz.",
+ "Kamera wird gestartet …": "Kamera başlatılıyor …",
+ "QR-Code mit Ihrer Unterschrift": "İmzanızı içeren QR kod",
+ "QR-Code vom Handy vor die Kamera halten …": "Telefondaki QR kodu kameraya tutun …",
+ "Unterschrift vom Handy": "Telefondan imza",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "İmza telefondan alındı – kontrol edin ve “Uygula”ya tıklayın.",
+ "Vom Handy übernehmen (Kamera) …": "Telefondan al (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "PC’ye aktar (QR kod) …"
 }

@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Место для штампа цифровой подписи",
  "Platz für den Stempel der digitalen Signatur …": "Место для штампа цифровой подписи …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Место для штампа выбрано – при следующем «Поставить цифровую подпись» (с видимым штампом) он будет там. ✕ удаляет место.",
- "Zuerst ein Dokument öffnen.": "Сначала откройте документ."
+ "Zuerst ein Dokument öffnen.": "Сначала откройте документ.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Подпишите на pdfmy.de в телефоне, выберите «Перенести на ПК» и поднесите QR-код к камере",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Подпишите на pdfmy.de в телефоне, выберите <i>«Перенести на ПК (QR-код) …»</i> и поднесите код к камере. Изображение остаётся на этом устройстве.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Подписали в телефоне? Покажите подпись как QR-код и получите её камерой ПК – без облака",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Это не код подписи PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Не удаётся запустить камеру – разрешите доступ или подключите камеру.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Поднесите этот QR-код к камере ПК. Там: <i>«Получить с телефона (камера) …»</i>. Не передаётся ничего, кроме этого изображения.",
+ "Kamera wird gestartet …": "Запуск камеры …",
+ "QR-Code mit Ihrer Unterschrift": "QR-код с вашей подписью",
+ "QR-Code vom Handy vor die Kamera halten …": "Поднесите QR-код с телефона к камере …",
+ "Unterschrift vom Handy": "Подпись с телефона",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Подпись получена с телефона – проверьте и нажмите «Применить».",
+ "Vom Handy übernehmen (Kamera) …": "Получить с телефона (камера) …",
+ "Zum PC übertragen (QR-Code) …": "Перенести на ПК (QR-код) …"
 }

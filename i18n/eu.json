@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Sinadura digitalaren zigiluaren lekua",
  "Platz für den Stempel der digitalen Signatur …": "Sinadura digitalaren zigiluaren lekua …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Zigiluaren lekua aukeratuta – hurrengo «Sinatu digitalki» egitean (zigilu ikusgaiarekin) han egongo da. ✕ ikurrak lekua kentzen du.",
- "Zuerst ein Dokument öffnen.": "Ireki lehenik dokumentu bat."
+ "Zuerst ein Dokument öffnen.": "Ireki lehenik dokumentu bat.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Sinatu pdfmy.de-n mugikorrean, aukeratu «Bidali PCra» eta jarri QR kodea kameraren aurrean",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Sinatu pdfmy.de-n mugikorrean, aukeratu <i>«Bidali PCra (QR kodea) …»</i> eta jarri kodea kameraren aurrean. Irudia gailu honetan geratzen da.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Mugikorrean marraztu duzu? Erakutsi sinadura QR kode gisa eta hartu PCaren kamerarekin, hodeirik gabe",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Hau ez da PDFMy-ren sinadura-kode bat.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Ezin da kamera abiarazi: eman sarbidea edo konektatu kamera bat.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Jarri QR kode hau PCaren kameraren aurrean. Han: <i>«Hartu mugikorretik (kamera) …»</i>. Irudi hau baino ez da transferitzen.",
+ "Kamera wird gestartet …": "Kamera abiarazten …",
+ "QR-Code mit Ihrer Unterschrift": "QR kodea zure sinadurarekin",
+ "QR-Code vom Handy vor die Kamera halten …": "Jarri mugikorreko QR kodea kameraren aurrean …",
+ "Unterschrift vom Handy": "Sinadura mugikorretik",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Sinadura mugikorretik hartu da: egiaztatu eta sakatu «Aplikatu».",
+ "Vom Handy übernehmen (Kamera) …": "Hartu mugikorretik (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Bidali PCra (QR kodea) …"
 }

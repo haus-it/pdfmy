@@ -4834,5 +4834,18 @@
  "Platz für den Stempel der digitalen Signatur": "موضع ختم التوقيع الرقمي",
  "Platz für den Stempel der digitalen Signatur …": "موضع ختم التوقيع الرقمي …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "تم اختيار موضع الختم – عند «التوقيع الرقمي» التالي (مع ختم مرئي) سيظهر هناك. ✕ يزيل الموضع.",
- "Zuerst ein Dokument öffnen.": "افتح مستندًا أولًا."
+ "Zuerst ein Dokument öffnen.": "افتح مستندًا أولًا.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "وقّع على pdfmy.de بالهاتف، واختر «نقل إلى الحاسوب» ثم ضع رمز QR أمام الكاميرا",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "وقّع على pdfmy.de بالهاتف، واختر <i>«نقل إلى الحاسوب (رمز QR) …»</i> ثم ضع الرمز أمام الكاميرا. تبقى الصورة على هذا الجهاز.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "وقّعت على الهاتف؟ اعرض التوقيع كرمز QR واستلمه بكاميرا الحاسوب – دون سحابة",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "هذا ليس رمز توقيع من PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "تعذّر تشغيل الكاميرا – يُرجى السماح بالوصول أو توصيل كاميرا.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "ضع رمز QR هذا أمام كاميرا الحاسوب. وهناك: <i>«استلام من الهاتف (الكاميرا) …»</i>. لا يُنقل شيء سوى هذه الصورة.",
+ "Kamera wird gestartet …": "جارٍ تشغيل الكاميرا …",
+ "QR-Code mit Ihrer Unterschrift": "رمز QR بتوقيعك",
+ "QR-Code vom Handy vor die Kamera halten …": "ضع رمز QR من الهاتف أمام الكاميرا …",
+ "Unterschrift vom Handy": "توقيع من الهاتف",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "تم استلام التوقيع من الهاتف – تحقّق منه وانقر «تطبيق».",
+ "Vom Handy übernehmen (Kamera) …": "استلام من الهاتف (الكاميرا) …",
+ "Zum PC übertragen (QR-Code) …": "نقل إلى الحاسوب (رمز QR) …"
 }

@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Miejsce na pieczęć podpisu cyfrowego",
  "Platz für den Stempel der digitalen Signatur …": "Miejsce na pieczęć podpisu cyfrowego …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Miejsce na pieczęć wybrane – przy następnym „Podpisz cyfrowo” (z widoczną pieczęcią) znajdzie się tam. ✕ usuwa miejsce.",
- "Zuerst ein Dokument öffnen.": "Najpierw otwórz dokument."
+ "Zuerst ein Dokument öffnen.": "Najpierw otwórz dokument.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Podpisz na pdfmy.de w telefonie, wybierz „Przenieś na komputer” i przyłóż kod QR do kamery",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Podpisz na pdfmy.de w telefonie, wybierz <i>„Przenieś na komputer (kod QR) …”</i> i przyłóż kod do kamery. Obraz pozostaje na tym urządzeniu.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Podpis narysowany w telefonie? Pokaż go jako kod QR i pobierz kamerą komputera – bez chmury",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "To nie jest kod podpisu PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Nie można uruchomić kamery – zezwól na dostęp lub podłącz kamerę.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Przyłóż ten kod QR do kamery komputera. Tam: <i>„Pobierz z telefonu (kamera) …”</i>. Nie jest przesyłane nic poza tym obrazem.",
+ "Kamera wird gestartet …": "Uruchamianie kamery …",
+ "QR-Code mit Ihrer Unterschrift": "Kod QR z Twoim podpisem",
+ "QR-Code vom Handy vor die Kamera halten …": "Przyłóż kod QR z telefonu do kamery …",
+ "Unterschrift vom Handy": "Podpis z telefonu",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Podpis pobrany z telefonu – sprawdź i kliknij „Zastosuj”.",
+ "Vom Handy übernehmen (Kamera) …": "Pobierz z telefonu (kamera) …",
+ "Zum PC übertragen (QR-Code) …": "Przenieś na komputer (kod QR) …"
 }

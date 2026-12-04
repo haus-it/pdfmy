@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Месца для штампа лічбавага подпісу",
  "Platz für den Stempel der digitalen Signatur …": "Месца для штампа лічбавага подпісу …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Месца для штампа выбрана – пры наступным «Падпісаць лічбавым подпісам» (з бачным штампам) ён стане там. ✕ выдаляе месца.",
- "Zuerst ein Dokument öffnen.": "Спачатку адкрыйце дакумент."
+ "Zuerst ein Dokument öffnen.": "Спачатку адкрыйце дакумент.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Падпішыце на pdfmy.de у тэлефоне, выберыце «Перанесці на ПК» і паднясіце QR-код да камеры",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Падпішыце на pdfmy.de у тэлефоне, выберыце <i>«Перанесці на ПК (QR-код) …»</i> і паднясіце код да камеры. Выява застаецца на гэтай прыладзе.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Падпісалі ў тэлефоне? Пакажыце подпіс як QR-код і атрымайце яго камерай ПК – без воблака",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Гэта не код подпісу PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Не ўдаецца запусціць камеру – дазвольце доступ або падключыце камеру.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Паднясіце гэты QR-код да камеры ПК. Там: <i>«Атрымаць з тэлефона (камера) …»</i>. Не перадаецца нічога, акрамя гэтай выявы.",
+ "Kamera wird gestartet …": "Запуск камеры …",
+ "QR-Code mit Ihrer Unterschrift": "QR-код з вашым подпісам",
+ "QR-Code vom Handy vor die Kamera halten …": "Паднясіце QR-код з тэлефона да камеры …",
+ "Unterschrift vom Handy": "Подпіс з тэлефона",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Подпіс атрыманы з тэлефона – праверце і націсніце «Ужыць».",
+ "Vom Handy übernehmen (Kamera) …": "Атрымаць з тэлефона (камера) …",
+ "Zum PC übertragen (QR-Code) …": "Перанесці на ПК (QR-код) …"
 }

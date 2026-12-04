@@ -4834,5 +4834,18 @@
  "Platz für den Stempel der digitalen Signatur": "جای مهر امضای دیجیتال",
  "Platz für den Stempel der digitalen Signatur …": "جای مهر امضای دیجیتال …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "جای مهر انتخاب شد – در «امضای دیجیتال» بعدی (با مهر قابل مشاهده) آنجا قرار می‌گیرد. ✕ جا را حذف می‌کند.",
- "Zuerst ein Dokument öffnen.": "ابتدا یک سند باز کنید."
+ "Zuerst ein Dokument öffnen.": "ابتدا یک سند باز کنید.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "در موبایل روی pdfmy.de امضا کنید، «انتقال به رایانه» را انتخاب کنید و کد QR را جلوی دوربین بگیرید",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "در موبایل روی pdfmy.de امضا کنید، <i>«انتقال به رایانه (کد QR) …»</i> را انتخاب کنید و کد را جلوی دوربین بگیرید. تصویر روی همین دستگاه می‌ماند.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "در موبایل امضا کردید؟ امضا را به‌صورت کد QR نمایش دهید و با دوربین رایانه دریافت کنید – بدون فضای ابری",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "این کد امضای PDFMy نیست.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "دوربین روشن نمی‌شود – لطفاً دسترسی را مجاز کنید یا یک دوربین وصل کنید.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "این کد QR را جلوی دوربین رایانه بگیرید. آنجا: <i>«دریافت از موبایل (دوربین) …»</i>. جز همین تصویر چیزی منتقل نمی‌شود.",
+ "Kamera wird gestartet …": "دوربین در حال روشن شدن …",
+ "QR-Code mit Ihrer Unterschrift": "کد QR با امضای شما",
+ "QR-Code vom Handy vor die Kamera halten …": "کد QR موبایل را جلوی دوربین بگیرید …",
+ "Unterschrift vom Handy": "امضا از موبایل",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "امضا از موبایل دریافت شد – بررسی کنید و روی «اعمال» کلیک کنید.",
+ "Vom Handy übernehmen (Kamera) …": "دریافت از موبایل (دوربین) …",
+ "Zum PC übertragen (QR-Code) …": "انتقال به رایانه (کد QR) …"
 }

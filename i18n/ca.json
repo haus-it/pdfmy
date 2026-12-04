@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Lloc per al segell de la signatura digital",
  "Platz für den Stempel der digitalen Signatur …": "Lloc per al segell de la signatura digital …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Lloc del segell triat: en la propera «Signa digitalment» (amb segell visible) hi apareixerà. ✕ elimina el lloc.",
- "Zuerst ein Dokument öffnen.": "Obriu primer un document."
+ "Zuerst ein Dokument öffnen.": "Obriu primer un document.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Signeu a pdfmy.de amb el mòbil, trieu «Passa al PC» i poseu el codi QR davant la càmera",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Signeu a pdfmy.de amb el mòbil, trieu <i>«Passa al PC (codi QR) …»</i> i poseu el codi davant la càmera. La imatge es queda en aquest dispositiu.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Signat al mòbil? Mostreu la signatura com a codi QR i agafeu-la amb la càmera del PC, sense núvol",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Aquest no és un codi de signatura de PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "No es pot iniciar la càmera: permeteu l’accés o connecteu una càmera.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Poseu aquest codi QR davant la càmera del PC. Allà: <i>«Agafa del mòbil (càmera) …»</i>. No es transfereix res tret d’aquesta imatge.",
+ "Kamera wird gestartet …": "S’està iniciant la càmera …",
+ "QR-Code mit Ihrer Unterschrift": "Codi QR amb la vostra signatura",
+ "QR-Code vom Handy vor die Kamera halten …": "Poseu el codi QR del mòbil davant la càmera …",
+ "Unterschrift vom Handy": "Signatura del mòbil",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Signatura agafada del mòbil: reviseu-la i feu clic a «Aplica».",
+ "Vom Handy übernehmen (Kamera) …": "Agafa del mòbil (càmera) …",
+ "Zum PC übertragen (QR-Code) …": "Passa al PC (codi QR) …"
 }

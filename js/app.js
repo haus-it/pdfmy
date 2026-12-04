@@ -2140,6 +2140,46 @@ $('#signPad').addEventListener('pointerdown', e => {
 });
 $('#signClear').onclick = () => { strokes = []; drawPad(); };
 $('#signUndo').onclick = () => { strokes.pop(); drawPad(); };
+/* Handy als Zeichenfläche ohne Cloud (app-v381, js/sigqr.js): am Handy zeichnen → QR-Code; am PC mit der Kamera lesen → Striche im
+   Zeichenfeld, danach wie gewohnt „Übernehmen“. Kein Server, keine Kopplung, das Kamerabild bleibt im Browser. */
+let sgQrStream = null, sgQrTimer = 0;
+const sgQrStop = () => { clearInterval(sgQrTimer); sgQrTimer = 0; sgQrStream?.getTracks().forEach(t => t.stop()); sgQrStream = null; };
+$('#sgQrClose').onclick = () => { sgQrStop(); $('#sgQrDlg').close(); };
+$('#sgQrDlg').addEventListener('close', sgQrStop);
+$('#sgQrShow').onclick = async () => {
+  const t = SigQr.encode(strokes);
+  if (!t) return void ($('#sgErr').textContent = I18N.t('Bitte zuerst ins Feld schreiben.'));
+  await loadQrcode();
+  const q = qrcode(0, 'M'); q.addData(t); q.make();
+  const n = q.getModuleCount(), m = 4; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+  $('#sgQrCode').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges" role="img" aria-label="${esc(I18N.t('QR-Code mit Ihrer Unterschrift'))}"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  $('#sgQrShowBox').hidden = false; $('#sgQrScanBox').hidden = true; $('#sgQrDlg').showModal();
+};
+$('#sgQrScan').onclick = async () => {
+  $('#sgQrShowBox').hidden = true; $('#sgQrScanBox').hidden = false; $('#sgQrMsg').textContent = I18N.t('Kamera wird gestartet …'); $('#sgQrDlg').showModal();
+  try {
+    await loadJsQR();
+    sgQrStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    const v = $('#sgQrVideo'); v.srcObject = sgQrStream; await v.play();
+    $('#sgQrMsg').textContent = I18N.t('QR-Code vom Handy vor die Kamera halten …');
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    sgQrTimer = setInterval(() => {
+      if (!v.videoWidth) return;
+      cv.width = v.videoWidth; cv.height = v.videoHeight; cx.drawImage(v, 0, 0);
+      const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'dontInvert' });
+      if (!r?.data) return;
+      const c = $('#signPad'), st = SigQr.decode(r.data, c.width, c.height);
+      if (!st) { $('#sgQrMsg').textContent = I18N.t('Das ist kein Unterschrifts-Code von PDFMy.'); return; }
+      sgQrStop(); $('#sgQrDlg').close();
+      strokes = st; setSigMode('draw'); drawPad(); $('#sgErr').textContent = '';
+      status('Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.');
+    }, 250);
+  } catch (e) {
+    sgQrStop();
+    $('#sgQrMsg').textContent = I18N.t('Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.');
+  }
+};
 $('#signCancel').onclick = () => $('#signDlg').close();
 $('#sgSavedDel').onclick = () => {
   const k = sigKindSel(); if (!confirm(`Gespeicherte ${SIG_KINDS[k]} löschen? Bereits gesetzte bleiben im Dokument.`)) return;

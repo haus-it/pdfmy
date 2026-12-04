@@ -4834,5 +4834,18 @@
  "Platz für den Stempel der digitalen Signatur": "شوێنی مۆری واژۆی دیجیتاڵی",
  "Platz für den Stempel der digitalen Signatur …": "شوێنی مۆری واژۆی دیجیتاڵی …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "شوێنی مۆر هەڵبژێردرا – لە „واژۆی دیجیتاڵی“ داهاتوودا (بە مۆری دیار) لەوێ دەبێت. ✕ شوێنەکە لادەبات.",
- "Zuerst ein Dokument öffnen.": "سەرەتا بەڵگەنامەیەک بکەرەوە."
+ "Zuerst ein Dokument öffnen.": "سەرەتا بەڵگەنامەیەک بکەرەوە.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "لە مۆبایل لەسەر pdfmy.de واژۆ بکە، «گواستنەوە بۆ کۆمپیوتەر» هەڵبژێرە و کۆدی QR بگرە بەردەم کامێرا",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "لە مۆبایل لەسەر pdfmy.de واژۆ بکە، <i>«گواستنەوە بۆ کۆمپیوتەر (کۆدی QR) …»</i> هەڵبژێرە و کۆدەکە بگرە بەردەم کامێرا. وێنەکە لەسەر ئەم ئامێرە دەمێنێتەوە.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "لە مۆبایل واژۆت کرد؟ واژۆکە وەک کۆدی QR پیشان بدە و بە کامێرای کۆمپیوتەر وەریبگرە – بەبێ هەور",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "ئەمە کۆدی واژۆی PDFMy نییە.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "کامێرا دەست پێناکات – تکایە ڕێگە بە دەستگەیشتن بدە یان کامێرایەک ببەستە.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "ئەم کۆدی QR ە بگرە بەردەم کامێرای کۆمپیوتەر. لەوێ: <i>«وەرگرتن لە مۆبایل (کامێرا) …»</i>. جگە لەم وێنەیە هیچ ناگوازرێتەوە.",
+ "Kamera wird gestartet …": "کامێرا دەست پێدەکات …",
+ "QR-Code mit Ihrer Unterschrift": "کۆدی QR بە واژۆکەتەوە",
+ "QR-Code vom Handy vor die Kamera halten …": "کۆدی QR ی مۆبایل بگرە بەردەم کامێرا …",
+ "Unterschrift vom Handy": "واژۆ لە مۆبایلەوە",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "واژۆ لە مۆبایلەوە وەرگیرا – بیپشکنە و کرتە لە «جێبەجێکردن» بکە.",
+ "Vom Handy übernehmen (Kamera) …": "وەرگرتن لە مۆبایل (کامێرا) …",
+ "Zum PC übertragen (QR-Code) …": "گواستنەوە بۆ کۆمپیوتەر (کۆدی QR) …"
 }

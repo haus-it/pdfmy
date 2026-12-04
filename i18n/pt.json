@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Local para o carimbo da assinatura digital",
  "Platz für den Stempel der digitalen Signatur …": "Local para o carimbo da assinatura digital …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Local do carimbo escolhido – na próxima «Assinar digitalmente» (com carimbo visível) ficará aí. ✕ remove o local.",
- "Zuerst ein Dokument öffnen.": "Abra primeiro um documento."
+ "Zuerst ein Dokument öffnen.": "Abra primeiro um documento.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Assine em pdfmy.de no telemóvel, escolha «Transferir para o PC» e mostre o código QR à câmara",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Assine em pdfmy.de no telemóvel, escolha <i>«Transferir para o PC (código QR) …»</i> e mostre o código à câmara. A imagem fica neste dispositivo.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Assinou no telemóvel? Mostre a assinatura como código QR e receba-a com a câmara do PC – sem nuvem",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Este não é um código de assinatura do PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Não é possível iniciar a câmara – permita o acesso ou ligue uma câmara.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Mostre este código QR à câmara do PC. Lá: <i>«Receber do telemóvel (câmara) …»</i>. Nada é transferido além desta imagem.",
+ "Kamera wird gestartet …": "A iniciar a câmara …",
+ "QR-Code mit Ihrer Unterschrift": "Código QR com a sua assinatura",
+ "QR-Code vom Handy vor die Kamera halten …": "Mostre o código QR do telemóvel à câmara …",
+ "Unterschrift vom Handy": "Assinatura do telemóvel",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Assinatura recebida do telemóvel – verifique e clique em «Aplicar».",
+ "Vom Handy übernehmen (Kamera) …": "Receber do telemóvel (câmara) …",
+ "Zum PC übertragen (QR-Code) …": "Transferir para o PC (código QR) …"
 }

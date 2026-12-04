@@ -1679,5 +1679,12 @@
  "Als Datei weitergeben …",
  "Vorlage aus Datei übernehmen …",
  "Für „Digital signieren“: die Stelle wählen, an der der Stempel „Digital signiert von …“ stehen soll",
- "Platz für den Stempel der digitalen Signatur …"
+ "Platz für den Stempel der digitalen Signatur …",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten",
+ "Unterschrift vom Handy",
+ "Zum PC übertragen (QR-Code) …",
+ "Vom Handy übernehmen (Kamera) …"
 ]

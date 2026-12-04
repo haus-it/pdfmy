@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Plek voor het stempel van de digitale handtekening",
  "Platz für den Stempel der digitalen Signatur …": "Plek voor het stempel van de digitale handtekening …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Plek voor het stempel gekozen – bij de volgende „Digitaal ondertekenen” (met zichtbaar stempel) komt het daar. ✕ verwijdert de plek.",
- "Zuerst ein Dokument öffnen.": "Open eerst een document."
+ "Zuerst ein Dokument öffnen.": "Open eerst een document.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Onderteken op pdfmy.de met de telefoon, kies ‘Naar pc overzetten’ en houd de QR-code voor de camera",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Onderteken op pdfmy.de met de telefoon, kies <i>‘Naar pc overzetten (QR-code) …’</i> en houd de code voor de camera. De afbeelding blijft op dit apparaat.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Op de telefoon getekend? Toon de handtekening als QR-code en neem haar over met de camera van de pc – zonder cloud",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Dit is geen handtekeningcode van PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "De camera kan niet worden gestart – sta de toegang toe of sluit een camera aan.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Houd deze QR-code voor de camera van de pc. Daar: <i>‘Van telefoon overnemen (camera) …’</i>. Er wordt niets overgedragen behalve deze afbeelding.",
+ "Kamera wird gestartet …": "Camera wordt gestart …",
+ "QR-Code mit Ihrer Unterschrift": "QR-code met uw handtekening",
+ "QR-Code vom Handy vor die Kamera halten …": "Houd de QR-code van de telefoon voor de camera …",
+ "Unterschrift vom Handy": "Handtekening van telefoon",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Handtekening van de telefoon overgenomen – controleer en klik op ‘Toepassen’.",
+ "Vom Handy übernehmen (Kamera) …": "Van telefoon overnemen (camera) …",
+ "Zum PC übertragen (QR-Code) …": "Naar pc overzetten (QR-code) …"
 }

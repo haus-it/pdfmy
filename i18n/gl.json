@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Lugar para o selo da sinatura dixital",
  "Platz für den Stempel der digitalen Signatur …": "Lugar para o selo da sinatura dixital …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Lugar do selo elixido: na próxima «Asinar dixitalmente» (con selo visible) aparecerá alí. ✕ quita o lugar.",
- "Zuerst ein Dokument öffnen.": "Abra primeiro un documento."
+ "Zuerst ein Dokument öffnen.": "Abra primeiro un documento.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Asine en pdfmy.de co móbil, escolla «Pasar ao PC» e poña o código QR diante da cámara",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Asine en pdfmy.de co móbil, escolla <i>«Pasar ao PC (código QR) …»</i> e poña o código diante da cámara. A imaxe queda neste dispositivo.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Asinado no móbil? Amose a sinatura como código QR e tómea coa cámara do PC, sen nube",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Este non é un código de sinatura de PDFMy.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Non se pode iniciar a cámara: permita o acceso ou conecte unha cámara.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Poña este código QR diante da cámara do PC. Alí: <i>«Tomar do móbil (cámara) …»</i>. Non se transfire nada agás esta imaxe.",
+ "Kamera wird gestartet …": "Iniciando a cámara …",
+ "QR-Code mit Ihrer Unterschrift": "Código QR coa súa sinatura",
+ "QR-Code vom Handy vor die Kamera halten …": "Poña o código QR do móbil diante da cámara …",
+ "Unterschrift vom Handy": "Sinatura do móbil",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Sinatura tomada do móbil: revísea e prema en «Aplicar».",
+ "Vom Handy übernehmen (Kamera) …": "Tomar do móbil (cámara) …",
+ "Zum PC übertragen (QR-Code) …": "Pasar ao PC (código QR) …"
 }

@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Áit do stampa an tsínithe dhigitigh",
  "Platz für den Stempel der digitalen Signatur …": "Áit do stampa an tsínithe dhigitigh …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Áit an stampa roghnaithe – leis an gcéad “Sínigh go digiteach” eile (le stampa infheicthe) beidh sé ansin. Baineann ✕ an áit.",
- "Zuerst ein Dokument öffnen.": "Oscail doiciméad ar dtús."
+ "Zuerst ein Dokument öffnen.": "Oscail doiciméad ar dtús.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Sínigh ar pdfmy.de ar an bhfón, roghnaigh “Aistrigh chuig an ríomhaire” agus coinnigh an cód QR os comhair an cheamara",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Sínigh ar pdfmy.de ar an bhfón, roghnaigh <i>“Aistrigh chuig an ríomhaire (cód QR) …”</i> agus coinnigh an cód os comhair an cheamara. Fanann an íomhá ar an ngléas seo.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Sínithe ar an bhfón? Taispeáin an síniú mar chód QR agus faigh é le ceamara an ríomhaire – gan scamall",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "Ní cód sínithe PDFMy é seo.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "Ní féidir an ceamara a thosú – ceadaigh rochtain nó ceangail ceamara.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Coinnigh an cód QR seo os comhair cheamara an ríomhaire. Ansin: <i>“Faigh ón bhfón (ceamara) …”</i>. Ní aistrítear aon rud ach an íomhá seo.",
+ "Kamera wird gestartet …": "Ceamara á thosú …",
+ "QR-Code mit Ihrer Unterschrift": "Cód QR le do shíniú",
+ "QR-Code vom Handy vor die Kamera halten …": "Coinnigh an cód QR ón bhfón os comhair an cheamara …",
+ "Unterschrift vom Handy": "Síniú ón bhfón",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Síniú faighte ón bhfón – seiceáil é agus cliceáil “Cuir i bhfeidhm”.",
+ "Vom Handy übernehmen (Kamera) …": "Faigh ón bhfón (ceamara) …",
+ "Zum PC übertragen (QR-Code) …": "Aistrigh chuig an ríomhaire (cód QR) …"
 }

@@ -4882,5 +4882,18 @@
  "Platz für den Stempel der digitalen Signatur": "Position for the digital signature stamp",
  "Platz für den Stempel der digitalen Signatur …": "Position for the digital signature stamp …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "Stamp position chosen – the next ‘Digitally sign’ (with visible stamp) places it there. ✕ removes the position.",
- "Zuerst ein Dokument öffnen.": "Open a document first."
+ "Zuerst ein Dokument öffnen.": "Open a document first.",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "Sign on pdfmy.de on your phone, choose ‘Send to PC’ and hold the QR code up to the camera",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "Sign on pdfmy.de on your phone, choose <i>‘Send to PC (QR code) …’</i> and hold the code up to the camera. The image stays on this device.",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "Drawn on your phone? Show the signature as a QR code and take it over with the PC’s camera – no cloud",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "This is not a PDFMy signature code.",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "The camera cannot be started – please allow access or connect a camera.",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "Hold this QR code up to the PC’s camera. There: <i>‘Take from phone (camera) …’</i>. Nothing is transferred except this image.",
+ "Kamera wird gestartet …": "Starting camera …",
+ "QR-Code mit Ihrer Unterschrift": "QR code with your signature",
+ "QR-Code vom Handy vor die Kamera halten …": "Hold the QR code from your phone up to the camera …",
+ "Unterschrift vom Handy": "Signature from phone",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "Signature taken from phone – check it and click ‘Apply’.",
+ "Vom Handy übernehmen (Kamera) …": "Take from phone (camera) …",
+ "Zum PC übertragen (QR-Code) …": "Send to PC (QR code) …"
 }

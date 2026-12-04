@@ -4834,5 +4834,18 @@
  "Platz für den Stempel der digitalen Signatur": "ቦታ ማሕተም ዲጂታላዊ ፌርማ",
  "Platz für den Stempel der digitalen Signatur …": "ቦታ ማሕተም ዲጂታላዊ ፌርማ …",
  "Platz für den Stempel gewählt – beim nächsten „Digital signieren“ (mit sichtbarem Stempel) steht er dort. ✕ entfernt den Platz.": "ቦታ ማሕተም ተመሪጹ – ኣብ ዝቕጽል „ብዲጂታል ፈርም“ (ምስ ዝረአ ማሕተም) ኣብኡ ክኸውን እዩ። ✕ ነቲ ቦታ የልግሶ።",
- "Zuerst ein Dokument öffnen.": "መጀመርያ ሰነድ ክፈቱ።"
+ "Zuerst ein Dokument öffnen.": "መጀመርያ ሰነድ ክፈቱ።",
+ "Am Handy auf pdfmy.de unterschreiben, „Zum PC übertragen“ wählen und den QR-Code vor die Kamera halten": "ብሞባይል ኣብ pdfmy.de ፈርሙ፡ «ናብ ኮምፒዩተር ኣሕልፍ» ምረጹ እሞ QR ኮድ ኣብ ቅድሚ ካሜራ ሓዝዎ",
+ "Am Handy auf pdfmy.de unterschreiben, <i>„Zum PC übertragen (QR-Code) …“</i> wählen und den Code vor die Kamera halten. Das Bild bleibt auf diesem Gerät.": "ብሞባይል ኣብ pdfmy.de ፈርሙ፡ <i>«ናብ ኮምፒዩተር ኣሕልፍ (QR ኮድ) …»</i> ምረጹ እሞ ኮድ ኣብ ቅድሚ ካሜራ ሓዝዎ። እቲ ስእሊ ኣብዚ መሳርሒ ይተርፍ።",
+ "Am Handy gezeichnet? Die Unterschrift als QR-Code anzeigen und mit der Kamera des PCs übernehmen – ohne Cloud": "ብሞባይል ፈሪምኩም? ፌርማ ከም QR ኮድ ኣርእዩ እሞ ብካሜራ ኮምፒዩተር ተቐበልዎ – ብዘይ ደመና",
+ "Das ist kein Unterschrifts-Code von PDFMy.": "እዚ ናይ PDFMy ኮድ ፌርማ ኣይኮነን።",
+ "Die Kamera lässt sich nicht starten – bitte den Zugriff erlauben oder eine Kamera anschließen.": "ካሜራ ክጅምር ኣይከኣለን – በጃኹም ምእታው ፍቐዱ ወይ ካሜራ ኣራኽቡ።",
+ "Halten Sie diesen QR-Code vor die Kamera des PCs. Dort: <i>„Vom Handy übernehmen (Kamera) …“</i>. Nichts wird übertragen außer diesem Bild.": "እዚ QR ኮድ ኣብ ቅድሚ ካሜራ ኮምፒዩተር ሓዝዎ። ኣብኡ፡ <i>«ካብ ሞባይል ተቐበል (ካሜራ) …»</i>። ብዘይካ እዚ ስእሊ ዋላ ሓንቲ ኣይሕለፍን።",
+ "Kamera wird gestartet …": "ካሜራ ይጅምር ኣሎ …",
+ "QR-Code mit Ihrer Unterschrift": "QR ኮድ ምስ ፌርማኹም",
+ "QR-Code vom Handy vor die Kamera halten …": "QR ኮድ ካብ ሞባይል ኣብ ቅድሚ ካሜራ ሓዝዎ …",
+ "Unterschrift vom Handy": "ፌርማ ካብ ሞባይል",
+ "Unterschrift vom Handy übernommen – prüfen und „Übernehmen“ klicken.": "ፌርማ ካብ ሞባይል ተቐቢሉ – ፈትሹ እሞ «ተቐበል» ጠውቑ።",
+ "Vom Handy übernehmen (Kamera) …": "ካብ ሞባይል ተቐበል (ካሜራ) …",
+ "Zum PC übertragen (QR-Code) …": "ናብ ኮምፒዩተር ኣሕልፍ (QR ኮድ) …"
 }
