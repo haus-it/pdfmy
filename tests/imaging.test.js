@@ -169,3 +169,14 @@ test('Whiteboard: ungleiches Licht wird weiß, blasse Stiftfarbe kräftiger', ()
   assert.ok(b[2] - b[0] > 70 && b[0] < 140, 'Blau kräftig: ' + b);
   assert.ok(r[0] - r[1] > 90, 'Rot kräftig: ' + r);
 });
+
+test('Kleine Handy-Aufnahme: Nachschärfen macht weiche, breite Striche wieder schmal (Meldung 2026-0022)', () => {
+  // senkrechter Strich, durch Vergrößern und Unschärfe 12 px breit verlaufen
+  const w = 80, h = 20, g = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dd = Math.abs(x - 40); g[y * w + x] = dd < 2 ? 150 : dd < 8 ? 150 + (dd - 2) * 16 : 246; }
+  const s = I.unsharp(g, w, h, 5, 2.5), at = (a, x) => a[10 * w + x];
+  // Kante steiler: Unterschied zwischen Strichrand und Papiernähe wächst deutlich
+  assert.ok(at(s, 47) - at(s, 43) > 1.5 * (at(g, 47) - at(g, 43)), `steiler: ${at(s, 47) - at(s, 43)} statt ${at(g, 47) - at(g, 43)}`);
+  assert.ok(s[10 * w + 40] < 120, 'Kern dunkler');
+  assert.equal(s[10 * w + 5], 246, 'Papier bleibt');
+});

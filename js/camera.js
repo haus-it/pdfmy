@@ -281,6 +281,26 @@
     let s = 0, n = 0; for (let i = 1; i < d.length; i += 40) { s += d[i]; n++; }
     return n ? s / n : 255;
   }
+  /* Live-Erkennung im Hintergrund (js/camw.js): Das Bild geht an den Worker, sobald er frei ist; verwendet wird das jeweils letzte Ergebnis
+     (höchstens ein Bild alt). Ohne Worker-Unterstützung oder nach einem Fehler wie bisher im Hauptprogramm. */
+  let camW = null, camWBusy = false, camWDet = null, camWOff = false, camWId = 0;
+  function liveDetect(cv) {
+    if (!camW && !camWOff) {
+      try {
+        camW = new Worker('js/camw.js');
+        camW.onmessage = e => { camWBusy = false; if (e.data.error) { console.warn('Kamera-Worker:', e.data.error); return; } if (e.data.id === camWId) camWDet = e.data.r; };
+        camW.onerror = e => { console.warn('Kamera-Worker nicht verfügbar:', e.message || e); camWOff = true; camWBusy = false; camW = null; };
+      } catch (e) { camWOff = true; camW = null; }
+    }
+    if (camW && !camWOff) {
+      if (!camWBusy) {
+        const im = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height);
+        camWBusy = true; camW.postMessage({ id: ++camWId, buf: im.data.buffer, W: cv.width, H: cv.height }, [im.data.buffer]);
+      }
+      return camWDet;   // null, bis das erste Ergebnis da ist (gilt als „kein Blatt“)
+    }
+    return Imaging.detectDocument(cv, 320);
+  }
   function tick(t) {
     raf = requestAnimationFrame(tick);
     const v = $('#camVideo');
@@ -290,7 +310,7 @@
     small.width = Math.round(v.videoWidth * k); small.height = Math.round(v.videoHeight * k);
     small.getContext('2d', { willReadFrequently: true }).drawImage(v, 0, 0, small.width, small.height);
     // iPhone: ist der Grafikspeicher kurz voll (InvalidStateError), dieses Bild auslassen statt einen Programmfehler zu melden
-    let det; try { det = Imaging.detectDocument(small, 320); } catch (e) { if (e?.name !== 'InvalidStateError') console.warn('Live-Erkennung:', e); return; }
+    let det; try { det = liveDetect(small); } catch (e) { if (e?.name !== 'InvalidStateError') console.warn('Live-Erkennung:', e); return; }
     if (plausible(det)) { smooth = smoothCorners(smooth, det.corners); det.corners = smooth; } else smooth = null;
     lastDet = det;
     const ok = plausible(det), fp = ok ? fingerprint(small, det) : null;
@@ -571,7 +591,7 @@
       try { await track.applyConstraints({ width: { ideal: caps.width.max }, height: { ideal: caps.height.max } }); } catch (e) { console.warn('Auflösung:', e); }
     }
     if (caps.focusMode?.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
-    smooth = null; searchSince = 0; closeReview();
+    smooth = null; searchSince = 0; lastDet = null; camWDet = null; closeReview();
     $('#camTorch').hidden = !caps.torch; $('#camTorch').setAttribute('aria-pressed', 'false');
     raf = requestAnimationFrame(tick);
   }

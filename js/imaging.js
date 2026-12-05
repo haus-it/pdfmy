@@ -273,6 +273,15 @@
     return d;
   }
 
+  /* Unscharfe Maske mit Kastenfilter (Radius r, Stärke a) – für kleine Handy-Aufnahmen, die vergrößert wurden (Meldung 2026-0022):
+     dort ist die Schrift weich und breit, ohne Nachschärfen wird sie nach der Aufbereitung fett und läuft zu. g: Graustufen, W×H. */
+  function unsharp(g, W, H, r, a) {
+    const t = new Float32Array(W * H), out = new Uint8ClampedArray(W * H);
+    for (let y = 0; y < H; y++) { let s = 0; const o = y * W; for (let x = -r; x < W; x++) { if (x + r < W) s += g[o + x + r]; if (x - r - 1 >= 0) s -= g[o + x - r - 1]; if (x >= 0) t[o + x] = s / (Math.min(W - 1, x + r) - Math.max(0, x - r) + 1); } }
+    for (let x = 0; x < W; x++) { let s = 0; for (let y = -r; y < H; y++) { if (y + r < H) s += t[(y + r) * W + x]; if (y - r - 1 >= 0) s -= t[(y - r - 1) * W + x];
+      if (y >= 0) { const i = y * W + x, b = s / (Math.min(H - 1, y + r) - Math.max(0, y - r) + 1); out[i] = g[i] + a * (g[i] - b); } } }
+    return out;
+  }
   /* Whiteboard und Tafel (app-v383): Spiegelungen und ungleiches Licht ausgleichen (Hintergrund → weiß), Stiftfarben kräftig.
      Blasse Marker auf grauem Grund werden so wieder lesbar; Reste von Gewischtem (sehr hell) verschwinden. d: RGBA, wird verändert. */
   function whiteboardData(d, W, H) {
@@ -294,7 +303,8 @@
 
   /* Aufbereitung: document = Papier weiß, Schrift kräftig; colordoc = dasselbe, aber Farben bleiben;
      whiteboard = Tafel/Whiteboard; bw = Otsu-Schwarzweiß; gray; original */
-  function enhance(src, mode) {
+  // up: Vergrößerungsfaktor einer kleinen Aufnahme (ab 2: kräftig nachschärfen, Schrift dünner auslegen – Meldung 2026-0022)
+  function enhance(src, mode, up = 1) {
     if (mode === 'whiteboard') {
       const c = canvas(src.width, src.height), ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(src, 0, 0);
@@ -328,7 +338,7 @@
     if (mode !== 'gray') fillHoles(d, c.width, c.height, findHoles(d, c.width, c.height));
     let g = new Uint8Array(n); const hist = new Uint32Array(256);
     for (let i = 0, j = 0; i < n; i++, j += 4) g[i] = (d[j] * 0.299 + d[j + 1] * 0.587 + d[j + 2] * 0.114) | 0;
-    if (mode === 'document' || mode === 'bw') { g = flatten(g, c.width, c.height); if (Math.max(c.width, c.height) < 2600) g = sharpen(g, c.width, c.height, 0.5); }
+    if (mode === 'document' || mode === 'bw') { g = flatten(g, c.width, c.height); if (up >= 2) g = unsharp(g, c.width, c.height, Math.round(2 * up), 2.5); else if (Math.max(c.width, c.height) < 2600) g = sharpen(g, c.width, c.height, 0.5); }
     for (let i = 0; i < n; i++) hist[g[i]]++;
     const lut = new Uint8ClampedArray(256);
     const pct = q => { let acc = 0; const t = n * q; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= t) return v; } return 255; };
@@ -337,7 +347,7 @@
       // Papierhelligkeit = Median; Schwarzpunkt mind. 80 darunter, damit leere Seiten weiß bleiben.
       // Weißpunkt zwischen Schrift (Otsu-Grenze) und Papier: hellgraue, durchscheinende Rückseite wird weiß.
       const paper = pct(0.55), lo = Math.min(pct(0.005), paper - 80), t = otsu(hist, n);
-      const hi = Math.max(lo + 20, Math.min(paper - 10, t + Math.round((paper - t) * 0.55)));
+      const hi = Math.max(lo + 20, Math.min(paper - 10, t + Math.round((paper - t) * (up >= 2 ? 0.35 : 0.55))));
       // sanfte Kurve (1,15 statt 1,5): Kantenübergänge bleiben grau, die Schrift wird nicht fett
       for (let v = 0; v < 256; v++) lut[v] = Math.round(Math.pow(clamp((v - lo) / (hi - lo)), 1.15) * 255);
     } else {
@@ -581,7 +591,7 @@
 
   /* Scan aufbereiten wie beim Import (js/app.js, parallel im Worker js/scanw.js): zuschneiden, wenn das Blatt vor einem Untergrund liegt
      (Kamera: immer), gerade richten, Modus „Automatisch“ auflösen, aufbereiten. → { orig, processed, cropped, angle, autoMode } */
-  function prepScan(c, { crop, straighten, fromCamera, mode, photo, detectPhoto }) {   // detectPhoto: Scan „Automatisch“ – Foto und Dokumentart selbst erkennen
+  function prepScan(c, { crop, straighten, fromCamera, mode, photo, detectPhoto, up = 1 }) {   // detectPhoto: Scan „Automatisch“ – Foto und Dokumentart selbst erkennen
     let cropped = false, angle = 0;
     // Foto (gewählt oder bei „Automatisch“ erkannt): ausschneiden, Seitenverhältnis und Farben unverändert, kein Geraderichten nach Text
     if (photo || detectPhoto) {
@@ -606,7 +616,7 @@
     // Automatisch: Bildseite unverändert (nicht bei Kamerafotos – dort braucht es die Aufhellung), Farbdokument, sonst Graustufen-Dokument;
     // beim Scan „Automatisch“ reiner Text als Schwarzweiß-Dokument
     const autoMode = mode === 'auto' ? (!fromCamera && (isPictorial(c) || isCardOnGlass(c)) ? 'original' : isColorful(c) ? 'colordoc' : detectPhoto && isBilevel(c) ? 'bw' : 'document') : null;
-    return { orig: c, processed: enhance(c, autoMode || mode), cropped, angle, autoMode };
+    return { orig: c, processed: enhance(c, autoMode || mode, up), cropped, angle, autoMode };
   }
 
   /* Körnung auf dem Papier (Handyfoto bei wenig Licht): mittlerer Helligkeitssprung zwischen Nachbarpunkten auf hellen Flächen
@@ -700,5 +710,5 @@
     return c;
   }
 
-  root.Imaging = { whiteboardData, pixels, isPictorial, pictorialData, isCardOnGlass, cardData, isDigital, digitalData, grain, smooth, despeckle, ocrCopy, OCR_PARAMS, colorFlatten, findHoles, fillHoles, cleanEdges, canvas, scaled, unline, enhance, hasBackground, average, isColorful, colorfulData, colorLut, isBilevel, compactLayers, rotate90, estimateSkew, skewInfo, rotateBy, deskew, detectDocument, homography, warp, inkRatio, isBlank, blankData, prepScan };
+  root.Imaging = { unsharp, whiteboardData, pixels, isPictorial, pictorialData, isCardOnGlass, cardData, isDigital, digitalData, grain, smooth, despeckle, ocrCopy, OCR_PARAMS, colorFlatten, findHoles, fillHoles, cleanEdges, canvas, scaled, unline, enhance, hasBackground, average, isColorful, colorfulData, colorLut, isBilevel, compactLayers, rotate90, estimateSkew, skewInfo, rotateBy, deskew, detectDocument, homography, warp, inkRatio, isBlank, blankData, prepScan };
 })(self);

@@ -53,6 +53,7 @@ function scene({ W = 480, H = 640, quad, bg = 'dark', light = 0, shadow = 0, see
     else if (bg === 'wood') { const st = Math.sin(x * 0.09 + Math.sin(y * 0.02) * 3) * 18; B = [188 + st + n, 146 + st + n, 104 + st * 0.6 + n]; }
     else if (bg === 'white') B = [226 + n, 226 + n, 222 + n];
     else if (bg === 'check') { const c = ((x / 12 | 0) + (y / 12 | 0)) % 2; B = c ? [235 + n, 235 + n, 235 + n] : [180 + n, 40 + n, 40 + n]; }   // karierte Tischdecke
+    else if (bg === 'newspaper') { const v = (x % 5 < 2 && y % 9 < 3 && rnd() > 0.3) ? 60 : 215; B = [v + n, v + n, v - 4 + n]; }   // Zeitung als Unterlage
     else B = [120 + n * 3, 118 + n * 3, 125 + n * 3];
     if (shadow && cov < 1) { const dd = distOut(x + 0.5, y + 0.5); if (dd < 10) B = B.map(v => v - shadow * (1 - dd / 10)); }
     const lf = 1 - light * (x / W * 0.6 + y / H * 0.4);
@@ -98,6 +99,8 @@ const cases = [
   ['hellblaues Formular auf Holz', { quad: persp, bg: 'wood', paper: [200, 220, 245] }],
   ['karierte Tischdecke in Live-Auflösung (Karo ist kein Schatten)', { W: 240, H: 320, quad: persp, bg: 'check' }],
   ['Handyschatten in Live-Auflösung, Holztisch', { W: 240, H: 320, quad: straight, bg: 'wood', band: [0.2, 0.5, 0.55] }],
+  ['Blatt auf Zeitungspapier', { quad: persp, bg: 'newspaper' }],
+  ['Blatt auf Zeitungspapier, Live-Auflösung', { W: 240, H: 320, quad: straight, bg: 'newspaper' }],
 ];
 for (const [name, o] of cases) {
   test('Blatterkennung: ' + name, () => {
@@ -108,6 +111,13 @@ for (const [name, o] of cases) {
     assert.ok(e < 0.015, `Ecken weichen um ${(e * 100).toFixed(1)} % ab: ${JSON.stringify(r.corners.map(p => p.map(v => +v.toFixed(3))))}`);
   });
 }
+
+test('Nachführen in voller Auflösung auf Zeitungspapier: Ecken aus der Live-Erkennung werden genau', () => {
+  const o = { W: 960, H: 1280, quad: persp, bg: 'newspaper' }, { d, W, H } = scene(o);
+  const hint = o.quad.map(([x, y], i) => [x + (i % 2 ? 0.012 : -0.01), y + 0.01]);
+  const r = D.findDocument(d, W, H, hint);
+  assert.ok(err(D.order(r.corners), o.quad) < 0.006, JSON.stringify(r.corners));
+});
 
 test('Blatterkennung: kein Blatt im Bild → nicht erkannt', () => {
   const { d, W, H } = scene({ quad: [[0.49, 0.49], [0.5, 0.49], [0.5, 0.5], [0.49, 0.5]], bg: 'wood', text: false });
@@ -122,7 +132,7 @@ test('Blatterkennung: Handyschatten auf grauem Tisch – richtig erkannt oder al
 
 test('Blatterkennung: Schattenstreifen oder leerer Tisch ist kein Blatt', () => {
   const tiny = [[0.49, 0.49], [0.5, 0.49], [0.5, 0.5], [0.49, 0.5]];
-  for (const o of [{ bg: 'wood' }, { bg: 'dark', band: [0.3, 0.6, 0.6] }, { bg: 'gray' }]) {
+  for (const o of [{ bg: 'wood' }, { bg: 'dark', band: [0.3, 0.6, 0.6] }, { bg: 'gray' }, { bg: 'newspaper' }, { bg: 'newspaper', W: 240, H: 320 }]) {
     const { d, W, H } = scene({ quad: tiny, text: false, ...o });
     assert.equal(D.findDocument(d, W, H).found, false, JSON.stringify(o));
   }

@@ -4,6 +4,14 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-05
 
+### Handy-Scan: saubere Schrift bei kleinen Aufnahmen, Zeitung als Unterlage, Erkennung im Hintergrund (app-v384)
+Aus Meldung 2026-0022 („Darstellung verbessern, noch zu unsauber beim Scannen mit dem Handy“, Android 10, einfaches Gerät):
+- **Ursache nachgestellt:** Liefert die Kamera nur ein Videobild (z. B. 1280×720), ist das Blatt rund 620 Bildpunkte breit, leicht unscharf und JPEG-komprimiert. Nach dem Vergrößern und Aufbereiten war die Schrift 2,4-mal so fett wie im Original, Buchstaben liefen zusammen.
+- **Behoben:** Kleine Aufnahmen (ab Faktor 2 vergrößert) werden nach dem Lichtausgleich kräftig nachgeschärft (unscharfe Maske, Radius nach Vergrößerung), der Weißpunkt liegt näher an der Schrift – Striche dünn und klar. Mittlere und große Aufnahmen unverändert (dort brachte es nichts).
+- **Blatt auf Zeitungspapier:** Bei stark gemustertem Untergrund zählt zusätzlich der Helligkeitssprung innen/außen entlang der Kanten, die Kanten werden daran nachgeführt (Live- und volle Auflösung). Belastungstest 21 von 21; Gegenprobe „nur Zeitung“ ohne Fehlfund.
+- **Live-Erkennung im Hintergrund:** neuer Worker `js/camw.js`; das Kamerabild bleibt auf einfachen Handys flüssig. Ohne Worker-Unterstützung wie bisher im Hauptprogramm. Im Browser mit simuliertem Kamerabild geprüft (Blatt auf Zeitung erkannt und automatisch aufgenommen).
+- Tests in `tests/docdetect.test.js` und `tests/imaging.test.js`; Hilfe in allen Sprachen.
+
 ### Zehn Lücken beim Scannen geschlossen, Karten in echter Größe (app-v383)
 Abgeglichen mit Adobe Scan, Microsoft Lens, Genius Scan und den Scan-Funktionen von PDF24 – alles auf dem Gerät, ohne Upload (KONZEPT Abschnitt 4 gewahrt):
 - **Karten vom Scannerglas in echter Größe (Meldung 2026-0021):** Ein Ausweis oder eine Scheckkarte allein auf dem Glas landet mit 8,6 cm Breite in der PDF statt auf A4-Breite aufgeblasen (vorher 210 mm bei rund 120 dpi, jetzt 83,6 mm bei 300 dpi). Gilt beim Speichern, Stempeln, Neu-Umbrechen und Verkleinern.

@@ -199,6 +199,46 @@
     return 0.6 * per.reduce((s, v) => s + v, 0) / 4 + 0.4 * Math.min(...per);
   }
 
+  /* Stark gemusterter Untergrund (Zeitung, Prospekt): Das Druckmuster treibt die Kantenschwelle so hoch, dass die echte Blattkante nicht mehr
+     zählt. Dann zählt der Helligkeitsunterschied quer zur Kante: innen (Papierrand, gemittelt) gleichmäßig heller als außen.
+     Je Kante Anteil der Stellen mit klarem Unterschied in derselben Richtung; kombiniert wie support(). */
+  function sideSupport(E, q) {
+    const per = [], P = E.P, W = E.W, H = E.H, at = (x, y) => P[Math.max(0, Math.min(H - 1, Math.round(y))) * W + Math.max(0, Math.min(W - 1, Math.round(x)))];
+    for (let k = 0; k < 4; k++) {
+      const a = q[k], b = q[(k + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L;
+      const onBorder = [a, b].every(p => p[0] < 2 || p[1] < 2 || p[0] > W - 3 || p[1] > H - 3);
+      if (onBorder) { per.push(0.5); continue; }
+      let pos = 0, neg = 0, n = 0;
+      for (let s = 0; s < 40; s++) {
+        const t = 0.05 + 0.9 * s / 39, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t; n++;
+        let inn = 0, out = 0; for (let d = 3; d <= 7; d++) { inn += at(px - nx * d, py - ny * d); out += at(px + nx * d, py + ny * d); }
+        const diff = (inn - out) / 5; if (diff > 12) pos++; else if (diff < -12) neg++;
+      }
+      per.push(Math.max(pos, neg) / n);
+    }
+    return 0.6 * per.reduce((s, v) => s + v, 0) / 4 + 0.4 * Math.min(...per);
+  }
+  /* Kanten auf gemustertem Untergrund nachführen: jede Kante als Ganzes quer verschieben (±r) und leicht kippen, bis der Sprung zwischen
+     innen und außen am größten ist; neue Ecken = Schnittpunkte der Kanten. */
+  function sideRefine(E, q, r) {
+    const P = E.P, W = E.W, H = E.H, at = (x, y) => P[Math.max(0, Math.min(H - 1, Math.round(y))) * W + Math.max(0, Math.min(W - 1, Math.round(x)))];
+    const lines = [];
+    for (let k = 0; k < 4; k++) {
+      const a = q[k], b = q[(k + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L;
+      let best = -1, ba = a, bb = b;
+      for (let da = -r; da <= r; da++) for (let db = -r; db <= r; db++) {
+        const A = [a[0] + nx * da, a[1] + ny * da], B = [b[0] + nx * db, b[1] + ny * db];
+        let s = 0;
+        for (let i = 0; i < 24; i++) { const t = 0.08 + 0.84 * i / 23, px = A[0] + (B[0] - A[0]) * t, py = A[1] + (B[1] - A[1]) * t;
+          s += at(px - nx * 2, py - ny * 2) + at(px - nx * 4, py - ny * 4) - at(px + nx * 2, py + ny * 2) - at(px + nx * 4, py + ny * 4); }
+        if (s > best) { best = s; ba = A; bb = B; }
+      }
+      lines.push([ba, bb]);
+    }
+    const out = [];
+    for (let k = 0; k < 4; k++) { const x = intersect(lines[(k + 3) % 4], lines[k]); if (!x) return q; out.push(x); }
+    return anglesOk(out) ? out : q;
+  }
   // Anteil der Punkte von a nach b, an denen eine Kante parallel zu ab liegt (gleiche Hell/Dunkel-Richtung)
   function segEdge(E, a, b, r = 2) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L, N = Math.max(6, Math.min(40, Math.round(L / 2)));
@@ -303,8 +343,9 @@
     const R = Math.max(3, Math.round(0.02 * Math.max(W, H)));
     if (hint) {
       let q = hint.map(([x, y]) => [x * (W - 1), y * (H - 1)]);
-      q = refine(E, q, R); q = refine(E, q, Math.max(2, R >> 1));
-      const sc = support(E, q);
+      if (E.edgeT > 100) q = order(sideRefine(E, order(q), Math.max(2, R >> 1)));   // Zeitung o. Ä.: Druckmuster würde die Kantensuche ablenken
+      else { q = refine(E, q, R); q = refine(E, q, Math.max(2, R >> 1)); }
+      const sc = E.edgeT > 100 ? Math.max(support(E, q), 0.9 * sideSupport(E, q)) : support(E, q);
       return { corners: anglesOk(q) ? norm(inset(q, W, H)) : hint, found: true, score: sc };
     }
     const n = W * H, cands = [];
@@ -344,7 +385,7 @@
           const A = area(q) / n;
           // Liegen drei Kanten auf dem Bildrand, ist nur eine echte Kante zu sehen (Schattenstreifen, Tischkante, leerer Tisch) – kein Blatt
           const bad = A < MIN_AREA || A > 0.985 || !anglesOk(q) || q.filter((p, k) => [p, q[(k + 1) % 4]].every(r => r[0] < 3 || r[1] < 3 || r[0] > W - 4 || r[1] > H - 4)).length >= 3;
-          v = bad ? { bad } : { q, A, sup: support(E, q) };
+          v = bad ? { bad } : { q, A, sup: E.edgeT > 100 ? Math.max(support(E, q), 0.9 * sideSupport(E, q)) : support(E, q) };
           seen.set(k0, v);
         }
         if (v.bad) continue;
@@ -362,6 +403,7 @@
     if (!best || best.score < 0.4) return { corners: full, found: false, score: best ? best.score : 0, shadow: !!best?.th };
     // Bestes Ergebnis wird von einer Schattenkante begrenzt: lieber nicht erkannt (Hinweis in der Kamera) als falsch zugeschnitten
     if (best.th) return { corners: full, found: false, score: best.score, shadow: true };
+    if (E.edgeT > 100) best = { ...best, q: order(sideRefine(E, best.q, Math.max(2, R >> 1))) };   // Zeitung o. Ä. als Unterlage
     const ext = order(extend(E, best.q));
     if (ext.some((p, i) => Math.hypot(p[0] - best.q[i][0], p[1] - best.q[i][1]) > 2)) {
       const r = order(refine(E, ext, Math.max(2, R >> 1))), A = area(r) / n;

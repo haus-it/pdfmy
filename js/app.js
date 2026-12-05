@@ -673,7 +673,8 @@ function scanPage(r, label, lowRes, mode) {
 }
 function addScan(c, label, fromCamera = false) {
   const lowRes = !!c.lowRes || c.width < 1000;   // vor dem Zuschneiden merken
-  const p = scanPage(Imaging.prepScan(c, scanOpts(fromCamera)), label, lowRes, S.mode);
+  const up = c.upScale || 1, p = scanPage(Imaging.prepScan(c, { ...scanOpts(fromCamera), up }), label, lowRes, S.mode);
+  if (up > 1) p.upScale = up;   // kleine Handy-Aufnahme, vergrößert: beim Neu-Aufbereiten wieder nachschärfen
   readQr(p, p.orig);
   state.pages.push(p);
 }
@@ -933,7 +934,7 @@ function effMode(p) {
   return p.autoMode ||= Imaging.isPictorial(p.orig) || Imaging.isCardOnGlass(p.orig) ? 'original' : Imaging.isColorful(p.orig) ? 'colordoc' : 'document';
 }
 function reprocess(p) {
-  p.processed = Imaging.enhance(p.orig, effMode(p));
+  p.processed = Imaging.enhance(p.orig, effMode(p), p.upScale || 1);
   p.w = p.processed.width; p.h = p.processed.height; p.thumb = null; p.thumbL = null; p.blank = p.separator ? true : undefined;
 }
 
