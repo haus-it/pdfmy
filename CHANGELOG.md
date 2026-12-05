@@ -2,6 +2,18 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-05
+
+### Handy-Scan erkennt Blätter zuverlässiger (app-v382)
+Aus Meldung 2026-0022 („zu unsauber beim Scannen mit dem Handy“) und einem Belastungstest mit 21 schwierigen Alltagsfällen und 7 Gegenproben ohne Blatt (`js/docdetect.js`):
+- **Schatten von Handy oder Arm quer über dem Blatt:** Bisher schnitt die Erkennung das Blatt an der Schattenkante ab – und war sich dabei sicher. Neu: Kanten, die über die Blattecken hinaus als einzelne Gerade auf dem Tisch weiterlaufen, gelten als Schatten- oder Tischkante; zusätzlich ein Kandidat nach Farbton (bleibt im Schatten gleich) und die Vereinigung aller hellen Flächen. Lässt sich ein Schatten nicht vom Blattrand unterscheiden, nimmt die Kamera nicht auf und zeigt „Schatten quer über dem Blatt – Handy etwas höher halten …“ statt falsch zuzuschneiden.
+- **Karomuster bleibt Untergrund:** Steht eine Gerade nicht allein (weitere parallele Kanten daneben), ist sie Muster, kein Schatten.
+- **Kleine Belege:** Postkarte, Überweisungsträger und Kassenbon mit Abstand (ab 5 % des Bilds statt 12 %); die automatische Aufnahme löst bei kleinen Flächen nur bei sicherer Erkennung aus.
+- **Fehlfunde verworfen:** Vierecke mit drei Kanten auf dem Bildrand (Schattenstreifen, leerer Tisch) gelten nicht mehr als Blatt – vorher hätte ein Schattenstreifen auf dunklem Tisch eine Aufnahme ausgelöst.
+- **Schneller:** gleiche Vierecke aus mehreren Kandidaten nur einmal nachführen; Live-Erkennung auf älteren Handys flüssig.
+- Ergebnis Live-Auflösung: 20 von 21 Fällen richtig (vorher 17), alle Gegenproben ohne Fehlfund. Offen: Blatt auf Zeitungspapier. Neue Fälle in `tests/docdetect.test.js` und `tests/camera.test.js`; Hilfe ergänzt, in allen Sprachen.
+- **Build:** Test `tests/buildlist.test.js` – jedes Skript aus index.html muss im Web-Build stehen (Ausfall beim ersten Ausrollen von v381).
+
 ## 2026-12-04
 
 ### Kostenlos belegt, Merkblatt für Behörden, Signaturen unabhängig geprüft, Stempelplatz selbst wählen (app-v381)

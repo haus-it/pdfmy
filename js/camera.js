@@ -19,8 +19,9 @@
   // Ist die Erkennung gut genug für eine automatische Aufnahme?
   function plausible(det) {
     if (!det || !det.found) return false;
-    const A = quadArea(det.corners);
-    return A > 0.16 && A < 0.97 && (det.score != null ? det.score > 0.4 : det.fill == null || det.fill > 0.8) && anglesOk(det.corners);
+    // kleine Belege (Postkarte, Überweisungsträger, Kassenbon mit Abstand) nur bei sicherer Erkennung – sonst löst ein Bilderrahmen aus
+    const A = quadArea(det.corners), sure = det.score != null && det.score >= 0.8;
+    return A > (sure ? 0.05 : 0.16) && A < 0.97 && (det.score != null ? det.score > 0.4 : det.fill == null || det.fill > 0.8) && anglesOk(det.corners);
   }
   // Unterschied zweier kleiner Graustufen-Abdrücke (0–255): hat sich das Blatt geändert?
   const fpDiff = (a, b) => { if (!a || !b || a.length !== b.length) return 255; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; };
@@ -283,6 +284,7 @@
       setHint(li === 'dark' ? darkHint() : li === 'glare' ? 'Spiegelung auf dem Blatt – Handy etwas schräg halten oder Licht von der Seite' : auto ? 'Blatt erkannt – ruhig halten …' : 'Blatt erkannt – auf den Auslöser tippen');
     }
     else if (tooDark(meanLight(small))) setHint(darkHint());
+    else if (det?.shadow) setHint('Schatten quer über dem Blatt – Handy etwas höher halten oder Licht von oben, dann nimmt PDFMy es auf');
     else if (searchSince && t - searchSince > 4500) setHint('Kein Blatt erkannt – auf einen dunklen Untergrund legen, etwas Abstand halten oder selbst auslösen');
     else setHint(shots.length ? `${shots.length} Seite(n) – nächstes Blatt ins Bild` : 'Blatt auf eine dunkle Fläche legen und ins Bild halten');
   }

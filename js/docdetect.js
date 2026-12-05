@@ -200,16 +200,71 @@
   }
 
   // Anteil der Punkte von a nach b, an denen eine Kante parallel zu ab liegt (gleiche Hell/Dunkel-Richtung)
-  function segEdge(E, a, b) {
+  function segEdge(E, a, b, r = 2) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L, N = Math.max(6, Math.min(40, Math.round(L / 2)));
     let pos = 0, neg = 0;
     for (let s = 0; s < N; s++) {
       const t = (s + 0.5) / N, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
-      let best = 0, bv = 0; for (let d = -2; d <= 2; d++) { const v = edgeAt(E, px + nx * d, py + ny * d, nx, ny); if (Math.abs(v) > best) { best = Math.abs(v); bv = v; } }
+      let best = 0, bv = 0; for (let d = -r; d <= r; d++) { const v = edgeAt(E, px + nx * d, py + ny * d, nx, ny); if (Math.abs(v) > best) { best = Math.abs(v); bv = v; } }
       if (best >= E.edgeT) bv > 0 ? pos++ : neg++;
     }
     return Math.max(pos, neg) / N;
   }
+  /* Wie segEdge mit Suchradius r, aber die Treffer müssen eine gerade Linie bilden (gleicher Abstand zur Strecke, gleiche Hell/Dunkel-Richtung):
+     Karomuster oder Holzmaserung haben überall Kanten, aber keine durchgehende Gerade. */
+  function lineEdge(E, a, b, r) {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L, N = Math.max(6, Math.min(40, Math.round(L / 2)));
+    const hits = [];
+    for (let s = 0; s < N; s++) {
+      const t = (s + 0.5) / N, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
+      let best = 0, bd = 0, bv = 0; for (let d = -r; d <= r; d++) { const v = edgeAt(E, px + nx * d, py + ny * d, nx, ny); if (Math.abs(v) > best) { best = Math.abs(v); bd = d; bv = v; } }
+      if (best >= E.edgeT) hits.push([bd, bv > 0]);
+    }
+    if (!hits.length) return 0;
+    const sign = hits.filter(h => h[1]).length * 2 >= hits.length, ds = hits.filter(h => h[1] === sign).map(h => h[0]).sort((x, y) => x - y), md = ds[ds.length >> 1];
+    // Steht die Gerade allein? Weitere parallele Kanten daneben (Karo, Streifen, Zeitungsspalten) → Muster des Untergrunds, kein Schatten
+    let alt = 0;
+    for (let s = 0; s < N; s++) {
+      const t = (s + 0.5) / N, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
+      for (let d = md - 3 * r; d <= md + 3 * r; d++) if (Math.abs(d - md) > 3 && Math.abs(edgeAt(E, px + nx * d, py + ny * d, nx, ny)) >= E.edgeT) { alt++; break; }
+    }
+    if (alt > N * 0.3) return 0;
+    return ds.filter(d => Math.abs(d - md) <= 1.5).length / N;
+  }
+  /* Schattenkante statt Blattkante? Eine echte Blattkante endet an den Ecken. Die Kante eines Schattens (Handy, Arm, Lampe) oder einer
+     Tischkante läuft dagegen über die Ecken hinaus auf dem Untergrund gerade weiter. Zählt die Kanten des Vierecks, die das tun. */
+  function throughEdges(E, q) {
+    let n = 0;
+    const inImg = p => p[0] >= 2 && p[1] >= 2 && p[0] <= E.W - 3 && p[1] <= E.H - 3;
+    for (let k = 0; k < 4; k++) {
+      const a = q[k], b = q[(k + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+      const g0 = Math.max(4, L * 0.04), g1 = g0 + Math.max(8, L * 0.15);
+      const rr = Math.max(3, Math.round(0.012 * (E.W + E.H)));   // etwas weiter suchen: die Kante ist auf dem Blatt nachgeführt, auf dem Untergrund nicht
+      // Stück der Verlängerung von g0 bis g1 hinter dem Punkt p (Richtung s), am Bildrand gekürzt; zu kurz → nicht beurteilbar (null)
+      const ext = (p, s) => {
+        const at = g => [p[0] + s * u[0] * g, p[1] + s * u[1] * g];
+        let g = g1; while (g > g0 && !inImg(at(g))) g--;
+        return g - g0 >= 8 && inImg(at(g0)) ? lineEdge(E, at(g0), at(g), rr) : null;
+      };
+      const sa = ext(a, -1), sb = ext(b, 1);
+      /* nur beidseitig: Läuft eine Kante nur an einem Ende weiter, ist sie die Seitenkante eines größeren Blatts (z. B. Briefkopf über
+         einer durchgehenden Linie) – das gleicht extend() aus; eine Schattenkante läuft an beiden Enden über das Blatt hinaus */
+      if (sa != null && sb != null && sa >= 0.6 && sb >= 0.6) n++;
+    }
+    return n;
+  }
+  // Anteil eines Vierecks, der in der Maske liegt (Abtastung im Raster)
+  function maskFill(W, H, m, q) {
+    const xs = q.map(p => p[0]), ys = q.map(p => p[1]), x0 = Math.max(0, Math.floor(Math.min(...xs))), x1 = Math.min(W - 1, Math.ceil(Math.max(...xs)));
+    const y0 = Math.max(0, Math.floor(Math.min(...ys))), y1 = Math.min(H - 1, Math.ceil(Math.max(...ys))), st = Math.max(1, Math.round(Math.sqrt((x1 - x0) * (y1 - y0) / 6000)));
+    let n = 0, hit = 0;
+    for (let y = y0; y <= y1; y += st) for (let x = x0; x <= x1; x += st) {
+      let c = false; for (let i = 0, j = 3; i < 4; j = i++) { const [xi, yi] = q[i], [xj, yj] = q[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; }
+      if (c) { n++; hit += m[y * W + x]; }
+    }
+    return n ? hit / n : 0;
+  }
+
   /* Briefkopf nicht abschneiden: Ein randloser farbiger Kopfbalken oder eine durchgehende Linie unter dem Briefkopf sieht für die Papiersuche
      wie die Blattkante aus. Laufen die beiden Seitenkanten des Blatts über eine Kante hinaus gerade weiter und endet dort eine äußere Kante
      (oder der Bildrand), gehört der Streifen zum Blatt → Kante bis dorthin verschieben (je Kante höchstens drei Viertel der gefundenen Seitenlänge). */
@@ -238,6 +293,9 @@
     return q;
   }
 
+  /* kleinste Fläche (Anteil am Bild) für Kandidaten bzw. das gefundene Blatt: auch Postkarte, Überweisungsträger oder Kassenbon,
+     die mit Abstand fotografiert werden (bei kleinen Flächen verlangt camera.js eine sichere Erkennung) */
+  const MIN_FRAC = 0.03, MIN_AREA = 0.05;
   /* rgba: Bilddaten W×H. hint: bekannte Ecken (normiert) → nur nachführen (z. B. bei voller Auflösung nach der Live-Erkennung) */
   function findDocument(rgba, W, H, hint) {
     const E = prepare(rgba, W, H), full = [[0, 0], [1, 0], [1, 1], [0, 1]];
@@ -260,20 +318,50 @@
     for (const tol of [18, 32, 50]) cands.push(grow(W, H, seeds, i => Math.abs(E.P[i] - ref) < tol));
     // 3) von Kanten begrenzte Fläche (weißes Blatt auf hellem Tisch)
     cands.push(grow(W, H, seeds, i => E.mag[i] < E.edgeT * 0.8 && E.P[i] > ref - 70));
+    /* 4) gleicher Farbton wie die Bildmitte (Farbanteile r/(r+g+b), g/(r+g+b) – ändern sich im Schatten nicht): Der Schatten von Handy oder Arm
+       quer über dem Blatt teilt es nach der Helligkeit in zwei Teile, nach dem Farbton nicht. Hilft auf farbigem Untergrund (Holztisch). */
+    {
+      const ch = new Float32Array(2 * n), lum = new Float32Array(n);
+      for (let i = 0, j = 0; i < n; i++, j += 4) { const s = rgba[j] + rgba[j + 1] + rgba[j + 2] + 1; ch[2 * i] = rgba[j] / s; ch[2 * i + 1] = rgba[j + 1] / s; lum[i] = s / 3; }
+      const med = k => seeds.map(i => ch[2 * i + k]).sort((a, b) => a - b)[seeds.length >> 1], r0 = med(0), g0 = med(1);
+      const m4 = new Uint8Array(n); for (let i = 0; i < n; i++) m4[i] = lum[i] > 45 && Math.abs(ch[2 * i] - r0) < 0.02 && Math.abs(ch[2 * i + 1] - g0) < 0.02 ? 1 : 0;
+      cands.push(largest(W, H, m4));
+    }
+    // Alle Flächen zusammen: ein Schatten quer über dem Blatt teilt es in zwei Flächen, das ganze Blatt ist dann in keiner einzelnen voll enthalten
+    const uni = new Uint8Array(n); for (const c of cands) { const frac = c.n / n; if (frac >= MIN_FRAC && frac <= 0.985) for (let i = 0; i < n; i++) uni[i] |= c.m[i]; }
+    cands.push(largest(W, H, uni));   // … deshalb auch die Vereinigung als eigener Kandidat
     let best = null;
+    // Mehrere Kandidaten liefern oft dasselbe Viereck: Nachführen und Kantenprüfung nur einmal je Viereck (Live-Erkennung auf älteren Handys)
+    const seen = new Map(), key = q => q.map(p => Math.round(p[0] / 2) + ',' + Math.round(p[1] / 2)).join(';');
     for (const c of cands) {
-      const frac = c.n / n; if (frac < 0.08 || frac > 0.985) continue;
+      const frac = c.n / n; if (frac < MIN_FRAC || frac > 0.985) continue;
       const qs = maskQuad(W, H, c.m); if (!qs) continue;
-      for (let q of qs) {
-      q = order(refine(E, q, R)); q = order(refine(E, q, Math.max(2, R >> 1)));
-      const A = area(q) / n; if (A < 0.12 || A > 0.985 || !anglesOk(q)) continue;
-      // Füllgrad: Anteil der Maske im Viereck (ohne Löcher durch Schrift → großzügig)
-      const fill = Math.min(1, c.n / (area(q) || 1));
-      const sc = support(E, q) * (fill > 0.55 ? 1 : fill / 0.55);
-      if (!best || sc > best.score + 0.01) best = { q, score: sc, fill, area: A };
+      for (const q0 of qs) {
+        const k0 = key(q0);
+        let v = seen.get(k0);
+        if (!v) {
+          let q = order(refine(E, q0, R)); q = order(refine(E, q, Math.max(2, R >> 1)));
+          const A = area(q) / n;
+          // Liegen drei Kanten auf dem Bildrand, ist nur eine echte Kante zu sehen (Schattenstreifen, Tischkante, leerer Tisch) – kein Blatt
+          const bad = A < MIN_AREA || A > 0.985 || !anglesOk(q) || q.filter((p, k) => [p, q[(k + 1) % 4]].every(r => r[0] < 3 || r[1] < 3 || r[0] > W - 4 || r[1] > H - 4)).length >= 3;
+          v = bad ? { bad } : { q, A, sup: support(E, q) };
+          seen.set(k0, v);
+        }
+        if (v.bad) continue;
+        const { q, A } = v;
+        // Füllgrad: Anteil der Maske im Viereck (ohne Löcher durch Schrift → großzügig); die Vereinigung aller Flächen nur bei Bedarf zählen
+        let fill = Math.min(1, c.n / (area(q) || 1));
+        if (fill <= 0.55) fill = Math.max(fill, v.uf ??= maskFill(W, H, uni, q));
+        const pre = v.sup * (fill > 0.55 ? 1 : fill / 0.55);
+        if (best && pre <= best.score + 0.01) continue;   // kann nicht gewinnen – Schattenprüfung sparen
+        // Kanten, die über die Ecken hinaus weiterlaufen, sind Schatten- oder Tischkanten → abwerten
+        const th = v.th ??= throughEdges(E, q), sc = pre * 0.6 ** th;
+        if (!best || sc > best.score + 0.01) best = { q, score: sc, fill, area: A, th };
       }
     }
-    if (!best || best.score < 0.4) return { corners: full, found: false, score: best ? best.score : 0 };
+    if (!best || best.score < 0.4) return { corners: full, found: false, score: best ? best.score : 0, shadow: !!best?.th };
+    // Bestes Ergebnis wird von einer Schattenkante begrenzt: lieber nicht erkannt (Hinweis in der Kamera) als falsch zugeschnitten
+    if (best.th) return { corners: full, found: false, score: best.score, shadow: true };
     const ext = order(extend(E, best.q));
     if (ext.some((p, i) => Math.hypot(p[0] - best.q[i][0], p[1] - best.q[i][1]) > 2)) {
       const r = order(refine(E, ext, Math.max(2, R >> 1))), A = area(r) / n;

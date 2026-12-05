@@ -16,6 +16,13 @@ test('Plausibles Blatt: Fläche, Winkel, Füllgrad', () => {
   assert.equal(C.plausible(det([[0.1, 0.1], [0.9, 0.1], [0.5, 0.2], [0.1, 0.9]])), false);                 // kein Rechteck
 });
 
+test('Kleine Belege (Postkarte, Überweisungsträger) nur bei sicherer Erkennung', () => {
+  const card = [[0.3, 0.38], [0.72, 0.37], [0.73, 0.6], [0.31, 0.61]];   // rund 10 % des Bilds
+  assert.equal(C.plausible(det(card, { score: 0.95 })), true);
+  assert.equal(C.plausible(det(card, { score: 0.6 })), false);
+  assert.equal(C.plausible(det(card)), false);                            // ohne Bewertung wie bisher erst ab 16 %
+});
+
 test('Auto-Auslöser: erst nach ruhiger Haltezeit, dann keine Doppelten', () => {
   const s = new C.AutoShutter({ steadyMs: 900, cooldownMs: 1200 });
   const fpA = new Uint8Array(256).fill(200), fpB = new Uint8Array(256).fill(120);

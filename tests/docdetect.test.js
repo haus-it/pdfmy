@@ -38,7 +38,7 @@ test('Tabellenlinien entfernen: dünne Rahmen weg, Schrift und dicke Balken blei
 });
 
 // Synthetisches Handyfoto: Blatt (Viereck) mit Schriftzeilen auf einem Untergrund, mit Licht, Schatten und Rauschen
-function scene({ W = 480, H = 640, quad, bg = 'dark', light = 0, shadow = 0, seed = 7, text = true, hand = false, kopf = null, kante = 0 }) {
+function scene({ W = 480, H = 640, quad, bg = 'dark', light = 0, shadow = 0, seed = 7, text = true, hand = false, kopf = null, kante = 0, band = null, paper = null }) {
   let s = seed; const rnd = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
   const Q = quad.map(([x, y]) => [x * W, y * H]);
   const inside = (x, y) => { let c = false; for (let i = 0, j = 3; i < 4; j = i++) { const [xi, yi] = Q[i], [xj, yj] = Q[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
@@ -52,19 +52,21 @@ function scene({ W = 480, H = 640, quad, bg = 'dark', light = 0, shadow = 0, see
     if (bg === 'dark') B = [62 + n, 52 + n, 48 + n];
     else if (bg === 'wood') { const st = Math.sin(x * 0.09 + Math.sin(y * 0.02) * 3) * 18; B = [188 + st + n, 146 + st + n, 104 + st * 0.6 + n]; }
     else if (bg === 'white') B = [226 + n, 226 + n, 222 + n];
+    else if (bg === 'check') { const c = ((x / 12 | 0) + (y / 12 | 0)) % 2; B = c ? [235 + n, 235 + n, 235 + n] : [180 + n, 40 + n, 40 + n]; }   // karierte Tischdecke
     else B = [120 + n * 3, 118 + n * 3, 125 + n * 3];
     if (shadow && cov < 1) { const dd = distOut(x + 0.5, y + 0.5); if (dd < 10) B = B.map(v => v - shadow * (1 - dd / 10)); }
     const lf = 1 - light * (x / W * 0.6 + y / H * 0.4);
     let p = 246 * lf + n * 0.5;
     if (text && cov > 0) { const rel = (y - top) / (bot - top); if (rel > 0.15 && rel < 0.8 && (y % 14) < 3 && distOut(x, y) > W * 0.08 && ((x * 7 + y) % 23) > 4) p = 40; }
-    let C = [p, p, p * 0.99];
+    let C = paper ? paper.map(v => v * p / 246) : [p, p, p * 0.99];
     if (hand && cov > 0 && x < W * 0.33 && y > H * 0.82) C = [205, 160, 135];   // Daumen auf dem Blatt
     if (kopf && cov > 0) {   // Briefkopf: randloser Farbbalken bzw. durchgehende Linie, parallel zur oberen Blattkante
       const [a, b] = Q, L = Math.hypot(b[0] - a[0], b[1] - a[1]), dist = Math.abs((b[0] - a[0]) * (a[1] - y) - (a[0] - x) * (b[1] - a[1])) / L, hgt = bot - top;
       if (kopf.linie ? Math.abs(dist - kopf.linie * hgt) < 1.5 : dist < kopf.h * hgt) C = kopf.c;
     }
     if (kante && y < kante * H) B = [150 + n, 150 + n, 150 + n];   // Tischkante oberhalb des Blatts (zweiter Untergrund)
-    for (let k = 0; k < 3; k++) d[(y * W + x) * 4 + k] = B[k] * (1 - cov) + C[k] * cov;
+    const f = band && y > band[0] * H && y < band[1] * H ? band[2] : 1;   // Schatten von Handy oder Arm quer übers Bild
+    for (let k = 0; k < 3; k++) d[(y * W + x) * 4 + k] = (B[k] * (1 - cov) + C[k] * cov) * f;
     d[(y * W + x) * 4 + 3] = 255;
   }
   return { d, W, H };
@@ -89,6 +91,13 @@ const cases = [
   ['Briefkopf: grüner Balken 25 %, gedreht', { quad: rot, bg: 'gray', kopf: { h: 0.25, c: [0, 90, 60] } }],
   ['Briefkopf: durchgehende Linie darunter, weißer Tisch', { quad: persp, bg: 'white', shadow: 14, kopf: { linie: 0.15, c: [30, 30, 30] } }],
   ['Tischkante über dem Blatt wird nicht mitgenommen', { quad: straight, bg: 'dark', kante: 0.06 }],
+  // Handy-Scan besser (Meldung 2026-0022): Schatten quer über dem Blatt, kleine Belege, farbiges Papier
+  ['Handyschatten quer über dem Blatt, Holztisch', { quad: straight, bg: 'wood', band: [0.2, 0.5, 0.55] }],
+  ['Postkarte klein im Bild (rund 10 %)', { quad: [[0.3, 0.38], [0.72, 0.37], [0.73, 0.6], [0.31, 0.61]], bg: 'dark' }],
+  ['rosa Durchschlag', { quad: persp, bg: 'dark', paper: [250, 215, 225] }],
+  ['hellblaues Formular auf Holz', { quad: persp, bg: 'wood', paper: [200, 220, 245] }],
+  ['karierte Tischdecke in Live-Auflösung (Karo ist kein Schatten)', { W: 240, H: 320, quad: persp, bg: 'check' }],
+  ['Handyschatten in Live-Auflösung, Holztisch', { W: 240, H: 320, quad: straight, bg: 'wood', band: [0.2, 0.5, 0.55] }],
 ];
 for (const [name, o] of cases) {
   test('Blatterkennung: ' + name, () => {
@@ -103,6 +112,20 @@ for (const [name, o] of cases) {
 test('Blatterkennung: kein Blatt im Bild → nicht erkannt', () => {
   const { d, W, H } = scene({ quad: [[0.49, 0.49], [0.5, 0.49], [0.5, 0.5], [0.49, 0.5]], bg: 'wood', text: false });
   assert.equal(D.findDocument(d, W, H).found, false);
+});
+
+test('Blatterkennung: Handyschatten auf grauem Tisch – richtig erkannt oder als Schatten gemeldet, nie falsch zugeschnitten', () => {
+  const o = { quad: persp, bg: 'gray', band: [0.35, 0.6, 0.6] }, { d, W, H } = scene(o), r = D.findDocument(d, W, H);
+  if (r.found) assert.ok(err(D.order(r.corners), o.quad) < 0.015, 'falsch zugeschnitten: ' + JSON.stringify(r.corners));
+  else assert.equal(r.shadow, true);
+});
+
+test('Blatterkennung: Schattenstreifen oder leerer Tisch ist kein Blatt', () => {
+  const tiny = [[0.49, 0.49], [0.5, 0.49], [0.5, 0.5], [0.49, 0.5]];
+  for (const o of [{ bg: 'wood' }, { bg: 'dark', band: [0.3, 0.6, 0.6] }, { bg: 'gray' }]) {
+    const { d, W, H } = scene({ quad: tiny, text: false, ...o });
+    assert.equal(D.findDocument(d, W, H).found, false, JSON.stringify(o));
+  }
 });
 
 test('Nachführen mit bekannten Ecken (volle Auflösung)', () => {
