@@ -386,3 +386,4 @@ Automatisch geschrieben von tools\deploy.ps1 bei jeder Veröffentlichung.
 | 2026-12-04 08:17 | pdfmy-202612040708-v380 | 1.24.0 | 065b86623c620288… | 615/615 Tests bestanden, Probelauf bestanden | 259 | Administrator | 9eba08927a4a7b1a |
 | 2026-12-04 08:34 | pdfmy-202612040727-v381 | 1.24.0 | 065b86623c620288… | 621/621 Tests bestanden, Probelauf bestanden | 214 | Administrator | 6db95454b196a6bd |
 | 2026-12-05 14:53 | pdfmy-202612051346-v382 | 1.24.0 | 065b86623c620288… | 630/630 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (Wochenende): GF 05.12.2026: sofort ausrollen (Handy-Scan, Meldung 2026-0022) | 209 | Administrator | 9d24b2d8c7f7613f |
+| 2026-12-05 17:11 | pdfmy-202612051548-v383 | 1.24.0 | 065b86623c620288… | 641/641 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (Wochenende): GF 05.12.2026: Meldung 2026-0021 und zehn Scan-Lücken, Ausrollen am Samstag ausdrücklich angeordnet | 211 | Administrator | b14ba4fd83686b16 |
