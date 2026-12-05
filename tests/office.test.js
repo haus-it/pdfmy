@@ -55,7 +55,8 @@ async function sampleDocx() {
 }
 const V = p => fs.readFileSync(path.join(__dirname, '..', 'vendor', p));
 const fonts = { fontkit, regular: V('DejaVuSans.ttf'), bold: V('dejavu/DejaVuSans-Bold.ttf'), mono: V('dejavu/DejaVuSansMono.ttf') };
-const pdfText = bytes => { const f = path.join(os.tmpdir(), 'pdfmy-office.pdf'); fs.writeFileSync(f, bytes); return execFileSync('python', ['-I', '-c', 'import pypdf,sys;sys.stdout.reconfigure(encoding="utf-8");r=pypdf.PdfReader(sys.argv[1],strict=True);print(len(r.pages));print("\\n".join(p.extract_text() for p in r.pages))', f]).toString(); };
+// PDF über die Standardeingabe statt Zwischendatei im Temp-Ordner (dort verschwand sie beim Deploy-Testlauf gelegentlich)
+const pdfText = bytes => execFileSync('python', ['-I', '-c', 'import io,pypdf,sys;sys.stdout.reconfigure(encoding="utf-8");r=pypdf.PdfReader(io.BytesIO(sys.stdin.buffer.read()),strict=True);print(len(r.pages));print("\\n".join(p.extract_text() for p in r.pages))'], { input: Buffer.from(bytes), maxBuffer: 64 << 20 }).toString();
 
 test('Word: Überschrift, Ausrichtung, fett, Listen, Tabelle, Bild, Seitenumbruch, Seitenformat', async () => {
   const { blocks, page } = await Office.docx(await sampleDocx());
