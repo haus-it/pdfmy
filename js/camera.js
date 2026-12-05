@@ -115,7 +115,23 @@
       out[q + 3] = 255; } } }
     return { data: out, k, glare: glare / n, fixed: fixed / n };
   }
-  const api = { quadArea, quadDelta, anglesOk, plausible, fpDiff, AutoShutter, smoothCorners, tooDark, lightStats, lightIssue, bestShift, glareMerge };
+  // Seite in der Liste um d Stellen verschieben (Prüfansicht der Kamera) → neue Stelle; Liste wird verändert
+  function moveItem(list, i, d) {
+    const j = Math.max(0, Math.min(list.length - 1, i + d));
+    if (j !== i && list[i] !== undefined) list.splice(j, 0, list.splice(i, 1)[0]);
+    return j;
+  }
+  /* Aufnahmen der Arten „Ausweis“ paarweise zusammenfassen (Vorder-, Rückseite), alle anderen einzeln. modes: Art je Aufnahme.
+     → Gruppen von Stellen, z. B. ['doc','id','id','id'] → [[0],[1,2],[3]] */
+  function groupShots(modes) {
+    const out = [];
+    for (let i = 0; i < modes.length; i++) {
+      if (modes[i] === 'id' && modes[i + 1] === 'id') { out.push([i, i + 1]); i++; }
+      else out.push([i]);
+    }
+    return out;
+  }
+  const api = { moveItem, groupShots, quadArea, quadDelta, anglesOk, plausible, fpDiff, AutoShutter, smoothCorners, tooDark, lightStats, lightIssue, bestShift, glareMerge };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.CamLogic = api;
 
@@ -126,6 +142,7 @@
      sonst 2600 px (rund 220 dpi) – iPhone und kleine Android-Geräte schließen den Tab sonst bei langen Stapeln. */
   const CAP = (navigator.deviceMemory || 0) >= 4 ? 3508 : 2600;
   let glareFix = null;   // { idx, fp, corners, gone } – letzte Seite hat eine Spiegelung, zweite Aufnahme aus anderem Winkel erwartet
+  let mode = 'doc', retake = -1, spreadNo = 0;   // Art der Vorlage; Seite, die neu aufgenommen wird; Nummer der Buch-Doppelseite
   let stream = null, raf = 0, shots = [], shutter = null, auto = true, lastDet = null, busy = false, onDone = null, lastTick = 0, smooth = null, searchSince = 0, reviewIdx = -1;
   const small = document.createElement('canvas');
   function fingerprint(cv, det) {
@@ -247,6 +264,15 @@
     x.lineWidth = 3 * devicePixelRatio; x.strokeStyle = `rgba(${col},.95)`; x.stroke();
   }
   function setHint(t) { $('#camHint').textContent = t; }
+  // Rückseite fehlt noch: Zahl der Ausweis-Aufnahmen am Ende der Liste ist ungerade
+  const idOpen = () => { let n = 0; for (let i = shots.length - 1; i >= 0 && shots[i].mode === 'id'; i--) n++; return n % 2 === 1; };
+  function modeHint() {
+    if (retake >= 0) return `Seite ${retake + 1} neu aufnehmen – Blatt ins Bild halten`;
+    if (mode === 'id') return idOpen() ? 'Ausweis: jetzt die Rückseite ins Bild' : 'Ausweis: Vorderseite auf eine dunkle Fläche legen';
+    if (mode === 'book') return 'Buch aufgeschlagen ins Bild halten – PDFMy teilt die Doppelseite';
+    if (mode === 'wb') return 'Whiteboard oder Tafel ganz ins Bild nehmen und auslösen';
+    return '';
+  }
   const darkHint = () => stream?.getVideoTracks()[0]?.getCapabilities?.().torch ? 'Zu dunkel – mehr Licht oder die Taschenlampe einschalten' : 'Zu dunkel – bitte für mehr Licht sorgen';
   // Hinweis zu einer fertigen Seite (leer, wenn alles gut aussieht); die Aufnahme bleibt immer erhalten
   const shotNote = (sh, n) => sh?.blurry ? `Seite ${n} wirkt unscharf – antippen zum Prüfen` : sh?.glare ? `Seite ${n} hat eine Spiegelung – antippen zum Prüfen` : '';
@@ -278,7 +304,7 @@
     $('#camRing').style.setProperty('--p', st.state === 'hold' ? st.progress : 0);
     if (st.state === 'fire') capture(det);
     else if (glareFix && (st.state === 'wait' || st.state === 'hold')) setHint(st.state === 'hold' && quadDelta(det.corners, glareFix.corners) > 0.035 ? 'Ruhig halten – zweite Aufnahme gegen die Spiegelung …' : auto ? 'Spiegelung erkannt – Handy etwas kippen, dann nimmt PDFMy das Blatt noch einmal auf und entfernt sie' : 'Spiegelung erkannt – Handy etwas kippen und noch einmal auslösen, PDFMy entfernt sie');
-    else if (st.state === 'wait') setHint(shotNote(shots.at(-1), shots.length) || `Seite ${shots.length} aufgenommen – nächstes Blatt hinlegen oder „Fertig“`);
+    else if (st.state === 'wait') setHint(shotNote(shots.at(-1), shots.length) || (mode === 'id' && idOpen() ? 'Vorderseite aufgenommen – Karte umdrehen für die Rückseite' : mode === 'book' ? 'Doppelseite aufgenommen – umblättern' : `Seite ${shots.length} aufgenommen – nächstes Blatt hinlegen oder „Fertig“`));
     else if (st.state === 'hold') {
       const li = ok ? sheetLight(small, det) : '';
       setHint(li === 'dark' ? darkHint() : li === 'glare' ? 'Spiegelung auf dem Blatt – Handy etwas schräg halten oder Licht von der Seite' : auto ? 'Blatt erkannt – ruhig halten …' : 'Blatt erkannt – auf den Auslöser tippen');
@@ -286,7 +312,7 @@
     else if (tooDark(meanLight(small))) setHint(darkHint());
     else if (det?.shadow) setHint('Schatten quer über dem Blatt – Handy etwas höher halten oder Licht von oben, dann nimmt PDFMy es auf');
     else if (searchSince && t - searchSince > 4500) setHint('Kein Blatt erkannt – auf einen dunklen Untergrund legen, etwas Abstand halten oder selbst auslösen');
-    else setHint(shots.length ? `${shots.length} Seite(n) – nächstes Blatt ins Bild` : 'Blatt auf eine dunkle Fläche legen und ins Bild halten');
+    else setHint(modeHint() || (shots.length ? `${shots.length} Seite(n) – nächstes Blatt ins Bild` : 'Blatt auf eine dunkle Fläche legen und ins Bild halten'));
   }
   async function capture(det) {
     const v = $('#camVideo'); if (!v.videoWidth || busy) return;
@@ -360,9 +386,27 @@
         shutter.fire(performance.now(), fp);   // wartet danach auf das nächste Blatt
         return;
       }
-      const sh = await packShot(page, !!use); sh.source = source; sh.corners = corners;
-      glareFix = sh.glare && use ? { idx: shots.length, fp, corners: use.corners.map(p => p.slice()), gone: null } : null;
-      shots.push(sh);
+      // Buch: Doppelseite am Bundsteg in zwei Seiten teilen (Ecken anpassen gilt dann für beide Hälften nicht – Ausgangsbild bleibt beim Neu-Aufnehmen)
+      const parts = mode === 'book' && typeof ScanPlus !== 'undefined' ? ScanPlus.splitSpread(page) : [page];
+      if (parts.length > 1) { page.width = 0; page.height = 0; }
+      const made = [], sp = parts.length > 1 ? ++spreadNo : 0;
+      for (const part of parts) {
+        const sh = await packShot(part, !!use); sh.mode = mode;
+        if (sp) sh.spread = sp; else { sh.source = source; sh.corners = corners; }
+        made.push(sh);
+      }
+      const sh = made[0];
+      if (retake >= 0 && shots[retake]) {
+        // Neu aufnehmen: an derselben Stelle ersetzen (bei einer Buch-Doppelseite beide Hälften)
+        const old = shots[retake], at = old.spread ? shots.findIndex(x => x.spread === old.spread) : retake, n = old.spread ? shots.filter(x => x.spread === old.spread).length : 1;
+        shots.splice(at, n, ...made); glareFix = null;
+        window.toast?.(`Seite ${at + 1} neu aufgenommen`, 3000);
+        retake = -1;
+      } else {
+        retake = -1;
+        glareFix = sh.glare && use && made.length === 1 ? { idx: shots.length, fp, corners: use.corners.map(p => p.slice()), gone: null } : null;
+        shots.push(...made);
+      }
       persist();
       $('#camFlash').classList.remove('go'); void $('#camFlash').offsetWidth; $('#camFlash').classList.add('go');
       navigator.vibrate?.(35);
@@ -403,7 +447,10 @@
     $('#camRevImg').src = revUrl || Imaging.scaled(sh.canvas, 1400).toDataURL('image/jpeg', 0.85);
     $('#camRevTitle').textContent = `Seite ${i + 1} von ${shots.length}`;
     $('#camRevCorners').hidden = !sh.source;
+    $('#camRevPrev').disabled = i === 0; $('#camRevNext').disabled = i === shots.length - 1;
+    $('#camRevLeft').disabled = i === 0; $('#camRevRight').disabled = i === shots.length - 1;
     $('#camReview').hidden = false;
+    if (!$('#camReview').contains(document.activeElement)) $('#camReview').focus({ preventScroll: true });   // Pfeiltasten blättern
   }
   let revUrl = '';
   // Ecken von Hand: falls die Blatterkennung danebenlag. Griffe per Finger, Maus oder Pfeiltasten verschieben.
@@ -489,7 +536,15 @@
     if (revUrl) { URL.revokeObjectURL(revUrl); revUrl = ''; }
     const list = [], id = cid;
     cid = '';
-    try { if (deliver) for (const sh of shots) list.push(await shotCanvas(sh)); shots = []; }
+    try {
+      if (deliver) for (const g of groupShots(shots.map(s => s.mode))) {
+        const cs = []; for (const k of g) cs.push(await shotCanvas(shots[k]));
+        const m = shots[g[0]].mode;
+        if (m === 'id' && typeof ScanPlus !== 'undefined') { const c = ScanPlus.composeId(cs); cs.forEach(x => { x.width = 0; }); c.scanMode = 'id'; list.push(c); }
+        else for (const c of cs) { if (m === 'wb') c.scanMode = 'whiteboard'; list.push(c); }
+      }
+      shots = [];
+    }
     finally { closing = false; }
     // Übergeben: Der Zwischenstand bleibt, bis der Absturzschutz die Seiten gesichert hat (rescueSave in pro.js)
     if (deliver && list.length && onDone) { handed.push(id); onDone(list); }
@@ -505,7 +560,7 @@
       if (e.name === 'NotAllowedError') alert('Der Kamerazugriff wurde nicht erlaubt. Bitte in den Browser-Einstellungen die Kamera für diese Seite freigeben – oder ein Foto aus der Galerie wählen.');
       fallback?.(); return;
     }
-    shots = []; glareFix = null; cid = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); shutter = new AutoShutter(); auto =(() => { try { return localStorage.getItem('mpdf.camAuto') !== '0'; } catch { return true; } })();
+    shots = []; glareFix = null; retake = -1; mode = 'doc'; if ($('#camMode')) $('#camMode').value = 'doc'; cid = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); shutter = new AutoShutter(); auto =(() => { try { return localStorage.getItem('mpdf.camAuto') !== '0'; } catch { return true; } })();
     $('#camAuto').checked = auto;
     const v = $('#camVideo'); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.muted = true; v.playsInline = true; v.srcObject = stream;
     $('#camDlg').showModal(); guardOn(); wakeOn(); renderStrip();
@@ -541,6 +596,17 @@
     $('#camRevDel').onclick = () => { shots.splice(reviewIdx, 1); glareFix = null; persist(); renderStrip(); closeReview(); };
     $('#camRevRot').onclick = async () => { const i = reviewIdx, sh = shots[i]; if (!sh) return; const c = await shotCanvas(sh), r = Imaging.rotate90(c, 90); c.width = 0; const { blurry, glare } = sh; shots[i] = await packShot(r, sh.cropped); Object.assign(shots[i], { blurry, glare }); persist(); renderStrip(); review(i); };
     $('#camDone').onclick = () => close(true);
+    // Neu aufnehmen, Blättern, Reihenfolge ändern (app-v383)
+    $('#camRevRetake').onclick = () => { if (reviewIdx < 0) return; retake = reviewIdx; mode = shots[retake].mode || 'doc'; $('#camMode').value = mode; closeReview(); shutter = new AutoShutter(); setHint(modeHint()); };
+    const go = d => { if (reviewIdx >= 0 && shots[reviewIdx + d]) review(reviewIdx + d); };
+    $('#camRevPrev').onclick = () => go(-1); $('#camRevNext').onclick = () => go(1);
+    const mv = d => { if (reviewIdx < 0) return; const j = moveItem(shots, reviewIdx, d); glareFix = null; persist(); renderStrip(); review(j); };
+    $('#camRevLeft').onclick = () => mv(-1); $('#camRevRight').onclick = () => mv(1);
+    $('#camReview').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); e.altKey ? mv(-1) : go(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); e.altKey ? mv(1) : go(1); } });
+    let sx = null;
+    $('#camRevImg').addEventListener('pointerdown', e => { sx = e.clientX; });
+    $('#camRevImg').addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+    $('#camMode').onchange = e => { mode = e.target.value; retake = -1; shutter = new AutoShutter(); setHint(modeHint()); };
     // Anruf oder App-Wechsel: Das Handy kann die Seite im Hintergrund beenden – bisherige Aufnahmen ins Dokument übernehmen
     // (dort greift der Absturzschutz); weiterscannen mit „Kamera“ hängt neue Seiten hinten an
     document.addEventListener('visibilitychange', () => { if (document.hidden && stream && shots.length) close(true); else if (!document.hidden && $('#camDlg').open) resume(); });

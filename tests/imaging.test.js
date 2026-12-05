@@ -154,3 +154,18 @@ test('Farbige Karte allein auf dem Glas bleibt unverändert; Kassenbon und Brief
   assert.equal(I.cardData(brief, W, H), false, 'Brief mit Foto');
   assert.equal(I.cardData(sheet(), W, H), false, 'leere Seite');
 });
+
+test('Whiteboard: ungleiches Licht wird weiß, blasse Stiftfarbe kräftiger', () => {
+  // grauer Grund, links heller als rechts (Lampe), blauer Marker blass, roter Strich
+  const d = sheet((x, y) => {
+    const bg = 205 - x / W * 50;
+    if (y > 300 && y < 312 && x > 100 && x < 700) return [bg * 0.55, bg * 0.65, bg * 0.95];   // blasses Blau
+    if (y > 600 && y < 612 && x > 100 && x < 700) return [bg * 0.95, bg * 0.4, bg * 0.4];
+    return [bg, bg, bg + 2];
+  });
+  I.whiteboardData(d, W, H);
+  for (const x of [50, 420, 800]) assert.deepEqual(px(d, x, 100), [255, 255, 255], 'Hintergrund weiß, links wie rechts');
+  const b = px(d, 400, 306), r = px(d, 400, 606);
+  assert.ok(b[2] - b[0] > 70 && b[0] < 140, 'Blau kräftig: ' + b);
+  assert.ok(r[0] - r[1] > 90, 'Rot kräftig: ' + r);
+});

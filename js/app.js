@@ -680,6 +680,10 @@ function addScan(c, label, fromCamera = false) {
 /* Wie addScan, aber in einem Worker (js/scanw.js) und ohne die Seite einzufügen – der Aufrufer fügt die Seiten in ihrer Reihenfolge ein.
    Ohne Worker-Unterstützung oder bei Fehlern im Hauptprogramm; das Ergebnis ist dasselbe. */
 const scanPool = workerPool('js/scanw.js', 6);
+/* Seitenbreite einer Bildseite in pt: A4-Breite – außer bei Fotos und Karten, die vom Scannerglas ausgeschnitten wurden: die behalten ihre
+   echte Größe (Anteil der Glasbreite × Breite der Vorlage). Sonst würde eine Scheckkarte auf 21 cm aufgeblasen und grob (Meldung 2026-0021). */
+const imgPageW = p => p.physW || 595.28;
+function setPhysW(p, r, c, fromCamera) { if (!fromCamera && r.photo && r.cropped && r.frac > 0 && r.frac < 0.95) p.physW = r.frac * (c.ptW || 595.28); }
 async function scanAsync(c, label, fromCamera = false) {
   const lowRes = !!c.lowRes || c.width < 1000, o = scanOpts(fromCamera), mode = o.mode;
   if (scanPool.ok() && typeof QR !== 'undefined') {
@@ -688,6 +692,7 @@ async function scanAsync(c, label, fromCamera = false) {
       if (!r.error) {
         const p = scanPage({ ...r, orig: r.orig ? bmpCanvas(r.orig) : c, processed: bmpCanvas(r.processed) }, label, lowRes, mode);
         if (o.photo || r.photo) { p.photo = true; p.mode = 'original'; }
+        setPhysW(p, r, c, fromCamera);
         if (o.detectPhoto) p.label += ' – ' + SCAN_KIND_LABEL(r);
         qrTexts(p, r.qr);
         return p;
@@ -697,6 +702,7 @@ async function scanAsync(c, label, fromCamera = false) {
   }
   const r = Imaging.prepScan(c, o), p = scanPage(r, label, lowRes, mode);
   if (o.photo || r.photo) { p.photo = true; p.mode = 'original'; }
+  setPhysW(p, r, c, fromCamera);
   if (o.detectPhoto) p.label += ' – ' + SCAN_KIND_LABEL(r);
   readQr(p, p.orig);
   return p;
@@ -895,7 +901,8 @@ async function importPdf(file) {
       status(`Bereite Scan auf: ${file.name}, Seite ${i} von ${js.numPages} …`, (i - 1) / js.numPages);
       const vp = pg.getViewport({ scale: 1 });
       const dpi = Math.min(300, MAX_SIDE * 72 / Math.max(vp.width, vp.height));
-      pend.push(scanAsync(await renderPdf(p, dpi), `${file.name} S. ${i}`));
+      const rc = await renderPdf(p, dpi); rc.ptW = vp.width;   // Breite der Vorlage in pt – für Karten in echter Größe
+      pend.push(scanAsync(rc, `${file.name} S. ${i}`));
       await flush(scanPool.size() + 2);   // höchstens so viele Seiten gleichzeitig in Arbeit (Speicher)
       continue;
     }
@@ -2878,8 +2885,8 @@ const SIZES = {
   small: { q: 0.55, dpi: 120, rasterAll: true, label: 'Klein' },
 };
 const A4W_IN = 8.27;
-function scaleToDpi(c, dpi) {
-  const target = Math.round(A4W_IN * dpi);
+function scaleToDpi(c, dpi, inches = A4W_IN) {
+  const target = Math.round(inches * dpi);
   if (c.width <= target * 1.05) return c;
   const k = Imaging.canvas(target, Math.round(c.height * target / c.width));
   const x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, k.width, k.height);
@@ -3135,7 +3142,7 @@ async function pageRich(p) {
   let size = null;
   try {
     if (p.kind === 'pdf') { const vp = (await state.docs[p.docIdx].js.getPage(p.pageIdx + 1)).getViewport({ scale: 1, rotation: p.rotation }); size = [vp.width, vp.height]; }
-    else if (p.w && p.h) { const q = p.rotation % 180 ? p.w / p.h : p.h / p.w; size = q >= 1 ? [595.3, 595.3 * q] : [841.9, 841.9 * q]; }   // Scan: A4-Breite (quer: A4-Länge)
+    else if (p.w && p.h) { const q = p.rotation % 180 ? p.w / p.h : p.h / p.w; size = p.physW ? [p.physW, p.physW * q] : q >= 1 ? [595.3, 595.3 * q] : [841.9, 841.9 * q]; }   // Scan: A4-Breite (quer: A4-Länge), Karte in echter Größe
   } catch {}
   if (!words?.length) return Reflow.fromText(pageText(p));
   return { blocks: Reflow.blocks(textLines(words), { words: true }), size: size || [595.3, 841.9], ocr: !words.some(w => w.f) };
@@ -3850,7 +3857,7 @@ async function buildPdfInner(pages, meta, { pdfa = false, bea = false, onPage, s
       // Scans kompakt (MRC): Schrift als scharfe 1-Bit-Ebene, Hintergrund nur bei Bedarf – sonst klassisch als JPEG
       // Kompakt (1-Bit-Schrift) nur bei ausreichender Auflösung – sehr kleine Fotos würden klumpig
       const compact = compactOf(p);
-      let c = p.kind === 'image' ? (compact ? p.processed : scaleToDpi(p.processed, preset.dpi)) : await renderPdf(p, preset.dpi);
+      let c = p.kind === 'image' ? (compact ? p.processed : scaleToDpi(p.processed, preset.dpi, imgPageW(p) / 72)) : await renderPdf(p, preset.dpi);
       if (gray) { const k = Imaging.canvas(c.width, c.height); k.getContext('2d').drawImage(c, 0, 0); c = grayCanvas(k); }
       if (cover.length) {
         const k = Imaging.canvas(c.width, c.height), x = k.getContext('2d');
@@ -3861,8 +3868,8 @@ async function buildPdfInner(pages, meta, { pdfa = false, bea = false, onPage, s
       }
       figSrc = c;   // für beschriebene Abbildungen (barrierefrei)
       if (p.kind === 'image') {
-        W = 595.28; H = W * c.height / c.width;
-        if (Math.abs(H / 841.89 - 1) < 0.04) H = 841.89; // A4 glätten
+        W = imgPageW(p); H = W * c.height / c.width;
+        if (!p.physW && Math.abs(H / 841.89 - 1) < 0.04) H = 841.89; // A4 glätten
       } else { W = p.ptW || c.width * 72 / preset.dpi; H = p.ptH || c.height * 72 / preset.dpi; }
       page = out.addPage([W, H]);
       T?.page(page);
@@ -4535,13 +4542,13 @@ async function doExport(o) {
     const preset = SIZES[o.size] || SIZES.balanced, slides = [];
     for (const [i, p] of pages.entries()) {
       status(`Erzeuge Folie ${i + 1} von ${pages.length} …`, i / pages.length);
-      const src = p.kind === 'image' ? scaleToDpi(p.processed, preset.dpi) : await renderPdf(p, preset.dpi);
+      const src = p.kind === 'image' ? scaleToDpi(p.processed, preset.dpi, imgPageW(p) / 72) : await renderPdf(p, preset.dpi);
       const k = Imaging.canvas(src.width, src.height), x = k.getContext('2d');
       x.drawImage(src, 0, 0); await drawAnnotsCanvas(x, p, k.width, k.height);
-      stampCanvas(x, k.width, k.height, i, pages.length, st, p.kind === 'image' ? k.width / 595.28 : preset.dpi / 72);
+      stampCanvas(x, k.width, k.height, i, pages.length, st, p.kind === 'image' ? k.width / imgPageW(p) : preset.dpi / 72);
       const words = unredacted(p, p.ocr?.words || (p.kind === 'pdf' && p.native !== false ? await nativeWords(p) : null) || []);
       const lines = textLines(words).map(l => { const x0 = Math.min(...l.map(w => w.x)), y0 = Math.min(...l.map(w => w.y)), x1 = Math.max(...l.map(w => w.x + w.w)), y1 = Math.max(...l.map(w => w.y + w.h)); return { t: l.map(w => w.t).join(' '), x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; });
-      const wPt = p.kind === 'image' ? 595.28 : k.width * 72 / preset.dpi, hPt = p.kind === 'image' ? 595.28 * k.height / k.width : k.height * 72 / preset.dpi;
+      const wPt = p.kind === 'image' ? imgPageW(p) : k.width * 72 / preset.dpi, hPt = p.kind === 'image' ? imgPageW(p) * k.height / k.width : k.height * 72 / preset.dpi;
       slides.push({ jpeg: await canvasToJpeg(k, preset.q), w: wPt, h: hPt, lines, lang: docLang([p]) });
     }
     await window.lateReady(); data = Pptx.build(slides, { title: meta.subject || base, author: S.author || '' }); name = base + '.pptx'; mime = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
@@ -4551,11 +4558,11 @@ async function doExport(o) {
     for (const [i, p] of pages.entries()) {
       status(`Erzeuge Bild ${i + 1} von ${pages.length} …`, i / pages.length);
       // Fotos und „Hohe Qualität“: volle Scan-Auflösung (sonst würde ein 600-dpi-Foto verkleinert)
-      const src = p.kind === 'image' ? (p.photo || o.size === 'original' ? p.processed : scaleToDpi(p.processed, preset.dpi)) : await renderPdf(p, preset.dpi);
+      const src = p.kind === 'image' ? (p.photo || o.size === 'original' ? p.processed : scaleToDpi(p.processed, preset.dpi, imgPageW(p) / 72)) : await renderPdf(p, preset.dpi);
       const k = Imaging.canvas(src.width, src.height), x = k.getContext('2d');
       x.drawImage(src, 0, 0);
       await drawAnnotsCanvas(x, p, k.width, k.height);
-      stampCanvas(x, k.width, k.height, i, pages.length, st, p.kind === 'image' ? k.width / 595.28 : preset.dpi / 72);
+      stampCanvas(x, k.width, k.height, i, pages.length, st, p.kind === 'image' ? k.width / imgPageW(p) : preset.dpi / 72);
       const img = await encodeImage(k, o.imgFmt, preset.q);
       files.push({ name: `${base}_Seite_${String(i + 1).padStart(3, '0')}.${img.ext}`, data: img.data, mime: img.mime });
     }

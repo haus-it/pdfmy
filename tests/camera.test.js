@@ -98,3 +98,17 @@ test('Spiegelung entfernen: zweite Aufnahme ersetzt nur den Glanzfleck, Helligke
   const r2 = glareMerge(a, bild(50, 1, 0), w, h);
   assert.equal(r2.data[(70 * w + 50) * 4], 255);
 });
+
+test('Prüfansicht: Seite nach vorn und hinten verschieben, Ränder bleiben', () => {
+  const l = ['a', 'b', 'c', 'd'];
+  assert.equal(C.moveItem(l, 2, -1), 1); assert.deepEqual(l, ['a', 'c', 'b', 'd']);
+  assert.equal(C.moveItem(l, 3, 1), 3); assert.deepEqual(l, ['a', 'c', 'b', 'd']);
+  assert.equal(C.moveItem(l, 0, -1), 0); assert.deepEqual(l, ['a', 'c', 'b', 'd']);
+  assert.equal(C.moveItem(l, 0, 1), 1); assert.deepEqual(l, ['c', 'a', 'b', 'd']);
+});
+
+test('Ausweis-Aufnahmen paarweise (Vorder-, Rückseite), andere einzeln; fehlende Rückseite bleibt allein', () => {
+  assert.deepEqual(C.groupShots(['doc', 'id', 'id', 'id']), [[0], [1, 2], [3]]);
+  assert.deepEqual(C.groupShots(['id', 'id', 'book', 'book', 'id', 'id']), [[0, 1], [2], [3], [4, 5]]);
+  assert.deepEqual(C.groupShots([]), []);
+});

@@ -273,9 +273,36 @@
     return d;
   }
 
+  /* Whiteboard und Tafel (app-v383): Spiegelungen und ungleiches Licht ausgleichen (Hintergrund → weiß), Stiftfarben kräftig.
+     Blasse Marker auf grauem Grund werden so wieder lesbar; Reste von Gewischtem (sehr hell) verschwinden. d: RGBA, wird verändert. */
+  function whiteboardData(d, W, H) {
+    if (!colorFlatten(d, W, H)) {
+      // kaum graue Fläche gefunden: einfache Streckung auf das hellste Prozent
+      const hist = new Uint32Array(256); for (let j = 0; j < d.length; j += 4) hist[(d[j] * 0.299 + d[j + 1] * 0.587 + d[j + 2] * 0.114) | 0]++;
+      let acc = 0, top = 255; for (let v = 255; v > 0; v--) { acc += hist[v]; if (acc > d.length / 4 * 0.3) { top = v; break; } }
+      const k = 250 / Math.max(60, top); for (let j = 0; j < d.length; j += 4) for (let c = 0; c < 3; c++) d[j + c] = Math.min(255, d[j + c] * k);
+    }
+    for (let j = 0; j < d.length; j += 4) {
+      const r = d[j], g = d[j + 1], b = d[j + 2], l = r * 0.299 + g * 0.587 + b * 0.114;
+      if (l > 205 && Math.max(r, g, b) - Math.min(r, g, b) < 40) { d[j] = d[j + 1] = d[j + 2] = 255; continue; }
+      // Strich: dunkler und farbiger, sanfter Übergang zum Weiß (keine Treppen an den Rändern)
+      const t = clamp((235 - l) / 90), m = (r + g + b) / 3, dk = 1 - 0.35 * t;
+      for (let c = 0; c < 3; c++) { const v = d[j + c], s = m + (v - m) * (1 + 0.9 * t); d[j + c] = Math.round(255 * (1 - t) + s * dk * t); }
+    }
+    return d;
+  }
+
   /* Aufbereitung: document = Papier weiß, Schrift kräftig; colordoc = dasselbe, aber Farben bleiben;
-     bw = Otsu-Schwarzweiß; gray; original */
+     whiteboard = Tafel/Whiteboard; bw = Otsu-Schwarzweiß; gray; original */
   function enhance(src, mode) {
+    if (mode === 'whiteboard') {
+      const c = canvas(src.width, src.height), ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(src, 0, 0);
+      const img = ctx.getImageData(0, 0, c.width, c.height);
+      whiteboardData(img.data, c.width, c.height);
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
     if (mode === 'colordoc') {
       const c = canvas(src.width, src.height), ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(src, 0, 0);
@@ -558,10 +585,11 @@
     let cropped = false, angle = 0;
     // Foto (gewählt oder bei „Automatisch“ erkannt): ausschneiden, Seitenverhältnis und Farben unverändert, kein Geraderichten nach Text
     if (photo || detectPhoto) {
-      const px = pixels(c, 900), f = DocDetect.findPhoto(px.d, px.W, px.H);
+      const px = pixels(c, 900), f = DocDetect.findPhoto(px.d, px.W, px.H), w0 = c.width;
       if (photo || f.photoLike) {
         if (f.found) { c = warp(c, f.corners, false); cropped = true; }
-        return { orig: c, processed: enhance(c, 'original'), cropped, angle: 0, autoMode: null, photo: true };
+        // frac: Breite des Ausschnitts als Anteil der Glasbreite – damit landet eine Karte in echter Größe in der PDF (Meldung 2026-0021)
+        return { orig: c, processed: enhance(c, 'original'), cropped, angle: 0, autoMode: null, photo: true, frac: cropped ? c.width / w0 : null };
       }
     }
     if (crop) {
@@ -672,5 +700,5 @@
     return c;
   }
 
-  root.Imaging = { pixels, isPictorial, pictorialData, isCardOnGlass, cardData, isDigital, digitalData, grain, smooth, despeckle, ocrCopy, OCR_PARAMS, colorFlatten, findHoles, fillHoles, cleanEdges, canvas, scaled, unline, enhance, hasBackground, average, isColorful, colorfulData, colorLut, isBilevel, compactLayers, rotate90, estimateSkew, skewInfo, rotateBy, deskew, detectDocument, homography, warp, inkRatio, isBlank, blankData, prepScan };
+  root.Imaging = { whiteboardData, pixels, isPictorial, pictorialData, isCardOnGlass, cardData, isDigital, digitalData, grain, smooth, despeckle, ocrCopy, OCR_PARAMS, colorFlatten, findHoles, fillHoles, cleanEdges, canvas, scaled, unline, enhance, hasBackground, average, isColorful, colorfulData, colorLut, isBilevel, compactLayers, rotate90, estimateSkew, skewInfo, rotateBy, deskew, detectDocument, homography, warp, inkRatio, isBlank, blankData, prepScan };
 })(self);

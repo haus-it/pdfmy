@@ -4,6 +4,21 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-05
 
+### Zehn Lücken beim Scannen geschlossen, Karten in echter Größe (app-v383)
+Abgeglichen mit Adobe Scan, Microsoft Lens, Genius Scan und den Scan-Funktionen von PDF24 – alles auf dem Gerät, ohne Upload (KONZEPT Abschnitt 4 gewahrt):
+- **Karten vom Scannerglas in echter Größe (Meldung 2026-0021):** Ein Ausweis oder eine Scheckkarte allein auf dem Glas landet mit 8,6 cm Breite in der PDF statt auf A4-Breite aufgeblasen (vorher 210 mm bei rund 120 dpi, jetzt 83,6 mm bei 300 dpi). Gilt beim Speichern, Stempeln, Neu-Umbrechen und Verkleinern.
+- **Kamera „Neu aufnehmen“:** In der Prüfansicht ersetzt die nächste Aufnahme die Seite an derselben Stelle (bei einer Buch-Doppelseite beide Hälften).
+- **Kamera: Reihenfolge ändern:** « und » (oder Alt + Pfeiltaste) schieben die Seite nach vorn oder hinten.
+- **Kamera: Blättern:** ‹ und ›, Wischen oder Pfeiltasten in der Prüfansicht.
+- **Kamera-Art „Buch“:** Jede Doppelseite wird am Bundsteg (Schatten der Bindung, sonst Mitte) in zwei Seiten geteilt.
+- **Kamera-Art „Ausweis“:** Vorder- und Rückseite nacheinander aufnehmen – beide stehen in Originalgröße (ID-1, 85,6 × 54 mm) untereinander auf einem A4-Blatt.
+- **Ausweiskopie aus zwei Seiten:** Mehr → „Ausweiskopie (Vorder- und Rückseite)“ für Scans vom Glas oder Fotos; Karte wird ausgeschnitten und in Originalgröße gesetzt.
+- **Whiteboard und Tafel:** neue Bildaufbereitung (auch als Kamera-Art): ungleiches Licht und Spiegelungen werden weiß, blasse Stiftfarben kräftig.
+- **Mehrere Belege auf einer Seite trennen:** Kassenbons oder Karten mit Abstand auf dem Glas → je Beleg eine Seite in echter Größe, in Lesereihenfolge.
+- **Visitenkarte als Kontakt:** Name, Firma, Funktion, Telefon/Mobil/Fax, E-Mail, Webseite und Anschrift aus der Texterkennung, zum Prüfen im Formular, gespeichert als vCard (.vcf) für Outlook, Thunderbird und Handy.
+- **Hilfe „Wofür PDFMy besonders gut ist“:** Stärken je Zweck (Dokumente, Formulare, Behörden/Archiv, Grafik/Druck) – offen aus `docs/Wettbewerb-2026-11.md`.
+- Neues Modul `js/scanplus.js`; Tests in `tests/scanplus.test.js`, `tests/camera.test.js`, `tests/imaging.test.js`; Übersetzungs-Sammler überspringt vCard-/iCalendar-Zeilen. Hilfe in allen Sprachen.
+
 ### Handy-Scan erkennt Blätter zuverlässiger (app-v382)
 Aus Meldung 2026-0022 („zu unsauber beim Scannen mit dem Handy“) und einem Belastungstest mit 21 schwierigen Alltagsfällen und 7 Gegenproben ohne Blatt (`js/docdetect.js`):
 - **Schatten von Handy oder Arm quer über dem Blatt:** Bisher schnitt die Erkennung das Blatt an der Schattenkante ab – und war sich dabei sicher. Neu: Kanten, die über die Blattecken hinaus als einzelne Gerade auf dem Tisch weiterlaufen, gelten als Schatten- oder Tischkante; zusätzlich ein Kandidat nach Farbton (bleibt im Schatten gleich) und die Vereinigung aller hellen Flächen. Lässt sich ein Schatten nicht vom Blattrand unterscheiden, nimmt die Kamera nicht auf und zeigt „Schatten quer über dem Blatt – Handy etwas höher halten …“ statt falsch zuzuschneiden.

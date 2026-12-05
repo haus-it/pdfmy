@@ -1060,13 +1060,14 @@ body:not(.has-doc) #btnShareTop{display:none}
 .camdone:disabled{opacity:.45}
 .camreview{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.92);display:flex;flex-direction:column}
 .camrevtop{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));font-size:16px}
-.camrevtop span{width:44px}
+.camrevnav{display:flex;align-items:center;gap:6px}.camrevnav .camic,.camrevmove .camic{font-size:22px;line-height:1}.camrevmove{display:flex;gap:4px}
+.cammode{font-size:14px;background:rgba(255,255,255,.14);color:#fff;border:0;padding:8px 10px;border-radius:999px}.cammode option{color:#000}
 .camreview img{flex:1;min-height:0;width:100%;object-fit:contain;padding:8px 16px}
-.camrevbar{display:flex;gap:10px;justify-content:center;padding:14px 16px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.camrevbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 16px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
 .camrevbtn{height:48px!important;padding:0 18px!important;border-radius:999px!important;border:0!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:15px;gap:8px}
 .camrevbtn.danger{background:rgba(220,38,38,.85)!important}
 .camrevbtn.ok{background:#16a34a!important}
-@media (max-width:600px){ .camauto{font-size:12.5px;padding:7px 10px} .camhint{font-size:13.5px} }
+@media (max-width:600px){ .camauto,.cammode{font-size:12.5px;padding:7px 10px} .camrevbtn{padding:0 12px!important;font-size:14px} .camhint{font-size:13.5px} }
 .toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-8px);opacity:0;z-index:50;max-width:min(560px,92vw);padding:11px 18px;border-radius:10px;background:var(--text);color:var(--panel);box-shadow:var(--sh-lg);font-weight:500;transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .upd{animation:pulse 1.2s ease-in-out infinite}
@@ -1234,11 +1235,13 @@ html.i18n-wait body{visibility:hidden}
           <button class="mi doc" id="btnTranslate" disabled title="Text des Dokuments in eine andere Sprache übersetzen – auf diesem Gerät, ohne Upload"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg><span>Übersetzen …</span></button>
           <button class="mi doc" id="btnSummary" disabled title="Kernpunkte des Dokuments zusammenfassen oder Fragen dazu stellen – mit der KI auf diesem Gerät, ohne Upload"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Zusammenfassen und fragen …</span></button>
           <button class="mi doc" id="btnComments" title="Alle Notizen, Markierungen, Stempel, Unterschriften und Formularfelder auf einen Blick"><svg class="ic" aria-hidden="true"><use href="#i-sticky-note"/></svg><span>Kommentare und Markierungen …</span></button>
+          <button class="mi doc" id="btnVcard" title="Name, Firma, Telefon, E-Mail und Anschrift von der gescannten Visitenkarte als Kontakt (.vcf) speichern – für Outlook und das Handy-Adressbuch, ohne Upload"><svg class="ic" aria-hidden="true"><use href="#i-user-round"/></svg><span>Visitenkarte als Kontakt …</span></button>
         </div>
         <div class="mgrp docgrp" role="group" aria-labelledby="mgPages"><div class="mgh" id="mgPages">Seiten & Inhalte</div>
           <button class="mi doc" id="btnSplitAdv" disabled><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><span>PDF aufteilen …</span></button>
           <button class="mi doc" id="btnSplit" disabled><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><span>Stapel in einzelne Briefe trennen</span></button>
           <button class="mi doc" id="btnHalve" disabled><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><span>Seiten halbieren …</span></button>
+          <button class="mi doc" id="btnIdCopy" title="Vorder- und Rückseite eines Ausweises (zwei gewählte Seiten) in Originalgröße auf ein A4-Blatt setzen – wie am Kopierer"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Ausweiskopie (Vorder- und Rückseite)</span></button>
           <button class="mi doc" id="btnImgEdit" title="Fotos, Logos, Formen, Linien und Textabschnitte in der PDF verschieben, vergrößern, verkleinern, umfärben oder löschen und Bilder ersetzen"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg><span>Bilder und Grafiken bearbeiten …</span></button>
           <button class="mi doc" id="btnImgOut" title="Fotos, Logos und Grafiken aus der PDF in Originalauflösung als Bilddateien speichern"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg><span>Bilder aus der PDF speichern …</span></button>
           <button class="mi doc" id="btnQrIns" title="GiroCode (Überweisung per Banking-App) oder QR-Code mit Link oder Text auf die Seite setzen – z. B. auf die eigene Rechnung"><svg class="ic" aria-hidden="true"><use href="#i-qr-code"/></svg><span>QR-Code einfügen …</span></button>
@@ -1270,6 +1273,7 @@ html.i18n-wait body{visibility:hidden}
           <button class="mi" id="btnQrr" data-land-nur="CH" title="Rechnung mit Zahlteil und Swiss QR Code (QR-Rechnung nach den Richtlinien von SIX) – als eigene Seite oder an die geöffnete Rechnung angehängt"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span>QR-Rechnung erstellen …</span></button>
           <button class="mi" id="btnTax" data-land-text="steuerberater" title="Belege eines Monats als ZIP mit Belegliste (Excel) und DATEV-Importdatei"><svg class="ic" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span>Belege für Steuerberater (DATEV) …</span></button>
           <button class="mi doc" id="btnBewirt" title="Angaben zur Bewirtung (Anlass, Teilnehmer, Betrag) als Seite an den Gaststättenbeleg anfügen – für Steuerberater und Finanzamt"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span>Bewirtungsbeleg ausfüllen …</span></button>
+          <button class="mi doc" id="btnItems" title="Mehrere Kassenbons, Belege oder Karten auf einem Scan in einzelne Seiten trennen – jeder in seiner echten Größe"><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><span>Mehrere Belege auf einer Seite trennen</span></button>
         </div>
         <div class="mgrp" role="group" aria-labelledby="mgClub"><div class="mgh" id="mgClub">Verein & Ehrenamt</div>
           <button class="mi" id="btnVV" title="Ausfüllbare Formulare für Vereine, Kitas und Elternbeiräte: Mitgliedsantrag mit SEPA-Mandat, Einwilligung zu Fotos, Einverständnis für Fahrten"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span>Vereinsvorlagen …</span></button>
@@ -1394,6 +1398,7 @@ html.i18n-wait body{visibility:hidden}
           <option value="auto">Automatisch</option>
           <option value="document">Dokument (grau)</option>
           <option value="colordoc">Dokument (Farbe)</option>
+          <option value="whiteboard">Whiteboard / Tafel</option>
           <option value="bw">Schwarzweiß</option>
           <option value="gray">Graustufen</option>
           <option value="original">Original</option>
@@ -2295,6 +2300,7 @@ html.i18n-wait body{visibility:hidden}
     <button type="button" id="camClose" class="camic" title="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <span id="camHint" class="camhint">Kamera startet …</span>
     <label class="camauto" title="Automatisch aufnehmen, sobald das Blatt ruhig im Bild ist"><input type="checkbox" id="camAuto" checked> Automatisch</label>
+    <select id="camMode" class="cammode" aria-label="Art der Vorlage" title="Art der Vorlage: Dokument, Buch (Doppelseite wird geteilt), Ausweis (Vorder- und Rückseite auf ein A4-Blatt) oder Whiteboard/Tafel"><option value="doc">Dokument</option><option value="book">Buch</option><option value="id">Ausweis</option><option value="wb">Whiteboard</option></select>
     <button type="button" id="camPhotoApp" class="camic camtxt" title="Mit der Foto-App des Handys aufnehmen – volle Kameraauflösung, beste Qualität">Foto-App</button>
     <button type="button" id="camTorch" class="camic" hidden aria-pressed="false" title="Licht"><svg class="ic" aria-hidden="true"><use href="#i-flashlight"/></svg></button>
   </div>
@@ -2309,10 +2315,10 @@ html.i18n-wait body{visibility:hidden}
     </div></div>
     <div class="camrevbar"><button type="button" id="camCornCancel" class="camrevbtn">Abbrechen</button><button type="button" id="camCornOk" class="camrevbtn">Übernehmen</button></div>
   </div>
-  <div id="camReview" class="camreview" hidden>
-    <div class="camrevtop"><button type="button" id="camRevBack" class="camic" title="Zurück zur Kamera"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><b id="camRevTitle"></b><span></span></div>
+  <div id="camReview" class="camreview" tabindex="-1" hidden>
+    <div class="camrevtop"><button type="button" id="camRevBack" class="camic" title="Zurück zur Kamera"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><span class="camrevnav"><button type="button" id="camRevPrev" class="camic" title="Vorige Seite (Pfeil links)">‹</button><b id="camRevTitle"></b><button type="button" id="camRevNext" class="camic" title="Nächste Seite (Pfeil rechts)">›</button></span><span class="camrevmove"><button type="button" id="camRevLeft" class="camic" title="Seite nach vorn verschieben">«</button><button type="button" id="camRevRight" class="camic" title="Seite nach hinten verschieben">»</button></span></div>
     <img id="camRevImg" alt="Aufgenommene Seite">
-    <div class="camrevbar"><button type="button" id="camRevCorners" class="camrevbtn">Ecken anpassen</button><button type="button" id="camRevRot" class="camrevbtn"><svg class="ic" aria-hidden="true"><use href="#i-rotate-cw"/></svg>Drehen</button><button type="button" id="camRevDel" class="camrevbtn danger"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Löschen</button><button type="button" id="camRevOk" class="camrevbtn ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Passt</button></div>
+    <div class="camrevbar"><button type="button" id="camRevCorners" class="camrevbtn">Ecken anpassen</button><button type="button" id="camRevRot" class="camrevbtn"><svg class="ic" aria-hidden="true"><use href="#i-rotate-cw"/></svg>Drehen</button><button type="button" id="camRevRetake" class="camrevbtn" title="Diese Seite noch einmal aufnehmen – die neue Aufnahme ersetzt sie an derselben Stelle"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Neu aufnehmen</button><button type="button" id="camRevDel" class="camrevbtn danger"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Löschen</button><button type="button" id="camRevOk" class="camrevbtn ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Passt</button></div>
   </div>
 </dialog>
 
@@ -2581,6 +2587,24 @@ html.i18n-wait body{visibility:hidden}
     <div class="field"><label for="bewTrink">Trinkgeld (falls gegeben)</label><input id="bewTrink" inputmode="decimal" placeholder="z. B. 5,00 €"></div></div>
   <div class="field"><label for="bewGast">Gastgeber (Name, Firma)</label><input id="bewGast" required></div>
   <div class="dlgrow"><button type="button" id="bewCancel">Abbrechen</button><button type="submit" class="primary">Seite anfügen</button></div>
+</form></dialog>
+<dialog id="vcardDlg" class="sharedlg propdlg" aria-labelledby="vcardT"><form id="vcardForm">
+  <h3 class="dlgtitle" id="vcardT">Visitenkarte als Kontakt speichern</h3>
+  <p class="hint" style="margin-top:0">Aus der Texterkennung übernommen – bitte kurz prüfen. PDFMy speichert eine Kontaktdatei (.vcf) für Outlook, Handy-Adressbuch oder Thunderbird; nichts wird hochgeladen.</p>
+  <div class="anlrow"><div class="field"><label for="vc-prefix">Titel</label><input id="vc-prefix" name="vc-prefix" placeholder="z. B. Dr."></div>
+    <div class="field"><label for="vc-first">Vorname</label><input id="vc-first" name="vc-first" autocomplete="off"></div>
+    <div class="field"><label for="vc-last">Nachname</label><input id="vc-last" name="vc-last" autocomplete="off"></div></div>
+  <div class="anlrow"><div class="field"><label for="vc-org">Firma</label><input id="vc-org" name="vc-org" autocomplete="off"></div>
+    <div class="field"><label for="vc-title">Funktion</label><input id="vc-title" name="vc-title" autocomplete="off"></div></div>
+  <div class="anlrow"><div class="field"><label for="vc-work">Telefon</label><input id="vc-work" name="vc-work" type="tel" autocomplete="off"></div>
+    <div class="field"><label for="vc-cell">Mobil</label><input id="vc-cell" name="vc-cell" type="tel" autocomplete="off"></div>
+    <div class="field"><label for="vc-fax">Fax</label><input id="vc-fax" name="vc-fax" type="tel" autocomplete="off"></div></div>
+  <div class="anlrow"><div class="field"><label for="vc-email">E-Mail</label><input id="vc-email" name="vc-email" type="email" autocomplete="off"></div>
+    <div class="field"><label for="vc-url">Webseite</label><input id="vc-url" name="vc-url" autocomplete="off"></div></div>
+  <div class="anlrow"><div class="field"><label for="vc-street">Straße</label><input id="vc-street" name="vc-street" autocomplete="off"></div>
+    <div class="field"><label for="vc-zip">PLZ</label><input id="vc-zip" name="vc-zip" autocomplete="off"></div>
+    <div class="field"><label for="vc-city">Ort</label><input id="vc-city" name="vc-city" autocomplete="off"></div></div>
+  <div class="dlgrow"><button type="button" data-vc="cancel">Abbrechen</button><button type="submit" class="primary" data-vc="save">Kontakt speichern</button></div>
 </form></dialog>
 <dialog id="qrDlg" class="sharedlg propdlg fdgrid" aria-labelledby="qrT"><form id="qrForm" method="dialog">
   <h3 class="dlgtitle" id="qrT">QR-Code einfügen</h3>
@@ -2940,6 +2964,7 @@ html.i18n-wait body{visibility:hidden}
 <script src="js/docdetect.js"></script>
 <script src="js/imaging.js"></script>
 <script src="js/camera.js"></script>
+<script src="js/scanplus.js"></script>
 <script src="js/einvoice.js"></script>
 <script src="js/einvoice-out.js"></script>
 <script src="js/email.js"></script>

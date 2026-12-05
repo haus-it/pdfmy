@@ -2657,11 +2657,16 @@ $('#tileTax').onclick = openTax;
 function addCameraPages(list) {
   const before = state.pages.length;
   list.forEach((c, i) => {
+    const kind = c.scanMode, label = `Kamera S. ${before + i + 1}`;
+    // Ausweiskopie (Kamera-Art „Ausweis“): fertiges A4-Blatt mit beiden Seiten in Originalgröße – nicht noch einmal zuschneiden
+    if (kind === 'id') { state.pages.push(ScanPlus.imagePage(c, `${label} – ${I18N.t('Ausweiskopie')}`, 'colordoc')); return; }
     // Kleine Aufnahmen (ältere Kameras, Webcam) hochskalieren – die Texterkennung braucht etwa 150–200 dpi
     const low = c.width < 1000;   // sehr kleines Bild (ältere Kamera/Webcam): später nicht in 1-Bit wandeln
     if (c.width < 1200) { const k = Imaging.canvas(1600, Math.round(c.height * 1600 / c.width)), x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, k.width, k.height); c = k; }
     c.lowRes = low;
-    addScan(c, `Kamera S. ${before + i + 1}`);   // bereits zugeschnitten → gerade richten und aufbereiten
+    addScan(c, label);   // bereits zugeschnitten → gerade richten und aufbereiten
+    // Whiteboard/Tafel: Hintergrund ausgleichen, Stiftfarben kräftig (änderbar über die Bildaufbereitung der Seite)
+    if (kind === 'whiteboard') { const p = state.pages.at(-1); p.mode = 'whiteboard'; p.autoMode = null; reprocess(p); }
   });
   state.dirty = true; if (state.sel < 0) state.sel = 0;
   refresh(); status(`${list.length} Seite(n) mit der Kamera aufgenommen.`);
