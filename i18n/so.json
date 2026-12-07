@@ -4894,5 +4894,14 @@
  "Whiteboard / Tafel": "Whiteboard / sabuurad",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Whiteboard-ka ama sabuuradda dhammaan sawirka geli oo sawir qaad",
  "z. B. Dr.": "tusaale Dr.",
- "Kamera-Worker nicht verfügbar:": "Shaqaalaha kamaradu (worker) lama heli karo:"
+ "Kamera-Worker nicht verfügbar:": "Shaqaalaha kamaradu (worker) lama heli karo:",
+ "Ansicht vergrößern": "Weyneey muuqaalka",
+ "Ansicht verkleinern": "Yaree muuqaalka",
+ "Das Dokument lässt sich nicht öffnen.": "Dukumentiga lama furi karo.",
+ "Die Datei ist leer.": "Faylku waa madhan yahay.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy halkan kuma muujin karo qaabkan (PDF iyo sawirro oo keliya).",
+ "Dokument ansehen": "Eeg dukumentiga",
+ "Dokument wird geöffnet …": "Dukumentiga waa la furayaa …",
+ "Seite drehen": "Wareeji bogga",
+ "Warte auf das Dokument …": "Waxaa la sugayaa dukumentiga …"
 }

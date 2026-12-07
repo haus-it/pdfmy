@@ -4894,5 +4894,14 @@
  "Whiteboard / Tafel": "سپینه تخته / تخته",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "سپینه تخته یا تخته بشپړه کمرې ته ونیسئ او عکس واخلئ",
  "z. B. Dr.": "د بېلګې په توګه ډاکټر",
- "Kamera-Worker nicht verfügbar:": "د کمرې کارکوونکی (worker) شتون نه لري:"
+ "Kamera-Worker nicht verfügbar:": "د کمرې کارکوونکی (worker) شتون نه لري:",
+ "Ansicht vergrößern": "لید لوی کړئ",
+ "Ansicht verkleinern": "لید کوچنی کړئ",
+ "Das Dokument lässt sich nicht öffnen.": "سند نه شي پرانیستل کېدای.",
+ "Die Datei ist leer.": "فایل تش دی.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy دا بڼه دلته نه شي ښودلای (یوازې PDF او انځورونه).",
+ "Dokument ansehen": "سند وګورئ",
+ "Dokument wird geöffnet …": "سند پرانیستل کېږي …",
+ "Seite drehen": "پاڼه وګرځوئ",
+ "Warte auf das Dokument …": "د سند انتظار …"
 }

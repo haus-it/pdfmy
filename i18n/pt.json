@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Quadro branco / ardósia",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Enquadre todo o quadro branco ou a ardósia e dispare",
  "z. B. Dr.": "p. ex. Dr.",
- "Kamera-Worker nicht verfügbar:": "Worker da câmara indisponível:"
+ "Kamera-Worker nicht verfügbar:": "Worker da câmara indisponível:",
+ "Ansicht vergrößern": "Ampliar a vista",
+ "Ansicht verkleinern": "Reduzir a vista",
+ "Das Dokument lässt sich nicht öffnen.": "Não é possível abrir o documento.",
+ "Die Datei ist leer.": "O ficheiro está vazio.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "O PDFMy não consegue mostrar este formato aqui (apenas PDF e imagens).",
+ "Dokument ansehen": "Ver documento",
+ "Dokument wird geöffnet …": "A abrir o documento …",
+ "Seite drehen": "Rodar página",
+ "Warte auf das Dokument …": "A aguardar o documento …"
 }

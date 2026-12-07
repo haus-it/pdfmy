@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Tableau blanc / tableau noir",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Cadrez entièrement le tableau blanc ou noir et déclenchez",
  "z. B. Dr.": "p. ex. Dr",
- "Kamera-Worker nicht verfügbar:": "Worker de la caméra indisponible :"
+ "Kamera-Worker nicht verfügbar:": "Worker de la caméra indisponible :",
+ "Ansicht vergrößern": "Agrandir l’affichage",
+ "Ansicht verkleinern": "Réduire l’affichage",
+ "Das Dokument lässt sich nicht öffnen.": "Impossible d’ouvrir le document.",
+ "Die Datei ist leer.": "Le fichier est vide.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy ne peut pas afficher ce format ici (PDF et images uniquement).",
+ "Dokument ansehen": "Afficher le document",
+ "Dokument wird geöffnet …": "Ouverture du document …",
+ "Seite drehen": "Faire pivoter la page",
+ "Warte auf das Dokument …": "En attente du document …"
 }

@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Valgetahvel / tahvel",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Võtke kogu valgetahvel või tahvel pilti ja pildistage",
  "z. B. Dr.": "nt dr",
- "Kamera-Worker nicht verfügbar:": "Kaamera worker pole saadaval:"
+ "Kamera-Worker nicht verfügbar:": "Kaamera worker pole saadaval:",
+ "Ansicht vergrößern": "Suurenda vaadet",
+ "Ansicht verkleinern": "Vähenda vaadet",
+ "Das Dokument lässt sich nicht öffnen.": "Dokumenti ei saa avada.",
+ "Die Datei ist leer.": "Fail on tühi.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Seda vormingut ei saa PDFMy siin kuvada (ainult PDF ja pildid).",
+ "Dokument ansehen": "Vaata dokumenti",
+ "Dokument wird geöffnet …": "Dokumenti avatakse …",
+ "Seite drehen": "Pööra lehte",
+ "Warte auf das Dokument …": "Ootan dokumenti …"
 }

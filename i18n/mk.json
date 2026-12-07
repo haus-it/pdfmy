@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Бела табла / школска табла",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Ставете ја целата табла во кадар и снимете",
  "z. B. Dr.": "на пр. д-р",
- "Kamera-Worker nicht verfügbar:": "Работникот на камерата не е достапен:"
+ "Kamera-Worker nicht verfügbar:": "Работникот на камерата не е достапен:",
+ "Ansicht vergrößern": "Зголеми го приказот",
+ "Ansicht verkleinern": "Намали го приказот",
+ "Das Dokument lässt sich nicht öffnen.": "Документот не може да се отвори.",
+ "Die Datei ist leer.": "Датотеката е празна.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy не може да го прикаже овој формат тука (само PDF и слики).",
+ "Dokument ansehen": "Прегледај документ",
+ "Dokument wird geöffnet …": "Документот се отвора …",
+ "Seite drehen": "Ротирај страница",
+ "Warte auf das Dokument …": "Се чека документот …"
 }

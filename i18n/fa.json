@@ -4894,5 +4894,14 @@
  "Whiteboard / Tafel": "وایت برد / تخته",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "وایت برد یا تخته را کامل در کادر بگیرید و عکس بگیرید",
  "z. B. Dr.": "مثلاً دکتر",
- "Kamera-Worker nicht verfügbar:": "ورکر دوربین در دسترس نیست:"
+ "Kamera-Worker nicht verfügbar:": "ورکر دوربین در دسترس نیست:",
+ "Ansicht vergrößern": "بزرگ‌نمایی",
+ "Ansicht verkleinern": "کوچک‌نمایی",
+ "Das Dokument lässt sich nicht öffnen.": "سند باز نمی‌شود.",
+ "Die Datei ist leer.": "فایل خالی است.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy نمی‌تواند این قالب را اینجا نمایش دهد (فقط PDF و تصویر).",
+ "Dokument ansehen": "مشاهدهٔ سند",
+ "Dokument wird geöffnet …": "در حال باز کردن سند …",
+ "Seite drehen": "چرخاندن صفحه",
+ "Warte auf das Dokument …": "در انتظار سند …"
 }

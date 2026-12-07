@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Whiteboard / dërrasë",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Kapeni të gjithë whiteboard-in ose dërrasën para kamerës dhe shkrepni",
  "z. B. Dr.": "p.sh. Dr.",
- "Kamera-Worker nicht verfügbar:": "Worker-i i kamerës nuk është i disponueshëm:"
+ "Kamera-Worker nicht verfügbar:": "Worker-i i kamerës nuk është i disponueshëm:",
+ "Ansicht vergrößern": "Zmadho pamjen",
+ "Ansicht verkleinern": "Zvogëlo pamjen",
+ "Das Dokument lässt sich nicht öffnen.": "Dokumenti nuk mund të hapet.",
+ "Die Datei ist leer.": "Skedari është bosh.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy nuk mund ta shfaqë këtë format këtu (vetëm PDF dhe imazhe).",
+ "Dokument ansehen": "Shiko dokumentin",
+ "Dokument wird geöffnet …": "Dokumenti po hapet …",
+ "Seite drehen": "Rrotullo faqen",
+ "Warte auf das Dokument …": "Në pritje të dokumentit …"
 }

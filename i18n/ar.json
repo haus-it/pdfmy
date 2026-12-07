@@ -4894,5 +4894,14 @@
  "Whiteboard / Tafel": "سبورة بيضاء / سبورة",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "أدخل السبورة البيضاء أو السبورة كاملة في الصورة والتقط",
  "z. B. Dr.": "مثلًا د.",
- "Kamera-Worker nicht verfügbar:": "عامل الكاميرا غير متاح:"
+ "Kamera-Worker nicht verfügbar:": "عامل الكاميرا غير متاح:",
+ "Ansicht vergrößern": "تكبير العرض",
+ "Ansicht verkleinern": "تصغير العرض",
+ "Das Dokument lässt sich nicht öffnen.": "تعذّر فتح المستند.",
+ "Die Datei ist leer.": "الملف فارغ.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "لا يستطيع PDFMy عرض هذا التنسيق هنا (PDF والصور فقط).",
+ "Dokument ansehen": "عرض المستند",
+ "Dokument wird geöffnet …": "جارٍ فتح المستند …",
+ "Seite drehen": "تدوير الصفحة",
+ "Warte auf das Dokument …": "في انتظار المستند …"
 }

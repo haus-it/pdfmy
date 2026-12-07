@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Whiteboard / Blackboard",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Get the whole whiteboard or blackboard in view and take the shot",
  "z. B. Dr.": "e.g. Dr",
- "Kamera-Worker nicht verfügbar:": "Camera worker not available:"
+ "Kamera-Worker nicht verfügbar:": "Camera worker not available:",
+ "Ansicht vergrößern": "Zoom in",
+ "Ansicht verkleinern": "Zoom out",
+ "Das Dokument lässt sich nicht öffnen.": "The document cannot be opened.",
+ "Die Datei ist leer.": "The file is empty.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy cannot display this format here (PDF and images only).",
+ "Dokument ansehen": "View document",
+ "Dokument wird geöffnet …": "Opening document …",
+ "Seite drehen": "Rotate page",
+ "Warte auf das Dokument …": "Waiting for the document …"
 }

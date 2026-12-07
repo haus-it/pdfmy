@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Whiteboard / tabuľa",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Celý whiteboard alebo tabuľu zachyťte do záberu a odfoťte",
  "z. B. Dr.": "napr. Dr.",
- "Kamera-Worker nicht verfügbar:": "Pracovný proces kamery nie je k dispozícii:"
+ "Kamera-Worker nicht verfügbar:": "Pracovný proces kamery nie je k dispozícii:",
+ "Ansicht vergrößern": "Zväčšiť zobrazenie",
+ "Ansicht verkleinern": "Zmenšiť zobrazenie",
+ "Das Dokument lässt sich nicht öffnen.": "Dokument sa nedá otvoriť.",
+ "Die Datei ist leer.": "Súbor je prázdny.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Tento formát tu PDFMy nedokáže zobraziť (iba PDF a obrázky).",
+ "Dokument ansehen": "Zobraziť dokument",
+ "Dokument wird geöffnet …": "Dokument sa otvára …",
+ "Seite drehen": "Otočiť stranu",
+ "Warte auf das Dokument …": "Čaká sa na dokument …"
 }

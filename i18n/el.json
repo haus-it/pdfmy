@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Λευκός πίνακας / μαυροπίνακας",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Πάρτε ολόκληρο τον πίνακα στο κάδρο και κάντε λήψη",
  "z. B. Dr.": "π.χ. Δρ",
- "Kamera-Worker nicht verfügbar:": "Ο worker της κάμερας δεν είναι διαθέσιμος:"
+ "Kamera-Worker nicht verfügbar:": "Ο worker της κάμερας δεν είναι διαθέσιμος:",
+ "Ansicht vergrößern": "Μεγέθυνση προβολής",
+ "Ansicht verkleinern": "Σμίκρυνση προβολής",
+ "Das Dokument lässt sich nicht öffnen.": "Δεν είναι δυνατό το άνοιγμα του εγγράφου.",
+ "Die Datei ist leer.": "Το αρχείο είναι κενό.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Το PDFMy δεν μπορεί να εμφανίσει αυτή τη μορφή εδώ (μόνο PDF και εικόνες).",
+ "Dokument ansehen": "Προβολή εγγράφου",
+ "Dokument wird geöffnet …": "Άνοιγμα εγγράφου …",
+ "Seite drehen": "Περιστροφή σελίδας",
+ "Warte auf das Dokument …": "Αναμονή για το έγγραφο …"
 }

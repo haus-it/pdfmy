@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Whiteboard / lavagna",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Inquadri tutta la lavagna e scatti",
  "z. B. Dr.": "ad es. Dott.",
- "Kamera-Worker nicht verfügbar:": "Worker della fotocamera non disponibile:"
+ "Kamera-Worker nicht verfügbar:": "Worker della fotocamera non disponibile:",
+ "Ansicht vergrößern": "Ingrandisci la vista",
+ "Ansicht verkleinern": "Riduci la vista",
+ "Das Dokument lässt sich nicht öffnen.": "Impossibile aprire il documento.",
+ "Die Datei ist leer.": "Il file è vuoto.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy non può visualizzare questo formato qui (solo PDF e immagini).",
+ "Dokument ansehen": "Visualizza documento",
+ "Dokument wird geöffnet …": "Apertura del documento …",
+ "Seite drehen": "Ruota pagina",
+ "Warte auf das Dokument …": "In attesa del documento …"
 }

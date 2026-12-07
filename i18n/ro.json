@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Tablă albă / tablă",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Încadrați complet tabla albă sau tabla și declanșați",
  "z. B. Dr.": "de ex. Dr.",
- "Kamera-Worker nicht verfügbar:": "Workerul camerei nu este disponibil:"
+ "Kamera-Worker nicht verfügbar:": "Workerul camerei nu este disponibil:",
+ "Ansicht vergrößern": "Mărește vizualizarea",
+ "Ansicht verkleinern": "Micșorează vizualizarea",
+ "Das Dokument lässt sich nicht öffnen.": "Documentul nu poate fi deschis.",
+ "Die Datei ist leer.": "Fișierul este gol.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy nu poate afișa acest format aici (doar PDF și imagini).",
+ "Dokument ansehen": "Vizualizați documentul",
+ "Dokument wird geöffnet …": "Se deschide documentul …",
+ "Seite drehen": "Rotiți pagina",
+ "Warte auf das Dokument …": "Se așteaptă documentul …"
 }

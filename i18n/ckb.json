@@ -4894,5 +4894,14 @@
  "Whiteboard / Tafel": "تەختەی سپی / تەختەڕەش",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "تەختەی سپی یان تەختەڕەش بە تەواوی بخەرە ناو وێنەکە و وێنە بگرە",
  "z. B. Dr.": "بۆ نموونە د.",
- "Kamera-Worker nicht verfügbar:": "کرێکاری کامێرا بەردەست نییە:"
+ "Kamera-Worker nicht verfügbar:": "کرێکاری کامێرا بەردەست نییە:",
+ "Ansicht vergrößern": "گەورەکردنی پیشاندان",
+ "Ansicht verkleinern": "بچووککردنەوەی پیشاندان",
+ "Das Dokument lässt sich nicht öffnen.": "بەڵگەنامەکە ناکرێتەوە.",
+ "Die Datei ist leer.": "فایلەکە بەتاڵە.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy ناتوانێت ئەم فۆرماتە لێرە پیشان بدات (تەنها PDF و وێنە).",
+ "Dokument ansehen": "بینینی بەڵگەنامە",
+ "Dokument wird geöffnet …": "بەڵگەنامەکە دەکرێتەوە …",
+ "Seite drehen": "سووڕاندنی پەڕە",
+ "Warte auf das Dokument …": "چاوەڕوانی بەڵگەنامەکە …"
 }

@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Baltā tāfele / skolas tāfele",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Uzņemiet visu tāfeli kadrā un fotografējiet",
  "z. B. Dr.": "piem., Dr.",
- "Kamera-Worker nicht verfügbar:": "Kameras worker nav pieejams:"
+ "Kamera-Worker nicht verfügbar:": "Kameras worker nav pieejams:",
+ "Ansicht vergrößern": "Palielināt skatu",
+ "Ansicht verkleinern": "Samazināt skatu",
+ "Das Dokument lässt sich nicht öffnen.": "Dokumentu nevar atvērt.",
+ "Die Datei ist leer.": "Fails ir tukšs.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Šo formātu PDFMy šeit nevar parādīt (tikai PDF un attēli).",
+ "Dokument ansehen": "Skatīt dokumentu",
+ "Dokument wird geöffnet …": "Dokuments tiek atvērts …",
+ "Seite drehen": "Pagriezt lapu",
+ "Warte auf das Dokument …": "Gaida dokumentu …"
 }

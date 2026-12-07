@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Balta lenta / mokyklinė lenta",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Visą lentą paimkite į kadrą ir fotografuokite",
  "z. B. Dr.": "pvz., dr.",
- "Kamera-Worker nicht verfügbar:": "Kameros worker nepasiekiamas:"
+ "Kamera-Worker nicht verfügbar:": "Kameros worker nepasiekiamas:",
+ "Ansicht vergrößern": "Padidinti rodinį",
+ "Ansicht verkleinern": "Sumažinti rodinį",
+ "Das Dokument lässt sich nicht öffnen.": "Dokumento atidaryti nepavyksta.",
+ "Die Datei ist leer.": "Failas tuščias.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy čia negali rodyti šio formato (tik PDF ir paveikslėliai).",
+ "Dokument ansehen": "Peržiūrėti dokumentą",
+ "Dokument wird geöffnet …": "Atidaromas dokumentas …",
+ "Seite drehen": "Pasukti puslapį",
+ "Warte auf das Dokument …": "Laukiama dokumento …"
 }

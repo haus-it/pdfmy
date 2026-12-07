@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Beyaz tahta / kara tahta",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Beyaz tahtayı veya kara tahtayı tamamen kadraja alın ve çekin",
  "z. B. Dr.": "ör. Dr.",
- "Kamera-Worker nicht verfügbar:": "Kamera çalışanı (worker) kullanılamıyor:"
+ "Kamera-Worker nicht verfügbar:": "Kamera çalışanı (worker) kullanılamıyor:",
+ "Ansicht vergrößern": "Görünümü büyüt",
+ "Ansicht verkleinern": "Görünümü küçült",
+ "Das Dokument lässt sich nicht öffnen.": "Belge açılamıyor.",
+ "Die Datei ist leer.": "Dosya boş.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy bu biçimi burada gösteremez (yalnızca PDF ve görseller).",
+ "Dokument ansehen": "Belgeyi görüntüle",
+ "Dokument wird geöffnet …": "Belge açılıyor …",
+ "Seite drehen": "Sayfayı döndür",
+ "Warte auf das Dokument …": "Belge bekleniyor …"
 }

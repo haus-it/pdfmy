@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Whiteboard / schoolbord",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Breng het whiteboard of schoolbord volledig in beeld en druk af",
  "z. B. Dr.": "bijv. Dr.",
- "Kamera-Worker nicht verfügbar:": "Camera-worker niet beschikbaar:"
+ "Kamera-Worker nicht verfügbar:": "Camera-worker niet beschikbaar:",
+ "Ansicht vergrößern": "Weergave vergroten",
+ "Ansicht verkleinern": "Weergave verkleinen",
+ "Das Dokument lässt sich nicht öffnen.": "Het document kan niet worden geopend.",
+ "Die Datei ist leer.": "Het bestand is leeg.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Dit formaat kan PDFMy hier niet weergeven (alleen PDF en afbeeldingen).",
+ "Dokument ansehen": "Document bekijken",
+ "Dokument wird geöffnet …": "Document wordt geopend …",
+ "Seite drehen": "Pagina draaien",
+ "Warte auf das Dokument …": "Wachten op het document …"
 }

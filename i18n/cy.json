@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Bwrdd gwyn / bwrdd du",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Cymerwch y bwrdd cyfan yn y llun a thynnwch y llun",
  "z. B. Dr.": "e.e. Dr",
- "Kamera-Worker nicht verfügbar:": "Nid yw gweithiwr y camera ar gael:"
+ "Kamera-Worker nicht verfügbar:": "Nid yw gweithiwr y camera ar gael:",
+ "Ansicht vergrößern": "Chwyddo’r olwg",
+ "Ansicht verkleinern": "Lleihau’r olwg",
+ "Das Dokument lässt sich nicht öffnen.": "Nid oes modd agor y ddogfen.",
+ "Die Datei ist leer.": "Mae’r ffeil yn wag.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Ni all PDFMy ddangos y fformat hwn yma (PDF a delweddau yn unig).",
+ "Dokument ansehen": "Gweld y ddogfen",
+ "Dokument wird geöffnet …": "Yn agor y ddogfen …",
+ "Seite drehen": "Troi’r dudalen",
+ "Warte auf das Dokument …": "Yn aros am y ddogfen …"
 }

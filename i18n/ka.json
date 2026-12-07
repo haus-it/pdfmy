@@ -4893,5 +4893,14 @@
  "Whiteboard / Tafel": "მარკერის დაფა / ცარცის დაფა",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "მარკერის ან ცარცის დაფა მთლიანად მოაქციეთ კადრში და გადაიღეთ",
  "z. B. Dr.": "მაგ. დოქტ.",
- "Kamera-Worker nicht verfügbar:": "კამერის worker მიუწვდომელია:"
+ "Kamera-Worker nicht verfügbar:": "კამერის worker მიუწვდომელია:",
+ "Ansicht vergrößern": "ხედის გადიდება",
+ "Ansicht verkleinern": "ხედის დაპატარავება",
+ "Das Dokument lässt sich nicht öffnen.": "დოკუმენტის გახსნა ვერ ხერხდება.",
+ "Die Datei ist leer.": "ფაილი ცარიელია.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy აქ ამ ფორმატს ვერ აჩვენებს (მხოლოდ PDF და სურათები).",
+ "Dokument ansehen": "დოკუმენტის ნახვა",
+ "Dokument wird geöffnet …": "დოკუმენტი იხსნება …",
+ "Seite drehen": "გვერდის მობრუნება",
+ "Warte auf das Dokument …": "დოკუმენტის მოლოდინი …"
 }

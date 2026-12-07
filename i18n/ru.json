@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Маркерная / школьная доска",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Возьмите доску целиком в кадр и сделайте снимок",
  "z. B. Dr.": "напр. д-р",
- "Kamera-Worker nicht verfügbar:": "Воркер камеры недоступен:"
+ "Kamera-Worker nicht verfügbar:": "Воркер камеры недоступен:",
+ "Ansicht vergrößern": "Увеличить",
+ "Ansicht verkleinern": "Уменьшить",
+ "Das Dokument lässt sich nicht öffnen.": "Не удаётся открыть документ.",
+ "Die Datei ist leer.": "Файл пуст.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy не может показать этот формат здесь (только PDF и изображения).",
+ "Dokument ansehen": "Просмотреть документ",
+ "Dokument wird geöffnet …": "Документ открывается …",
+ "Seite drehen": "Повернуть страницу",
+ "Warte auf das Dokument …": "Ожидание документа …"
 }

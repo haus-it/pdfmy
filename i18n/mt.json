@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Whiteboard / Pitazz",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Daħħal il-whiteboard jew il-pitazz kollu fl-istampa u ħu r-ritratt",
  "z. B. Dr.": "eż. Dr.",
- "Kamera-Worker nicht verfügbar:": "Il-worker tal-kamera mhux disponibbli:"
+ "Kamera-Worker nicht verfügbar:": "Il-worker tal-kamera mhux disponibbli:",
+ "Ansicht vergrößern": "Kabbar il-veduta",
+ "Ansicht verkleinern": "Ċekken il-veduta",
+ "Das Dokument lässt sich nicht öffnen.": "Id-dokument ma jistax jinfetaħ.",
+ "Die Datei ist leer.": "Il-fajl huwa vojt.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy ma jistax juri dan il-format hawn (PDF u stampi biss).",
+ "Dokument ansehen": "Ara d-dokument",
+ "Dokument wird geöffnet …": "Id-dokument qed jinfetaħ …",
+ "Seite drehen": "Dawwar il-paġna",
+ "Warte auf das Dokument …": "Qed nistenna d-dokument …"
 }

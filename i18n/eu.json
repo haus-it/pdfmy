@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Arbel zuria / arbela",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Hartu arbel osoa irudian eta atera argazkia",
  "z. B. Dr.": "adib. Dr.",
- "Kamera-Worker nicht verfügbar:": "Kameraren workerra ez dago erabilgarri:"
+ "Kamera-Worker nicht verfügbar:": "Kameraren workerra ez dago erabilgarri:",
+ "Ansicht vergrößern": "Handitu ikuspegia",
+ "Ansicht verkleinern": "Txikitu ikuspegia",
+ "Das Dokument lässt sich nicht öffnen.": "Ezin da dokumentua ireki.",
+ "Die Datei ist leer.": "Fitxategia hutsik dago.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy-k ezin du formatu hau hemen erakutsi (PDF eta irudiak soilik).",
+ "Dokument ansehen": "Ikusi dokumentua",
+ "Dokument wird geöffnet …": "Dokumentua irekitzen …",
+ "Seite drehen": "Biratu orria",
+ "Warte auf das Dokument …": "Dokumentuaren zain …"
 }

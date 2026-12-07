@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Encerado / lousa",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Enfoque todo o encerado ou a lousa e dispare",
  "z. B. Dr.": "p. ex. Dr.",
- "Kamera-Worker nicht verfügbar:": "O worker da cámara non está dispoñible:"
+ "Kamera-Worker nicht verfügbar:": "O worker da cámara non está dispoñible:",
+ "Ansicht vergrößern": "Ampliar a vista",
+ "Ansicht verkleinern": "Reducir a vista",
+ "Das Dokument lässt sich nicht öffnen.": "Non se pode abrir o documento.",
+ "Die Datei ist leer.": "O ficheiro está baleiro.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy non pode amosar este formato aquí (só PDF e imaxes).",
+ "Dokument ansehen": "Ver documento",
+ "Dokument wird geöffnet …": "Abrindo o documento …",
+ "Seite drehen": "Xirar a páxina",
+ "Warte auf das Dokument …": "Agardando polo documento …"
 }

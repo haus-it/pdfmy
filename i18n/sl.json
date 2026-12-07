@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Bela tabla / šolska tabla",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Belo ali šolsko tablo zajemite v celoti in sprožite",
  "z. B. Dr.": "npr. dr.",
- "Kamera-Worker nicht verfügbar:": "Delovni proces kamere ni na voljo:"
+ "Kamera-Worker nicht verfügbar:": "Delovni proces kamere ni na voljo:",
+ "Ansicht vergrößern": "Povečaj pogled",
+ "Ansicht verkleinern": "Pomanjšaj pogled",
+ "Das Dokument lässt sich nicht öffnen.": "Dokumenta ni mogoče odpreti.",
+ "Die Datei ist leer.": "Datoteka je prazna.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy tega formata tukaj ne more prikazati (samo PDF in slike).",
+ "Dokument ansehen": "Ogled dokumenta",
+ "Dokument wird geöffnet …": "Dokument se odpira …",
+ "Seite drehen": "Zasukaj stran",
+ "Warte auf das Dokument …": "Čakanje na dokument …"
 }

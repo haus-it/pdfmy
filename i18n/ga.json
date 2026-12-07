@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Clár bán / clár dubh",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Faigh an clár ar fad sa phictiúr agus tóg an grianghraf",
  "z. B. Dr.": "m.sh. Dr",
- "Kamera-Worker nicht verfügbar:": "Níl oibrí an cheamara ar fáil:"
+ "Kamera-Worker nicht verfügbar:": "Níl oibrí an cheamara ar fáil:",
+ "Ansicht vergrößern": "Méadaigh an t-amharc",
+ "Ansicht verkleinern": "Laghdaigh an t-amharc",
+ "Das Dokument lässt sich nicht öffnen.": "Ní féidir an doiciméad a oscailt.",
+ "Die Datei ist leer.": "Tá an comhad folamh.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Ní féidir le PDFMy an formáid seo a thaispeáint anseo (PDF agus íomhánna amháin).",
+ "Dokument ansehen": "Féach ar an doiciméad",
+ "Dokument wird geöffnet …": "Doiciméad á oscailt …",
+ "Seite drehen": "Rothlaigh an leathanach",
+ "Warte auf das Dokument …": "Ag fanacht ar an doiciméad …"
 }

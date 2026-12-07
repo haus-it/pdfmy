@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Whiteboard / tavla",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Ta med hela whiteboarden eller tavlan i bild och ta bilden",
  "z. B. Dr.": "t.ex. Dr.",
- "Kamera-Worker nicht verfügbar:": "Kamera-worker inte tillgänglig:"
+ "Kamera-Worker nicht verfügbar:": "Kamera-worker inte tillgänglig:",
+ "Ansicht vergrößern": "Förstora vyn",
+ "Ansicht verkleinern": "Förminska vyn",
+ "Das Dokument lässt sich nicht öffnen.": "Dokumentet kan inte öppnas.",
+ "Die Datei ist leer.": "Filen är tom.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Det här formatet kan PDFMy inte visa här (endast PDF och bilder).",
+ "Dokument ansehen": "Visa dokument",
+ "Dokument wird geöffnet …": "Dokumentet öppnas …",
+ "Seite drehen": "Rotera sida",
+ "Warte auf das Dokument …": "Väntar på dokumentet …"
 }

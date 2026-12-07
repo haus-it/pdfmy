@@ -81,15 +81,22 @@ const $ = s => document.querySelector(s);
 // Beschriftung eines Knopfs ändern, Symbol behalten
 const setLbl = (s, text) => { const el = $(s), l = el.querySelector('.lbl'); (l || el).textContent = text; };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+/* Betrachter-Modus (einbetten.html?ansicht=1, js/ansicht.js): nur ansehen – nichts im Browser ablegen (localStorage, sessionStorage,
+   IndexedDB), keine Texterkennung, Bilder unverändert, keine Tastenkürzel außer Blättern und Zoom. Für Portale derselben Herkunft. */
+const VIEW_ONLY = new URLSearchParams(location.search).get('ansicht') === '1';
+if (VIEW_ONLY) {
+  document.documentElement.classList.add('ansicht');
+  addEventListener('keydown', e => window.ansichtKey?.(e), true);   // vor allen Kürzeln der App
+}
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('mpdf.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('mpdf.' + k, JSON.stringify(v)); } catch {} },
-  del(k) { try { localStorage.removeItem('mpdf.' + k); } catch {} },
+  set(k, v) { if (VIEW_ONLY) return; try { localStorage.setItem('mpdf.' + k, JSON.stringify(v)); } catch {} },
+  del(k) { if (VIEW_ONLY) return; try { localStorage.removeItem('mpdf.' + k); } catch {} },
 };
 
 const DEFAULTS = { mode: 'auto', quality: 0.75, ownName: APP.ownName, autoOcr: true, autoDeskew: true, autoOrient: true,
   autoCrop: true, ocrLang: 'auto', hlColor: '#ffd400', hlStyle: 'hl', pdfa: true, byYear: false, byType: true, saveIcs: true, compact: true, scanPdf: true, author: '', autopilot: false, inStamp: false };
-const S = Object.assign({}, DEFAULTS, LS.get('settings', {}));
+const S = Object.assign({}, DEFAULTS, LS.get('settings', {}), VIEW_ONLY ? { autoOcr: false, autopilot: false } : {});
 if (APP.edition === 'local') document.title = APP.name;
 /* Eigener Server (Selbstbetrieb, tools/selfhost.js): Links des Betreibers in der Fußzeile – Impressum, Datenschutz, Hilfe des Hauses.
    eigene-links.json neben index.html: [{ "text": "Impressum", "url": "https://…" }]; bleibt bei Updates erhalten. Nur http(s) oder relativ. */
@@ -132,11 +139,11 @@ window.seenFileNames = (() => { try { return new Set(JSON.parse(sessionStorage.g
 const rememberFileName = n => {
   if (!n || window.seenFileNames.has(n)) return;
   window.seenFileNames.add(n);
-  try { sessionStorage.setItem('mpdf.names', JSON.stringify([...window.seenFileNames].slice(-200))); } catch {}
+  if (!VIEW_ONLY) try { sessionStorage.setItem('mpdf.names', JSON.stringify([...window.seenFileNames].slice(-200))); } catch {}
 };
 const logLine = t => {
   appLog.push(new Date().toLocaleTimeString('de-DE') + ' ' + t); if (appLog.length > 60) appLog.shift();
-  try { sessionStorage.setItem('mpdf.log', JSON.stringify(appLog)); } catch {}
+  if (!VIEW_ONLY) try { sessionStorage.setItem('mpdf.log', JSON.stringify(appLog)); } catch {}
 };
 // Programmfehler mit gekürzter Aufrufkette für den Bug-Melder; nach dem ersten echten Fehler einmal je Sitzung das Melden anbieten
 const appErrors = [];
@@ -657,7 +664,8 @@ async function importImage(file, fromCamera) {
 /* Scan-Aufbereitung für Fotos, Bilddateien und gescannte PDF-Seiten: zuschneiden, gerade richten, aufbereiten (Imaging.prepScan) */
 // Foto-Scan (state.scanPhoto = 'color' | 'gray'): Foto ausschneiden, nicht geraderichten (das Geraderichten richtet sich nach Textzeilen),
 // Farben bzw. Grautöne unverändert lassen; Fotos werden nicht per Texterkennung gelesen
-const scanOpts = fromCamera => asIsImport ? { crop: false, straighten: false, fromCamera: false, mode: 'original', photo: true }
+const scanOpts = fromCamera => VIEW_ONLY ? { crop: false, straighten: false, fromCamera: false, mode: 'original' }   // Betrachter: genau wie eingereicht (Ausweiskopie nicht zuschneiden)
+  : asIsImport ? { crop: false, straighten: false, fromCamera: false, mode: 'original', photo: true }
   : digitalImport ? { crop: false, straighten: false, fromCamera: false, mode: 'original' }
   : state.scanPhoto && state.scanPhoto !== 'auto' ? { crop: true, straighten: false, fromCamera: false, mode: state.scanPhoto === 'gray' ? 'gray' : 'original', photo: true }
   : { crop: S.autoCrop, straighten: S.autoDeskew, fromCamera, mode: state.scanPhoto === 'auto' ? 'auto' : S.mode, detectPhoto: state.scanPhoto === 'auto' };
@@ -4964,6 +4972,8 @@ $('#btnSplit').onclick = async () => {
 // Ordner-Freigaben im Browser merken (IndexedDB), damit nach dem Neustart ein Klick zum Wiederverbinden reicht
 const idb = {
   db() {
+    // Betrachter-Modus: keine Datenbank – Lesen ergibt nichts, Schreiben läuft ins Leere (nichts landet auf der Platte)
+    if (VIEW_ONLY) return this._db ||= Promise.resolve({ transaction: () => { const t = { objectStore: () => ({ get: () => { const q = {}; setTimeout(() => { q.result = undefined; q.onsuccess?.(); }); return q; }, put() {}, delete() {} }) }; setTimeout(() => t.oncomplete?.()); return t; } });
     return this._db ||= new Promise((res, rej) => {
       const r = indexedDB.open('mpdf', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kv');
@@ -5089,6 +5099,7 @@ let scanSearched = false, scanFinding = null;
 // meldet /status „ownUser: true“ – der Helfer hat selbst geprüft, dass die Anfrage vom eigenen Benutzer kommt. Ältere Helfer prüfen das
 // nicht; antwortet einer, wird einmal je Seitenaufruf nach einem eigenen neueren gesucht (Übergang, bis alle Helfer aktualisiert sind).
 function scanFind() {
+  if (VIEW_ONLY) return Promise.resolve(null);   // Betrachter: kein Scanner, keine Anfragen an 127.0.0.1
   if (NATIVE) return NATIVE.scan('/status').then(r => r.json()).then(d => ({ ...d, version: SCAN_LATEST }));
   return scanFinding || (scanFinding = (async () => {
     const cur = +SCAN_API.split(':').pop(), d = await scanProbe(cur);
@@ -5590,7 +5601,7 @@ addEventListener('message', e => {
     return;
   }
   if (d?.type === 'pdfmy:host-result') return status(d.ok ? 'Das PDF hängt jetzt an der E-Mail.' : 'Anhängen hat nicht geklappt – bitte speichern und von Hand anhängen.');
-  if (d?.type !== 'pdfmy:open-file') return;
+  if (d?.type !== 'pdfmy:open-file' || VIEW_ONLY) return;   // Betrachter-Modus: js/ansicht.js öffnet
   if (d.error) return status(`PDF konnte nicht übernommen werden: ${d.error}`);
   if (!(d.bytes instanceof ArrayBuffer) || !d.bytes.byteLength) return status('PDF konnte nicht übernommen werden: Datei ist leer.');
   const name = String(d.name || 'Dokument.pdf').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').slice(0, 180);
@@ -6593,6 +6604,7 @@ async function applyUpdateNow(docs) {
 function quietUpdate() {
   if (!upd.ready || busyNow()) return;
   if (!state.pages.length) return applyUpdateNow(null);
+  if (VIEW_ONLY) return;   // Betrachter: das Dokument kam vom Portal und ließe sich nach dem Neuladen nicht wiederherstellen
   const idle = (hiddenSince && Date.now() - hiddenSince > 60 * 1000) || Date.now() - lastInput > 10 * 60 * 1000;
   const docs = idle && resumable(); if (docs) applyUpdateNow(docs);
 }

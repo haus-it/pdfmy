@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Pissarra blanca / pissarra",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Enquadreu tota la pissarra i dispareu",
  "z. B. Dr.": "p. ex. Dr.",
- "Kamera-Worker nicht verfügbar:": "El treballador de la càmera no està disponible:"
+ "Kamera-Worker nicht verfügbar:": "El treballador de la càmera no està disponible:",
+ "Ansicht vergrößern": "Amplia la vista",
+ "Ansicht verkleinern": "Redueix la vista",
+ "Das Dokument lässt sich nicht öffnen.": "No es pot obrir el document.",
+ "Die Datei ist leer.": "El fitxer és buit.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy no pot mostrar aquest format aquí (només PDF i imatges).",
+ "Dokument ansehen": "Mostra el document",
+ "Dokument wird geöffnet …": "S’està obrint el document …",
+ "Seite drehen": "Gira la pàgina",
+ "Warte auf das Dokument …": "S’està esperant el document …"
 }

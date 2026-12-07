@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Fehértábla / tábla",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Vegye a teljes táblát a képbe, és exponáljon",
  "z. B. Dr.": "pl. dr.",
- "Kamera-Worker nicht verfügbar:": "A kamera workere nem érhető el:"
+ "Kamera-Worker nicht verfügbar:": "A kamera workere nem érhető el:",
+ "Ansicht vergrößern": "Nézet nagyítása",
+ "Ansicht verkleinern": "Nézet kicsinyítése",
+ "Das Dokument lässt sich nicht öffnen.": "A dokumentum nem nyitható meg.",
+ "Die Datei ist leer.": "A fájl üres.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "Ezt a formátumot a PDFMy itt nem tudja megjeleníteni (csak PDF és képek).",
+ "Dokument ansehen": "Dokumentum megtekintése",
+ "Dokument wird geöffnet …": "Dokumentum megnyitása …",
+ "Seite drehen": "Oldal elforgatása",
+ "Warte auf das Dokument …": "Várakozás a dokumentumra …"
 }

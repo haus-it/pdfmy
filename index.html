@@ -1196,6 +1196,22 @@ html.i18n-wait body{visibility:hidden}
 .reqtab{width:100%;border-collapse:collapse;font-size:13.5px}.reqtab th,.reqtab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.reqtab code{font-size:11px;word-break:break-all}
 .cfrow{margin:-4px 0 10px}.jcf{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .jtags input[data-tags]{font-size:12px;width:9em;min-height:24px!important;height:24px!important;border:1px dashed var(--line);border-radius:999px;padding:0 8px;background:transparent}
+/* Betrachter-Modus (einbetten.html?ansicht=1, js/ansicht.js): nur die Seitenansicht und eine schmale Leiste */
+#ansBar{display:none}
+html.ansicht body>:not(main):not(#ansBar){display:none!important}
+html.ansicht main{display:block!important}
+html.ansicht main>:not(#center),html.ansicht #center>:not(#viewer),html.ansicht #empty{display:none!important}
+html.ansicht #center{height:100%}
+html.ansicht #overlay{pointer-events:none}
+html.ansicht #stage,html.ansicht .flowpage{-webkit-user-drag:none;user-select:none}
+html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;min-height:44px}
+#ansBar .ans-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+#ansBar .ans-msg{color:var(--muted);flex:1;min-width:0}
+#ansBar .ans-btns{display:flex;align-items:center;gap:4px;margin-left:auto}
+#ansBar button{min-width:36px;height:34px;font-size:18px;line-height:1;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer}
+#ansBar button:disabled{opacity:.4;cursor:default}
+#ansBar .ans-page{min-width:7em;text-align:center;font-variant-numeric:tabular-nums}
+@media print{html.ansicht body{display:none!important}}
 </style>
 </head>
 <body>
@@ -2991,5 +3007,6 @@ html.i18n-wait body{visibility:hidden}
 <script src="js/app.js"></script>
 <script src="js/pro.js"></script>
 <script src="js/hotfolder.js"></script>
+<script src="js/ansicht.js"></script>
 </body>
 </html>

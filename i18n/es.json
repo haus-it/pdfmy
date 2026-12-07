@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Pizarra blanca / pizarra",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Encuadre la pizarra entera y dispare",
  "z. B. Dr.": "p. ej., Dr.",
- "Kamera-Worker nicht verfügbar:": "El worker de la cámara no está disponible:"
+ "Kamera-Worker nicht verfügbar:": "El worker de la cámara no está disponible:",
+ "Ansicht vergrößern": "Ampliar vista",
+ "Ansicht verkleinern": "Reducir vista",
+ "Das Dokument lässt sich nicht öffnen.": "No se puede abrir el documento.",
+ "Die Datei ist leer.": "El archivo está vacío.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy no puede mostrar este formato aquí (solo PDF e imágenes).",
+ "Dokument ansehen": "Ver documento",
+ "Dokument wird geöffnet …": "Abriendo documento …",
+ "Seite drehen": "Girar página",
+ "Warte auf das Dokument …": "Esperando el documento …"
 }

@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Valkotaulu / liitutaulu",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Ota koko valkotaulu tai liitutaulu kuvaan ja laukaise",
  "z. B. Dr.": "esim. tri",
- "Kamera-Worker nicht verfügbar:": "Kameran worker ei ole käytettävissä:"
+ "Kamera-Worker nicht verfügbar:": "Kameran worker ei ole käytettävissä:",
+ "Ansicht vergrößern": "Suurenna näkymää",
+ "Ansicht verkleinern": "Pienennä näkymää",
+ "Das Dokument lässt sich nicht öffnen.": "Asiakirjaa ei voi avata.",
+ "Die Datei ist leer.": "Tiedosto on tyhjä.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy ei voi näyttää tätä muotoa tässä (vain PDF ja kuvat).",
+ "Dokument ansehen": "Näytä asiakirja",
+ "Dokument wird geöffnet …": "Asiakirjaa avataan …",
+ "Seite drehen": "Kierrä sivua",
+ "Warte auf das Dokument …": "Odotetaan asiakirjaa …"
 }

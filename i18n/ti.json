@@ -4894,5 +4894,14 @@
  "Whiteboard / Tafel": "ዋይትቦርድ / ሰሌዳ",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "ዋይትቦርድ ወይ ሰሌዳ ምሉእ ብምሉእ ኣብ ስእሊ ኣእትዩ ስኣሉ",
  "z. B. Dr.": "ንኣብነት ዶ/ር",
- "Kamera-Worker nicht verfügbar:": "ሰራሕተኛ ካሜራ (worker) ኣይርከብን:"
+ "Kamera-Worker nicht verfügbar:": "ሰራሕተኛ ካሜራ (worker) ኣይርከብን:",
+ "Ansicht vergrößern": "ትርኢት ኣዕብዩ",
+ "Ansicht verkleinern": "ትርኢት ኣንእሶ",
+ "Das Dokument lässt sich nicht öffnen.": "እቲ ሰነድ ክኽፈት ኣይከኣለን።",
+ "Die Datei ist leer.": "እቲ ፋይል ባዶ እዩ።",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy ነዚ ቅርጺ ኣብዚ ከርኢ ኣይክእልን (PDFን ስእልታትን ጥራይ)።",
+ "Dokument ansehen": "ሰነድ ርአ",
+ "Dokument wird geöffnet …": "ሰነድ ይኽፈት ኣሎ …",
+ "Seite drehen": "ገጽ ኣዙር",
+ "Warte auf das Dokument …": "ንሰነድ ይጽበ ኣሎ …"
 }

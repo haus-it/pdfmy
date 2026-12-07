@@ -2,6 +2,16 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-07
+
+### Betrachter-Modus für Portale: ansehen ohne Download, nichts im Browser abgelegt (app-v385)
+Anlass: Im Portal caller-id.app der Mentor GmbH sollen Gewerbenachweise und Ausweiskopien geprüft werden, ohne dass die Datei auf dem Rechner des Prüfers landet.
+- **Einbindung:** PDFMy liegt auf demselben Server wie das Portal (Selbstbetrieb), das Portal bettet `einbetten.html?ansicht=1` ein und reicht die Datei per Nachricht hinein. Die Rückmeldungen „bereit“, „geoeffnet“, „gesehen“ (jede Seite war mindestens halb im Bild) und „fehler“ erlauben es, „Nachweis annehmen“ erst nach dem Ansehen freizuschalten. Beschreibung: `docs/Betrachter-Modus.md`.
+- **Nichts abgelegt:** keine Einträge in IndexedDB, localStorage oder sessionStorage, keine Texterkennung, kein Update-Neuladen bei offenem Dokument, keine Anfragen an den lokalen Scanner-Dienst. Im Browser-Test war danach keine Datenbank und kein Eintrag vorhanden.
+- **Nur ansehen:** Speichern, Drucken (auch Strg+P, die Seite druckt leer), Teilen, Menüs, Werkzeuge, Dialoge, Kontextmenü, Ziehen und Kopieren sind gesperrt. Es bleiben Blättern, Zoom und Drehen der Anzeige.
+- **Datei-Art am Inhalt erkannt:** PDF und Bilder, auch mit fehlender oder falscher Endung. Bilder erscheinen genau wie eingereicht. Archive, Webseiten und Office-Dateien weist der Betrachter ab.
+- Das Selbstbetriebspaket enthält jetzt `einbetten.html`. Tests in `tests/ansicht.test.js`, Hilfe-Eintrag in allen Sprachen.
+
 ## 2026-12-05
 
 ### Handy-Scan: saubere Schrift bei kleinen Aufnahmen, Zeitung als Unterlage, Erkennung im Hintergrund (app-v384)

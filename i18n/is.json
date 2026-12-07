@@ -4942,5 +4942,14 @@
  "Whiteboard / Tafel": "Tússtafla / krítartafla",
  "Whiteboard oder Tafel ganz ins Bild nehmen und auslösen": "Náið allri töflunni í myndina og smellið af",
  "z. B. Dr.": "t.d. dr.",
- "Kamera-Worker nicht verfügbar:": "Myndavélar-worker ekki tiltækur:"
+ "Kamera-Worker nicht verfügbar:": "Myndavélar-worker ekki tiltækur:",
+ "Ansicht vergrößern": "Stækka sýn",
+ "Ansicht verkleinern": "Minnka sýn",
+ "Das Dokument lässt sich nicht öffnen.": "Ekki er hægt að opna skjalið.",
+ "Die Datei ist leer.": "Skráin er tóm.",
+ "Dieses Format kann PDFMy hier nicht anzeigen (nur PDF und Bilder).": "PDFMy getur ekki birt þetta snið hér (aðeins PDF og myndir).",
+ "Dokument ansehen": "Skoða skjal",
+ "Dokument wird geöffnet …": "Skjalið er opnað …",
+ "Seite drehen": "Snúa síðu",
+ "Warte auf das Dokument …": "Beðið eftir skjalinu …"
 }
