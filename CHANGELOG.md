@@ -4,6 +4,9 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-09
 
+### Nachlieferung Statusleisten-Symbol (app-v387)
+- `icons/badge-96.png` fehlte im Web-Paket von v386 (feste Symbol-Liste in `tools/build-web.js`) – jetzt dabei, damit der Offline-Vorrat vollständig ist.
+
 ### Fristen-Mitteilung auch am Handy, mit PDFMy-Symbol (app-v386)
 Anlass: Frage, ob am Handy statt des Chrome-Symbols das PDFMy-Symbol erscheinen kann.
 - **Android:** Die tägliche Fristen-Erinnerung lief über `new Notification()`, das Android nicht kennt – sie kam am Handy nie an. Jetzt über den Service Worker (`showNotification`), so wie Android es verlangt.
