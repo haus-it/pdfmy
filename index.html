@@ -596,6 +596,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .btn,button{border-radius:var(--r-sm);transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s;font-weight:500}
 .btn:hover,button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:var(--panel-2)}
 button:focus-visible,.btn:focus-within,summary:focus-visible{outline:none;box-shadow:var(--ring)}
+@media (forced-colors:active){:focus-visible,.btn:focus-within{outline:2px solid CanvasText!important;outline-offset:2px}}
 button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:600;box-shadow:var(--sh-sm)}
 button.primary:hover,a.btn.primary:hover{background:color-mix(in srgb,var(--accent) 86%,#000);border-color:color-mix(in srgb,var(--accent) 86%,#000)}
 .dlgrow button,.dlgrow a.btn{height:var(--ctl);padding:0 16px}
@@ -646,6 +647,8 @@ body:not(.has-doc) .menu-list hr.msep:first-of-type{display:none}
 .seg button[aria-pressed="true"] .ic{stroke:var(--accent)}
 .iconbtn{width:34px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--muted)}
 .iconbtn:hover{background:var(--hover);border-color:transparent;color:var(--text)}
+#overlay .ann.rd .rdl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 11px/1.1 system-ui,sans-serif;text-align:center;overflow:hidden;pointer-events:none;padding:0 3px}
+.iconbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-text)}
 .tsep{width:1px;height:22px;background:var(--line);margin:0 4px}
 #btnGrid,#reOcr,#btnCrop,#rdAuto{gap:7px;padding:0 12px}
 #rdAuto{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
@@ -828,7 +831,7 @@ footer{min-height:30px;padding:4px 20px;font-size:12.5px}
 .tocbar{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}.tocbar .field{flex:1 1 220px;margin:0}
 .toclist li{display:flex;align-items:center}.toclist li>.tocgo{flex:1;min-width:0}
 .toclist .tocgo span:first-child{overflow:hidden;text-overflow:ellipsis}
-.toclist .tocact{flex:none;width:32px;height:32px;padding:0;justify-content:center;color:var(--muted);border-radius:6px;opacity:.55}
+.toclist .tocact{flex:none;width:32px;height:32px;padding:0;justify-content:center;color:var(--muted);border-radius:6px;opacity:.8}
 .toclist li:hover .tocact,.toclist .tocact:focus-visible{opacity:1}.toclist .tocact:hover{color:var(--text)}
 .toclist .tocedit{flex:1;margin:4px 8px;font:inherit}
 .toclist .l1 .tocgo{padding-left:28px}.toclist .l2 .tocgo{padding-left:44px;font-size:.95em}
@@ -1226,7 +1229,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <button id="btnInstall" class="installbtn" hidden title="PDFMy als App auf diesem Gerät installieren: startet wie ein Programm, eigenes Symbol, ohne Browserleiste"><svg class="ic" aria-hidden="true"><use href="#i-monitor-down"/></svg><span class="lbl">App herunterladen</span><span class="lbl-s" aria-hidden="true">App</span></button>
     <button id="btnCmd" class="cmdbtn" title="Funktion suchen (Strg+K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl">Funktion suchen</span><kbd>Strg K</kbd></button>
     <button id="btnInbox" title="Scanner verbinden: den Ordner wählen, in den Ihr Scanner/Multifunktionsgerät speichert. Neue Scans erscheinen automatisch (Edge/Chrome)."><svg class="ic" aria-hidden="true"><use href="#i-scan-line"/></svg><span class="lbl">Scanner verbinden</span></button>
-    <label class="btn" role="button" tabindex="0" title="PDF, JPG oder PNG öffnen (oder einfach ins Fenster ziehen)"><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="lbl">Öffnen</span><input id="fileIn" type="file" multiple accept="image/*,.heic,.heif,.tif,.tiff,application/pdf,.pdf,.xml,.eml,.msg,.html,.htm,.xhtml,.mht,.mhtml,.txt,.md,.csv,text/plain,text/markdown,text/csv,.docx,.xlsx,.doc,.xls,.pptx,.ppsx,.potx,.odt,.ods,.odp,.epub,.rtf,.xps,.oxps,.zip,.cbz,.psd,.psb" hidden></label>
+    <label class="btn" role="button" tabindex="0" title="PDF, Bild, Word, Excel, PowerPoint, E-Mail und mehr öffnen (oder einfach ins Fenster ziehen)"><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="lbl">Öffnen</span><input id="fileIn" type="file" multiple accept="image/*,.heic,.heif,.tif,.tiff,application/pdf,.pdf,.xml,.eml,.msg,.html,.htm,.xhtml,.mht,.mhtml,.txt,.md,.csv,text/plain,text/markdown,text/csv,.docx,.xlsx,.doc,.xls,.pptx,.ppsx,.potx,.odt,.ods,.odp,.epub,.rtf,.xps,.oxps,.zip,.cbz,.psd,.psb" hidden></label>
     <button id="btnAddDoc" class="docbtn" title="Weitere Dateien zum geöffneten Dokument hinzufügen"><svg class="ic" aria-hidden="true"><use href="#i-file-plus"/></svg><span class="lbl">Hinzufügen</span></button>
     <button id="btnNewWin" class="docbtn" title="Neuer Reiter: ein weiteres Dokument parallel öffnen – das aktuelle bleibt offen"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span class="lbl">Neuer Reiter</span></button>
     <button id="btnNew" title="Dokument schließen und zur Startseite (fragt nach, wenn noch nicht gespeichert)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span class="lbl">Schließen</span></button>
@@ -1361,13 +1364,15 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
       </div>
       <div class="grp" id="textOpts" hidden>
         <select id="fs" title="Schriftgröße"><option value="0.014">klein</option><option value="0.018" selected>mittel</option><option value="0.026">groß</option></select>
-        <select id="color" title="Farbe"><option value="#000000">schwarz</option><option value="#1d4ed8">blau</option><option value="#c8102e">rot</option><option value="#15803d">grün</option></select>
+        <select id="color" title="Farbe"><option value="#000000">schwarz</option><option value="#1d4ed8">blau</option><option value="#c8102e">rot</option><option value="#15803d">grün</option><option value="#c2410c">orange</option><option value="#7e22ce">lila</option><option value="#6b7280">grau</option><option value="#ffffff">weiß</option></select>
+        <select id="tfont" title="Schriftart" aria-label="Schriftart"><option value="sans">Standard</option><option value="arial">Arial-ähnlich</option><option value="calibri">Calibri-ähnlich</option><option value="times">Times-ähnlich</option><option value="cambria">Cambria-ähnlich</option><option value="courier">Schreibmaschine</option></select>
+        <button type="button" id="tbold" class="iconbtn" aria-pressed="false" title="Fett" aria-label="Fett"><b>F</b></button><button type="button" id="titalic" class="iconbtn" aria-pressed="false" title="Kursiv" aria-label="Kursiv"><i>K</i></button>
       </div>
       <div class="grp" id="hlOpts" hidden role="group" aria-label="Markierung">
         <span class="hlsw" role="radiogroup" aria-label="Farbe der Markierung"><button type="button" role="radio" data-c="#ffd400" title="Gelb" aria-label="Gelb"></button><button type="button" role="radio" data-c="#7ee081" title="Grün" aria-label="Grün"></button><button type="button" role="radio" data-c="#7cc4ff" title="Blau" aria-label="Blau"></button><button type="button" role="radio" data-c="#ff8fc8" title="Rosa" aria-label="Rosa"></button><button type="button" role="radio" data-c="#ffad5c" title="Orange" aria-label="Orange"></button></span>
         <select id="hlStyle" title="Art der Markierung" aria-label="Art der Markierung"><option value="hl">Markieren</option><option value="ul">Unterstreichen</option><option value="st">Durchstreichen</option></select>
       </div>
-      <div class="grp" id="cropOpts" hidden><button id="cropAll" title="Denselben Ausschnitt auf alle Seiten des Dokuments übertragen"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>Auf alle Seiten</span></button><button id="cropOff" title="Zuschnitt dieser Seite aufheben"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Aufheben</span></button></div><div class="grp" id="rdOpts" hidden><button id="rdAuto" title="IBAN, E-Mail, Telefon, Steuer-ID, Geburtsdatum … auf allen Seiten finden und zum Schwärzen vorschlagen"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Persönliche Daten finden</span></button></div>
+      <div class="grp" id="cropOpts" hidden><button id="cropAll" title="Denselben Ausschnitt auf alle Seiten des Dokuments übertragen"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>Auf alle Seiten</span></button><button id="cropOff" title="Zuschnitt dieser Seite aufheben"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Aufheben</span></button></div><div class="grp" id="rdOpts" hidden><button id="rdAuto" title="IBAN, E-Mail, Telefon, Steuer-ID, Geburtsdatum … auf allen Seiten finden und zum Schwärzen vorschlagen"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Persönliche Daten finden</span></button><input id="rdLabel" list="rdReasons" maxlength="80" size="16" placeholder="Grund (optional)" title="Wird weiß in die Schwärzung geschrieben, z. B. § 5 IFG – wirkt auch auf die ausgewählte Schwärzung" aria-label="Grund der Schwärzung (optional)"><datalist id="rdReasons"><option value="§ 3 IFG"><option value="§ 4 IFG"><option value="§ 5 IFG"><option value="§ 6 IFG"><option value="Datenschutz"><option value="Personenbezogene Daten"><option value="Betriebs- und Geschäftsgeheimnis"><option value="Art. 6 DSGVO"></datalist></div>
       <div class="grp" id="signOpts" hidden>
         <button type="button" id="signNextSpot" class="spotbtn" hidden title="Zur nächsten Stelle springen, an der unterschrieben werden soll">Nächste Stelle</button>
         <select id="signKind" title="Was platzieren?" aria-label="Was platzieren?"><option value="sign">Unterschrift</option><option value="initials">Kürzel</option><option value="stamp">Firmenstempel</option></select>
@@ -1394,9 +1399,10 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
       <input id="imgIn" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
       <div class="grp" id="stampOpts" hidden>
         <select id="stampText" title="Stempeltext">
-          <option>EINGEGANGEN</option><option>BEZAHLT</option><option>ERLEDIGT</option><option>GEPRÜFT</option><option>GEBUCHT</option><option>KOPIE</option><option>ENTWURF</option><option value="BELEG">Beleg-Nr. (fortlaufend)</option>
+          <option>EINGEGANGEN</option><option>BEZAHLT</option><option>ERLEDIGT</option><option>GEPRÜFT</option><option>GEBUCHT</option><option>KOPIE</option><option>ENTWURF</option><option value="BELEG">Beleg-Nr. (fortlaufend)</option><option value="CUSTOM">Eigener Text …</option>
         </select>
         <label class="cb"><input id="stampDate" type="checkbox" checked> Datum</label>
+        <label class="cb" title="Ihr Name (Einstellungen → Autor bzw. Unterschrift) und die Uhrzeit"><input id="stampWho" type="checkbox"> Name, Uhrzeit</label>
         <span id="belegOpts" class="belegopts" hidden><label for="belegPre">Vorsatz</label><input id="belegPre" size="7" autocomplete="off" spellcheck="false" title="Vorsatz vor der Nummer, z. B. 2026- oder ER-2026-"><label for="belegNext">Nächste Nr.</label><input id="belegNext" type="number" min="1" max="999999" style="width:6em">
           <button id="belegAll" title="Jede geöffnete Datei ist ein Beleg: Nummer oben rechts auf die erste Seite, fortlaufend in der Reihenfolge der Seitenübersicht"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>Alle Belege nummerieren</span></button></span>
       </div>
@@ -1615,7 +1621,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
       <h2>Formular</h2>
       <div id="formFields"></div>
       <p id="formCheckMsg" class="ferrsum" role="status" hidden></p>
-      <div class="dlgrow" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" id="fpFill" title="Leere Felder mit Ihren gespeicherten Angaben füllen (Name, Anschrift, IBAN …)"><svg class="ic" aria-hidden="true"><use href="#i-user-round"/></svg><span>Mit meinen Angaben ausfüllen</span></button><button type="button" id="fpEdit" class="linkbtn">Meine Angaben …</button><button type="button" id="fdBtn" class="linkbtn" title="Eingaben speichern oder laden (XFDF, FDF, CSV), Formular für viele Empfänger aus einer Tabelle ausfüllen">Formulardaten …</button></div>
+      <div class="dlgrow" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" id="fpFill" title="Leere Felder mit Ihren gespeicherten Angaben füllen (Name, Anschrift, IBAN …)"><svg class="ic" aria-hidden="true"><use href="#i-user-round"/></svg><span>Mit meinen Angaben ausfüllen</span></button><button type="button" id="fpEdit" class="linkbtn">Meine Angaben …</button><button type="button" id="fReset" class="linkbtn" title="Alle Eingaben dieses Formulars leeren – zum Neubeginnen oder um die Vorlage wiederzuverwenden">Eingaben leeren</button><button type="button" id="fdBtn" class="linkbtn" title="Eingaben speichern oder laden (XFDF, FDF, CSV), Formular für viele Empfänger aus einer Tabelle ausfüllen">Formulardaten …</button></div>
       <div class="hint">Wird beim Speichern fest in die Seiten übernommen.</div>
     </section>
 
@@ -1699,6 +1705,9 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
         <label><input id="s-saveIcs" type="checkbox"> Fristtermin (.ics) mit ablegen</label>
         <h3>Unterschrift</h3>
         <label><input id="keepSign" type="checkbox"> Auf diesem Rechner merken</label>
+        <h3>Bedienung</h3>
+        <div class="field" style="margin:0 0 6px"><label for="s-theme">Erscheinungsbild</label><select id="s-theme"><option value="">wie das System</option><option value="light">hell</option><option value="dark">dunkel</option></select></div>
+        <label title="Abschalten, wenn Sie mit Spracheingabe oder Screenreader arbeiten – Kürzel mit Strg bleiben"><input id="s-oneKeys" type="checkbox"> Tastenkürzel mit einer Taste (G, D, I, N, [ ])</label>
         <h3>Datenschutz</h3>
         <p class="hint" style="margin:0">Im Browser gespeichert: Einstellungen, Posteingangsbuch (Kopie), Volltext-Index der Ablage, Regeln, Team-Adressen, Unterschrift (falls gemerkt). Die Dateien in Ihrer Ablage bleiben unberührt.</p>
         <button type="button" id="wipeLocal" class="danger-outline">Alle lokal gespeicherten Daten löschen …</button>
@@ -1711,7 +1720,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
 <aside id="recHint" class="rechint" hidden aria-label="PDFMy weiterempfehlen"><p>Gefällt Ihnen PDFMy? Empfehlen Sie es weiter – das hilft uns sehr.</p><button type="button" id="recHintGo" class="sh-go">Weiterempfehlen …</button><button type="button" id="recHintX" class="sh-x" aria-label="Hinweis zum Weiterempfehlen ausblenden" title="Ausblenden">✕</button></aside>
 <div id="present" class="present" hidden role="dialog" aria-modal="true" aria-label="Präsentation" tabindex="-1"><canvas id="presCv" aria-hidden="true"></canvas><div id="presBlack" class="presblack" hidden></div><div id="presBar" class="presbar"><button type="button" id="presPrev" aria-label="Vorherige Seite">‹</button><span id="presNum" aria-live="polite"></span><button type="button" id="presNext" aria-label="Nächste Seite">›</button><button type="button" id="presExit" aria-label="Präsentation beenden">Beenden (Esc)</button></div></div>
 <nav id="mobBar" aria-label="Dokument speichern und teilen"><button type="button" id="mbShare"><svg class="ic" aria-hidden="true"><use href="#i-share-2"/></svg>Teilen</button><button type="button" id="mbFile" hidden><svg class="ic" aria-hidden="true"><use href="#i-file-input"/></svg>Ablegen</button><button type="button" id="mbSave" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Speichern</button></nav>
-<footer class="st-idle"><span id="pageNav" hidden><button type="button" id="pageInd" class="pageind" title="Zu einer Seite springen (Strg+G)">Seite 1 von 1</button><label class="sr-only" for="pageGo">Seitenzahl</label><input id="pageGo" type="number" min="1" inputmode="numeric" hidden></span><span id="msg" role="status">Bereit.</span><button type="button" id="offState" class="offstate" hidden title="Offline-Vorrat: was ohne Internet bereitsteht"></button><button type="button" id="bugBtn" class="bugbtn" title="Fehler oder Verbesserungsvorschlag melden – per E-Mail aus Ihrem Mailprogramm, ohne Dokumente"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden</span></button><button type="button" id="verBar" class="verbar" title="Installierte Versionen – klicken, um nach Updates zu suchen"></button><button type="button" id="updBtn" class="upd" hidden title="Eine neue Version ist geladen – ein Klick aktiviert sie">Neue Version verfügbar – jetzt neu laden</button><div class="bar" id="bar"><i></i></div></footer>
+<footer class="st-idle"><span id="pageNav" hidden><button type="button" id="pageInd" class="pageind" title="Zu einer Seite springen (Strg+G)">Seite 1 von 1</button><label class="sr-only" for="pageGo">Seitenzahl</label><input id="pageGo" type="number" min="1" inputmode="numeric" hidden></span><span id="msg" role="status">Bereit.</span><button type="button" id="scanStop" class="linkbtn" hidden title="Keine weiteren Seiten mehr übernehmen. Bereits gescannte Seiten bleiben im Dokument.">Scan abbrechen</button><button type="button" id="offState" class="offstate" hidden title="Offline-Vorrat: was ohne Internet bereitsteht"></button><button type="button" id="bugBtn" class="bugbtn" title="Fehler oder Verbesserungsvorschlag melden – per E-Mail aus Ihrem Mailprogramm, ohne Dokumente"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden</span></button><button type="button" id="verBar" class="verbar" title="Installierte Versionen – klicken, um nach Updates zu suchen"></button><button type="button" id="updBtn" class="upd" hidden title="Eine neue Version ist geladen – ein Klick aktiviert sie">Neue Version verfügbar – jetzt neu laden</button><div class="bar" id="bar"><i></i></div></footer>
 
 <dialog id="einvDlg" class="wide einvdlg" aria-labelledby="einvT"><form id="einvForm" novalidate>
   <h3 class="dlgtitle" id="einvT">E-Rechnung schreiben</h3>
@@ -1727,17 +1736,37 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
       <div class="row2"><div class="field"><label for="ei-s-phone">Telefon</label><input id="ei-s-phone" type="tel"></div><div class="field"><label for="ei-s-email">E-Mail</label><input id="ei-s-email" type="email"></div></div>
     </fieldset>
     <fieldset><legend>Rechnungsempfänger</legend>
-      <div class="field"><label for="ei-b-name">Name / Firma</label><input id="ei-b-name"></div>
+      <div class="field"><label for="ei-b-name">Name / Firma</label><input id="ei-b-name" list="ei-buyers" autocomplete="off" title="Frühere Empfänger werden vorgeschlagen und mit Anschrift übernommen"><datalist id="ei-buyers"></datalist></div>
       <div class="field"><label for="ei-b-street">Straße und Nr.</label><input id="ei-b-street"></div>
       <div class="row2"><div class="field"><label for="ei-b-zip">PLZ</label><input id="ei-b-zip" inputmode="numeric"></div><div class="field"><label for="ei-b-city">Ort</label><input id="ei-b-city"></div></div>
       <div class="field"><label for="ei-b-email">E-Mail (für XRechnung Pflicht)</label><input id="ei-b-email" type="email"></div>
       <div class="field"><label for="ei-ref">Leitweg-ID / Ihr Zeichen</label><input id="ei-ref" placeholder="bei Behörden: Leitweg-ID, z. B. 04011000-12345-67"></div>
       <div class="row3"><div class="field"><label for="ei-no">Rechnungs-Nr.</label><input id="ei-no"></div><div class="field"><label for="ei-date">Datum</label><input id="ei-date" type="date"></div><div class="field"><label for="ei-deliv">Leistungsdatum</label><input id="ei-deliv" type="date"></div></div>
+      <div class="row3"><div class="field"><label for="ei-kind">Beleg</label><select id="ei-kind"><option value="">Rechnung</option><option value="gutschrift">Gutschrift</option><option value="korrektur">Rechnungskorrektur</option></select></div>
+        <div class="field" id="ei-refRow" hidden><label for="ei-refNo">Bezieht sich auf Rechnung Nr.</label><input id="ei-refNo"></div>
+        <div class="field" id="ei-refDRow" hidden><label for="ei-refDate">vom</label><input id="ei-refDate" type="date"></div></div>
       <div class="field"><label for="ei-days">Zahlungsziel</label><select id="ei-days"><option value="0">sofort</option><option value="7">7 Tage</option><option value="14" selected>14 Tage</option><option value="30">30 Tage</option></select></div>
     </fieldset>
   </div>
   <table class="einvlines"><caption class="sr-only">Positionen</caption><thead><tr><th>Bezeichnung</th><th>Menge</th><th>Einheit</th><th>Einzelpreis (netto)</th><th>USt</th><th class="num">Betrag</th><th><span class="sr-only">Entfernen</span></th></tr></thead><tbody id="ei-lines"></tbody></table>
-  <button type="button" id="ei-add" class="linkbtn">+ Position hinzufügen</button>
+  <button type="button" id="ei-add" class="linkbtn">+ Position hinzufügen</button> · <button type="button" id="ei-listCsv" class="linkbtn" title="Alle mit PDFMy erstellten Ausgangsrechnungen als Tabelle (Excel)">Ausgangsrechnungen als Tabelle</button>
+  <details id="ei-more"><summary>Steuerfall, Skonto, Nachlass, Leistungszeitraum, Ausland</summary>
+    <div class="row3">
+      <div class="field"><label for="ei-case">Steuerfall</label><select id="ei-case"><option value="">Normal (Umsatzsteuer je Position)</option><option value="AE">Reverse Charge (Steuerschuld beim Empfänger)</option><option value="K">Innergemeinschaftliche Lieferung (EU)</option><option value="G">Ausfuhr (Drittland)</option><option value="O">Nicht steuerbar</option></select></div>
+      <div class="field"><label for="ei-b-vatId">USt-IdNr. des Empfängers</label><input id="ei-b-vatId" placeholder="z. B. ATU12345678"></div>
+      <div class="field"><label for="ei-b-country">Land des Empfängers</label><input id="ei-b-country" maxlength="2" placeholder="DE" style="text-transform:uppercase"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="ei-s-country">Ihr Land</label><select id="ei-s-country"><option value="DE">Deutschland</option><option value="AT">Österreich</option><option value="CH">Schweiz (CHF)</option></select></div>
+      <div class="field"><label for="ei-from">Leistungszeitraum von</label><input id="ei-from" type="date"></div>
+      <div class="field"><label for="ei-to">bis</label><input id="ei-to" type="date"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="ei-sk-days">Skonto: Tage</label><input id="ei-sk-days" type="number" min="0" placeholder="z. B. 10"></div>
+      <div class="field"><label for="ei-sk-pct">Skonto: Prozent</label><input id="ei-sk-pct" type="number" min="0" step="any" placeholder="z. B. 2"></div>
+      <div class="field"><label for="ei-al-pct">Nachlass auf alles (%)</label><input id="ei-al-pct" type="number" min="0" step="any" placeholder="z. B. 5"></div>
+    </div>
+  </details>
   <div class="einvsum" id="ei-sum" aria-live="polite"></div>
   <div class="xrow"><span class="xl" id="ei-fmtL">Format</span><div class="chips" role="radiogroup" aria-labelledby="ei-fmtL">
     <label><input type="radio" name="ei-fmt" value="zugferd" checked><span>ZUGFeRD-PDF (empfohlen)</span></label>
@@ -1856,6 +1885,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
       <label title="Bearbeitbarer Text für Microsoft Word (aus der Texterkennung)"><input type="radio" name="x-format" value="docx"><span>Word</span></label>
       <label title="Präsentation für PowerPoint, Keynote oder Impress – je Seite eine Folie, Text durchsuchbar"><input type="radio" name="x-format" value="pptx"><span>PowerPoint</span></label>
       <label title="Tabellen (z. B. Rechnungspositionen, Kontoauszüge) als Excel-Datei – je Seite ein Blatt, Beträge als Zahlen"><input type="radio" name="x-format" value="xlsx"><span>Excel</span></label>
+      <label title="Tabelle als CSV (Semikolon, UTF-8) – für Excel, Buchhaltung und Banking-Programme; seitenübergreifende Tabellen werden zusammengeführt"><input type="radio" name="x-format" value="csv"><span>CSV</span></label>
       <label><input type="radio" name="x-format" value="txt"><span>Text</span></label>
       <label title="Text mit Überschriften, Aufzählungen und Tabellen als Markdown – z. B. für KI-Assistenten, Wikis oder Notiz-Apps"><input type="radio" name="x-format" value="md"><span>Markdown</span></label>
       <label title="Barrierefreie Webseite (HTML) mit Überschriften, Absätzen und Tabellen"><input type="radio" name="x-format" value="html"><span>HTML</span></label>
@@ -1875,9 +1905,15 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     </div></div>
     <details id="x-more"><summary>Seitenzahlen, Kopf-/Fußzeile, Format, Bates, Wasserzeichen, Passwort</summary>
       <div class="xrow" id="x-stamp-row"><span class="xl" aria-hidden="true">Stempel</span><div class="chips" role="group" aria-label="Stempel">
-        <select id="x-pnum" aria-label="Seitenzahlen"><option value="none">Keine Seitenzahlen</option><option value="center">Seitenzahl unten mittig</option><option value="right">Seitenzahl unten rechts</option></select>
+        <select id="x-pnum" aria-label="Seitenzahlen"><option value="none">Keine Seitenzahlen</option><option value="center">Seitenzahl unten mittig</option><option value="right">Seitenzahl unten rechts</option><option value="left">Seitenzahl unten links</option><option value="top-right">Seitenzahl oben rechts</option><option value="top-center">Seitenzahl oben mittig</option></select>
+        <span id="x-pnopts" hidden><select id="x-pnfmt" aria-label="Form der Seitenzahl"><option value="">1 / 5</option><option value="seite">Seite 1 von 5</option><option value="n">1</option></select>
+        <span class="hint">ab</span><input id="x-pnstart" type="number" min="0" value="1" style="width:64px" aria-label="Erste Seitenzahl">
+        <label class="cb" title="Deckblatt ohne Nummer – es zählt trotzdem mit"><input id="x-pnskip" type="checkbox"> Seite 1 ohne Nummer</label></span>
         <input id="x-wm" list="x-wm-list" placeholder="Wasserzeichen, z. B. KOPIE" size="22">
-        <datalist id="x-wm-list"><option>KOPIE</option><option>ENTWURF</option><option>VERTRAULICH</option><option>MUSTER</option><option>BEZAHLT</option></datalist>
+        <datalist id="x-wm-list"><option>KOPIE</option><option>ENTWURF</option><option>VERTRAULICH</option><option>MUSTER</option><option>BEZAHLT</option><option>KOPIE {datum}</option><option>VERTRAULICH – {name}</option></datalist>
+        <span id="x-wmopts" hidden title="Platzhalter: {datum}, {uhrzeit}, {name}, {datei}, {seite}, {seiten}"><select id="x-wmpos" aria-label="Lage des Wasserzeichens"><option value="diag">schräg</option><option value="center">waagrecht</option><option value="top">oben</option></select>
+        <select id="x-wmcol" aria-label="Farbe des Wasserzeichens"><option value="rot">rot</option><option value="grau">grau</option><option value="blau">blau</option><option value="gruen">grün</option></select>
+        <label class="cb">Deckkraft <input id="x-wmop" type="range" min="0.08" max="0.6" step="0.02" value="0.18" aria-label="Deckkraft des Wasserzeichens"></label></span>
       </div></div>
       <div class="xrow" id="x-hf-row"><span class="xl" aria-hidden="true">Kopf/Fuß</span><div class="chips" role="group" aria-label="Kopf/Fuß">
         <input id="x-head" placeholder="Kopfzeile, z. B. Vertraulich – {datum}" size="26">
@@ -1920,6 +1956,10 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
         <div class="xrow"><span class="xl" aria-hidden="true">Passwort</span><div class="chips" role="group" aria-label="Passwort">
           <input id="x-pw" type="password" placeholder="Passwort zum Öffnen (optional)" autocomplete="new-password" size="22">
           <input id="x-pw2" type="password" placeholder="Wiederholen" autocomplete="new-password" size="14">
+          <span id="x-pwStr" class="hint" aria-live="polite"></span>
+        </div></div>
+        <div class="xrow"><span class="xl"></span><div class="chips">
+          <label class="cb" title="Jeder kann die PDF ohne Passwort öffnen und lesen; Ändern, Seiten umstellen und Kommentieren sind gesperrt (Drucken/Kopieren wie unten gewählt). Hinweis: Das ist ein Schutz vor versehentlichem Ändern, kein Geheimnisschutz."><input id="x-lockOnly" type="checkbox"> Ohne Passwort öffnen, nur Bearbeiten sperren</label>
         </div></div>
         <div class="xrow"><span class="xl"></span><div class="chips">
           <label class="cb"><input id="x-print" type="checkbox"> Drucken erlauben</label>
@@ -1927,6 +1967,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
         </div></div>
       </div>
     </details>
+    <label class="cb" id="x-pptx-row" hidden title="Text als sichtbare, änderbare Textfelder über dem Seitenbild (Schrift kann leicht abweichen) – sonst unsichtbarer Text nur zum Suchen"><input id="x-pptx-edit" type="checkbox"> Text in PowerPoint bearbeitbar</label>
     <label class="cb" id="x-blank-row"><input id="x-blank" type="checkbox"> <span id="x-blank-n"></span> leere Seite(n) weglassen</label>
     <label class="cb" id="x-orig-row" hidden><input id="x-orig" type="checkbox"> In Originaldatei speichern (<b id="x-orig-n"></b>) – überschreibt die geöffnete Datei</label>
     <div class="hint" id="x-dest"></div>
@@ -1948,7 +1989,9 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <div class="scanopts">
       <label title="Automatisch: PDFMy erkennt Fotos selbst und schneidet sie aus. Foto: vom Glas, 600 dpi, Farben unverändert, ohne Texterkennung">Art <select id="scanKind"><option value="auto">Automatisch</option><option value="doc">Dokument</option><option value="photo">Foto</option></select></label>
       <label>Farbe <select id="scanColor"><option value="gray">Graustufen (empfohlen)</option><option value="color">Farbe</option><option value="bw">Schwarzweiß</option></select></label>
+      <label id="scanDpiRow" title="300 dpi reichen für Briefe und Texterkennung; 400–600 dpi für Kleingedrucktes, Pläne und Fotos (größere Datei, langsamer)">Auflösung <select id="scanDpi"><option value="200">200 dpi (klein)</option><option value="300" selected>300 dpi (empfohlen)</option><option value="400">400 dpi</option><option value="600">600 dpi (fein)</option></select></label>
       <label>Papier liegt <select id="scanSource"><option value="auto">Automatisch erkennen</option><option value="feeder">im Einzug</option><option value="platen">auf dem Glas</option></select></label>
+      <label class="cb" id="scanHereRow" hidden title="Gescannte Seiten nicht ans Ende, sondern hinter die gerade angezeigte Seite setzen"><input id="scanHere" type="checkbox"> Nach der aktuellen Seite einfügen</label>
       <label class="cb" id="scanDuplexRow" title="Vorder- und Rückseite in einem Durchgang. Leere Rückseiten entfernt PDFMy automatisch."><input id="scanDuplex" type="checkbox"> Beidseitig</label>
       <label class="cb" id="scanFlipRow" hidden title="Für Einzüge ohne Duplex: erst die Vorderseiten, dann den Stapel wenden und die Rückseiten scannen – PDFMy sortiert die Seiten richtig ein."><input id="scanFlip" type="checkbox"> Beidseitig durch Wenden</label>
     </div>
@@ -2249,13 +2292,13 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
   <ul id="cmtList" class="toclist"></ul>
   <p class="hint">Bei Notizen und Markierungen: Status wählen oder mit <svg class="ic" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-reply"/></svg> antworten. Antworten und Status werden mit der PDF gespeichert – Acrobat und andere PDF-Programme zeigen sie als Verlauf.</p>
   <p class="hint">Kommentare aus anderen PDF-Programmen (z. B. Acrobat-Notizzettel) stehen mit Verlauf in der Liste, lassen sich hier aber nicht ändern.</p>
-  <div class="dlgrow"><button type="button" id="cmtCopy" style="margin-right:auto">Als Text kopieren</button><button type="button" id="cmtClose">Schließen</button></div>
+  <div class="dlgrow"><span style="margin-right:auto;display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="cmtCopy">Als Text kopieren</button><button type="button" id="cmtPdf" title="Alle Kommentare mit Seite, Verfasser, Status und Antworten als PDF – zum Versenden oder Ablegen">Zusammenfassung als PDF</button><button type="button" id="cmtCsv" title="Alle Kommentare als Tabelle für Excel">Als Tabelle</button></span><button type="button" id="cmtClose">Schließen</button></div>
 </dialog>
 <dialog id="sigDlg" class="sharedlg" aria-labelledby="sigT">
   <h3 class="dlgtitle" id="sigT">Digitale Signaturen</h3>
   <div id="sigList"></div>
   <p class="hint">PDFMy prüft lokal, ob das Dokument seit der Signatur unverändert ist, ob die Signatur zum Zertifikat passt, ob das Zertifikat zum Signaturzeitpunkt gültig war und ob der <b>Aussteller</b> laut EU-Vertrauensliste ein qualifizierter Vertrauensdiensteanbieter ist. Sperrlisten der Aussteller fragt PDFMy nicht ab – für eine vollständige amtliche Prüfung die kostenlosen Prüfdienste nutzen, z. B. die eIDAS-Signaturprüfung der EU-Kommission (DSS) oder den Prüfdienst der Bundesnetzagentur.</p>
-  <div class="dlgrow"><button type="button" id="sigClose">Schließen</button></div>
+  <div class="dlgrow"><button type="button" id="sigReport" title="Ergebnis der Signaturprüfung mit Datum als PDF speichern – zum Ablegen oder Weitergeben">Prüfbericht als PDF</button><button type="button" id="sigClose">Schließen</button></div>
 </dialog>
 <dialog id="sigWarnDlg" class="sharedlg" role="alertdialog" aria-labelledby="sigWarnT" aria-describedby="sigWarnD"><form method="dialog">
   <h3 class="dlgtitle" id="sigWarnT">Achtung: digital signiertes Dokument</h3>
@@ -2307,6 +2350,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
 <dialog id="cmdDlg" class="cmddlg" aria-label="Funktion suchen">
   <div class="cmdq"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="cmdQ" role="combobox" aria-expanded="true" aria-controls="cmdOut" aria-autocomplete="list" aria-label="Funktion suchen" placeholder="Was möchten Sie tun? z. B. schwärzen, Word, Fristen …" autocomplete="off" spellcheck="false"></div>
   <div id="cmdOut" class="cmdout" role="listbox" aria-label="Gefundene Funktionen"></div>
+  <p id="cmdCount" class="sr-only" role="status" aria-live="polite"></p>
   <p class="hint cmdfoot"><kbd>↑</kbd> <kbd>↓</kbd> auswählen · <kbd>Enter</kbd> ausführen · <kbd>Esc</kbd> schließen</p>
 </dialog>
 
@@ -2691,9 +2735,12 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
   <fieldset class="prset"><legend class="sr-only">Welche Seiten?</legend>
     <label class="prrow"><input type="radio" name="prWhat" value="all" checked> <span>Alle Seiten <small id="prAllN"></small></span></label>
     <label class="prrow"><input type="radio" name="prWhat" value="cur"> <span>Diese Seite <small id="prCurN"></small></span></label>
+    <label class="prrow" id="prPickRow" hidden><input type="radio" name="prWhat" value="picked"> <span>Ausgewählte Seiten <small id="prPickN"></small></span></label>
     <label class="prrow"><input type="radio" name="prWhat" value="range"> <span>Seiten</span> <input id="prRange" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 1-3, 5" aria-label="Seiten, z. B. 1-3, 5"></label>
   </fieldset>
   <div class="field"><label for="prSheet">Seiten pro Blatt</label><select id="prSheet"><option value="1">1 Seite pro Blatt</option><option value="2">2 Seiten pro Blatt</option><option value="4">4 Seiten pro Blatt</option><option value="booklet">Broschüre (A4 gefaltet)</option></select></div>
+  <div class="field"><label for="prParity">Davon</label><select id="prParity"><option value="all">alle</option><option value="odd">nur ungerade Seiten (1, 3, 5 …)</option><option value="even">nur gerade Seiten (2, 4, 6 …)</option></select></div>
+  <label><input id="prNoAnn" type="checkbox"> Ohne Kommentare und Textmarker drucken (Text, Unterschriften, Stempel und Schwärzungen bleiben)</label>
   <p class="hint" id="prErr" role="alert" hidden></p>
   <p class="hint">Anmerkungen, Unterschriften und Stempel werden mitgedruckt. Papier, Drucker und beidseitig wählen Sie im nächsten Fenster.</p>
   <div class="dlgrow"><button type="button" id="prCancel">Abbrechen</button><button type="submit" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Drucken</button></div>
@@ -2897,6 +2944,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
   <fieldset class="prset"><legend><b>Eingangsordner</b></legend>
     <p class="prrow"><span>Ordner: <b id="hotInName" translate="no"></b></span> <button type="button" id="hotIn">Wählen …</button></p>
     <small class="hint">Zum Beispiel der Ordner, in den Ihr Scanner oder Ihr Kopierer speichert.</small>
+    <label class="prrow cb"><input type="checkbox" id="hotSub" checked> <span>Auch Unterordner überwachen <small>– die Ordnerstruktur bleibt im Zielordner erhalten</small></span></label>
   </fieldset>
   <fieldset class="prset"><legend><b>Was soll mit jeder neuen Datei passieren?</b></legend>
     <label class="prrow"><input type="radio" name="hotAct" value="ocr" checked> <span><b>Durchsuchbar machen</b> <small>– Texterkennung für Scans und Fotos</small></span></label>
@@ -2967,6 +3015,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
 <script src="js/fristen.js"></script>
 <script src="js/formdaten.js"></script>
 <script src="js/kommentare.js"></script>
+<script src="js/schwaerzen.js"></script>
 <script src="js/qrstempel.js"></script>
 <script src="js/patchcode.js"></script>
 <script src="js/qr.js"></script>

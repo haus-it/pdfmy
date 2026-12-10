@@ -49,7 +49,9 @@
   /* ---------- Abgleich mit dem Kontoauszug ----------
      txs: [{ date, amount, name, purpose }] (js/bank.js). Nur Eingänge. Je Mitglied: Referenz im Zweck (sicher), sonst Name
      (alle Namensteile ab 3 Zeichen im Namen oder Zweck der Buchung). Mehrere Teilzahlungen werden addiert. */
-  function abgleich(mitglieder, txs) {
+  // ab (ISO-Datum, app-v388): Zuordnung nur über den Namen erst ab diesem Tag – sonst zählte der Beitrag des Vorjahres
+  // (gleicher Name, gleicher Betrag) im neuen Jahr als bezahlt. Die Referenz (mit Jahr im Präfix) bleibt immer gültig.
+  function abgleich(mitglieder, txs, { ab = '' } = {}) {
     const ein = (txs || []).map((t, i) => ({ ...t, i, p: key(t.purpose), n: norm(t.name) + ' ' + norm(t.purpose) })).filter(t => t.amount > 0);
     const used = new Set();
     const res = mitglieder.map(m => ({ ...m, zahlungen: [], bezahlt: 0, sicher: false }));
@@ -61,7 +63,7 @@
     // 2) Name (alle Teile) – nur wenn genau ein Mitglied mit diesem Namen passt
     const teile = m => norm(m.name).split(/[^a-z0-9]+/).filter(w => w.length >= 3);
     for (const t of ein) {
-      if (used.has(t.i)) continue;
+      if (used.has(t.i) || (ab && /^\d{4}-\d{2}-\d{2}/.test(t.date || '') && t.date < ab)) continue;
       const passt = res.filter(m => { const w = teile(m); return w.length && w.every(x => new RegExp(`(^|[^a-z0-9])${x}([^a-z0-9]|$)`).test(t.n)); });
       if (passt.length === 1) { used.add(t.i); passt[0].zahlungen.push(t); }
     }

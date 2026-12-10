@@ -22,6 +22,8 @@ async function jWriteDir(list) {
   } catch (e) { console.warn('Posteingangsbuch:', e); return false; }   // z. B. gerade in Excel geöffnet
 }
 async function journalAll() { return Journal.merge(await jReadDir(), jLocal()); }
+// Land für die Aufbewahrungsfristen (DE, AT, CH; sonst die deutschen Fristen) – app-v388
+function retLand() { const l = window.Land ? Land.get() : 'DE'; return l === 'AT' || l === 'CH' ? l : 'DE'; }
 async function journalSave(list) {
   LS.set('journal', list.slice(0, 2000));
   const ok = await jWriteDir(list);
@@ -157,7 +159,7 @@ function renderDeadlines(list = jLocal()) {
   if (due.length && 'Notification' in window && Notification.permission !== 'granted' && Notification.permission !== 'denied' && !IS_IOS)
     box.querySelector('.dl-head > span').insertAdjacentHTML('afterbegin', '<button type="button" class="linkbtn" data-j="remind" title="Einmal am Tag eine Erinnerung, wenn Fristen heute fällig oder überfällig sind">Erinnern</button> · ');
   remindDeadlines(due);
-  const expired = list.filter(e => e.file && !e.retainMoved && Journal.retention(e).expired).length;
+  const expired = list.filter(e => e.file && !e.retainMoved && Journal.retention(e, new Date(), retLand()).expired).length;
   if (expired) box.insertAdjacentHTML('beforeend', `<div class="hint retainhint"><button type="button" class="linkbtn" data-j="expired">${expired} Beleg(e) über der gesetzlichen Aufbewahrungsfrist</button> – können aussortiert werden.</div>`);
   fillTeam(list);
 }
@@ -282,7 +284,7 @@ function renderJournal(focusId) {
   if (f === 'open') rows = rows.filter(e => !e.extra && !Journal.isClosed(e));
   if (f === 'due') rows = rows.filter(e => dueIds.has(e.id)).sort((a, b) => dueIds.get(a.id).days - dueIds.get(b.id).days);
   if (f === 'paid') rows = rows.filter(e => e.status === 'bezahlt');
-  if (f === 'expired') rows = rows.filter(e => !e.extra && e.file && !e.retainMoved && Journal.retention(e).expired);
+  if (f === 'expired') rows = rows.filter(e => !e.extra && e.file && !e.retainMoved && Journal.retention(e, new Date(), retLand()).expired);
   $('#jRetainMove').hidden = f !== 'expired' || !rows.length || !state.outDir;
   if (f === 'done') rows = rows.filter(e => e.status === 'erledigt');
   $('#jCount').textContent = q ? `${rows.length} Treffer` : `${rows.length} von ${jList.length} Einträgen`;
@@ -500,6 +502,11 @@ function reqSerialUi() {
 $('#reqSerial').onchange = reqSerialUi;
 $('#reqList').addEventListener('input', reqSerialUi);
 $('#reqListFile').onclick = () => $('#reqListIn').click();
+// CSV als Text: UTF-8, sonst Windows-1252 (Sparkassen- und ältere Excel-Exporte – sonst zerfallen Umlaute im Namensabgleich)
+async function csvText(f) {
+  const raw = new Uint8Array(await f.arrayBuffer());
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(raw); } catch { return new TextDecoder('windows-1252').decode(raw); }
+}
 $('#reqListIn').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const raw = new Uint8Array(await f.arrayBuffer());
@@ -2546,10 +2553,23 @@ function commands() {
   return out;
 }
 let cmdList = [], cmdSel = 0;
+const cmdFold = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/\p{M}/gu, '');
+// Wortanfang t ≈ w: höchstens ein Zeichen anders, fehlend oder zu viel (Präfix von t mit Länge |w| oder |w|+1)
+function cmdNear(t, w) {
+  const a = t.slice(0, w.length), b = t.slice(0, w.length + 1);
+  const d1 = [...a].filter((ch, i) => ch !== w[i]).length;
+  if (a.length === w.length && d1 <= 1) return true;
+  for (let i = 0; i <= w.length; i++) if (w.slice(0, i) + w.slice(i + 1) === a.slice(0, w.length - 1) || (w.slice(0, i) + b[i] + w.slice(i)) === b) return true;
+  return false;
+}
 function renderCmds() {
-  const q = $('#cmdQ').value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const q = cmdFold($('#cmdQ').value.trim()), words = q.split(/\s+/).filter(Boolean);
   const all = commands();
-  cmdList = words.length ? all.filter(c => words.every(w => c.hay.includes(w))).sort((a, b) => (b.label.toLowerCase().startsWith(words[0]) - a.label.toLowerCase().startsWith(words[0]))) : all;
+  // Umlaute/Akzente gleich („loeschen“ = „löschen“), ein Tippfehler je Wort ab 5 Buchstaben erlaubt (app-v388)
+  for (const c of all) { c.fold ??= cmdFold(c.hay); c.toks ??= c.fold.split(/[^\p{L}\p{N}]+/u).filter(t => t.length >= 4); }
+  const hit = (c, w) => c.fold.includes(w) || w.length >= 5 && c.toks.some(t => cmdNear(t.slice(0, w.length + 1), w));
+  cmdList = words.length ? all.filter(c => words.every(w => hit(c, w))).sort((a, b) => (cmdFold(b.label).startsWith(words[0]) - cmdFold(a.label).startsWith(words[0])) || (words.every(w => b.fold.includes(w)) - words.every(w => a.fold.includes(w)))) : all;
+  $('#cmdCount').textContent = words.length ? (cmdList.length ? I18N.t(`${cmdList.length} Treffer`) : I18N.t('Nichts gefunden.')) : '';
   cmdSel = Math.min(cmdSel, Math.max(0, cmdList.length - 1));
   $('#cmdOut').innerHTML = cmdList.slice(0, 40).map((c, i) => `<button type="button" tabindex="-1" role="option" id="cmd-${i}" aria-selected="${i === cmdSel}" class="cmd${i === cmdSel ? ' on' : ''}" data-i="${i}">${c.el.querySelector('.ic')?.outerHTML || ''}<span>${esc(c.label)}</span><small>${c.group}</small></button>`).join('')
     || '<p class="hint" role="option" aria-disabled="true" aria-selected="false" style="padding:10px 12px">Nichts gefunden.</p>';
@@ -3037,7 +3057,7 @@ $('#viewer').addEventListener('keydown', e => {
     const step = e.shiftKey ? 0.05 : 0.01;
     a.x = clamp(a.x + d[0] * step, 0, 1 - (a.w || 0)); a.y = clamp(a.y + d[1] * step, 0, 1 - (a.h || 0));
     state.dirty = true; renderAnns();
-  } else if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && p.annots.length) {   // N: nächstes Element auswählen
+  } else if (e.key.toLowerCase() === 'n' && window.oneKey(e) && p.annots.length) {   // N: nächstes Element auswählen (abschaltbar, WCAG 2.1.4)
     e.preventDefault();
     const i = p.annots.findIndex(x => x.id === state.annSel);
     state.annSel = p.annots[(i + 1) % p.annots.length].id; renderAnns();
@@ -3656,7 +3676,7 @@ async function signFlow(bytes, extra = {}) {
     so.field = await sigFieldFor(bytes, signCert.name);
     if ($('#x-sign-vis').checked) so.look = await sigLook({ name: signCert.name, reason: so.reason, bytes }).catch(e => { console.warn(e); return undefined; });
     if (so.tsa) await loadForge();   // Zeitstempel einbauen braucht den Signatur-Baustein
-    try { const out = await withLtv(await PdfSign.signPdf(bytes, signer, so), so); tsNote(so); return out; }
+    try { const out = await withLtv(await PdfSign.signPdf(bytes, signer, so), so); tsNote(so); lookNote(so); return out; }
     catch (e) { if (/abgelehnt/.test(e.message)) return null; throw e; }
   }
   await loadForge();
@@ -3680,7 +3700,12 @@ async function signFlow(bytes, extra = {}) {
   const so = { reason: $('#pwSignReason').value.trim(), contact: S.author || '', tsa: tsaFetch(), ...extra };
   so.field = await sigFieldFor(bytes, state.signer.name);
   if ($('#x-sign-vis').checked) so.look = await sigLook({ name: state.signer.name, reason: so.reason, bytes }).catch(e => { console.warn(e); return undefined; });
-  const out = await withLtv(await PdfSign.signPdf(bytes, state.signer, so), so); tsNote(so); return out;
+  const out = await withLtv(await PdfSign.signPdf(bytes, state.signer, so), so); tsNote(so); lookNote(so); return out;
+}
+// Sichtbarer Stempel konnte nicht gesetzt werden (S3, app-v388): Bescheid geben statt still wegzulassen – die Signatur selbst gilt
+function lookNote(so) {
+  if (!so.look || so.lookShown) return;
+  toast(I18N.t('Signiert – der sichtbare Stempel ließ sich auf dieser Seite nicht sicher anbringen (z. B. gedrehte Seite, kein freier Platz oder besondere Barrierefreiheits-Struktur). Die Signatur ist trotzdem gültig und in jedem PDF-Programm unter „Signaturen“ zu sehen.'), 12000);
 }
 
 
@@ -3932,7 +3957,10 @@ function fristArten() {
 }
 {
   $('#frLand').innerHTML = `<optgroup label="${esc(I18N.t('Deutschland'))}"><option value="">– nur bundesweite Feiertage –</option>` + Fristen.LAENDER.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('') + '</optgroup>'
-    + Fristen.STAATEN.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('');
+    + Fristen.STAATEN.map(([c, n]) => c === 'CH' && Fristen.KANTONE
+      // Schweiz mit Kantonen (kantonale Feiertage, app-v388)
+      ? `<optgroup label="${esc(I18N.t('Schweiz'))}"><option value="CH">${esc(I18N.t('– nur gemeinsame Feiertage –'))}</option>${Fristen.KANTONE.map(([k, kn]) => `<option value="${k}">${esc(I18N.t(kn))}</option>`).join('')}</optgroup>`
+      : `<option value="${c}">${esc(n)}</option>`).join('');
   fristArten();
 }
 let fristRes = null;
@@ -3959,8 +3987,11 @@ function openFrist() {
   fristArten();
   // Bescheid mit Rechtsbehelfsbelehrung → passende Frist des Landes ab Bescheiddatum; sonst die zuletzt gewählte Fristart
   const st = Fristen.staat($('#frLand').value), MAP = { DE: ['widerspruch', 'einspruchao'], AT: ['at_bescheid', 'at_abgaben'], CH: ['ch_verfuegung', 'ch_steuer'] }[st];
-  const wunsch = m.appealRule ? MAP[m.appealRule === 'widerspruch' ? 0 : 1] : LS.get('frArt', 'berufung');
+  // app-v388: Wochen-/Tagesfristen aus dem Brief („binnen vier Wochen“, „innert 30 Tagen“) als eigene Frist übernehmen
+  const ar = String(m.appealRule || '').split(':');
+  const wunsch = ar.length >= 3 ? 'eigen' : m.appealRule ? MAP[m.appealRule === 'widerspruch' ? 0 : 1] : LS.get('frArt', 'berufung');
   if ([...$('#frArt').options].some(o => o.value === wunsch)) $('#frArt').value = wunsch;
+  if (wunsch === 'eigen' && ar.length >= 3) { $('#frN').value = ar[1]; if ([...$('#frUnit').options].some(o => o.value === ar[2])) $('#frUnit').value = ar[2]; }
   $('#frWeg').value = 'post';
   $('#frDatum').value = m.appealRule && m.date ? m.date : new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   $('#frVor').value = LS.get('frVor', '7');
@@ -4091,7 +4122,7 @@ $('#zuwKontoIn').onchange = async e => {
   try {
     let txs = [], mitglieder = [];
     for (const f of files) {
-      const t = /\.xml$/i.test(f.name) ? Bank.parse(await f.text(), f.name) : /\.(csv|txt)$/i.test(f.name) ? Bank.parse(await f.text(), f.name) : [];
+      const t = /\.xml$/i.test(f.name) ? Bank.parse(await f.text(), f.name) : /\.(csv|txt)$/i.test(f.name) ? Bank.parse(await csvText(f), f.name) : [];
       if (t.length) { txs = txs.concat(t); continue; }
       const m = Versammlung.ausTabelle(await fdReadTable(f)).mitglieder; if (m.length) mitglieder = mitglieder.concat(m);
     }
@@ -4167,10 +4198,19 @@ $('#sepaForm').onsubmit = e => {
 $('#sepaIn').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
-    const g = sepaVerein(), t = SepaLastschrift.ausTabelle(await fdReadTable(f), { zweck: g.zweck, vergeben: $('#sepaVergeben').checked });
+    // app-v388: gemerkter Stand des letzten Einzugs → Mandatsänderung (neue IBAN/Bank) und Verfall nach 36 Monaten
+    const g = sepaVerein(), faellig = $('#sepaFaellig').value, t = SepaLastschrift.ausTabelle(await fdReadTable(f), { zweck: g.zweck, vergeben: $('#sepaVergeben').checked, faellig });
+    t.posten = SepaLastschrift.mitStand(t.posten, LS.get('sepaStand', []));
+    const verfallen = t.posten.filter(p => SepaLastschrift.verfall(p, faellig));
+    if (verfallen.length) { t.posten = t.posten.filter(p => !verfallen.includes(p)); t.fehler.push(I18N.t(`Mandat verfallen (über 36 Monate ohne Einzug): ${verfallen.map(p => p.name).join(', ')}. Bitte neue Mandate einholen.`)); }
     if (!t.posten.length) { fdMsg($('#sepaMsg'), t.fehler.length ? t.fehler.slice(0, 4) : ['In der Liste wurden keine Lastschriften gefunden.']); return; }
-    const faellig = $('#sepaFaellig').value, xml = SepaLastschrift.xml({ ...g, faellig }, t.posten), tag = new Date().toISOString().slice(0, 10);
+    const xml = SepaLastschrift.xml({ ...g, faellig }, t.posten), tag = new Date().toISOString().slice(0, 10);
     download(new TextEncoder().encode(xml), `SEPA-Lastschrift-${faellig}.xml`, 'application/xml');
+    // Stand fortschreiben: Mitglieder, die diesmal nicht eingezogen wurden, behalten ihren alten Eintrag
+    const neu = SepaLastschrift.standMerken(t.posten, faellig), alt = LS.get('sepaStand', []);
+    LS.set('sepaStand', [...neu, ...alt.filter(a => !neu.some(n => (a.mandat && n.mandat === a.mandat) || n.name === a.name))]);
+    const geaendert = t.posten.filter(p => p.prevIban || p.prevMandat).length;
+    if (geaendert) (t.hinweise ||= []).push(I18N.t(`${geaendert} Mandatsänderung(en) seit dem letzten Einzug (neue Bankverbindung oder Mandatsreferenz) – die Datei meldet sie der Bank.`));
     if (t.vergeben.length) download(new TextEncoder().encode(SepaLastschrift.vergebenCsv(t.vergeben)), `Mandatsreferenzen-${tag}.csv`, 'text/csv');
     // Vorabankündigung je Mitglied (app-v326): ein PDF, je Mitglied eine Seite – Anschrift des Vereins aus den anderen Vereinsdialogen
     if ($('#sepaVorab').checked) {
@@ -4182,6 +4222,7 @@ $('#sepaIn').onchange = async e => {
     const n = t.posten.length, nf = t.fehler.length, nv = t.vergeben.length, fz = t.fehler.slice(0, 3).join(' ');
     fdMsg($('#sepaMsg'), [n === 1 ? `1 Lastschrift über ${summe} € in „SEPA-Lastschrift-${faellig}.xml“ gespeichert – im Online-Banking unter „SEPA-Datei hochladen“ einreichen.` : `${n} Lastschriften über ${summe} € in „SEPA-Lastschrift-${faellig}.xml“ gespeichert – im Online-Banking unter „SEPA-Datei hochladen“ einreichen.`,
       !nf ? '' : nf === 1 ? `1 Zeile nicht übernommen: ${fz}` : `${nf} Zeilen nicht übernommen: ${fz}`,
+      ...(t.hinweise || []).slice(0, 5),
       !nv ? '' : nv === 1 ? `1 Mandatsreferenz neu vergeben – bitte dem Mitglied mitteilen (Liste gespeichert).` : `${nv} Mandatsreferenzen neu vergeben – bitte den Mitgliedern mitteilen (Liste gespeichert).`,
       !$('#sepaVorab').checked ? '' : n === 1 ? 'Die Vorabankündigung ist geöffnet – drucken oder als PDF versenden.' : `${n} Vorabankündigungen sind geöffnet (je Mitglied eine Seite) – drucken, oder mit „PDF aufteilen …“ (1 Seite je Datei) einzeln per E-Mail versenden.`]);
     status(n === 1 ? `SEPA-Lastschrift erstellt: 1 Lastschrift, ${summe} €.` : `SEPA-Lastschrift erstellt: ${n} Lastschriften, ${summe} €.`);
@@ -4199,7 +4240,13 @@ $('#btnBw').onclick = async () => {
   const b = LS.get('bwVerein', null), s = LS.get('sepaVerein', null), vv = LS.get('vvVerein', null), mv = LS.get('mvVerein', null), jahr = new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0);
   $('#bwName').value = b?.verein || s?.name || vv?.verein || mv?.verein || ''; $('#bwAdr').value = b?.anschrift || vv?.anschrift || mv?.anschrift || '';
   $('#bwIban').value = b?.iban || s?.iban || ''; $('#bwBic').value = b?.bic || s?.bic || ''; $('#bwKontakt').value = b?.kontakt || s?.kontakt || vv?.kontakt || '';
-  $('#bwZweck').value = b?.zweck || `Beitrag ${jahr}`; $('#bwPraefix').value = b?.praefix || `B${String(jahr).slice(2)}`;
+  // Neues Beitragsjahr (B13, app-v388): Jahreszahl in Zweck und Rechnungspräfix aus dem Vorjahr fortschreiben – sonst stünde „Beitrag 2026“
+  // auf den Rechnungen 2027 und die Nummern B26-… kämen doppelt vor
+  const yy = n => String(n).slice(2), roll = (t, re, neu) => t && re.test(t) ? t.replace(re, neu) : t;
+  const zweckAlt = b?.zweck && roll(b.zweck, new RegExp(`\\b(20\\d\\d)\\b`), m => +m < jahr ? String(jahr) : m);
+  const praefAlt = b?.praefix && roll(b.praefix, /(\d{2})$/, m => +m < +yy(jahr) && +m >= +yy(jahr) - 5 ? yy(jahr) : m);
+  $('#bwZweck').value = zweckAlt || `Beitrag ${jahr}`; $('#bwPraefix').value = praefAlt || `B${yy(jahr)}`;
+  if (b && (zweckAlt !== b.zweck || praefAlt !== b.praefix)) toast(I18N.t(`Neues Beitragsjahr: Zweck und Rechnungsnummern auf ${jahr} umgestellt – bitte kurz prüfen.`), 8000);
   const f = new Date(); f.setDate(f.getDate() + 28); $('#bwFaellig').value = `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
   $('#bwMsg').textContent = ''; bwModus = 'rechnung'; bwSchritt(bwListe ? 'Kontoauszug abgleichen …' : 'Zahlungen abgleichen …');
   $('#bwDlg').showModal(); ($('#bwName').value ? $('#bwIban') : $('#bwName')).focus();
@@ -4244,9 +4291,11 @@ $('#bwListe').onchange = async e => {
 $('#bwKonto').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f || !bwListe) return;
   try {
-    const v = bwVerein(), txs = Bank.parse(await f.text(), f.name);
+    const v = bwVerein(), txs = Bank.parse(/\.xml$/i.test(f.name) ? await f.text() : await csvText(f), f.name);
     if (!txs.length) { fdMsg($('#bwMsg'), ['Im Kontoauszug wurden keine Buchungen gefunden – bitte den Export als CSV oder CAMT (XML) aus dem Online-Banking wählen.']); return; }
-    const a = Beitrag.abgleich(bwListe, txs), opts = await zuwOpts();
+    // Zahlungen über den Namen erst ab 4 Monate vor der Fälligkeit zählen (Vorjahresbeitrag nicht doppelt werten)
+    const fd = v.faellig ? new Date(v.faellig) : null, ab = fd && !isNaN(fd) ? new Date(fd.getTime() - 120 * 864e5).toISOString().slice(0, 10) : '';
+    const a = Beitrag.abgleich(bwListe, txs, { ab }), opts = await zuwOpts();
     $('#bwDlg').close();
     await importFiles([new File([await Beitrag.uebersicht(PDFLib, v, a, opts)], bwDateiname('Beitragsübersicht', v), { type: 'application/pdf' })]);
     const offen = a.mitglieder.filter(m => m.status !== 'bezahlt');
@@ -4255,6 +4304,9 @@ $('#bwKonto').onchange = async e => {
       if ($('#bwErinn').checked) await importFiles([new File([await Beitrag.aufforderung(PDFLib, v, offen, { ...opts, qr: await bwQr(), epc: QrStempel.epc, erinnerung: true })], bwDateiname('Zahlungserinnerungen', v), { type: 'application/pdf' })]);
     }
     const eur = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    // app-v388: Rücklastschriften mit Grund und Handlungshinweis melden (Mitglied über Mandatsreferenz/IBAN zugeordnet)
+    const rl = Bank.ruecklastschriften(txs, { posten: LS.get('sepaStand', []) });
+    if (rl.length) toast(I18N.t(`${rl.length} Rücklastschrift(en): `) + rl.slice(0, 4).map(r => `${r.mitglied || r.name || '–'} ${eur(Math.abs(r.betrag))} – ${I18N.t(r.grund)}`).join(' · ') + '. ' + I18N.t(rl[0].hinweis), 20000);
     status(`Abgleich: ${a.anzahl.bezahlt} bezahlt, ${a.anzahl.teilweise} teilweise, ${a.anzahl.offen} offen – offen zusammen ${eur(a.summe.offen)}.${a.nichtZugeordnet ? ` ${a.nichtZugeordnet} Gutschrift(en) ohne Zuordnung.` : ''}`);
   } catch (err) { noteError(err, 'Beiträge abgleichen'); fdMsg($('#bwMsg'), [`Abgebrochen: ${err.message}`]); }
 };
@@ -4478,9 +4530,9 @@ async function stampInNo(pages, meta) {
 
 /* ---------- Aufbewahrung abgelaufen: Belege in einen Unterordner verschieben (nichts wird gelöscht) ---------- */
 $('#jRetainMove').onclick = async () => {
-  const list = jList.filter(e => !e.extra && e.file && !e.retainMoved && Journal.retention(e).expired);
+  const list = jList.filter(e => !e.extra && e.file && !e.retainMoved && Journal.retention(e, new Date(), retLand()).expired);
   if (!list.length || !state.outDir) return;
-  if (!confirm(`${list.length} Beleg(e) haben die gesetzliche Aufbewahrungsfrist überschritten.\n\nIn den Unterordner „_Aufbewahrung abgelaufen“ verschieben? Es wird nichts gelöscht – dort können Sie die Dateien prüfen und selbst entsorgen.\n\nHinweis: Die Fristen (8 Jahre Buchungsbelege, 6 Jahre Geschäftsbriefe, 10 Jahre Bücher) sind eine Orientierung, keine Rechtsberatung. Bei laufenden Prüfungen oder Verfahren gelten längere Fristen.`)) return;
+  if (!confirm(`${list.length} Beleg(e) haben die gesetzliche Aufbewahrungsfrist überschritten.\n\nIn den Unterordner „_Aufbewahrung abgelaufen“ verschieben? Es wird nichts gelöscht – dort können Sie die Dateien prüfen und selbst entsorgen.\n\nHinweis: Die Fristen (${retLand() === 'AT' ? '7 Jahre nach § 132 BAO' : retLand() === 'CH' ? '10 Jahre nach Art. 958f OR' : '8 Jahre Buchungsbelege, 6 Jahre Geschäftsbriefe, 10 Jahre Bücher'}) sind eine Orientierung, keine Rechtsberatung. Bei laufenden Prüfungen oder Verfahren gelten längere Fristen.`)) return;
   const target = await state.outDir.getDirectoryHandle('_Aufbewahrung abgelaufen', { create: true });
   let moved = 0;
   for (const e of list) {
@@ -4510,9 +4562,12 @@ $('#jBankFile').onchange = async e => {
   const matches = Bank.match(txs, await journalAll());
   const eur = n => I18N.fmtMoney(Math.abs(n)), de = d => d ? I18N.fmtDate(d) : '';
   $('#bankWhat').textContent = `${txs.length} Umsätze gelesen (${f.name}). ${matches.length ? `${matches.length} offene Rechnung(en) wurden bezahlt:` : 'Keine offene Rechnung aus dem Posteingangsbuch passt dazu.'}`;
+  const rl = Bank.ruecklastschriften(txs, {});   // app-v388: zurückgegebene Lastschriften gesondert zeigen
   $('#bankList').innerHTML = matches.map((m, i) => `<label class="bankrow"><input type="checkbox" data-i="${i}" ${m.sure ? 'checked' : ''}>
     <span><b>${esc([m.entry.type, m.entry.sender].filter(Boolean).join(' · '))}</b>${m.sure ? '' : ' <span class="qbadge" style="background:#fff3c4;color:#7a5a00">prüfen</span>'}
-    <small>bezahlt am ${de(m.tx.date)} an ${esc(m.tx.name || '–')} · ${esc(m.why)}${m.tx.purpose ? ` · „${esc(m.tx.purpose.slice(0, 60))}“` : ''}</small></span><span class="amt">${eur(m.tx.amount)}</span></label>`).join('');
+    <small>bezahlt am ${de(m.tx.date)} an ${esc(m.tx.name || '–')} · ${esc(m.why)}${m.tx.purpose ? ` · „${esc(m.tx.purpose.slice(0, 60))}“` : ''}</small></span><span class="amt">${eur(m.tx.amount)}</span></label>`).join('')
+    + (rl.length ? `<h4 style="margin:12px 0 4px">${esc(I18N.t('Rücklastschriften'))}</h4>` + rl.map(r => `<div class="bankrow"><span><b>${esc(r.name || '–')}</b> <span class="qbadge" style="background:#fde2e1;color:#8a1c14">${esc(I18N.t(r.grund))}</span>
+    <small>${de(r.datum)}${r.mandat ? ` · Mandat ${esc(r.mandat)}` : ''}${r.entgelt ? ` · ${esc(I18N.t('Entgelt'))} ${eur(r.entgelt)}` : ''} · ${esc(I18N.t(r.hinweis))}</small></span><span class="amt">${eur(r.betrag)}</span></div>`).join('') : '');
   $('#bankOk').hidden = !matches.length;
   $('#bankOk').onclick = async () => {
     const pick = [...document.querySelectorAll('#bankList input:checked')].map(x => matches[+x.dataset.i]);
@@ -4568,26 +4623,37 @@ function einvLine(l = {}) {
   tr.innerHTML = `<td><input data-k="name" aria-label="Bezeichnung" value="${esc(l.name || '')}" placeholder="z. B. Beratung"></td>
     <td><input data-k="qty" aria-label="Menge" type="number" min="0" step="any" value="${l.qty ?? 1}" style="width:80px"></td>
     <td><select data-k="unit" aria-label="Einheit">${['Stück', 'Std', 'Tag', 'Monat', 'Pauschale', 'kg', 'm', 'km', 'l'].map(u => `<option ${u === (l.unit || 'Stück') ? 'selected' : ''}>${u}</option>`).join('')}</select></td>
-    <td><input data-k="price" aria-label="Einzelpreis netto in Euro" type="number" step="0.01" value="${l.price ?? ''}" placeholder="0,00" style="width:120px"></td>
+    <td><input data-k="price" aria-label="Einzelpreis netto in Euro" type="number" step="any" min="0" value="${l.price ?? ''}" placeholder="0,00" style="width:120px"></td>
     <td><select data-k="vat" aria-label="Umsatzsteuer"><option value="19">19 %</option><option value="7" ${l.vat == 7 ? 'selected' : ''}>7 %</option><option value="0" ${l.vat == 0 ? 'selected' : ''}>0 % (Kleinunternehmer)</option></select></td>
     <td class="num" data-sum></td><td><button type="button" class="linkbtn" data-del aria-label="Position entfernen" title="Position entfernen">✕</button></td>`;
   $('#ei-lines').append(tr);
 }
 function einvRead() {
-  const v = id => $('#' + id).value.trim(), today = new Date(), days = +$('#ei-days').value;
-  const due = (() => { const d = new Date(v('ei-date') || today); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); })();
-  return {
+  const v = id => $('#' + id).value.trim(), today = new Date(), days = +$('#ei-days').value, skD = +$('#ei-sk-days').value || 0, skP = +$('#ei-sk-pct').value || 0;
+  // in UTC rechnen – lokales setDate über die Zeitumstellung ergab einen Tag zu früh (app-v388)
+  const due = (() => { const s = v('ei-date') || new Date(today - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); })();
+  const r = {
     number: v('ei-no'), date: v('ei-date'), delivery: v('ei-deliv'), due: days ? due : '', buyerRef: v('ei-ref'),
-    terms: days ? `Zahlbar ohne Abzug innerhalb von ${days} Tagen bis ${due.split('-').reverse().join('.')}` : 'Zahlbar sofort ohne Abzug',
-    seller: Object.fromEntries(EI_S.map(k => [k, v('ei-s-' + k)])), buyer: Object.fromEntries(EI_B.map(k => [k, v('ei-b-' + k)])),
+    terms: skD && skP ? `${days ? `Zahlbar bis ${due.split('-').reverse().join('.')} ohne Abzug` : 'Zahlbar ohne Abzug'}, bei Zahlung innerhalb von ${skD} Tagen ${String(skP).replace('.', ',')} % Skonto`
+      : days ? `Zahlbar ohne Abzug innerhalb von ${days} Tagen bis ${due.split('-').reverse().join('.')}` : 'Zahlbar sofort ohne Abzug',
+    seller: { ...Object.fromEntries(EI_S.map(k => [k, v('ei-s-' + k)])), country: $('#ei-s-country').value },
+    buyer: { ...Object.fromEntries(EI_B.map(k => [k, v('ei-b-' + k)])), vatId: v('ei-b-vatId'), country: (v('ei-b-country') || $('#ei-s-country').value).toUpperCase() },
+    // app-v388: Steuerfall, Leistungszeitraum, Skonto, Nachlass (je Steuersatz, damit die Steuer stimmt), Währung
+    taxCase: $('#ei-case').value || undefined, periodStart: v('ei-from') || undefined, periodEnd: v('ei-to') || undefined,
+    skonto: skD && skP ? { days: skD, percent: skP } : undefined,
+    currency: $('#ei-s-country').value === 'CH' ? 'CHF' : undefined,
+    kind: $('#ei-kind').value || undefined, refNo: $('#ei-kind').value ? v('ei-refNo') : '', refDate: $('#ei-kind').value ? v('ei-refDate') : '',
     lines: [...$('#ei-lines').children].map(tr => Object.fromEntries([...tr.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.dataset.k === 'name' || i.dataset.k === 'unit' ? i.value.trim() : i.value === '' ? '' : +i.value])))
       .filter(l => l.name || l.price),
   };
+  const al = +$('#ei-al-pct').value || 0;
+  if (al > 0) r.allowances = [...new Set(r.lines.map(l => r.taxCase ? 0 : +l.vat))].map(vat => ({ reason: 'Nachlass', percent: al, ...(r.taxCase ? {} : { vat }) }));
+  return r;
 }
 function einvRender() {
   const inv = einvRead(), t = EInvoiceOut.totals(inv);
   [...$('#ei-lines').children].forEach(tr => { const q = +tr.querySelector('[data-k=qty]').value || 0, p = +tr.querySelector('[data-k=price]').value || 0; tr.querySelector('[data-sum]').textContent = eur(Math.round(q * p * 100) / 100); });
-  $('#ei-sum').innerHTML = `Netto ${eur(t.net)}<br>${t.taxes.map(x => x.cat === 'E' ? 'Keine USt (§ 19 UStG)' : `USt ${x.rate} % auf ${eur(x.basis)}: ${eur(x.tax)}`).join('<br>')}<br><b>Gesamt ${eur(t.gross)}</b>`;
+  $('#ei-sum').innerHTML = `${t.allowances?.length ? `Positionen ${eur(t.lineTotal)}<br>${t.allowances.map(a => `${a.charge ? 'Zuschlag' : 'Nachlass'}${a.percent != null ? ` ${a.percent} %` : ''}: ${a.charge ? '' : '−'}${eur(a.amount)}`).join('<br>')}<br>` : ''}Netto ${eur(t.net)}<br>${t.taxes.map(x => x.cat !== 'S' ? `Keine USt – ${esc(x.reason || '')}` : `USt ${x.rate} % auf ${eur(x.basis)}: ${eur(x.tax)}`).join('<br>')}<br><b>Gesamt ${eur(t.gross)}${t.currency && t.currency !== 'EUR' ? ' ' + t.currency : ''}</b>`;
 }
 async function openEinv() {
   await window.lateReady();   // EInvoiceOut im späten Bündel
@@ -4596,12 +4662,34 @@ async function openEinv() {
   for (const k of EI_S) $('#ei-s-' + k).value = s?.[k] || '';
   if (!s) { const own = (LS.get('ownAddress', '') || '').split('\n'); $('#ei-s-name').value = own[0] || ''; $('#ei-s-street').value = own[1] || ''; const m = (own[2] || '').match(/^(\d{5})\s+(.+)$/); if (m) { $('#ei-s-zip').value = m[1]; $('#ei-s-city').value = m[2]; } $('#ei-s-contact').value = LS.get('signName', '') || ''; }
   for (const k of EI_B) $('#ei-b-' + k).value = '';
+  for (const id of ['ei-b-vatId', 'ei-b-country', 'ei-from', 'ei-to', 'ei-sk-days', 'ei-sk-pct', 'ei-al-pct']) $('#' + id).value = '';
+  $('#ei-case').value = ''; $('#ei-s-country').value = s?.country || 'DE';
+  $('#ei-kind').value = ''; $('#ei-refNo').value = $('#ei-refDate').value = ''; einvKindSync();
+  // Kundenliste (app-v388): frühere Empfänger zur Auswahl
+  $('#ei-buyers').innerHTML = LS.get('einvBuyers', []).map(b => `<option value="${esc(b.name)}">${esc([b.zip, b.city].filter(Boolean).join(' '))}</option>`).join('');
   $('#ei-ref').value = ''; $('#ei-no').value = EInvoiceOut.nextNumber(LS.get('einvLast', ''), new Date().getFullYear());
   $('#ei-date').value = $('#ei-deliv').value = today;
   $('#ei-lines').innerHTML = ''; einvLine(); $('#ei-err').innerHTML = '';
   einvRender(); $('#einvDlg').showModal(); $(s ? '#ei-b-name' : '#ei-s-name').focus();
 }
 $('#tileEinv').onclick = openEinv; $('#btnEinv').onclick = openEinv;
+// Gutschrift/Rechnungskorrektur: Bezug auf die ursprüngliche Rechnung (app-v388)
+function einvKindSync() { const k = $('#ei-kind').value; $('#ei-refRow').hidden = $('#ei-refDRow').hidden = !k; }
+$('#ei-kind').addEventListener('change', einvKindSync);
+// Gewählten früheren Empfänger mit Anschrift übernehmen
+$('#ei-b-name').addEventListener('change', () => {
+  const b = LS.get('einvBuyers', []).find(x => x.name === $('#ei-b-name').value.trim()); if (!b) return;
+  for (const k of EI_B) if (b[k] != null && k !== 'name') $('#ei-b-' + k).value = b[k];
+  $('#ei-b-vatId').value = b.vatId || ''; $('#ei-b-country').value = b.country && b.country !== 'DE' ? b.country : ''; if (b.ref) $('#ei-ref').value = b.ref;
+  einvRender();
+});
+// Liste der Ausgangsrechnungen als CSV (Excel, Semikolon, UTF-8 mit BOM)
+$('#ei-listCsv').onclick = () => {
+  const l = LS.get('einvList', []); if (!l.length) return toast(I18N.t('Noch keine Ausgangsrechnung mit PDFMy erstellt.'), 5000);
+  const q = x => /[";\n]/.test(String(x ?? '')) ? `"${String(x).replace(/"/g, '""')}"` : String(x ?? '');
+  const csv = '﻿' + [['Nummer', 'Art', 'Datum', 'Empfänger', 'Netto', 'USt', 'Brutto', 'Währung', 'Fällig', 'Bezug'], ...l.map(r => [r.number, r.kind, r.date, r.buyer, r.net, r.tax, r.gross, r.cur, r.due, r.ref].map(x => typeof x === 'number' ? x.toFixed(2).replace('.', ',') : x))].map(r => r.map(q).join(';')).join('\r\n');
+  download(new TextEncoder().encode(csv), 'Ausgangsrechnungen.csv', 'text/csv');
+};
 $('#ei-add').onclick = () => { einvLine(); einvRender(); $('#ei-lines').lastElementChild.querySelector('input').focus(); };
 $('#ei-lines').addEventListener('click', e => { if (e.target.closest('[data-del]')) { e.target.closest('tr').remove(); if (!$('#ei-lines').children.length) einvLine(); einvRender(); } });
 $('#einvForm').addEventListener('input', einvRender);
@@ -4612,6 +4700,10 @@ $('#einvForm').onsubmit = async e => {
   const r = EInvoiceOut.build(inv, { xrechnung: xr });
   if (r.errors.length) { $('#ei-err').innerHTML = r.errors.map(x => `<li>${esc(x)}</li>`).join(''); return; }
   LS.set('einvSeller', inv.seller); LS.set('einvLast', inv.number);
+  // Kundenliste und Ausgangsrechnungen fortschreiben (nur auf diesem Gerät; je höchstens 200 bzw. 2000 Einträge)
+  if (inv.buyer.name) LS.set('einvBuyers', [{ ...inv.buyer, ref: inv.buyerRef }, ...LS.get('einvBuyers', []).filter(b => b.name !== inv.buyer.name)].slice(0, 200));
+  LS.set('einvList', [...LS.get('einvList', []).filter(x => x.number !== inv.number), { number: inv.number, kind: { gutschrift: 'Gutschrift', korrektur: 'Rechnungskorrektur' }[inv.kind] || 'Rechnung', date: inv.date, buyer: inv.buyer.name,
+    net: r.totals.net, tax: r.totals.tax, gross: r.totals.gross, cur: r.totals.currency || 'EUR', due: inv.due, ref: inv.refNo || '' }].slice(-2000));
   const base = `${inv.number}_${(inv.buyer.name || 'Rechnung').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 40)}`;
   const xmlBytes = new TextEncoder().encode(r.xml);
   $('#einvDlg').close();
@@ -4641,7 +4733,8 @@ async function buildInvoicePdf(inv, t, xmlBytes) {
   const de = d => d ? d.split('-').reverse().join('.') : '';
   [['Rechnungs-Nr.', inv.number], ['Datum', de(inv.date)], ['Leistungsdatum', de(inv.delivery)], ['Ihr Zeichen', inv.buyerRef], ['Ansprechpartner', s.contact]].filter(([, v]) => v)
     .forEach(([k, v], i) => { txt(k + ':', mm(125), mm(52) + i * 12.5, 9, false, grey); txt(v, mm(155), mm(52) + i * 12.5, 9); });
-  txt(`Rechnung ${inv.number}`, L, mm(105), 15, true);
+  txt(`${{ gutschrift: 'Gutschrift', korrektur: 'Rechnungskorrektur' }[inv.kind] || 'Rechnung'} ${inv.number}`, L, mm(105), 15, true);
+  if (inv.refNo) txt(`zu Rechnung ${inv.refNo}${inv.refDate ? ' vom ' + inv.refDate.split('-').reverse().join('.') : ''}`, L, mm(111), 9.5, false, grey);
   // Positionen
   const cols = { pos: L, name: L + 26, qty: R - 215, unit: R - 175, price: R - 85, vat: R - 55, sum: R };
   let y = mm(118);
@@ -4659,16 +4752,23 @@ async function buildInvoicePdf(inv, t, xmlBytes) {
   page.drawLine({ start: { x: L, y: H - y + 6 }, end: { x: R, y: H - y + 6 }, thickness: 0.6, color: grey }); y += 10;
   if (y > H - mm(80)) { newPage(); y = mm(30); }
   const sumRow = (k, v, bold) => { txt(k, R - 200, y, 10, bold); txt(v, R, y, 10, bold, dark, true); y += 15; };
-  sumRow('Nettobetrag', money(t.net) + ' €');
-  for (const x of t.taxes) sumRow(x.cat === 'E' ? 'Umsatzsteuer' : `USt ${x.rate} % auf ${money(x.basis)} €`, money(x.tax) + ' €');
-  sumRow('Gesamtbetrag', money(t.gross) + ' €', true);
+  const cur = t.currency && t.currency !== 'EUR' ? ' ' + t.currency : ' €';
+  if (t.allowances?.length) { sumRow('Summe Positionen', money(t.lineTotal) + cur); for (const a of t.allowances) sumRow(`${a.charge ? 'Zuschlag' : 'Nachlass'}${a.percent != null ? ` ${String(a.percent).replace('.', ',')} %` : ''}${a.rate ? ` (USt ${a.rate} %)` : ''}`, (a.charge ? '' : '−') + money(a.amount) + cur); }
+  sumRow('Nettobetrag', money(t.net) + cur);
+  for (const x of t.taxes) sumRow(x.cat !== 'S' ? 'Umsatzsteuer' : `USt ${x.rate} % auf ${money(x.basis)}${cur}`, money(x.tax) + cur);
+  sumRow('Gesamtbetrag', money(t.gross) + cur, true);
   y += 10;
-  const notes = [inv.terms + '.', `Bitte überweisen Sie ${money(t.gross)} € unter Angabe der Rechnungsnummer ${inv.number} auf: IBAN ${s.iban}${s.bic ? ', BIC ' + s.bic : ''}.`,
-    t.taxes.some(x => x.cat === 'E') ? EInvoiceOut.KU_REASON + '.' : '', 'Diese Rechnung enthält die strukturierten Rechnungsdaten nach EN 16931 (ZUGFeRD/Factur-X) als eingebettete Datei „factur-x.xml“.'].filter(Boolean);
+  const notes = inv.kind === 'gutschrift' ? [`Den Betrag von ${money(t.gross)}${cur} überweisen wir Ihnen bzw. verrechnen ihn mit offenen Forderungen.`] : [inv.terms + '.', `Bitte überweisen Sie ${money(t.gross)}${cur} unter Angabe der Rechnungsnummer ${inv.number} auf: IBAN ${s.iban}${s.bic ? ', BIC ' + s.bic : ''}.`];
+  notes.push(
+    ...[...new Set(t.taxes.filter(x => x.cat !== 'S').map(x => x.reason || (x.cat === 'E' ? EInvoiceOut.KU_REASON : '')))].filter(Boolean).map(x => x + '.'),
+    inv.periodStart || inv.periodEnd ? `Leistungszeitraum: ${[inv.periodStart, inv.periodEnd].filter(Boolean).map(d => d.split('-').reverse().join('.')).join(' bis ')}.` : '',
+    inv.buyer.vatId ? `USt-IdNr. des Leistungsempfängers: ${inv.buyer.vatId}.` : '', 'Diese Rechnung enthält die strukturierten Rechnungsdaten nach EN 16931 (ZUGFeRD/Factur-X) als eingebettete Datei „factur-x.xml“.');
+  for (let i = notes.length - 1; i >= 0; i--) if (!notes[i]) notes.splice(i, 1);
   for (const n of notes) for (const l of wrapLines(safe(n), R - L - 110, x => font.widthOfTextAtSize(x, 9))) { txt(l, L, y, 9); y += 12.5; }
   // GiroCode zum Bezahlen mit der Banking-App
   try {
-    const pl = Letter.epcPayload({ sender: s.name, iban: s.iban, amount: money(t.gross) + ' EUR', invoiceNo: inv.number });
+    // GiroCode gibt es nur in Euro
+    const pl = cur !== ' €' || inv.kind === 'gutschrift' ? null : Letter.epcPayload({ sender: s.name, iban: s.iban, amount: money(t.gross) + ' EUR', invoiceNo: inv.number });
     if (pl) {
       await loadQrcode(); qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
       const q = qrcode(0, 'M'); q.addData(pl, 'Byte'); q.make();
@@ -4986,6 +5086,8 @@ function levelLine(r) {
   return '';
 }
 const sigOk = r => r.intact && r.valid && r.certValidAtTime !== false;
+// Nachträge, die laut Zertifizierung bzw. Feldsperre nicht gedeckt sind (app-v388)
+const sigChgWarn = r => !!r.changes?.some(c => c.warn);
 const fmtWhen = d => d instanceof Date && !isNaN(d) ? I18N.fmtDateTime(d) : '';
 const sigWho = r => [r.signer?.cn || r.name, r.signer?.o].filter(Boolean).join(', ') || 'unbekannt';
 // „Anna Muster (12.11.2026, 10:05), Ben Beispiel (13.11.2026, 09:12) und …“ – Reihenfolge wie im Dokument (zuerst die erste Signatur)
@@ -5001,7 +5103,7 @@ function renderSigBar() {
     $('#sigText').textContent = `Hinweis: Dieses Formular enthält eine technische Freischaltung für Formularfunktionen (Nutzungsrechte-Signatur von ${sigWho(u)}${fmtWhen(u.time || u.m) ? ', ' + fmtWhen(u.time || u.m) : ''}). Das ist keine Unterschrift einer Person – Sie können das Formular normal ausfüllen und unterschreiben.`;
     bar.hidden = false; return;
   }
-  const last = all[all.length - 1], bad = all.filter(r => !sigOk(r)), appended = all.some(r => sigOk(r) && !r.wholeFile && !r.laterSigned);
+  const last = all[all.length - 1], bad = all.filter(r => !sigOk(r)), appended = all.some(r => sigOk(r) && ((!r.wholeFile && !r.laterSigned) || sigChgWarn(r)));
   bar.className = 'sigbar ' + (bad.length ? 'bad' : appended ? 'warn' : 'ok');
   $('#sigIcon')?.setAttribute('href', bad.length ? '#i-shield-x' : appended ? '#i-shield-alert' : '#i-shield-check');   // Zustand auch ohne Farbe erkennbar
   let t;
@@ -5022,12 +5124,32 @@ function renderSigBar() {
 }
 window.renderSigBar = renderSigBar;
 $('#sigMore').onclick = () => sigDetails();
+// Signierte Fassung (S9, app-v388): die Datei bis zum Ende des signierten Bereichs ist genau die unterschriebene Revision
+$('#sigList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-sigrev]'); if (!b) return;
+  const [di, k] = b.dataset.sigrev.split(':').map(Number), d = state.docs[di], r = d?.sigs?.[k]; if (!r?.end || !d.bytes) return;
+  const raw = d.bytes instanceof Uint8Array ? d.bytes : new Uint8Array(d.bytes);
+  $('#sigDlg').close(); newTab();
+  await importFiles([new File([raw.slice(0, r.end)], `${(d.name || 'Dokument').replace(/\.pdf$/i, '')} – ${I18N.t('signierte Fassung')} ${k + 1}.pdf`, { type: 'application/pdf' })]);
+  status(I18N.t(`Signierte Fassung von ${sigWho(r)} geöffnet – so sah das Dokument beim Unterschreiben aus.`));
+});
+// Prüfbericht der Signaturprüfung als PDF (S10, app-v388): Inhalt des Fensters mit Dateiname und Prüfzeitpunkt
+$('#sigReport').onclick = async () => {
+  const docs = sigDocs(), when = I18N.fmtDateTime(new Date());
+  const md = [`# ${I18N.t('Prüfbericht Signaturprüfung')}`, '', `${I18N.t('Datei')}: ${docs.map(d => d.name || '').filter(Boolean).join(', ') || '–'}  `, `${I18N.t('Geprüft am')}: ${when} (PDFMy)`, '',
+    ...[...$('#sigList').querySelectorAll('.sigcard')].flatMap(c => [`## ${c.querySelector('h4')?.textContent.trim() || ''}`, '', ...[...c.querySelectorAll(':scope > .hint, :scope > p')].map(x => x.textContent.trim()).filter(Boolean).map(t => t + '  '), '',
+      ...[...c.querySelectorAll(':scope > ul > li')].map(li => '- ' + li.textContent.replace(/\s+/g, ' ').trim()), '']),
+    '', `_${I18N.t('Die Prüfung lief vollständig auf diesem Gerät. Die rechtliche Bewertung im Einzelfall ersetzt sie nicht.')}_`].join('\n');
+  const [fk, regular, bold, mono] = await Promise.all([loadFontkit(), asset('font', 'vendor/DejaVuSans.ttf'), asset('font:vendor/dejavu/DejaVuSans-Bold.ttf', 'vendor/dejavu/DejaVuSans-Bold.ttf'), asset('font:vendor/dejavu/DejaVuSansMono.ttf', 'vendor/dejavu/DejaVuSansMono.ttf')]);
+  const bytes = await TextPdf.build(PDFLib, { text: md, kind: 'md', title: I18N.t('Prüfbericht Signaturprüfung'), fonts: { fontkit: fk, regular, bold, mono } });
+  download(bytes, `${I18N.t('Prüfbericht Signatur')} ${new Date().toISOString().slice(0, 10)}.pdf`, 'application/pdf');
+};
 /* Klick auf einen sichtbaren Signaturstempel auf der Seite → Details genau dieser Signatur (wie in Acrobat). Die Fläche liegt
    über dem Stempel, ist per Tastatur erreichbar und nennt Unterzeichner und Zustand. */
 window.renderSigFields = (ov, p) => {
   const d = p.kind === 'pdf' && state.docs[p.docIdx]; if (!d?.sigFields?.length || !d.sigs) return;
   for (const f of d.sigFields.filter(f => f.page === p.pageIdx)) {
-    const r = d.sigs[f.k], st = !sigOk(r) ? 'bad' : r.wholeFile || r.laterSigned ? 'ok' : 'warn';
+    const r = d.sigs[f.k], st = !sigOk(r) ? 'bad' : sigChgWarn(r) ? 'warn' : r.wholeFile || r.laterSigned ? 'ok' : 'warn';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sigspot ' + st; placeEl(b, PdfVerify.drehen(f, p.rotation || 0));
     const what = I18N.t(st === 'bad' ? 'Signatur ungültig' : st === 'warn' ? 'Signatur gültig, danach geändert' : 'Signatur gültig');
     b.title = `${what}: ${sigWho(r)}${fmtWhen(r.time || r.m) ? ', ' + fmtWhen(r.time || r.m) : ''} – ${I18N.t('Klicken für Signaturdetails')}`;
@@ -5052,10 +5174,11 @@ function sigDetails(only, focusK = -1) {
       ${r.qualified ? '<li><span class="y">✓</span> Qualifiziertes Zertifikat (eIDAS-Kennzeichnung)</li>' : ''}
       ${trustLine(r)}
       ${levelLine(r)}
-      ${r.timestamp ? '<li><span class="y">✓</span> Mit Zeitstempel</li>' : ''}
+      ${r.ts ? (r.ts.ok ? `<li><span class="y">✓</span> ${esc(I18N.t('Zeitstempel geprüft'))}: ${esc(fmtWhen(r.ts.time))}${r.ts.tsa ? ', ' + esc(r.ts.tsa) : ''}</li>` : `<li><span class="n">✗</span> ${esc(I18N.t(r.ts.why || 'Zeitstempel nicht prüfbar'))}</li>`) : r.timestamp ? '<li><span class="y">✓</span> Mit Zeitstempel</li>' : ''}
+      ${r.changes?.length ? `<li>${esc(I18N.t('Danach geändert'))}:<ul class="ck">${r.changes.map(c => `<li>${c.warn ? '<span class="n">!</span>' : '<span class="y">✓</span>'} ${esc(I18N.t(c.text))}</li>`).join('')}</ul></li>` : ''}
       ${r.ltv ? '<li><span class="y">✓</span> Langzeitprüfdaten (LTV) eingebettet – bleibt auch nach Ablauf des Zertifikats prüfbar</li>' : ''}
       ${r.problems.length ? `<li class="hint">${esc(r.problems.join(' · '))}</li>` : ''}
-    </ul></div>`)).join('');
+    </ul>${!r.wholeFile && r.end > 0 && d.bytes ? `<button type="button" class="linkbtn" data-sigrev="${state.docs.indexOf(d)}:${k}" title="${esc(I18N.t('Öffnet das Dokument genau so, wie es unterschrieben wurde – ohne spätere Änderungen und Signaturen'))}">${esc(I18N.t('Signierte Fassung anzeigen'))}</button>` : ''}</div>`)).join('');
   $('#sigDlg').showModal();
   const fc = $('#sigList .sigcard.focus');   // vom Stempel aus geöffnet: diese Signatur zeigen und hervorheben
   if (fc) { fc.scrollIntoView({ block: 'nearest' }); fc.focus(); } else $('#sigClose').focus();
@@ -5137,6 +5260,22 @@ async function openComments() {
   if (!$('#cmtDlg').open) $('#cmtDlg').showModal(); $('#cmtQ').focus();
 }
 $('#btnComments').onclick = openComments;
+// Kommentar-Zusammenfassung als PDF bzw. Tabelle (E21, app-v388): alle Einträge mit Seite, Art, Verfasser, Status und Antworten
+const cmtState = r => r.a.state ? Kommentare.label(r.a.state) : '';
+$('#cmtPdf').onclick = async () => {
+  if (!cmtRows.length) return;
+  const name = state.docs[state.pages[0]?.docIdx]?.name || baseName?.() || '';
+  const md = [`# ${I18N.t('Kommentare')}${name ? ': ' + name : ''}`, '', `${I18N.t('Stand')}: ${I18N.fmtDateTime(new Date())} · ${cmtRows.length} ${I18N.t('Einträge')}`, '',
+    ...cmtRows.flatMap(r => [`**${I18N.t('Seite')} ${r.i + 1} – ${r.label}**${r.by ? ' (' + r.by + ')' : ''}${cmtState(r) ? ' – ' + cmtState(r) : ''}  `, (r.text || '–').replace(/[*_#`]/g, '\\$&'), ...(r.a.replies || []).map(x => `- ${[x.at, x.by].filter(Boolean).join(' · ')}: ${x.text}`), ''])].join('\n');
+  const [fk, regular, bold, mono] = await Promise.all([loadFontkit(), asset('font', 'vendor/DejaVuSans.ttf'), asset('font:vendor/dejavu/DejaVuSans-Bold.ttf', 'vendor/dejavu/DejaVuSans-Bold.ttf'), asset('font:vendor/dejavu/DejaVuSansMono.ttf', 'vendor/dejavu/DejaVuSansMono.ttf')]);
+  download(await TextPdf.build(PDFLib, { text: md, kind: 'md', title: I18N.t('Kommentare'), fonts: { fontkit: fk, regular, bold, mono } }), `${I18N.t('Kommentare')} ${String(name).replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60)}.pdf`.replace(/ \.pdf$/, '.pdf'), 'application/pdf');
+};
+$('#cmtCsv').onclick = () => {
+  if (!cmtRows.length) return;
+  const rows = [[I18N.t('Seite'), I18N.t('Art'), I18N.t('Text'), I18N.t('Verfasser / Datum'), I18N.t('Status'), I18N.t('Antworten')],
+    ...cmtRows.map(r => [r.i + 1, r.label, r.text, r.by, cmtState(r), (r.a.replies || []).map(x => `${[x.at, x.by].filter(Boolean).join(' · ')}: ${x.text}`).join(' | ')])];
+  download(new TextEncoder().encode(Tools.csv ? Tools.csv(rows) : rows.map(r => r.join(';')).join('\r\n')), `${I18N.t('Kommentare')}.csv`, 'text/csv');
+};
 $('#cmtQ').oninput = cmtRender; $('#cmtType').onchange = cmtRender; $('#cmtState').onchange = cmtRender;
 // Antworten und Status (js/kommentare.js): gehen mit in die PDF, Acrobat zeigt sie als Verlauf
 const cmtFind = id => cmtRows.find(x => x.a.id === +id);
@@ -5450,6 +5589,8 @@ const DOC_KEYS = ['files', 'filesDirty', 'marks', 'einv', 'assignee', 'akte', 'a
 const newRid = () => Math.random().toString(36).slice(2);
 const tabs = [{ snap: null, rid: newRid() }]; let tabCur = 0;
 const snapshot = () => Object.fromEntries(DOC_KEYS.map(k => [k, state[k]]));
+// Für freeDocsLater (js/app.js): Dokumente, die andere Reiter oder „Wieder öffnen“ noch brauchen
+window.liveDocs = () => [...tabs.flatMap(t => t.snap?.docs || []), ...(lastClosed?.snap?.docs || [])];
 function restoreTab(i) {
   tabCur = i; const s = tabs[i].snap;
   if (s) Object.assign(state, s); else { resetDoc(); return renderTabs(); }
@@ -5501,7 +5642,7 @@ function closeTab(i) {
   if (i === tabCur) Camera.handed.slice().forEach(Camera.dropBackup);
   if (tabs.length === 1) { resetDoc(); tabs[0].snap = null; renderTabs(); status('Bereit.'); return; }
   if (i !== tabCur) tabs[tabCur].snap = snapshot();
-  rescueDrop(tabs[i].rid); tabs.splice(i, 1);
+  rescueDrop(tabs[i].rid); tabs.splice(i, 1); freeDocsLater(s?.docs);   // Speicher nach Ablauf von „Wieder öffnen“ freigeben
   const next = i < tabCur ? tabCur - 1 : i === tabCur ? Math.min(i, tabs.length - 1) : tabCur;
   restoreTab(next);
 }
@@ -5664,7 +5805,8 @@ function startTarget() {
 }
 window.pdfmyStart = () => {
   const s = startTarget(); if (!s) return;
-  if (state.pages.length) return;   // geöffnetes Dokument bleibt unangetastet (wie beim Sprung von den Werkzeug-Seiten)
+  // geöffnetes Dokument bleibt unangetastet (wie beim Sprung von den Werkzeug-Seiten) – aber mit Rückmeldung statt totem Klick (app-v388)
+  if (state.pages.length) { toast(I18N.t('Ein Dokument ist geöffnet. Für die gewählte Aufgabe einen neuen Reiter öffnen oder das Dokument zuerst schließen.'), 7000); return; }
   // Kamera braucht keine Dateiauswahl → sofort starten; alles andere öffnet eine Dateiauswahl, die der Browser nur nach einem Klick erlaubt
   if (s === 'cam' && $('#btnCam')) { $('#btnCam').click(); return; }
   showTool(s);
@@ -5845,7 +5987,7 @@ const togglePanel = side => {
 $('#tglLeft').onclick = () => togglePanel('l');
 $('#tglRight').onclick = () => togglePanel('r');
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !state.pages.length || document.querySelector('dialog[open]') || e.target.matches?.('input,textarea,select,[contenteditable="true"]')) return;
+  if (!window.oneKey(e) || !state.pages.length || document.querySelector('dialog[open]') || e.target.matches?.('input,textarea,select,[contenteditable="true"]')) return;
   if (e.key === '[') { e.preventDefault(); togglePanel('l'); } else if (e.key === ']') { e.preventDefault(); togglePanel('r'); }
 });
 applyPanels();

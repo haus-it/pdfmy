@@ -26,8 +26,12 @@ Nachrichten anderer Fenster oder Herkünfte ignoriert PDFMy.
 | PDFMy → Portal | `{ type: 'pdfmy:geoeffnet', version: 1, name, seiten }` | die erste Seite ist zu sehen |
 | PDFMy → Portal | `{ type: 'pdfmy:gesehen', version: 1, name, seiten }` | jede Seite war mindestens zur Hälfte im Bild |
 | PDFMy → Portal | `{ type: 'pdfmy:fehler', version: 1, grund }` | `leer`, `format`, `beschaeftigt` oder `unlesbar: …` |
+| Portal → PDFMy | `{ type: 'pdfmy:close' }` | Dokument schließen und aus dem Speicher nehmen (ab app-v388) |
+| PDFMy → Portal | `{ type: 'pdfmy:geschlossen', version: 1 }` | Antwort darauf; der Betrachter wartet wieder auf ein Dokument |
 
 Zusätzlich antwortet die allgemeine Gastgeber-Schnittstelle auf `pdfmy:ping` mit `{ type: 'pdfmy:ready' }`.
+
+Bedienung: Blättern, Zoom (auch Tasten + und −), „Ganze Seite“ (Knopf ⤢ oder Taste 0, ab app-v388) und Drehen der Anzeige.
 
 Die Art der Datei erkennt PDFMy am Inhalt, nicht am Namen. Angenommen werden PDF sowie die Bildformate JPEG, PNG, GIF, WebP, BMP,
 HEIC und TIFF. Archive, Webseiten und Office-Dateien weist der Betrachter mit `format` ab. Bilder werden genau so angezeigt, wie sie

@@ -155,3 +155,19 @@ test('Wiedervorlage: fällige offene Briefe, erledigte nicht', () => {
   const r = J.resubmit([{ id: 'a', wv: '2026-10-16', status: 'offen' }, { id: 'b', wv: '2026-10-10', status: 'in Arbeit' }, { id: 'c', wv: '2026-10-20' }, { id: 'd', wv: '2026-10-01', status: 'erledigt' }], d);
   assert.deepEqual(r.map(e => e.id), ['b', 'a']);
 });
+
+test('app-v388: CSV-Export schützt vor Formeln (Excel), Einlesen nimmt den Schutz zurück', () => {
+  const J = require('../js/journal.js');
+  const csv = J.toCsv([{ id: 1, sender: '=HYPERLINK("http://x")', subject: '+Test', amount: '-12,50', reference: '@SUMME' }]);
+  const row = csv.split('\r\n')[1];
+  assert.match(row, /"'=HYPERLINK/); assert.match(row, /;'\+Test;/); assert.match(row, /;-12,50;/); assert.match(row, /;'@SUMME;/);
+  const e = J.parseCsv(csv)[0];
+  assert.equal(e.sender, '=HYPERLINK("http://x")'); assert.equal(e.subject, '+Test'); assert.equal(e.amount, '-12,50');
+});
+
+test('Aufbewahrung nach Land: AT 7, CH 10, DE unverändert (app-v388)', () => {
+  const J = require('../js/journal.js'), e = { type: 'Rechnung', date: '2018-05-01' }, heute = new Date(2026, 0, 15);
+  assert.equal(J.retention(e, heute).years, 8); assert.equal(J.retention(e, heute, 'AT').years, 7); assert.equal(J.retention(e, heute, 'AT').expired, true);
+  assert.equal(J.retention(e, heute, 'CH').years, 10); assert.equal(J.retention(e, heute, 'CH').expired, false);
+  assert.equal(J.retention({ type: 'Vertrag', date: '2010-01-01' }, heute, 'AT').years, 0);
+});

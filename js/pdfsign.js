@@ -245,6 +245,8 @@
     const annRaw = page.node.get(N('Annots'));
     if (annRaw instanceof PL.PDFRef) { const arr = ctx.lookup(annRaw); arr.push(wRef); changed.set(annRaw, arr); }
     else { if (annRaw instanceof PL.PDFArray) annRaw.push(wRef); else page.node.set(N('Annots'), ctx.obj([wRef])); changed.set(page.ref, page.node); }
+    // PDF/UA: Seite mit Anmerkungen braucht /Tabs /S – auch beim Mitunterzeichnen (wie newSigField)
+    if (!page.node.get(N('Tabs'))) { page.node.set(N('Tabs'), N('S')); changed.set(page.ref, page.node); }
     // AcroForm: Fields ergänzen, SigFlags 3
     const cat = doc.catalog, catRef = ctx.trailerInfo.Root;
     let formRaw = cat.get(N('AcroForm')), form, formRef = null;
@@ -270,8 +272,9 @@
       const head = enc.encode(`${r.objectNumber} ${r.generationNumber} obj\n`), tail = enc.encode('\nendobj\n');
       offsets.push([r, pos]); parts.push(head, body, tail); pos += head.length + body.length + tail.length;
     }
-    const prev = +(/startxref\s+(\d+)\s*%%EOF\s*$/.exec(bin(orig.subarray(Math.max(0, orig.length - 2048)))) || [])[1];
-    if (!Number.isFinite(prev)) throw new Error('Die Datei hat keinen gültigen Abschluss (startxref) – bitte zuerst ohne Signatur neu speichern.');
+    // letzter Abschluss – auch wenn hinter %%EOF noch Bytes stehen (Nullbytes, Mail-Reste); die Ergänzung kommt dahinter, Leser nehmen das letzte %%EOF
+    const prev = +([...bin(orig.subarray(Math.max(0, orig.length - 8192))).matchAll(/startxref\s+(\d+)\s*%%EOF/g)].pop() || [])[1];
+    if (!Number.isFinite(prev)) throw new Error(/\/ByteRange/.test(bin(orig)) ? 'Die Datei hat keinen gültigen Abschluss (startxref). Neu speichern würde die vorhandenen Signaturen ungültig machen – bitte beim Absender eine unbeschädigte Fassung anfordern.' : 'Die Datei hat keinen gültigen Abschluss (startxref) – bitte zuerst ohne Signatur neu speichern.');
     let xref = 'xref\n';
     for (const [r, off] of offsets) xref += `${r.objectNumber} 1\n${String(off).padStart(10, '0')} ${String(r.generationNumber).padStart(5, '0')} n \n`;
     const ti = ctx.trailerInfo, size = ctx.largestObjectNumber + 1;

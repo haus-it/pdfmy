@@ -128,6 +128,13 @@ if (-not $Test) {
   if ($LASTEXITCODE -or $fail -ne '0') { Write-Host $out; throw "Tests fehlgeschlagen ($fail) – Veröffentlichung abgebrochen." }
   $testSummary = "$pass/$pass Tests bestanden"
   Write-Host $testSummary -ForegroundColor Green
+  # Übersetzungen vollständig? Sonst stünde Deutsch mitten in der fremdsprachigen Oberfläche (app-v388)
+  Push-Location $root
+  $i18n = & node tools/i18n-extract.js 2>&1 | Out-String
+  $i18n = & node tools/i18n-check.js --streng 2>&1 | Out-String
+  $i18nCode = $LASTEXITCODE
+  Pop-Location
+  if ($i18nCode) { Write-Host $i18n; throw 'Übersetzungen unvollständig (node tools/i18n-check.js --streng) – Veröffentlichung abgebrochen.' }
 }
 if (-not $Test -and -not $NoBuild) {
   # Scan-Programm für Windows mitbauen

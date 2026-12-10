@@ -116,3 +116,35 @@ test('pixelDiff: Überlagerung zeigt neu (grün) und entfernt (rot), Rauschen z�
   assert.equal(pixelDiff(a, b, w, h, 60, 3).regions.length, 2);   // zwei getrennte Stellen
   assert.equal(pixelDiff(a, a, w, h).changed, 0);
 });
+
+// Excel-Export (app-v388, E23): Tabellen über mehrere Seiten zusammenführen, Kopfzeile nur einmal; CSV mit ; und UTF-8-BOM
+test('Excel: seitenübergreifende Tabelle wird zu einem Blatt zusammengeführt (Kopfzeile einmal), Seitenblätter bleiben', () => {
+  const w = (t, x, y) => ({ t, x, y, w: t.length * 0.008, h: 0.012 });
+  const head = y => [w('Datum', 0.1, y), w('Text', 0.3, y), w('Betrag', 0.75, y)];
+  const row = (y, d, t, b) => [w(d, 0.1, y), w(t, 0.3, y), w(b, 0.75, y)];
+  const p1 = [w('Kontoauszug', 0.1, 0.05), ...head(0.30), ...row(0.33, '01.11.', 'Miete', '-850,00'), ...row(0.36, '02.11.', 'Gehalt', '2.400,00')];
+  const p2 = [...head(0.10), ...row(0.13, '03.11.', 'Strom', '-61,20'), ...row(0.16, '04.11.', 'Bäcker', '-4,10'), w('Seite 2 von 3', 0.45, 0.95)];
+  const p3 = [...row(0.10, '05.11.', 'Zinsen', '0,12'), ...row(0.13, '06.11.', 'Gebühr', '-3,00')];   // ohne wiederholte Kopfzeile
+  const p4 = [w('Anlage', 0.1, 0.1), w('A', 0.1, 0.3), w('B', 0.5, 0.3), w('C', 0.6, 0.3), w('D', 0.9, 0.3), w('1', 0.1, 0.33), w('2', 0.5, 0.33), w('3', 0.6, 0.33), w('4', 0.9, 0.33)];   // andere Spalten
+  const sheets = T.tableSheets([p1, p2, p3, p4]);
+  assert.deepEqual(sheets.map(s => s.name), ['Tabelle 1 (Seiten 1–3)', 'Seite 1', 'Seite 2', 'Seite 3', 'Seite 4']);
+  assert.deepEqual(sheets[0].rows, [['Datum', 'Text', 'Betrag'], ['01.11.', 'Miete', '-850,00'], ['02.11.', 'Gehalt', '2.400,00'],
+    ['03.11.', 'Strom', '-61,20'], ['04.11.', 'Bäcker', '-4,10'], ['05.11.', 'Zinsen', '0,12'], ['06.11.', 'Gebühr', '-3,00']]);
+  assert.deepEqual(sheets[0].pages, [0, 1, 2]);
+  assert.deepEqual(T.tableSheets([p1, p2], { merge: false }).map(s => s.name), ['Seite 1', 'Seite 2']);
+  assert.deepEqual(T.tableRows(p1), T.tableGrid(p1).rows, 'tableRows unverändert');
+  // Spalten verschoben → nicht zusammenführen
+  const shifted = [...row(0.10, '07.11.', 'X', '1,00').map(x => ({ ...x, x: x.x + 0.1 })), ...row(0.13, '08.11.', 'Y', '2,00').map(x => ({ ...x, x: x.x + 0.1 }))];
+  assert.equal(T.mergeTables([T.tableGrid(p1), T.tableGrid(shifted)]).length, 0);
+  // gültige .xlsx mit dem zusammengeführten Blatt (openpyxl, falls vorhanden)
+  const f = path.join(os.tmpdir(), 'pdfmy-merge.xlsx'); fs.writeFileSync(f, T.xlsx(sheets));
+  const py = require('node:child_process').spawnSync('python', ['-I', '-c', `import openpyxl,sys\nsys.stdout.reconfigure(encoding="utf-8")\nwb=openpyxl.load_workbook(sys.argv[1])\nws=wb.worksheets[0]\nprint(wb.sheetnames[0], ws.max_row, ws['B5'].value, ws['C7'].value)`, f], { encoding: 'utf8' });
+  if (py.status === 0) assert.equal(py.stdout.trim(), 'Tabelle 1 (Seiten 1–3) 7 Bäcker -3');
+});
+
+test('CSV für Excel: Semikolon, UTF-8-BOM, CRLF, Anführungszeichen und Formel-Schutz', () => {
+  const s = T.csv([['Name', 'Betrag', 'Notiz'], ['Müller; Söhne', '1.501,34', 'Er sagte "Ja"'], ['=SUMME(A1)', '-12,50', '+49 5251 20208-11'], ['-cmd', '@x', 'zwei\nZeilen']]);
+  assert.ok(s.startsWith('﻿'));
+  assert.deepEqual(s.slice(1).split('\r\n'), ['Name;Betrag;Notiz', '"Müller; Söhne";1.501,34;"Er sagte ""Ja"""', "'=SUMME(A1);-12,50;+49 5251 20208-11", `'-cmd;'@x;"zwei\nZeilen"`, '']);
+  assert.equal(T.csv([['a', 'b']], { sep: ',', bom: false }), 'a,b\r\n');
+});

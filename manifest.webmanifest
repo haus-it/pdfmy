@@ -3,6 +3,7 @@
   "short_name": "PDFMy",
   "description": "Briefe scannen, als durchsuchbares PDF ablegen und bearbeiten – lokal, ohne Upload.",
   "lang": "de",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -50,16 +51,133 @@
         ]
       },
       "launch_type": "single-client"
+    },
+    {
+      "action": "./",
+      "name": "Word-Dokument",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
+          ".docx"
+        ],
+        "application/msword": [
+          ".doc"
+        ],
+        "application/vnd.oasis.opendocument.text": [
+          ".odt"
+        ],
+        "application/rtf": [
+          ".rtf"
+        ]
+      },
+      "launch_type": "single-client"
+    },
+    {
+      "action": "./",
+      "name": "Tabelle",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+          ".xlsx"
+        ],
+        "application/vnd.ms-excel": [
+          ".xls"
+        ],
+        "application/vnd.oasis.opendocument.spreadsheet": [
+          ".ods"
+        ]
+      },
+      "launch_type": "single-client"
+    },
+    {
+      "action": "./",
+      "name": "Präsentation",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation": [
+          ".pptx"
+        ],
+        "application/vnd.oasis.opendocument.presentation": [
+          ".odp"
+        ]
+      },
+      "launch_type": "single-client"
+    },
+    {
+      "action": "./",
+      "name": "E-Mail",
+      "accept": {
+        "message/rfc822": [
+          ".eml"
+        ],
+        "application/vnd.ms-outlook": [
+          ".msg"
+        ]
+      },
+      "launch_type": "single-client"
+    },
+    {
+      "action": "./",
+      "name": "Scan",
+      "accept": {
+        "image/tiff": [
+          ".tif",
+          ".tiff"
+        ],
+        "image/heic": [
+          ".heic",
+          ".heif"
+        ],
+        "application/vnd.ms-xpsdocument": [
+          ".xps"
+        ],
+        "application/oxps": [
+          ".oxps"
+        ]
+      },
+      "launch_type": "single-client"
     }
   ],
   "shortcuts": [
-    { "name": "Mit Kamera scannen", "short_name": "Scannen", "description": "Kamera mit automatischer Blatterkennung – mehrere Seiten am Stück", "url": "./?start=cam" },
-    { "name": "PDFs zusammenfügen", "short_name": "Zusammenfügen", "description": "Mehrere Dateien zu einer PDF", "url": "./?start=merge" },
-    { "name": "PDF bearbeiten", "short_name": "Bearbeiten", "description": "PDF, Word, Excel oder Bild öffnen und bearbeiten", "url": "./?start=open" },
-    { "name": "PDF verkleinern", "short_name": "Verkleinern", "description": "Dateigröße reduzieren", "url": "./?start=compress" },
-    { "name": "Unterschreiben", "short_name": "Unterschreiben", "description": "Unterschrift zeichnen und platzieren", "url": "./?start=sign" },
-    { "name": "Text erkennen (OCR)", "short_name": "Text erkennen", "description": "Fotos und Scans in durchsuchbares PDF umwandeln", "url": "./?start=scan" },
-    { "name": "E-Rechnung schreiben", "short_name": "E-Rechnung", "description": "ZUGFeRD oder XRechnung erstellen", "url": "./?start=einv" }
+    {
+      "name": "Mit Kamera scannen",
+      "short_name": "Scannen",
+      "description": "Kamera mit automatischer Blatterkennung – mehrere Seiten am Stück",
+      "url": "./?start=cam"
+    },
+    {
+      "name": "PDFs zusammenfügen",
+      "short_name": "Zusammenfügen",
+      "description": "Mehrere Dateien zu einer PDF",
+      "url": "./?start=merge"
+    },
+    {
+      "name": "PDF bearbeiten",
+      "short_name": "Bearbeiten",
+      "description": "PDF, Word, Excel oder Bild öffnen und bearbeiten",
+      "url": "./?start=open"
+    },
+    {
+      "name": "PDF verkleinern",
+      "short_name": "Verkleinern",
+      "description": "Dateigröße reduzieren",
+      "url": "./?start=compress"
+    },
+    {
+      "name": "Unterschreiben",
+      "short_name": "Unterschreiben",
+      "description": "Unterschrift zeichnen und platzieren",
+      "url": "./?start=sign"
+    },
+    {
+      "name": "Text erkennen (OCR)",
+      "short_name": "Text erkennen",
+      "description": "Fotos und Scans in durchsuchbares PDF umwandeln",
+      "url": "./?start=scan"
+    },
+    {
+      "name": "E-Rechnung schreiben",
+      "short_name": "E-Rechnung",
+      "description": "ZUGFeRD oder XRechnung erstellen",
+      "url": "./?start=einv"
+    }
   ],
   "launch_handler": {
     "client_mode": [
@@ -92,7 +210,32 @@
             ".tif",
             ".tiff",
             "image/webp",
-            ".webp"
+            ".webp",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            ".docx",
+            "application/msword",
+            ".doc",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            ".xlsx",
+            "application/vnd.ms-excel",
+            ".xls",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            ".pptx",
+            "application/vnd.oasis.opendocument.text",
+            ".odt",
+            "application/vnd.oasis.opendocument.spreadsheet",
+            ".ods",
+            "text/plain",
+            ".txt",
+            "text/csv",
+            ".csv",
+            "message/rfc822",
+            ".eml",
+            "application/xml",
+            "text/xml",
+            ".xml",
+            "application/zip",
+            ".zip"
           ]
         }
       ]

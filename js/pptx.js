@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 /* PDF → PowerPoint (.pptx, Office Open XML, ISO/IEC 29500): je Seite eine Folie mit dem Seitenbild; darüber der Text als unsichtbare
    Textfelder an der Originalstelle (durchsuchbar, kopierbar, in PowerPoint sichtbar zu machen). Ohne Bibliothek, nutzt Tools.zip.
-   Pptx.build(slides, { title, author }) – slides: [{ jpeg: Uint8Array, w, h (Punkt), lines: [{ t, x, y, w, h }] (0…1, y von oben) }] */
+   Pptx.build(slides, { title, author }) – slides: [{ jpeg: Uint8Array, w, h (Punkt), lines: [{ t, x, y, w, h }] (0…1, y von oben) }]
+   Bearbeitbar (app-v388): Pptx.build(slides, { …, editable: true }), je Folie optional bg (JPEG ohne Text), je Zeile fill/color/b/font. */
 (function (root) {
   'use strict';
   const enc = s => new TextEncoder().encode(s), E = 12700;   // EMU je Punkt
@@ -18,22 +19,32 @@
     + `<a:fmtScheme name="Office"><a:fillStyleLst>${'<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>'.repeat(3)}</a:fillStyleLst><a:lnStyleLst>${'<a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>'.repeat(3)}</a:lnStyleLst><a:effectStyleLst>${'<a:effectStyle><a:effectLst/></a:effectStyle>'.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${'<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>'.repeat(3)}</a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>`;
   const CLRMAP = 'bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"';
 
-  function slideXml(s, cx, cy) {
+  /* Bearbeitbar (app-v388, E24): editable → der Text steht sichtbar in echten Textfeldern an der Originalstelle und lässt sich in
+     PowerPoint ändern. Das Seitenbild liegt gesperrt dahinter (nicht auswählbar, verrutscht nicht). Ist s.bg gesetzt (Seitenbild
+     ohne Text, JPEG), dient es als Hintergrund; sonst deckt jedes Textfeld den Text im Bild mit seiner Füllfarbe ab
+     (l.fill, Standard Weiß), damit nichts doppelt erscheint. Optional je Zeile: l.color (Textfarbe), l.b (fett), l.font. */
+  const hex = (v, d) => /^[0-9a-f]{6}$/i.test(String(v || '')) ? String(v).toUpperCase() : d;
+  function slideXml(s, cx, cy, editable) {
     const sp = [];
     let id = 3;
-    // Seitenbild über die ganze Folie
-    sp.push(`<p:pic><p:nvPicPr><p:cNvPr id="2" name="Seite" descr="Seitenbild"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rIdImg"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
-    // Text: unsichtbar (Deckkraft 0) an der Originalstelle
+    // Seitenbild über die ganze Folie (bearbeitbar: gesperrt, damit beim Klicken die Textfelder gewählt werden)
+    const locks = editable ? '<a:picLocks noGrp="1" noSelect="1" noRot="1" noChangeAspect="1" noMove="1" noResize="1"/>' : '<a:picLocks noChangeAspect="1"/>';
+    sp.push(`<p:pic><p:nvPicPr><p:cNvPr id="2" name="Seite" descr="${editable && s.bg ? 'Seitenhintergrund' : 'Seitenbild'}"/><p:cNvPicPr>${locks}</p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rIdImg"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
+    // Text: unsichtbar (Deckkraft 0) an der Originalstelle – oder sichtbar und bearbeitbar
     for (const l of s.lines || []) {
       const t = String(l.t || '').trim(); if (!t) continue;
       const x = Math.round(l.x * cx), y = Math.round(l.y * cy), w = Math.max(E, Math.round(l.w * cx)), h = Math.max(E, Math.round(l.h * cy));
       const sz = Math.max(100, Math.min(20000, Math.round(l.h * s.h * 0.85 * 100)));   // Hundertstel Punkt
-      sp.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id++}" name="Text ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:normAutofit/></a:bodyPr><a:lstStyle/><a:p><a:r><a:rPr lang="${esc(s.lang || 'de-DE')}" sz="${sz}" dirty="0"><a:solidFill><a:srgbClr val="000000"><a:alpha val="0"/></a:srgbClr></a:solidFill></a:rPr><a:t>${esc(t)}</a:t></a:r></a:p></p:txBody></p:sp>`);
+      const bg = editable && !s.bg ? fill(hex(l.fill, 'FFFFFF')) : '<a:noFill/>';
+      const color = editable ? fill(hex(l.color, '000000')) : '<a:solidFill><a:srgbClr val="000000"><a:alpha val="0"/></a:srgbClr></a:solidFill>';
+      const font = editable && l.font ? `<a:latin typeface="${esc(l.font)}"/>` : '';
+      const fit = editable ? '<a:noAutofit/>' : '<a:normAutofit/>';
+      sp.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id++}" name="Text ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${bg}</p:spPr><p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr">${fit}</a:bodyPr><a:lstStyle/><a:p><a:r><a:rPr lang="${esc(s.lang || 'de-DE')}" sz="${sz}"${editable && l.b ? ' b="1"' : ''} dirty="0">${color}${font}</a:rPr><a:t>${esc(t)}</a:t></a:r></a:p></p:txBody></p:sp>`);
     }
     return X + `<p:sld ${NS}><p:cSld><p:spTree>${grp}${sp.join('')}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
   }
 
-  function build(slides, { title = '', author = '' } = {}, date = new Date()) {
+  function build(slides, { title = '', author = '', editable = false } = {}, date = new Date()) {
     if (!slides.length) throw new Error('Keine Seiten.');
     const W = slides[0].w, H = slides[0].h, cx = Math.max(914400, Math.round(W * E)), cy = Math.max(914400, Math.round(H * E));
     const n = slides.length, iso = date.toISOString().replace(/\.\d+Z$/, 'Z');
@@ -60,11 +71,11 @@
     slides.forEach((s, i) => {
       // abweichende Seitengröße: Bild in die Foliengröße einpassen (Seitenverhältnis bleibt durch Letterbox-Rand gewahrt)
       const k = Math.min(cx / (s.w * E), cy / (s.h * E)), iw = Math.round(s.w * E * k), ih = Math.round(s.h * E * k);
-      let xml = slideXml(s, iw, ih);
+      let xml = slideXml(s, iw, ih, editable);
       if (iw !== cx || ih !== cy) { const ox = Math.round((cx - iw) / 2), oy = Math.round((cy - ih) / 2); xml = xml.replace(/<a:off x="(\d+)" y="(\d+)"\/>/g, (m, a, b) => `<a:off x="${+a + ox}" y="${+b + oy}"/>`); }
       files.push({ name: `ppt/slides/slide${i + 1}.xml`, data: enc(xml) });
       files.push({ name: `ppt/slides/_rels/slide${i + 1}.xml.rels`, data: enc(rels([['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml'], ['rIdImg', 'image', `../media/image${i + 1}.jpeg`]])) });
-      files.push({ name: `ppt/media/image${i + 1}.jpeg`, data: s.jpeg });
+      files.push({ name: `ppt/media/image${i + 1}.jpeg`, data: editable && s.bg ? s.bg : s.jpeg });   // bearbeitbar mit Hintergrund ohne Text (app-v388)
     });
     return root.Tools.zip(files);
   }

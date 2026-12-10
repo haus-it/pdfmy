@@ -68,6 +68,7 @@
     if (e.key === 'End') return 'last';
     if (e.key === '+') return 'zoomIn';
     if (e.key === '-') return 'zoomOut';
+    if (e.key === '0') return 'fit';   // app-v388: ganze Seite
     return 'block';
   }
   const api = { sniff, parseOpen, tracker, halfVisible, keyAction, VERSION: 1 };
@@ -83,10 +84,10 @@
   bar.id = 'ansBar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', T('Dokument ansehen'));
   bar.innerHTML = '<span id="ansName" class="ans-name" translate="no"></span><span id="ansMsg" class="ans-msg" role="status" aria-live="polite"></span>' +
     '<span class="ans-btns"><button type="button" id="ansPrev"></button><span id="ansPage" class="ans-page" aria-live="polite"></span><button type="button" id="ansNext"></button>' +
-    '<button type="button" id="ansOut">−</button><button type="button" id="ansIn">+</button><button type="button" id="ansRot">↻</button></span>';
+    '<button type="button" id="ansOut">−</button><button type="button" id="ansIn">+</button><button type="button" id="ansFit">⤢</button><button type="button" id="ansRot">↻</button></span>';
   document.body.prepend(bar);
   const $a = s => document.getElementById(s);
-  for (const [id, label, sym] of [['ansPrev', 'Vorherige Seite', '‹'], ['ansNext', 'Nächste Seite', '›'], ['ansOut', 'Ansicht verkleinern', '−'], ['ansIn', 'Ansicht vergrößern', '+'], ['ansRot', 'Seite drehen', '↻']]) {
+  for (const [id, label, sym] of [['ansPrev', 'Vorherige Seite', '‹'], ['ansNext', 'Nächste Seite', '›'], ['ansOut', 'Ansicht verkleinern', '−'], ['ansIn', 'Ansicht vergrößern', '+'], ['ansFit', 'Ganze Seite (Taste 0)', '⤢'], ['ansRot', 'Seite drehen', '↻']]) {
     const b = $a(id); b.textContent = sym; b.title = T(label); b.setAttribute('aria-label', T(label));
   }
   const say = s => { $a('ansMsg').textContent = s ? T(s) : ''; };
@@ -104,12 +105,14 @@
     const n = state.pages.length;
     $a('ansPage').textContent = n ? T(`Seite ${state.sel + 1} von ${n}`) : '';
     $a('ansPrev').disabled = !n || state.sel <= 0; $a('ansNext').disabled = !n || state.sel >= n - 1;
-    for (const id of ['ansOut', 'ansIn', 'ansRot']) $a(id).disabled = !n;
+    for (const id of ['ansOut', 'ansIn', 'ansFit', 'ansRot']) $a(id).disabled = !n;
   };
   $a('ansPrev').onclick = () => go(state.sel - 1);
   $a('ansNext').onclick = () => go(state.sel + 1);
   $a('ansIn').onclick = () => zoom(1.25);
   $a('ansOut').onclick = () => zoom(1 / 1.25);
+  const fit = () => { if (!state.pages.length) return; state.zoom = 1; renderStage(); };
+  $a('ansFit').onclick = fit;
   $a('ansRot').onclick = async () => { const p = state.pages[state.sel]; if (!p) return; await rotatePage(p, 90); state.dirty = false; refresh(); };   // nur die Anzeige – gespeichert wird nichts
   // Tasten (von js/app.js früh abgefangen, damit kein Kürzel der App zum Zug kommt)
   root.ansichtKey = e => {
@@ -119,7 +122,7 @@
     e.preventDefault(); e.stopImmediatePropagation();
     if (a === 'next') go(state.sel + 1); else if (a === 'prev') go(state.sel - 1);
     else if (a === 'first') go(0); else if (a === 'last') go(state.pages.length - 1);
-    else if (a === 'zoomIn') zoom(1.25); else if (a === 'zoomOut') zoom(1 / 1.25);
+    else if (a === 'zoomIn') zoom(1.25); else if (a === 'zoomOut') zoom(1 / 1.25); else if (a === 'fit') fit();
   };
 
   // Sichtbarkeit der Seiten beobachten (aktive Seite #stage und die übrigen Seiten der fortlaufenden Ansicht)
@@ -166,6 +169,8 @@
     const d = e.data;
     if (d?.type === 'pdfmy:ping') return tell({ type: 'pdfmy:bereit' });
     if (d?.type === 'pdfmy:open-file') open(d);
+    // app-v388: Portal nimmt das Dokument nach dem Prüfen aus dem Speicher (Seitenbilder, Bytes) – Antwort „pdfmy:geschlossen“
+    if (d?.type === 'pdfmy:close' && !opening) { resetDoc(); refresh(); name = ''; pages = 0; track = tracker(0); sentSeen = false; $a('ansName').textContent = ''; showPage(); say('Warte auf das Dokument …'); tell({ type: 'pdfmy:geschlossen' }); }
   });
   showPage();
   tell({ type: 'pdfmy:bereit' });

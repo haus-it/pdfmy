@@ -135,10 +135,11 @@
   }
 
   // Für PDFMy relevante Anhänge: PDF, Bilder, E-Rechnungs-XML (keine Signaturen, Logos aus der Signatur < 15 KB)
-  const MIME = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', xml: 'application/xml', tif: 'image/tiff', tiff: 'image/tiff' };
+  // Fax-zu-Mail liefert TIFF, Handys HEIC; Office-Anhänge wandelt die App wie beim Öffnen um (app-v388)
+  const MIME = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', xml: 'application/xml', tif: 'image/tiff', tiff: 'image/tiff', heic: 'image/heic', heif: 'image/heif' };
   function usable(list) {
     return list.map(a => ({ ...a, ext: (a.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '' }))
-      .filter(a => a.ext === 'pdf' || a.ext === 'xml' || (/^(jpe?g|png)$/.test(a.ext) && a.data.length > 15000))
+      .filter(a => /^(pdf|xml|tiff?|heic|heif|docx|docm|xlsx|xlsm|odt|ods|doc|xls)$/.test(a.ext) || (/^(jpe?g|png)$/.test(a.ext) && a.data.length > 15000))
       .map(a => ({ name: a.name, type: MIME[a.ext] || a.type, data: a.data }));
   }
   function parseMail(bytes, name = '') {

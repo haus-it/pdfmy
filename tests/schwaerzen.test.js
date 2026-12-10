@@ -31,7 +31,7 @@ test('Schwärzen: verdeckte Wörter fehlen in Text und Exporten', () => {
   // Alle Wege nutzen die gefilterten Wörter
   assert.match(app, /const pageText = p => \{\n  if \(!coversOf\(p\)\.length\)/, 'Textansicht/Kopieren/Ablage-Suche');
   assert.match(app, /async function pageWords\(p\) \{\n  if \(p\.ocr\?\.words\) return unredacted\(p, p\.ocr\.words\);/, 'Word-Export, Ersetzen');
-  assert.equal((app.match(/unredacted\(p, p\.ocr\?\.words \|\| \(p\.kind === 'pdf' && p\.native/g) || []).length, 3, 'Excel, Markdown/HTML, PowerPoint');
+  assert.equal((app.match(/unredacted\(p, p\.ocr\?\.words \|\| \(p\.kind === 'pdf' && p\.native/g) || []).length, 4, 'Excel/CSV, Markdown/HTML, PowerPoint, Word-Bilder');
   assert.match(app, /words = \(p\.ocr\?\.words \|\| words \|\| \[\]\)\.filter\(w => !cover\.some\(a => overlaps\(a, w\)\)\)/, 'PDF: Textebene ohne Verdecktes');
   assert.match(app, /const rasterOf = p => p\.kind === 'image' \|\| p\.annots\.some\(a => a\.type === 'rd'/, 'PDF: geschwärzte Seite wird Bild');
 });

@@ -4,12 +4,13 @@
 //   node tools/i18n-check.js split            → i18n/parts/_keys.<n>.json (Schlüssel in Teilen zum Übersetzen)
 //   node tools/i18n-check.js merge <code>     → i18n/parts/<code>.<n>.json zusammenführen → i18n/<code>.json
 //   node tools/i18n-check.js [<code> …]       → prüfen (alle Wörterbücher, wenn keine Sprache angegeben)
+//   --streng: fehlende Schlüssel gelten als Fehler (vor jeder Auslieferung, tools/deploy.ps1)
 //   --site: dasselbe für die Webseiten (Hilfe, Scanner) in i18n/site/ (Teile i18n/site/parts/<code>.<n>.json, 2 Teile)
 // Geprüft wird: gültiges JSON, jede Übersetzung nicht leer, gleiche Platzhalter {n}, gleiche HTML-Tags (inkl. id/class/href),
 // Abdeckung der Schlüssel aus i18n/_keys.json.
 'use strict';
 const fs = require('fs'), path = require('path');
-const SITE = process.argv.includes('--site');
+const SITE = process.argv.includes('--site'), STRICT = process.argv.includes('--streng');
 const DIR = path.join(__dirname, '..', 'i18n', SITE ? 'site' : ''), PARTS = path.join(DIR, 'parts'), N = SITE ? 2 : 4;
 const keys = JSON.parse(fs.readFileSync(path.join(DIR, '_keys.json'), 'utf8'));
 const ph = s => (s.match(/\{\d+\}/g) || []).sort().join(',');
@@ -28,7 +29,7 @@ function check(code, d, quiet) {
   return { errs, missing, extra };
 }
 
-const [cmd, ...rest] = process.argv.slice(2).filter(a => a !== '--site');
+const [cmd, ...rest] = process.argv.slice(2).filter(a => a !== '--site' && a !== '--streng');
 if (cmd === 'split') {
   fs.mkdirSync(PARTS, { recursive: true });
   const total = keys.reduce((n, k) => n + k.length, 0), parts = Array.from({ length: N }, () => []);
@@ -38,8 +39,9 @@ if (cmd === 'split') {
 } else if (cmd === 'merge') {
   let bad = 0;
   for (const code of rest) {
-    const d = {};
-    const re = new RegExp('^' + code.replace(/-/g, '\\-') + '\\.(\\d+)\\.json$');
+    // Grundlage ist das vorhandene Wörterbuch: Teildateien decken nicht jede Sprache vollständig ab (app-v388)
+    let d = {}; try { d = JSON.parse(fs.readFileSync(path.join(DIR, `${code}.json`), 'utf8')); } catch { d = {}; }
+    const re =new RegExp('^' + code.replace(/-/g, '\\-') + '\\.(\\d+)\\.json$');
     const nums = fs.readdirSync(PARTS).map(f => (f.match(re) || [])[1]).filter(Boolean).map(Number).sort((x, y) => x - y);   // Teile 1–4 und Nachträge 5, 6 …
     if (!nums.length) { console.log(`${code}: keine Teildateien – Wörterbuch bleibt unverändert`); bad++; continue; }
     for (let i = 1; i <= N; i++) if (!nums.includes(i)) console.log(`${code}: Teil ${i} fehlt`);
@@ -62,6 +64,8 @@ if (cmd === 'split') {
     if (!f) { console.log(`${code}: fehlt`); bad++; continue; }
     let d; try { d = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { console.log(`${code}: ungültiges JSON – ${e.message}`); bad++; continue; }
     const r = check(code, d); r.errs.slice(0, 10).forEach(e => console.log('  ' + e)); if (r.errs.length) bad++;
+    // --streng (app-v388): fehlende Schlüssel sind ein Fehler – sonst erscheint Deutsch mitten in der übersetzten Oberfläche
+    if (STRICT && r.missing.length) { r.missing.slice(0, 5).forEach(k => console.log('  fehlt: ' + k.slice(0, 80))); bad++; }
   }
   process.exitCode = bad ? 1 : 0;
 }

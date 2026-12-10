@@ -27,7 +27,15 @@
 
   // Österreich und Schweiz (app-v367): eigene Feiertage, Fristarten und Regeln; staat('NW') = 'DE'
   const STAATEN = [['AT', 'Österreich'], ['CH', 'Schweiz']];
-  const staat = land => land === 'AT' || land === 'CH' ? land : 'DE';
+  /* Schweizer Kantone (app-v388): wie die Bundesländer wählbar, Kürzel mit „CH-“ davor (sonst Verwechslung mit
+     BE Berlin/Bern, NW Nordrhein-Westfalen/Nidwalden, SH Schleswig-Holstein/Schaffhausen). 'CH' allein = nur Bundesfeiertage. */
+  const KANTONE = [['CH-AG', 'Aargau'], ['CH-AI', 'Appenzell Innerrhoden'], ['CH-AR', 'Appenzell Ausserrhoden'], ['CH-BE', 'Bern'], ['CH-BL', 'Basel-Landschaft'],
+    ['CH-BS', 'Basel-Stadt'], ['CH-FR', 'Freiburg'], ['CH-GE', 'Genf'], ['CH-GL', 'Glarus'], ['CH-GR', 'Graubünden'], ['CH-JU', 'Jura'], ['CH-LU', 'Luzern'],
+    ['CH-NE', 'Neuenburg'], ['CH-NW', 'Nidwalden'], ['CH-OW', 'Obwalden'], ['CH-SG', 'St. Gallen'], ['CH-SH', 'Schaffhausen'], ['CH-SO', 'Solothurn'],
+    ['CH-SZ', 'Schwyz'], ['CH-TG', 'Thurgau'], ['CH-TI', 'Tessin'], ['CH-UR', 'Uri'], ['CH-VD', 'Waadt'], ['CH-VS', 'Wallis'], ['CH-ZG', 'Zug'], ['CH-ZH', 'Zürich']];
+  const istCH = land => land === 'CH' || /^CH-[A-Z]{2}$/.test(land || '');
+  const staat = land => land === 'AT' ? 'AT' : istCH(land) ? 'CH' : 'DE';
+  const kantonName = land => (KANTONE.find(([c]) => c === land) || [])[1] || '';
 
   function easter(y) {   // Gaußsche Osterformel (gregorianisch)
     const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
@@ -46,8 +54,34 @@
         [`${y}-12-08`, 'Mariä Empfängnis'], [`${y}-12-25`, 'Christtag'], [`${y}-12-26`, 'Stefanitag']]);
       cache.set(key, h); return h;
     }
-    if (land === 'CH') {   // nur, was in allen Kantonen gilt (Neujahr, Auffahrt, Weihnachten), und die Bundesfeier (1. August)
+    if (istCH(land)) {   // nur, was in allen Kantonen gilt (Neujahr, Auffahrt, Weihnachten), und die Bundesfeier (1. August)
       const h = new Map([[`${y}-01-01`, 'Neujahr'], [o(39), 'Auffahrt'], [`${y}-08-01`, 'Bundesfeier'], [`${y}-12-25`, 'Weihnachten']]);
+      /* Kantonale Feiertage (app-v388), Art. 142 Abs. 3 ZPO: „vom kantonalen Recht anerkannter Feiertag“ am Gerichtsort.
+         Nur Tage, die im ganzen Kanton gelten und verlässlich bekannt sind – im Zweifel weggelassen: ein fehlender Feiertag macht
+         die Frist höchstens früher, nie zu spät. Feiertage einzelner Bezirke oder Gemeinden (z. B. Berchtoldstag in Teilen des
+         Aargaus, Fronleichnam in katholischen Gemeinden reformierter Kantone) zählen nicht. Der Fristenstillstand (Art. 145 ZPO)
+         ist davon unabhängig (siehe stillstand). */
+      const k = land.slice(3), kt = (...l) => l.includes(k);
+      if (k) {
+        if (kt('ZH', 'BE', 'LU', 'OW', 'GL', 'ZG', 'SH', 'TG', 'VD')) h.set(`${y}-01-02`, 'Berchtoldstag');
+        if (kt('TI')) h.set(`${y}-01-06`, 'Heilige Drei Könige');
+        if (kt('NE')) h.set(`${y}-03-01`, 'Jahrestag der Ausrufung der Republik');
+        if (kt('TI', 'VS')) h.set(`${y}-03-19`, 'Josefstag');
+        if (!kt('TI', 'VS')) h.set(o(-2), 'Karfreitag');
+        if (kt('GL')) { const d = parse(`${y}-04-01`); while (d.getUTCDay() !== 4) d.setUTCDate(d.getUTCDate() + 1); h.set(iso(d), 'Näfelser Fahrt'); }   // erster Donnerstag im April
+        if (!kt('VS')) { h.set(o(1), 'Ostermontag'); h.set(o(50), 'Pfingstmontag'); }
+        if (kt('ZH', 'BS', 'BL', 'TI', 'JU')) h.set(`${y}-05-01`, 'Tag der Arbeit');
+        if (kt('LU', 'UR', 'SZ', 'OW', 'NW', 'ZG', 'FR', 'AI', 'TI', 'VS', 'JU')) h.set(o(60), 'Fronleichnam');
+        if (kt('JU')) h.set(`${y}-06-23`, 'Jahrestag der Unabhängigkeit (Jura)');
+        if (kt('TI')) h.set(`${y}-06-29`, 'Peter und Paul');
+        if (kt('LU', 'UR', 'SZ', 'OW', 'NW', 'ZG', 'FR', 'AI', 'TI', 'VS', 'JU')) h.set(`${y}-08-15`, 'Mariä Himmelfahrt');
+        if (kt('GE')) { const d = parse(`${y}-09-01`); while (d.getUTCDay() !== 0) d.setUTCDate(d.getUTCDate() + 1); d.setUTCDate(d.getUTCDate() + 4); h.set(iso(d), 'Genfer Bettag'); }   // Donnerstag nach dem ersten Sonntag im September
+        if (kt('VD')) { const d = parse(`${y}-09-01`); while (d.getUTCDay() !== 0) d.setUTCDate(d.getUTCDate() + 1); d.setUTCDate(d.getUTCDate() + 15); h.set(iso(d), 'Bettagsmontag'); }   // Montag nach dem dritten Sonntag im September
+        if (kt('LU', 'UR', 'SZ', 'OW', 'NW', 'ZG', 'FR', 'AI', 'TI', 'VS', 'JU')) h.set(`${y}-11-01`, 'Allerheiligen');
+        if (kt('LU', 'UR', 'SZ', 'OW', 'NW', 'ZG', 'AI', 'TI', 'VS')) h.set(`${y}-12-08`, 'Mariä Empfängnis');
+        if (kt('ZH', 'BE', 'LU', 'UR', 'SZ', 'OW', 'NW', 'GL', 'ZG', 'SO', 'BS', 'BL', 'SH', 'AR', 'AI', 'SG', 'GR', 'AG', 'TG', 'TI')) h.set(`${y}-12-26`, 'Stephanstag');
+        if (kt('GE')) h.set(`${y}-12-31`, 'Wiederherstellung der Republik');
+      }
       cache.set(key, h); return h;
     }
     const h = new Map([[`${y}-01-01`, 'Neujahr'], [o(-2), 'Karfreitag'], [o(1), 'Ostermontag'], [`${y}-05-01`, 'Tag der Arbeit'],
@@ -87,7 +121,14 @@
     { id: 'vu', grp: 'Zivilprozess', label: 'Einspruch gegen Versäumnisurteil', n: 2, unit: 'wochen', law: '§ 339 Abs. 1 ZPO', start: 'zustellung' },
     { id: 'vb', grp: 'Zivilprozess', label: 'Einspruch gegen Vollstreckungsbescheid', n: 2, unit: 'wochen', law: '§§ 700, 339 ZPO', start: 'zustellung' },
     { id: 'beschwerde', grp: 'Zivilprozess', label: 'Sofortige Beschwerde', n: 2, unit: 'wochen', law: '§ 569 Abs. 1 ZPO', start: 'zustellung' },
+    { id: 'mahnbescheid', grp: 'Zivilprozess', label: 'Widerspruch gegen Mahnbescheid', n: 2, unit: 'wochen', law: '§ 692 Abs. 1 Nr. 3 ZPO', start: 'zustellung' },
     { id: 'kschg', grp: 'Arbeitsrecht', label: 'Kündigungsschutzklage', n: 3, unit: 'wochen', law: '§ 4 KSchG', start: 'zugang', startLabel: 'Zugang der Kündigung' },
+    { id: 'arbgberufung', grp: 'Arbeitsrecht', label: 'Berufung gegen Urteil des Arbeitsgerichts', n: 1, unit: 'monate', law: '§ 66 Abs. 1 ArbGG', start: 'zustellung' },
+    { id: 'arbgberufungbegr', grp: 'Arbeitsrecht', label: 'Berufung begründen (Arbeitsgericht)', n: 2, unit: 'monate', law: '§ 66 Abs. 1 ArbGG', start: 'zustellung' },
+    // Sozialrecht (app-v388): Jobcenter, Agentur für Arbeit, Kranken-, Pflege- und Rentenversicherung, Sozialamt
+    { id: 'sggwiderspruch', grp: 'Sozialrecht', label: 'Widerspruch gegen Bescheid (Jobcenter, Krankenkasse, Rentenversicherung …)', n: 1, unit: 'monate', law: '§ 84 Abs. 1 SGG', start: 'bekanntgabe', bekanntgabe: '§ 37 Abs. 2 SGB X' },
+    { id: 'sggklage', grp: 'Sozialrecht', label: 'Klage beim Sozialgericht', n: 1, unit: 'monate', law: '§ 87 Abs. 1 und 2 SGG', start: 'bekanntgabe', bekanntgabe: '§ 37 Abs. 2 SGB X', startLabel: 'Datum des Widerspruchsbescheids' },
+    { id: 'sggberufung', grp: 'Sozialrecht', label: 'Berufung beim Landessozialgericht', n: 1, unit: 'monate', law: '§ 151 Abs. 1 SGG', start: 'zustellung' },
     { id: 'strafbefehl', grp: 'Straf- und Bußgeldsachen', label: 'Einspruch gegen Strafbefehl', n: 2, unit: 'wochen', law: '§ 410 Abs. 1 StPO', start: 'zustellung' },
     { id: 'bussgeld', grp: 'Straf- und Bußgeldsachen', label: 'Einspruch gegen Bußgeldbescheid', n: 2, unit: 'wochen', law: '§ 67 Abs. 1 OWiG', start: 'zustellung' },
     { id: 'einspruchao', grp: 'Steuern', label: 'Einspruch gegen Steuerbescheid', n: 1, unit: 'monate', law: '§ 355 Abs. 1 AO', start: 'bekanntgabe', bekanntgabe: '§ 122 Abs. 2 / § 122a AO' },
@@ -140,6 +181,7 @@
       schritte.push(`${o.weg === 'abruf' ? 'Bereitstellung zum Abruf' : 'Bescheid vom'} ${de(o.datum)} → Bekanntgabe am vierten Tag: ${weekday(raw)}, ${de(raw)} (${a.bekanntgabe})`);
       if (beginn !== raw) schritte.push(`${de(raw)} ist ${why(raw, land)} → Bekanntgabe am nächsten Werktag, ${weekday(beginn)}, ${de(beginn)}`);
       if (/VwVfG/.test(a.bekanntgabe) && beginn !== raw) hinweise.push('Ob sich die Bekanntgabe nach § 41 VwVfG bei Wochenende oder Feiertag verschiebt, ist umstritten – sicherer ist, die Frist ab dem vierten Tag zu berechnen.');
+      if (/SGB X/.test(a.bekanntgabe) && beginn !== raw) hinweise.push('Ob sich die Bekanntgabe nach § 37 SGB X bei Wochenende oder Feiertag verschiebt, ist umstritten – sicherer ist, die Frist ab dem vierten Tag zu berechnen.');
       hinweise.push('Ist der Bescheid nachweislich später zugegangen, gilt der spätere Tag – die Behörde muss den Zugang im Zweifel beweisen.');
     } else schritte.push(`${a?.startLabel || (a?.start === 'bekanntgabe' ? 'Bekanntgabe' : a?.start === 'zugang' ? 'Zugang' : 'Zustellung')} am ${weekday(beginn)}, ${de(beginn)} (dieser Tag zählt nicht mit${NICHT ? ', ' + NICHT : ''})`);
     // Schweiz: Tage im Fristenstillstand zählen nicht mit; beginnt die Frist im Stillstand, läuft sie ab dem ersten Tag danach (Art. 146 ZPO)
@@ -159,7 +201,9 @@
     if (vorfrist && vorfrist <= beginn) hinweise.push('Die Vorfrist läge vor dem Fristbeginn – bitte sofort bearbeiten.');
     if (!land) hinweise.push('Ohne Bundesland zählen nur die bundesweiten Feiertage.');
     if (st === 'AT') hinweise.push('Österreich: bundesweite Feiertage. Fällt das Fristende auf Karfreitag oder den 24. Dezember, endet die Frist am nächsten Werktag – PDFMy rechnet vorsichtig ohne diese Verschiebung. Die Tage des Postlaufs zählen nicht mit.');
-    if (st === 'CH') hinweise.push('Schweiz: berücksichtigt sind nur die Feiertage, die in allen Kantonen gelten. Ein kantonaler Feiertag am Gerichtsort kann die Frist verlängern – PDFMy rechnet vorsichtig. Für Betreibungen gelten eigene Betreibungsferien (Art. 56 SchKG).');
+    // Kanton gewählt (app-v388): dessen kantonsweite Feiertage zählen mit; ohne Kanton wie bisher nur die gemeinsamen
+    if (st === 'CH' && kantonName(land)) hinweise.push(`Schweiz: berücksichtigt sind die Bundesfeiertage und die kantonsweiten Feiertage des Kantons ${kantonName(land)}. Feiertage einzelner Bezirke oder Gemeinden können die Frist zusätzlich verlängern – PDFMy rechnet vorsichtig. Für Betreibungen gelten eigene Betreibungsferien (Art. 56 SchKG).`);
+    else if (st === 'CH') hinweise.push('Schweiz: berücksichtigt sind nur die Feiertage, die in allen Kantonen gelten. Ein kantonaler Feiertag am Gerichtsort kann die Frist verlängern – PDFMy rechnet vorsichtig. Für Betreibungen gelten eigene Betreibungsferien (Art. 56 SchKG).');
     return { ende, vorfrist: vorfrist > beginn ? vorfrist : '', beginn, roh, schritte, hinweise, art: a, n, unit };
   }
 
@@ -177,6 +221,6 @@
       ...ev(r.ende, `FRISTABLAUF: ${titel}`, true), ...(r.vorfrist ? ev(r.vorfrist, `Vorfrist: ${titel} (Frist ${de(r.ende)})`, true) : []), 'END:VCALENDAR'].join('\r\n') + '\r\n';
   }
 
-  const api = { LAENDER, STAATEN, staat, artenFuer, stillstand, ARTEN, holidays, isWorkday, nextWorkday, addPeriod, berechne, ics, de };
+  const api = { LAENDER, STAATEN, KANTONE, kantonName, staat, artenFuer, stillstand, ARTEN, holidays, isWorkday, nextWorkday, addPeriod, berechne, ics, de };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Fristen = api;
 })(typeof self !== 'undefined' ? self : this);

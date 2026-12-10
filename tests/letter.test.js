@@ -181,7 +181,21 @@ test('Schwärzen-Vorschläge: Namen nach Anrede und Anschrift', () => {
 test('Schwärzen-Vorschläge: IBAN mit OCR-Leerzeichen nach dem Ländercode', () => {
   const L = require('../js/letter.js');
   const t = 'IBAN DE 12 3456 7890 1234 5678 90 - BIC MUSTDE33XXX';
-  assert.deepEqual(L.findSensitive(t).map(x => t.slice(x.start, x.end)), ['DE 12 3456 7890 1234 5678 90']);
+  assert.deepEqual(L.findSensitive(t).map(x => t.slice(x.start, x.end)), ['DE 12 3456 7890 1234 5678 90', 'MUSTDE33XXX']);   // BIC seit app-v388
+});
+
+test('Schwärzen-Vorschläge (app-v388): Kreditkarte mit Luhn, KVNR mit Prüfziffer, AHV, Ausweisnummer – keine Bestellnummer', () => {
+  const L = require('../js/letter.js');
+  const t = 'Karte 4111 1111 1111 1111, Vers.-Nr. A123456780, falsch A123456781, AHV 756.9217.0769.85, Ausweisnummer: L01X00T47, Bestellnr 1234567890123, Karte 4111 1111 1111 1112';
+  const got = L.findSensitive(t).map(x => x.kind + ':' + t.slice(x.start, x.end));
+  assert.deepEqual(got, ['Kreditkarte:4111 1111 1111 1111', 'Krankenvers.-Nr.:A123456780', 'AHV-Nr.:756.9217.0769.85', 'Ausweis-Nr.:L01X00T47']);
+});
+
+test('Zahlungsziel ohne Datum wird zur Frist ab Briefdatum; Anschrift aus Österreich und der Schweiz (app-v388)', () => {
+  const L = require('../js/letter.js');
+  const t = 'Stadtwerke Muster GmbH\nMusterweg 1\n1010 Wien\n\nPaderborn, 01.12.2026\n\nRechnung 4711\n\nSehr geehrte Damen und Herren,\nder Betrag ist zahlbar innerhalb von 14 Tagen ohne Abzug.\n';
+  const r = L.analyzeLetter(t, t);
+  assert.equal(r.deadline, '2026-12-15');
 });
 
 test('Stapel ohne Trennblatt: neuer Brief an Anrede, Datum und neuem Absender erkannt', () => {
@@ -394,4 +408,30 @@ test('Dokumenttyp: Auswahlliste nennt alle erkannten Typen, Feld zeigt beim Anti
   assert.ok(opts.length >= 25);
   const app = fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8');
   assert.ok(app.includes("t.addEventListener('focus', () => { if (!t.value) return; t.placeholder = t.value; t.value = ''; });"));
+});
+
+test('Rechtsmittelbelehrung mit Wochen- und Tagesfrist: Österreich, Schweiz, Deutschland (app-v388)', () => {
+  const L = require('../js/letter.js');
+  assert.equal(L.appealRule('Gegen diesen Bescheid kann binnen vier Wochen nach Zustellung schriftlich Beschwerde beim Landesverwaltungsgericht erhoben werden.'), 'beschwerde:4:wochen:AT');
+  assert.equal(L.appealRule('Bezirkshauptmannschaft Linz-Land. Gegen diese Strafverfügung kann binnen zwei Wochen Einspruch erhoben werden.'), 'einspruch:2:wochen:AT');
+  assert.equal(L.appealRule('Gegen diesen Entscheid kann innert 30 Tagen seit Eröffnung beim Obergericht Beschwerde erhoben werden (Art. 321 Abs. 1 ZPO).'), 'beschwerde:30:tage:CH');
+  assert.equal(L.appealRule('Gegen diesen Strafbefehl kann innert 10 Tagen bei der Staatsanwaltschaft schriftlich Einsprache erhoben werden.'), 'einsprache:10:tage:CH');
+  assert.equal(L.appealRule('Gegen diesen Bußgeldbescheid kann innerhalb von zwei Wochen nach Zustellung Einspruch eingelegt werden.'), 'einspruch:2:wochen:DE');
+  assert.equal(L.appealRule('Rechtsbehelfsbelehrung: Widerspruch ist binnen zwei Wochen bei der Behörde möglich.'), 'widerspruch:2:wochen:DE');
+  // Monatsfristen wie bisher, Eingangsbestätigungen sind keine Belehrung
+  assert.equal(L.appealRule('Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden.'), 'widerspruch');
+  assert.equal(L.appealRule('Ihre Beschwerde ist eingegangen. Wir bearbeiten sie innerhalb von 14 Tagen.'), '');
+  assert.equal(L.appealRule('Ihre Beschwerde werden wir innerhalb von 14 Tagen bearbeiten.'), '');
+  // Fristende: Briefdatum + Frist, am Feiertag des Landes → nächster Werktag
+  assert.equal(L.appealFrist('2026-11-10', 'beschwerde:4:wochen:AT'), '2026-12-09');   // 8.12. Mariä Empfängnis (AT)
+  assert.equal(L.appealFrist('2026-11-10', 'einspruch:4:wochen:DE'), '2026-12-08');
+  assert.equal(L.appealFrist('2027-04-06', 'beschwerde:30:tage:CH'), '2027-05-07');    // 6.5.2027 Auffahrt
+  assert.equal(L.appealFrist('2026-12-11', 'einspruch:2:wochen:DE'), '2026-12-28');    // Weihnachten und Sonntag
+  assert.equal(L.appealFrist('2026-10-16', 'einspruch'), L.appealDeadline('2026-10-16'));
+  assert.equal(L.appealLabel('einsprache:10:tage:CH'), 'Einsprache'); assert.equal(L.appealLabel('widerspruch'), 'Widerspruch');
+  const text = 'Bezirkshauptmannschaft Linz-Land\nLinz, 10.11.2026\nBescheid\nSehr geehrter Herr Muster,\nRechtsmittelbelehrung\nGegen diesen Bescheid kann binnen vier Wochen nach Zustellung schriftlich Beschwerde beim Landesverwaltungsgericht erhoben werden.';
+  const r = L.analyzeLetter(text, text, '');
+  assert.equal(r.appealRule, 'beschwerde:4:wochen:AT');
+  assert.equal(r.deadline, '2026-12-09');
+  assert.match(L.todoFor({ ...r }, '2026-11-12').text, /Beschwerde bis 9\.12\.2026/);
 });

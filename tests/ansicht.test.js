@@ -65,6 +65,7 @@ test('Tasten: nur Blättern, Scrollen und Zoom – Speichern, Drucken, Kopieren 
   assert.equal(k('PageDown'), 'next'); assert.equal(k('PageUp'), 'prev'); assert.equal(k('Home'), 'first'); assert.equal(k('End'), 'last');
   assert.equal(k('ArrowDown'), 'scroll'); assert.equal(k(' '), 'scroll');
   assert.equal(k('Tab'), 'pass'); assert.equal(k('Enter', { inBar: true }), 'pass'); assert.equal(k('Enter'), 'block');
+  assert.equal(k('0'), 'fit');   // app-v388: ganze Seite
   assert.equal(k('?'), 'block'); assert.equal(k('Delete'), 'block'); assert.equal(k('Escape'), 'block'); assert.equal(k('F4', { altKey: true }), 'block');
 });
 

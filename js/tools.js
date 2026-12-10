@@ -79,7 +79,8 @@
      (Formatvorlagen „Überschrift 1/2“, im Navigationsbereich und für Screenreader), Absätze, Aufzählung, Tabellen mit Rahmen. */
   /* Mit Formatierung (app-v357, Meldung 2026-0012): Eine Seite darf auch { blocks, size: [Breite, Höhe] in pt, ocr } sein; Blöcke mit
      Wörtern (Reflow.blocks(…, { words: true }): ws = [{ t, x, y, w, h, f: { font, bold, italic } }], Seitenmaße 0…1). Dann übernimmt
-     Word Schriftart, Größe, fett/kursiv, Ausrichtung (zentriert/rechts), Einzug sowie Seitenformat und Ränder des Originals. */
+     Word Schriftart, Größe, fett/kursiv, Ausrichtung (zentriert/rechts), Einzug sowie Seitenformat und Ränder des Originals.
+     Mit Bildern (app-v388, E25): zusätzlich images: [{ data, x, y, w, h, alt }] je Seite (Lage z. B. aus imageBoxes). */
   const FONT = { arial: 'Arial', sans: 'Arial', times: 'Times New Roman', serif: 'Times New Roman', calibri: 'Calibri', cambria: 'Cambria', courier: 'Courier New', mono: 'Courier New' };
   function richPages(pages) {
     const rich = pages.filter(p => p && !Array.isArray(p) && typeof p === 'object' && p.blocks);
@@ -156,13 +157,45 @@
     const plain = t => t.map(b => b.type === 'table' ? table(b.rows, b.widths) : b.type === 'h' ? para(b.text, b.level === 1 ? 'berschrift1' : 'berschrift2')
       : b.type === 'li' ? para('• ' + b.text.replace(/^[•·▪◦‣–\-*]\s*/, ''), 'Listenabsatz') : para(b.text)).join('');
     // Seite mit Formatierung: Ränder aus dem äußersten Text der Seite
+    /* Bilder der Seite (app-v388, E25): pg.images = [{ data: Uint8Array (JPEG/PNG), x, y, w, h (0…1, y von oben), alt? }] →
+       word/media, Beziehung im Dokument und <w:drawing> als eingebettetes Bild an der Stelle im Textfluss, an der es auf der Seite steht.
+       Andere Bildformate werden übergangen (Word kann sie nicht sicher anzeigen). */
+    const media = [];
+    const imgType = d => d?.[0] === 0xFF && d[1] === 0xD8 ? 'jpeg' : d?.[0] === 0x89 && d[1] === 0x50 && d[2] === 0x4E && d[3] === 0x47 ? 'png' : null;
+    const drawing = (im, g) => {
+      const type = imgType(im.data); if (!type || !(im.w > 0) || !(im.h > 0)) return '';
+      const [W, H] = g.size, n = media.length + 1, rid = `rIdImg${n}`, EMU = 12700;
+      // Größe wie im Original, höchstens Satzspiegelbreite (äußerster Text, sonst Seite abzüglich üblicher Ränder)
+      const maxW = (g.L != null && g.Rr - g.L > 0.3 ? g.Rr - g.L : 1 - 2 * 70 / W) * W;
+      let wPt = im.w * W, hPt = im.h * H; if (wPt > maxW) { hPt *= maxW / wPt; wPt = maxW; }
+      const cx = Math.max(EMU, Math.round(wPt * EMU)), cy = Math.max(EMU, Math.round(hPt * EMU));
+      media.push({ name: `image${n}.${type}`, data: im.data, type, rid });
+      // mittig, wenn links und rechts auf der Seite fast gleich viel Platz ist; sonst Einzug ab dem linken Textrand
+      const L = g.L ?? 70 / W, gapL = im.x - L, center = Math.abs(im.x - (1 - im.x - im.w)) < 0.05 && im.x > 0.1;
+      const ind = !center && gapL > 0.02 ? Math.round(gapL * W * 20) : 0, alt = xml(im.alt || `Bild ${n}`);
+      const pPr = ind ? `<w:ind w:left="${ind}"/>` : center ? '<w:jc w:val="center"/>' : '';
+      return `<w:p>${pPr ? `<w:pPr>${pPr}</w:pPr>` : ''}<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Bild ${n}" descr="${alt}"/>` +
+        '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+        '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        `<pic:nvPicPr><pic:cNvPr id="${n}" name="image${n}.${type}" descr="${alt}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+        `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+    };
+    // Oberkante eines Blocks (0…1) aus seinen Wörtern; ohne Wörter: unbekannt
+    const topOf = b => { const ws = b.ws || (b.cws ? b.cws.flat(2) : []); return ws.length ? Math.min(...ws.map(w => w.y)) : null; };
     const rich = pg => {
       const ws = pg.blocks.flatMap(b => b.ws || (b.cws ? b.cws.flat(2) : []));
       const g = { ...pg, src: pg, size: pg.size || [595.3, 841.9], L: ws.length ? Math.min(...ws.map(w => w.x)) : null, Rr: ws.length ? Math.max(...ws.map(w => w.x + w.w)) : null };
-      return pg.blocks.map(b => b.type === 'table' ? table(b.rows, b.widths, b.cws, g)
-        : !b.ws ? plain([b])
-        : b.type === 'h' ? richPara(b, g, b.level === 1 ? 'berschrift1' : 'berschrift2')
-        : b.type === 'li' ? richPara(b, g, 'Listenabsatz') : richPara(b, g)).join('');
+      const imgs = (pg.images || []).filter(im => im && im.data).slice().sort((a, b) => a.y - b.y || a.x - b.x);
+      let out = '';
+      for (const b of pg.blocks) {
+        const top = topOf(b);
+        while (imgs.length && top != null && imgs[0].y <= top) out += drawing(imgs.shift(), g);   // Bild steht über diesem Block
+        out += b.type === 'table' ? table(b.rows, b.widths, b.cws, g)
+          : !b.ws ? plain([b])
+          : b.type === 'h' ? richPara(b, g, b.level === 1 ? 'berschrift1' : 'berschrift2')
+          : b.type === 'li' ? richPara(b, g, 'Listenabsatz') : richPara(b, g);
+      }
+      return out + imgs.map(im => drawing(im, g)).join('');   // Bilder unter dem letzten Text
     };
     const page = t => Array.isArray(t) ? plain(t)
       : t && typeof t === 'object' && t.blocks ? (R ? rich(t) : plain(t.blocks))
@@ -190,6 +223,7 @@
     const files = {
       '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        [...new Set(media.map(m => m.type))].map(t => `<Default Extension="${t}" ContentType="image/${t}"/>`).join('') +   // Bilder (app-v388)
         '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
         '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
         '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>',
@@ -200,13 +234,15 @@
         'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
         `<dc:title>${xml(title)}</dc:title><dc:creator>${xml(author)}</dc:creator><dc:language>${xml(lang)}</dc:language>` +
         `<dcterms:created xsi:type="dcterms:W3CDTF">${iso}</dcterms:created></cp:coreProperties>`,
-      'word/document.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      'word/document.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"' +
+        (media.length ? ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"' : '') + '>' +
         `<w:body>${body}<w:sectPr>${sect}</w:sectPr></w:body></w:document>`,
       'word/styles.xml': styles,
       'word/_rels/document.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        media.map(m => `<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join('') + '</Relationships>',
     };
-    return zip(Object.entries(files).map(([name, s]) => ({ name, data: enc.encode(s) })), date);
+    return zip([...Object.entries(files).map(([name, s]) => ({ name, data: enc.encode(s) })), ...media.map(m => ({ name: 'word/media/' + m.name, data: m.data }))], date);
   }
 
   /* Wortweiser Vergleich zweier Texte (Myers-Diff). Ergebnis: [{op:'='|'+'|'-', t:'…'}], Leerraum bleibt beim Wort. */
@@ -288,14 +324,16 @@
 
   /* Platzhalter in Kopf-/Fußzeilen: {seite} {seiten} {datum} {datei} {bates} */
   function fillStamp(tpl, v) {
-    return String(tpl || '').replace(/\{(seite|seiten|datum|datei|bates)\}/gi, (_, k) => String(v[k.toLowerCase()] ?? ''));
+    return String(tpl || '').replace(/\{(seite|seiten|datum|uhrzeit|datei|bates|name)\}/gi, (_, k) => String(v[k.toLowerCase()] ?? ''));   // uhrzeit, name: app-v388
   }
   /* Bates-Nummer: Präfix + fortlaufende Nummer mit festen Stellen, z. B. "MG-000042" */
   const bates = (prefix, n, digits = 6) => String(prefix || '') + String(n).padStart(digits, '0');
 
   /* Tabellen aus Wortpositionen: Wörter → Zeilen (gleiche Höhe) → Zellen (große Lücken) → Spalten (gemeinsame linke Kanten).
      words: [{ t, x, y, w, h }] normiert 0..1. Ergebnis: Zeilen mit Zellen (Text) in gemeinsamen Spalten. */
-  function tableRows(words) {
+  function tableRows(words) { return tableGrid(words).rows; }
+  // Wie tableRows, dazu die Spalten mit ihrer Lage (linke Kanten min/max, 0…1) – Grundlage für mergeTables (app-v388)
+  function tableGrid(words) {
     const ws = words.filter(w => w.t && w.t.trim()).slice().sort((a, b) => (a.y + a.h / 2) - (b.y + b.h / 2) || a.x - b.x);
     const rows = [];
     for (const w of ws) {
@@ -317,7 +355,92 @@
     const cols = [];
     for (const x of edges) { const c = cols[cols.length - 1]; if (c && x - c.max < 0.012) { c.max = x; c.n++; } else cols.push({ min: x, max: x, n: 1 }); }
     const col = x => { let best = 0, d = Infinity; cols.forEach((c, i) => { const dd = x < c.min ? c.min - x : x > c.max ? x - c.max : 0; if (dd < d) { d = dd; best = i; } }); return best; };
-    return lines.map(l => { const r = []; for (const c of l) { const i = col(c.x); r[i] = r[i] ? r[i] + ' ' + c.t : c.t; } return Array.from({ length: Math.max(r.length, 0) }, (_, i) => r[i] || ''); });
+    const out = lines.map(l => { const r = []; for (const c of l) { const i = col(c.x); r[i] = r[i] ? r[i] + ' ' + c.t : c.t; } return Array.from({ length: Math.max(r.length, 0) }, (_, i) => r[i] || ''); });
+    return { rows: out, cols: cols.map(c => ({ min: c.min, max: c.max })) };
+  }
+  /* Tabellen über mehrere Seiten zusammenführen (app-v388, E23). grids: je Seite das Ergebnis von tableGrid.
+     Tabelle einer Seite = längster Block aufeinanderfolgender Zeilen mit mindestens zwei gefüllten Zellen (mind. 2 Zeilen).
+     Sie wird mit der Tabelle der nächsten Seite verbunden, wenn sie nahe am Seitenende endet, die nächste nahe am Seitenanfang
+     beginnt (höchstens edge Zeilen Kopf-/Fußzeile dazwischen) und beide gleich viele Spalten an gleicher Stelle haben (± tol).
+     Eine wiederholte Kopfzeile erscheint nur einmal. Ergebnis: nur Tabellen über mindestens zwei Seiten:
+     [{ pages: [Seitenindex 0-basiert], rows }] – Zeilen auf die Spalten der Tabelle verdichtet. */
+  function mergeTables(grids, { tol = 0.03, edge = 4 } = {}) {
+    const norm = r => r.map(c => String(c || '').replace(/\s+/g, ' ').trim().toLowerCase()).join('\u0001');
+    const tabs = grids.map(g => {
+      const rows = g?.rows || [], filled = r => r.filter(c => String(c || '').trim()).length;
+      let best = null;
+      for (let i = 0; i < rows.length;) {
+        if (filled(rows[i]) < 2) { i++; continue; }
+        let j = i; while (j + 1 < rows.length && filled(rows[j + 1]) >= 2) j++;
+        if (j > i && (!best || j - i > best.end - best.start)) best = { start: i, end: j };
+        i = j + 1;
+      }
+      if (!best) return null;
+      const body = rows.slice(best.start, best.end + 1);
+      const used = [...new Set(body.flatMap(r => r.map((c, k) => String(c || '').trim() ? k : -1)).filter(k => k >= 0))].sort((a, b) => a - b);
+      return { ...best, n: rows.length, xs: used.map(k => g.cols?.[k] ? (g.cols[k].min + g.cols[k].max) / 2 : null), rows: body.map(r => used.map(k => r[k] || '')) };
+    });
+    const fits = (a, b) => a && b && a.end >= a.n - 1 - edge && b.start <= edge && a.xs.length === b.xs.length
+      && a.xs.every((x, k) => x != null && b.xs[k] != null && Math.abs(x - b.xs[k]) <= tol);
+    const out = [];
+    for (let i = 0; i < tabs.length; i++) {
+      if (!tabs[i]) continue;
+      const chain = { pages: [i], rows: tabs[i].rows.slice() }, head = norm(tabs[i].rows[0]);
+      let j = i;
+      while (j + 1 < tabs.length && fits(tabs[j], tabs[j + 1])) {
+        j++; const r = tabs[j].rows;
+        chain.pages.push(j); chain.rows.push(...(norm(r[0]) === head ? r.slice(1) : r));   // wiederholte Kopfzeile weglassen
+      }
+      if (chain.pages.length > 1) out.push(chain);
+      i = j;
+    }
+    return out;
+  }
+  /* Excel-Blätter aus den Wörtern aller Seiten (app-v388): je Seite ein Blatt „Seite n“ wie bisher; mit merge (Standard) davor je
+     seitenübergreifender Tabelle ein Blatt „Tabelle k (Seiten a–b)“ mit allen Zeilen am Stück. pagesWords: [[{ t, x, y, w, h }]] */
+  function tableSheets(pagesWords, { merge = true } = {}) {
+    const grids = pagesWords.map(w => tableGrid(w || []));
+    const pagesSheets = grids.map((g, i) => ({ name: `Seite ${i + 1}`, rows: g.rows }));
+    if (!merge) return pagesSheets;
+    const tabs = mergeTables(grids).map((t, k) => ({ name: `Tabelle ${k + 1} (Seiten ${t.pages[0] + 1}–${t.pages[t.pages.length - 1] + 1})`, rows: t.rows, pages: t.pages }));
+    return [...tabs, ...pagesSheets];
+  }
+  /* CSV für Excel (app-v388, E23): Semikolon, CRLF, UTF-8 mit BOM (Umlaute richtig in Excel). Zellen mit ; " oder Zeilenumbruch in
+     Anführungszeichen; Zellen, die Excel als Formel lesen würde (=, @, +/- ohne Zahl), mit vorangestelltem ' entschärft. */
+  function csv(rows, { sep = ';', bom = true } = {}) {
+    const cell = v => {
+      let s = v == null ? '' : String(v);
+      if (/^[=@\t\r]/.test(s) || (/^[+-]/.test(s) && !/^[+-][\d\s.,()/-]*$/.test(s))) s = "'" + s;
+      return s.includes(sep) || /["\r\n]/.test(s) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    return (bom ? '﻿' : '') + (rows || []).map(r => (r || []).map(cell).join(sep)).join('\r\n') + '\r\n';
+  }
+  /* Lage der Bilder einer PDF-Seite aus der pdf.js-Befehlsliste (app-v388, E25) – ohne DOM, damit testbar.
+     ops = await page.getOperatorList(), OPS = pdfjsLib.OPS, vp = page.getViewport(…) (transform, width, height).
+     Ergebnis: [{ x, y, w, h }] 0…1 (y von oben), ohne Winzlinge (< minSide der Seitenbreite/-höhe) und ohne ganzseitige
+     Bilder (Scan-Hintergrund, Anteil ≥ maxShare), Doppelte zusammengefasst. Ausschneiden aus dem gerenderten Seitenbild macht der Aufrufer. */
+  function imageBoxes(ops, OPS, vp, { minSide = 0.04, maxShare = 0.85 } = {}) {
+    const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+    let ctm = [1, 0, 0, 1, 0, 0]; const stack = [], out = [];
+    const paint = new Set([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintJpegXObject, OPS.paintImageXObjectRepeat].filter(v => v != null));
+    const fn = ops?.fnArray || [], args = ops?.argsArray || [];
+    for (let i = 0; i < fn.length; i++) {
+      const f = fn[i], a = args[i];
+      if (f === OPS.save) stack.push(ctm);
+      else if (f === OPS.restore) ctm = stack.pop() || ctm;
+      else if (f === OPS.transform && a) ctm = mul(ctm, a);
+      else if (f === OPS.paintFormXObjectBegin) { stack.push(ctm); if (Array.isArray(a?.[0]) && a[0].length === 6) ctm = mul(ctm, a[0]); }
+      else if (f === OPS.paintFormXObjectEnd) ctm = stack.pop() || ctm;
+      else if (paint.has(f)) {
+        const m = mul(vp.transform, ctm), pts = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([u, v]) => [m[0] * u + m[2] * v + m[4], m[1] * u + m[3] * v + m[5]]);
+        const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+        const x0 = Math.max(0, Math.min(...xs) / vp.width), x1 = Math.min(1, Math.max(...xs) / vp.width), y0 = Math.max(0, Math.min(...ys) / vp.height), y1 = Math.min(1, Math.max(...ys) / vp.height);
+        const b = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+        if (b.w < minSide || b.h < minSide || b.w * b.h >= maxShare) continue;
+        if (!out.some(o => Math.abs(o.x - b.x) < 0.005 && Math.abs(o.y - b.y) < 0.005 && Math.abs(o.w - b.w) < 0.005 && Math.abs(o.h - b.h) < 0.005)) out.push(b);
+      }
+    }
+    return out.sort((a, b) => a.y - b.y || a.x - b.x);
   }
   // Deutsche Zahl/Beträge als Zahl: „1.501,34“, „-12,5“, „1.520,24 EUR“ → 1501.34 (Datumsangaben, Nummern bleiben Text)
   function deNumber(s) {
@@ -448,6 +571,6 @@
     for (let i = 0; i < n; i++) for (const g of groups) if (i < g.length) out.push(g[i]);
     return out;
   }
-  const api = { interleave, crc32, zip, parseRange, formatBytes, docx, diffWords, pixelDiff, fillStamp, bates, tableRows, deNumber, xlsx, docBlocks, toMarkdown, toHtml };
+  const api = { interleave, crc32, zip, parseRange, formatBytes, docx, diffWords, pixelDiff, fillStamp, bates, tableRows, tableGrid, mergeTables, tableSheets, csv, imageBoxes, deNumber, xlsx, docBlocks, toMarkdown, toHtml };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Tools = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -73,7 +73,7 @@
     if (profile === 'bea') items.push(...bea.items.map(fromBea));
     if (profile === 'epa' || profile === 'gobd') {
       const pa = await R.PdfACheck.check(u8);
-      const claim = pa.claim || '', allowed = profile === 'epa' ? /^PDF\/A-[12]/.test(claim) : /^PDF\/A-[123]/.test(claim);
+      const claim = pa.claim || '', allowed = profile === 'epa' ? /^PDF\/A-[12]/.test(claim) : /^PDF\/A-[1234]/.test(claim);   // GoBD: maschinell auswertbar – PDF/A-4 (PDF 2.0) ebenso
       add(!!claim && allowed, 'Als PDF/A gespeichert', claim ? `${claim}${allowed ? '' : profile === 'epa' ? ' – die ePA erwartet PDF/A-1 oder PDF/A-2' : ''}` : 'Keine PDF/A-Kennung – „Als PDF/A speichern“ wählen.');
       const bad = pa.items.filter(x => x.ok === false && x.id !== 'claim');
       add(bad.length === 0, 'PDF/A-Regeln eingehalten (Kurzprüfung)', bad.length ? bad.map(x => x.title).join('; ') : `${pa.items.filter(x => x.ok === true).length} Punkte erfüllt.`);

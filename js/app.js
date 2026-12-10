@@ -272,7 +272,7 @@ async function importFilesRun(files, fromCamera) {
       else if (/\.ps[db]$/.test(n) || f.type === 'image/vnd.adobe.photoshop') await importPsd(f);
       else if (f.type.startsWith('image/') || /\.(jpe?g|png|webp|bmp|gif|heic|heif|tiff?)$/.test(n)) await importImage(f, fromCamera);
       else if (/\.(txt|md|markdown|csv)$/.test(n) || /^text\/(plain|markdown|csv)/.test(f.type)) await importText(f);
-      else if (/\.(docx|xlsx|odt|ods|epub)$/.test(n)) await importOffice(f);
+      else if (/\.(docx|docm|dotx|dotm|xlsx|xlsm|xltx|xltm|odt|ott|ods|ots|epub)$/.test(n)) await importOffice(f);   // auch Makro-Dokumente und Vorlagen (gleicher Aufbau; Makros werden nie ausgeführt)
       else if (/\.rtf$/.test(n)) await importRtf(f);
       else if (/\.(html?|xhtml|mht|mhtml)$/.test(n) || /^(text\/html|application\/xhtml\+xml|multipart\/related|message\/rfc822; ?.*mhtml)/.test(f.type)) await importHtml(f);
       else if (/\.o?xps$/.test(n)) await importXps(f);
@@ -333,17 +333,20 @@ function saveReadPos() {
    Ohne passenden Anhang wird der E-Mail-Text als Seite übernommen. Alles lokal – die E-Mail verlässt den Rechner nicht. */
 async function importMail(file) {
   const m = Email.parseMail(new Uint8Array(await file.arrayBuffer()), file.name);
-  let n = 0;
+  let n = 0; const bad = [];
   for (const a of m.files) {
     const f = new File([a.data], a.name, { type: a.type });
     try {
       if (a.type === 'application/pdf') await importPdf(f);
       else if (a.type === 'application/xml') await importXml(f);
-      else await importImage(f, false);
+      else if (/^image\//.test(a.type)) await importImage(f, false);
+      else if (/\.(docx|docm|xlsx|xlsm|odt|ods|doc|xls)$/i.test(a.name)) await importOffice(f);   // Office-Anhänge wie beim Öffnen
+      else throw new Error('Format');
       n++;
-    } catch (e) { console.warn('Anhang', a.name, e); }
+    } catch (e) { console.warn('Anhang', a.name, e); bad.push(a.name); }   // vorher still übergangen (app-v388)
   }
-  if (n) return status(`E-Mail „${m.subject || file.name}“: ${n > 1 ? `${n} Anhänge` : `${n} Anhang`} übernommen.`);
+  const badMsg = bad.length ? ' ' + I18N.t(`Nicht übernommen: ${bad.join(', ')}`) : '';
+  if (n) return status(`E-Mail „${m.subject || file.name}“: ${n > 1 ? `${n} Anhänge` : `${n} Anhang`} übernommen.` + badMsg);
   // Keine Anhänge: E-Mail selbst als lesbare Seite (Von, Datum, Betreff, Text)
   const doc = await PDFDocument.create(); doc.registerFontkit(await loadFontkit());
   const font = await doc.embedFont(await asset('font', 'vendor/DejaVuSans.ttf'), { subset: true }), cs = new Set(font.getCharacterSet());
@@ -504,8 +507,9 @@ function officeHint() {
 async function importOffice(file) {
   await window.lateReady();   // Office/Folien/Archive: spätes Bündel
   status(`${file.name} wird in PDF umgewandelt …`);
-  const bytes = new Uint8Array(await file.arrayBuffer()), ext = file.name.toLowerCase().split('.').pop(), word = ext === 'docx' || ext === 'odt', loc = { locale: I18N.info.bcp || 'de-DE' };
-  const r = ext === 'docx' ? await Office.docx(bytes) : ext === 'odt' ? await Office.odt(bytes) : ext === 'ods' ? await Office.ods(bytes, loc) : ext === 'epub' ? await Office.epub(bytes)
+  const raw = file.name.toLowerCase().split('.').pop(), ext = ({ docm: 'docx', dotx: 'docx', dotm: 'docx', xlsm: 'xlsx', xltx: 'xlsx', xltm: 'xlsx', ott: 'odt', ots: 'ods' })[raw] || raw;
+  const bytes = new Uint8Array(await file.arrayBuffer()), word = ext === 'docx' || ext === 'odt', loc = { locale: I18N.info.bcp || 'de-DE' };
+  const r = ext === 'rtf' ? Office.rtfDoc(bytes) : ext === 'docx' ? await Office.docx(bytes) : ext === 'odt' ? await Office.odt(bytes) : ext === 'ods' ? await Office.ods(bytes, loc) : ext === 'epub' ? await Office.epub(bytes)
     : ext === 'doc' ? Office.doc(bytes) : ext === 'xls' ? Office.xls(bytes, loc) : await Office.xlsx(bytes, loc);
   const [fk, regular, bold, mono] = await Promise.all([loadFontkit(), asset('font', 'vendor/DejaVuSans.ttf'), asset('font:vendor/dejavu/DejaVuSans-Bold.ttf', 'vendor/dejavu/DejaVuSans-Bold.ttf'), asset('font:vendor/dejavu/DejaVuSansMono.ttf', 'vendor/dejavu/DejaVuSansMono.ttf')]);
   const [italic, boldItalic] = await Promise.all([asset('font:vendor/dejavu/DejaVuSans-Oblique.ttf', 'vendor/dejavu/DejaVuSans-Oblique.ttf'), asset('font:vendor/dejavu/DejaVuSans-BoldOblique.ttf', 'vendor/dejavu/DejaVuSans-BoldOblique.ttf')]);
@@ -518,7 +522,8 @@ async function importOffice(file) {
   }
   const pdf = await TextPdf.build(PDFLib, { blocks: r.blocks, page: r.page, title: file.name.replace(/\.[^.]+$/, ''), fonts });
   await importPdf(new File([pdf], file.name.replace(/\.[^.]+$/, '') + '.pdf', { type: 'application/pdf' }));
-  if (word || ext === 'doc') status(`${file.name} umgewandelt. Textfelder, Spalten und besondere Schriften übernimmt PDFMy vereinfacht – für ein exaktes Abbild über den Drucker „PDFMy“ drucken oder in Word „Als PDF speichern“.`);
+  if (ext === 'rtf') status(`${file.name} umgewandelt: Text mit fett/kursiv, Überschriften, Listen, Tabellen und Bildern – vereinfacht.`);
+  else if (word || ext === 'doc') status(`${file.name} umgewandelt. Textfelder, Spalten und besondere Schriften übernimmt PDFMy vereinfacht – für ein exaktes Abbild über den Drucker „PDFMy“ drucken oder in Word „Als PDF speichern“.`);
   if (OFFICE_FAITHFUL.test(file.name.toLowerCase())) officeHint();
 }
 // Schriftname aus Word (auch Listen „Liberation Sans;Arial“) → Familie in TEXT_FONTS mit gleicher Laufweite, sonst null (DejaVu)
@@ -573,11 +578,13 @@ async function importHtml(file) {
 // RTF: nur der Text mit Absätzen, Formatierungen und Bilder übernimmt PDFMy nicht
 async function importRtf(file) {
   await window.lateReady();   // Office/Folien/Archive: spätes Bündel
+  // Mit Formatierung (app-v388): fett/kursiv, Überschriften, Listen, Tabellen, Bilder über denselben Satz wie Word; sonst nur Text
+  if (Office.rtfDoc) try { return await importOffice(new File([file], file.name.replace(/\.[^.]+$/, '') + '.rtf', { type: 'application/rtf' })); } catch (e) { console.warn('RTF formatiert', e); }
   const text = Office.rtf(new Uint8Array(await file.arrayBuffer()));
   await importText(new File([text], file.name.replace(/\.[^.]+$/, '') + '.txt', { type: 'text/plain' }));
-  status(`${file.name} umgewandelt. Aus RTF übernimmt PDFMy den Text, aber keine Formatierung und keine Bilder.`);
+  status(`${file.name} umgewandelt. Aus RTF übernimmt PDFMy hier nur den Text.`);
 }
-// XPS (Windows-Druckformat): Text an seiner Position und Bilder; Linien und Flächen übernimmt PDFMy nicht
+// XPS (Windows-Druckformat): Text an seiner Position, Bilder, Linien und Flächen (Office.xpsPaint)
 async function importXps(file) {
   await window.lateReady();   // Office/Folien/Archive: spätes Bündel
   status(`${file.name} wird in PDF umgewandelt …`);
@@ -586,6 +593,7 @@ async function importXps(file) {
   const font = await doc.embedFont(await asset('font', 'vendor/DejaVuSans.ttf'), { subset: true }), cs = new Set(font.getCharacterSet());
   for (const pg of pages) {
     const k = 72 / 96, page = doc.addPage([pg.w * k, pg.h * k]);
+    if (Office.xpsPaint) { await Office.xpsPaint(L, doc, page, pg, { font, has: cp => cs.has(cp) }); continue; }   // Linien, Flächen, Farben, Reihenfolge (app-v388)
     for (const im of pg.images) {
       try { const e = im.jpg ? await doc.embedJpg(im.data) : await doc.embedPng(im.data); page.drawImage(e, { x: im.x * k, y: (pg.h - im.y - im.h) * k, width: im.w * k, height: im.h * k }); } catch (err) { console.warn('XPS-Bild', err); }
     }
@@ -595,7 +603,7 @@ async function importXps(file) {
     }
   }
   await importPdf(new File([await doc.save()], file.name.replace(/\.[^.]+$/, '') + '.pdf', { type: 'application/pdf' }));
-  status(`${file.name} umgewandelt. Aus XPS übernimmt PDFMy Text und Bilder vereinfacht, aber keine Linien und Flächen. Für ein exaktes Abbild über den Drucker „PDFMy“ drucken.`);
+  status(`${file.name} umgewandelt. Aus XPS übernimmt PDFMy Text, Bilder, Linien und Flächen vereinfacht. Für ein exaktes Abbild über den Drucker „PDFMy“ drucken.`);
 }
 /* PowerPoint (.pptx, .ppsx, .potx) und Impress (.odp) → PDF mit fester Lage wie im Original (js/slides.js): Schriften mit gleicher
    Laufweite wie Calibri/Arial/Times (TEXT_FONTS), Bilder in GIF/BMP/WebP/SVG über den Browser in PNG. Danach wie eine PDF. */
@@ -778,14 +786,17 @@ async function importMarkup(d) {
   const raw = d.bytes instanceof Uint8Array ? d.bytes : new Uint8Array(d.bytes);
   // Schnelltest direkt in den Bytes: Markierung im Klartext – oder komprimierte Objekt-Streams (dann steht sie nicht lesbar in der Datei).
   // Signierte Dateien bleiben unangetastet.
-  const names = PdfVerify.scanNames(raw, ['Highlight', 'Underline', 'StrikeOut', 'Squiggly', 'ObjStm', 'ByteRange']);
+  const names = PdfVerify.scanNames(raw, ['Highlight', 'Underline', 'StrikeOut', 'Squiggly', 'ObjStm', 'ByteRange', 'Redact']);
   d.byteRange = names.has('ByteRange');   // gemerkt für das Öffnen und die Signaturprüfung – die Datei wird nur einmal durchsucht
   if (d.byteRange || !names.size) return null;
   // Nur komprimiert und groß: erst über pdf.js nachsehen, ob es überhaupt sichtbare Markierungen gibt – pdf-lib lädt sonst die ganze
   // Datei umsonst in den Speicher. Kleine Dateien lädt pdf-lib schneller, als pdf.js alle Seiten durchsieht (gemessen: 1500 Seiten, 0,4 MB).
-  if (!['Highlight', 'Underline', 'StrikeOut', 'Squiggly'].some(n => names.has(n)) && raw.length > 8e6 && !(await hasMarkup(d.js))) return null;
+  if (!['Highlight', 'Underline', 'StrikeOut', 'Squiggly', 'Redact'].some(n => names.has(n)) && raw.length > 8e6 && !(await hasMarkup(d.js))) return null;
   const lib = await PDFDocument.load(raw, { ignoreEncryption: true, updateMetadata: false });
   if (lib.isEncrypted) return null;
+  // Schwärzungsmarkierungen aus anderen Programmen (S21, app-v388): werden zu PDFMy-Schwärzungen und beim Speichern angewendet
+  let red = null;
+  if (window.Schwaerzen) try { red = Schwaerzen.readRedacts(lib, PDFLib); if (red.size) Schwaerzen.dropRedacts(lib, PDFLib); else red = null; } catch (e) { console.warn('Schwärzungsmarkierungen', e); red = null; }
   const found = new Map(), num = x => (x && typeof x.asNumber === 'function') ? x.asNumber() : +String(x);
   let n = 0;
   lib.getPages().forEach((page, pi) => {
@@ -816,9 +827,10 @@ async function importMarkup(d) {
     }
     for (let k = arr.size() - 1; k >= 0; k--) if (drop.has(String(arr.get(k)))) { arr.remove(k); n++; }
   });
-  if (!found.size) return null;
-  d.base = d.filled = await lib.save(); d.lib = null; d.markup = found;
-  d.js = await openPdf(d.filled.slice());
+  if (!found.size && !red) return null;
+  d.base = d.filled = await lib.save(); d.lib = null; d.markup = found; d.redacts = red;
+  if (red) toast(I18N.t(`Die Datei enthält ${[...red.values()].reduce((s, l) => s + l.length, 0)} Schwärzungsmarkierung(en) aus einem anderen Programm. PDFMy zeigt sie als Schwärzung an und entfernt den Text darunter beim Speichern endgültig.`), 12000);
+  const oldJs = d.js; d.js = await openPdf(d.filled.slice()); freeJsLater(oldJs);
   status(`${[...found.values()].reduce((s, l) => s + l.length, 0)} Markierung(en) aus der Datei übernommen – lassen sich umfärben und löschen.`);
   return d.js;
 }
@@ -904,6 +916,8 @@ async function importPdf(file) {
     try {
       const mk = state.docs[docIdx].markup?.get(i - 1);
       if (mk) { const vp = pg.getViewport({ scale: 1, rotation: p.rotation }); for (const m of mk) { const an = markupAnnot(m, vp); if (an) p.annots.push(an); } }
+      const rdm = state.docs[docIdx].redacts?.get(i - 1);
+      if (rdm) { const vp = pg.getViewport({ scale: 1, rotation: p.rotation }); for (const m of rdm) for (const c of Schwaerzen.toCovers(m, (x, y) => vp.convertToViewportPoint(x, y), vp.width, vp.height)) p.annots.push({ id: ++uid, ...c }); }
     } catch (e) { noteError(e, `Markierungen S. ${i}`); }
     if (!p.native && S.scanPdf && !keepLive && await isScannedPage(pg)) {
       // Scan-PDF: Seite als Bild übernehmen und wie einen Scan aufbereiten (gerade richten, Ausrichtung, Kompakt-Speicherung)
@@ -1070,6 +1084,7 @@ function renderThumbs() {
       if (!e.dataTransfer.types.includes('text/x-page')) return;
       e.preventDefault(); e.stopPropagation();
       const from = +e.dataTransfer.getData('text/x-page');
+      pushPagesUndo();
       const selId = cur()?.id, [m] = state.pages.splice(from, 1);
       state.pages.splice(i, 0, m); state.sel = state.pages.findIndex(x => x.id === selId); state.dirty = true; refresh(); analyze();
     };
@@ -1096,14 +1111,16 @@ const targets = () => state.picked.size > 1 ? state.pages.filter(p => state.pick
 function deletePages(ids) {
   const set = new Set(ids);
   if (set.size > 1 && !confirm(`${set.size} Seiten löschen?`)) return;
+  pushPagesUndo();
   const selId = cur()?.id;
   state.pages = state.pages.filter(p => !set.has(p.id));
   ids.forEach(id => state.picked.delete(id));
   state.sel = set.has(selId) ? Math.min(state.sel, state.pages.length - 1) : state.pages.findIndex(p => p.id === selId);
   state.crop = null; state.dirty = true; refresh(); analyze();
-  status(`${set.size} Seite(n) gelöscht.`);
+  status(`${set.size} Seite(n) gelöscht. Strg+Z holt sie zurück.`);
 }
 function duplicatePages(list) {
+  pushPagesUndo();
   for (const p of [...list].reverse()) {
     const c = Object.assign({}, p, { id: ++uid, annots: JSON.parse(JSON.stringify(p.annots)), splitAfter: false, label: p.label + ' (Kopie)',
       ocr: p.ocr && { ...p.ocr, words: p.ocr.words.map(w => ({ ...w })), allWords: p.ocr.allWords?.map(w => ({ ...w })) } });
@@ -1118,8 +1135,41 @@ function insertBlank() {
   const p = { id: ++uid, kind: 'image', orig: c, mode: 'original', rotation: 0, annots: [], ocr: null, native: null, label: 'Leerseite', keepBlank: true };
   reprocess(p); p.blank = false;
   const at = state.sel < 0 ? state.pages.length : state.sel + 1;
+  pushPagesUndo();
   state.pages.splice(at, 0, p); state.sel = at; state.picked = new Set([p.id]);
   state.dirty = true; refresh(); status('Leerseite eingefügt – z. B. für Notizen mit dem Text-Werkzeug.');
+}
+// Reihenfolge umkehren bzw. nach Dateiname sortieren – markierte Seiten (Seitenübersicht) oder alle (app-v388)
+function reorderPages(how) {
+  const pk = state.picked.size > 1 ? state.pages.filter(p => state.picked.has(p.id)) : state.pages.slice();
+  if (pk.length < 2) return;
+  const coll = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
+  const ordered = how === 'reverse' ? pk.slice().reverse()
+    : pk.map((p, i) => ({ p, i })).sort((a, b) => coll.compare(a.p.srcName || a.p.label || '', b.p.srcName || b.p.label || '') || a.i - b.i).map(x => x.p);
+  pushPagesUndo();
+  const slots = pk.map(p => state.pages.indexOf(p)), selId = cur()?.id;
+  slots.forEach((at, k) => { state.pages[at] = ordered[k]; });
+  state.sel = state.pages.findIndex(p => p.id === selId); state.dirty = true; refresh(); analyze();
+  status(I18N.t(`${pk.length} Seiten ${how === 'reverse' ? 'in umgekehrter Reihenfolge' : 'nach Dateiname sortiert'}. Strg+Z macht es rückgängig.`));
+}
+window.reorderPages = reorderPages;
+// Dateien an bestimmter Stelle einfügen bzw. die aktuelle Seite ersetzen (app-v388): normal importieren, dann die neuen Seiten umsetzen
+function pickInsert(how) {
+  const ref = cur(); if (!ref) return;
+  const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = how === 'insert'; inp.accept = $('#fileIn')?.accept || '';
+  inp.onchange = async () => {
+    const files = [...inp.files]; if (!files.length) return;
+    const before = new Set(state.pages);
+    pushPagesUndo();
+    await importFiles(files);
+    const neu = state.pages.filter(p => !before.has(p)); if (!neu.length) return;
+    const rest = state.pages.filter(p => before.has(p) && (how !== 'replace' || p !== ref));
+    const at = how === 'replace' ? state.pages.filter(p => before.has(p)).indexOf(ref) : rest.indexOf(ref) + 1;
+    rest.splice(at, 0, ...neu); state.pages = rest; state.sel = at; state.picked = new Set(neu.map(p => p.id));
+    state.dirty = true; refresh(); analyze();
+    status(I18N.t(how === 'replace' ? `Seite ${at + 1} ersetzt (${neu.length} neue Seite(n)). Strg+Z macht es rückgängig.` : `${neu.length} Seite(n) nach Seite ${at} eingefügt. Strg+Z macht es rückgängig.`));
+  };
+  inp.click();
 }
 async function rotateTargets(dir) {
   const list = targets(); if (!list.length) return;
@@ -1184,7 +1234,7 @@ function renderStage() {
 /* ---------- Fortlaufende Ansicht: Mausrad scrollt durch das ganze Dokument (wie in Word) ----------
    Die übrigen Seiten stehen als Bilder über und unter der aktiven Seite; sie werden erst gezeichnet, wenn sie in die Nähe kommen.
    Wer weiterscrollt, macht die Seite in der Bildmitte zur aktiven – „Seite X von Y“ und die Vorschau laufen mit. */
-let flowKey = '', flowSel = -1, flowSync = false, flowObs = null;
+let flowKey = '', flowSel = -1, flowSync = false, flowObs = null, flowFar = null;
 const pageRatio = p => { const s = p.processed || p.orig; return s && s.width ? s.height / s.width : p.w && p.h ? p.h / p.w : 1.4142; };
 let flowTiles = [];
 function renderFlow(w) {
@@ -1197,17 +1247,19 @@ function renderFlow(w) {
   if (key === flowKey) return;
   const rebuild = !flowKey || flowKey.slice(0, flowKey.lastIndexOf('|')) !== layout;
   flowKey = key;
-  if (off) { before.innerHTML = after.innerHTML = ''; flowObs?.disconnect(); flowTiles = []; flowSel = -1; return; }
+  if (off) { before.innerHTML = after.innerHTML = ''; flowObs?.disconnect(); flowFar?.disconnect(); flowTiles = []; flowSel = -1; return; }
   if (rebuild) {
-    flowObs?.disconnect();
+    flowObs?.disconnect(); flowFar?.disconnect();
     flowObs = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { drawFlowPage(e.target); flowObs.unobserve(e.target); } }, { root: $('#viewer'), rootMargin: '800px 0px' });
+    // Weit aus dem Blick (U2, app-v388): gezeichnetes Bild wieder freigeben, bei Annäherung neu zeichnen – lange Dokumente bleiben speicherschonend
+    flowFar = new IntersectionObserver(es => { for (const e of es) if (!e.isIntersecting) { const c = e.target.querySelector('canvas'); if (c) { c.width = c.height = 0; c.remove(); flowObs.observe(e.target); } } }, { root: $('#viewer'), rootMargin: '4000px 0px' });
     flowTiles = state.pages.map((q, i) => {
       const d = document.createElement('div');
       d.className = 'flowpage'; d.dataset.i = i; d.style.width = w + 'px'; d.style.height = Math.round(w * pageRatio(q)) + 'px';
       d.setAttribute('role', 'img'); d.setAttribute('aria-label', `Seite ${i + 1} von ${state.pages.length}`);
       d.innerHTML = `<span class="pnum" aria-hidden="true">${i + 1}</span>`;
       d.onclick = () => flowActivate(i, true);
-      flowObs.observe(d);
+      flowObs.observe(d); flowFar.observe(d);
       return d;
     });
   }
@@ -1219,7 +1271,7 @@ function renderFlow(w) {
 }
 async function drawFlowPage(d) {
   const q = state.pages[+d.dataset.i]; if (q && !q.processed && q.kind === 'pdf') await ensurePreview(q);
-  const src = q && (q.processed || q.orig); if (!src) return;
+  const src = q && (q.processed || q.orig); if (!src || d.querySelector('canvas')) return;
   const dpr = window.devicePixelRatio || 1, cw = Math.round(d.clientWidth * dpr), ch = Math.round(d.clientHeight * dpr);
   const c = document.createElement('canvas'); c.width = cw; c.height = ch;
   const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, cw, ch);
@@ -1404,6 +1456,7 @@ function renderAnns() {
     if (a.type === 'shape') { el.innerHTML = shapeSvg(a, W, ov.clientHeight); if (isMeasure(a)) { const l = document.createElement('span'); l.className = 'mlabel'; l.textContent = measureValue(a, p); l.style.color = a.color; el.append(l); el.title = `Messung: ${measureValue(a, p)} (Maßstab 1:${+(a.scale || 1).toPrecision(4)})`; } }
     if (a.type === 'wo' && a.fill) { el.style.background = a.fill; el.style.boxShadow = 'none'; }
     if (a.type === 'wo' && a.mark) el.classList.add('mark');
+    if (a.type === 'rd' && a.label) { const l = document.createElement('span'); l.className = 'rdl'; l.textContent = a.label; el.append(l); }
     if (a.type === 'link') { const l = document.createElement('span'); l.className = 'fl'; l.textContent = linkLabel(a); el.append(l); el.title = `Link: ${linkLabel(a)} – Doppelklick zum Ändern`; }
     if (a.type === 'field') { el.classList.add(a.ftype); const l = document.createElement('span'); l.className = 'fl'; l.textContent = fieldLabel(a); el.append(l); el.title = `Formularfeld „${a.name}“${a.req ? ' (Pflichtfeld)' : ''} – Doppelklick zum Ändern`; }
     if (a.type === 'ink') el.innerHTML = inkSvg(a, W);
@@ -1509,6 +1562,23 @@ function inkSvg(a, W) {
   const pts = a.pts.map(([x, y]) => `${(x * 1000).toFixed(1)},${(y * 1000).toFixed(1)}`).join(' ');
   return `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${a.color}" stroke-width="${Math.max(1, a.lw * W)}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
+// Eigene Stempeltexte (app-v388): „Eigener Text …“ fragt nach dem Text und merkt sich bis zu 8 davon
+{
+  const sel = $('#stampText'), custom = sel?.querySelector('option[value=CUSTOM]');
+  const addOpt = t => { const o = document.createElement('option'); o.textContent = t; o.dataset.own = '1'; sel.insertBefore(o, custom); return o; };
+  if (custom) {
+    for (const t of LS.get('stampCustom', [])) addOpt(t);
+    let prev = sel.value;
+    sel.addEventListener('change', () => {
+      if (sel.value !== 'CUSTOM') { prev = sel.value; return; }
+      const t = (prompt(I18N.t('Stempeltext (z. B. ZUR KENNTNIS, FREIGEGEBEN, AN BUCHHALTUNG):')) || '').trim().slice(0, 40);
+      if (!t) { sel.value = prev; return; }
+      const own = LS.get('stampCustom', []).filter(x => x !== t); own.unshift(t); LS.set('stampCustom', own.slice(0, 8));
+      const ex = [...sel.options].find(o => o.textContent === t);
+      sel.value = (ex || addOpt(t)).value; prev = sel.value;
+    }, true);   // vor der Beleg-Umschaltung
+  }
+}
 const STAMP_COLORS = { 'EINGEGANGEN': '#1d4ed8', 'BEZAHLT': '#15803d', 'ERLEDIGT': '#15803d', 'GEPRÜFT': '#15803d', 'GEBUCHT': '#1d4ed8' };
 function finishEdit(p, a, el) {
   if (state.editing !== a.id) return;
@@ -1525,10 +1595,16 @@ function finishEdit(p, a, el) {
 }
 
 // Rückgängig: ein Eintrag je Seite – oder eine Gruppe { g: [...] }, wenn eine Aktion mehrere Seiten ändert (z. B. „Alle ersetzen“)
-function pushUndo(p) {
-  const snap = { id: p.id, a: JSON.stringify(p.annots) };
+// full: auch Seitenbild und Texterkennung sichern (Entzerren/Zuschneiden einer Scanseite ersetzt beides, app-v388)
+const pageSnap = p => ({ o: p.orig, ocr: p.ocr, auto: p.autoMode });
+function pushUndo(p, full) {
+  const snap = { id: p.id, a: JSON.stringify(p.annots), ...(full ? pageSnap(p) : {}) };
   if (state.undoBatch) { if (!state.undoBatch.some(x => x.id === p.id)) state.undoBatch.push(snap); return; }   // erster Stand je Seite zählt
   state.undo.push(snap); if (state.undo.length > 60) state.undo.shift(); state.redo = [];
+}
+// Seitenaktionen (Löschen, Verschieben, Duplizieren, Einfügen, Umkehren, Sortieren) rückgängig machen: Reihenfolge merken (app-v388)
+function pushPagesUndo() {
+  state.undo.push({ pages: [...state.pages], sel: state.sel }); if (state.undo.length > 60) state.undo.shift(); state.redo = [];
 }
 // Mehrseitige Aktion als EIN Rückgängig-Schritt: undoGroup(async () => { … pushUndo(p) … })
 async function undoGroup(fn) {
@@ -1543,11 +1619,21 @@ async function undoGroup(fn) {
 }
 function restoreSnap(from, to, empty) {
   const u = from.pop(); if (!u) return status(empty);
+  if (u.pages) {
+    to.push({ pages: [...state.pages], sel: state.sel });
+    state.pages = u.pages; state.sel = Math.min(u.sel, state.pages.length - 1);
+    const ids = new Set(state.pages.map(x => x.id)); state.picked = new Set([...state.picked].filter(id => ids.has(id)));
+    state.annSel = null; state.editing = null; state.crop = null; state.dirty = true; refresh(); analyze();
+    return status(I18N.t(from === state.undo ? 'Seitenänderung rückgängig gemacht.' : 'Seitenänderung wiederhergestellt.'));
+  }
   const items = (u.g || [u]).filter(s => state.pages.some(x => x.id === s.id));
   if (!items.length) return restoreSnap(from, to, empty);
-  const back = items.map(s => ({ id: s.id, a: JSON.stringify(state.pages.find(x => x.id === s.id).annots) }));
+  const back = items.map(s => { const pg = state.pages.find(x => x.id === s.id); return { id: s.id, a: JSON.stringify(pg.annots), ...('o' in s ? pageSnap(pg) : {}) }; });
   to.push(back.length === 1 ? back[0] : { g: back });
-  for (const s of items) state.pages.find(x => x.id === s.id).annots = JSON.parse(s.a);
+  for (const s of items) {
+    const pg = state.pages.find(x => x.id === s.id); pg.annots = JSON.parse(s.a);
+    if ('o' in s && s.o) { pg.orig = s.o; pg.ocr = s.ocr; pg.autoMode = s.auto; pg.failed = false; reprocess(pg); }
+  }
   state.sel = state.pages.findIndex(x => x.id === items[0].id); state.annSel = null; state.editing = null; state.dirty = true; refresh();
   if (items.length > 1) status(`${from === state.undo ? 'Rückgängig' : 'Wiederhergestellt'}: ${items.length} Seiten`);
 }
@@ -1619,7 +1705,7 @@ $('#overlay').addEventListener('pointerdown', e => {
     if (state.tool === 'wo' && pageProt(p) !== 'urkunde' && sigWarn(p, () => status('Jetzt den Bereich zum Abdecken aufziehen.'))) { e.preventDefault(); return; }
     pushUndo(p);
     if (state.tool === 'crop') p.annots = p.annots.filter(o => o.type !== 'crop');   // je Seite ein Ausschnitt
-    const a = { id: ++uid, type: state.tool, x: s.x, y: s.y, w: 0, h: 0 };
+    const a = { id: ++uid, type: state.tool, x: s.x, y: s.y, w: 0, h: 0, ...rdLabel(state.tool) };
     if (a.type === 'field') { a.ftype = $('#fieldType').value; a.name = $('#fieldName').value.trim(); a.req = $('#fieldReq').checked; if (CALC_TYPES.has(a.ftype) && $('#fieldCalc').value.trim()) a.calc = $('#fieldCalc').value.trim(); }
     p.annots.push(a); renderAnns();
     const el = ov.querySelector(`[data-id="${a.id}"]`);
@@ -1679,7 +1765,7 @@ $('#overlay').addEventListener('pointerdown', e => {
     e.preventDefault();
     const add = () => {
       pushUndo(p);
-      const a = { id: ++uid, type: 'text', x: s.x, y: s.y, w: 0, h: 0, text: '', fs: +$('#fs').value, color: $('#color').value };
+      const a = { id: ++uid, type: 'text', x: s.x, y: s.y, w: 0, h: 0, text: '', fs: +$('#fs').value, color: $('#color').value, ...textStyle() };
       p.annots.push(a); state.editing = a.id; state.annSel = a.id; setTool('select');
     };
     if (!sigWarn(p, add)) add();
@@ -1705,9 +1791,12 @@ $('#overlay').addEventListener('pointerdown', e => {
     e.preventDefault(); pushUndo(p);
     const beleg = $('#stampText').value === 'BELEG', today = new Date().toLocaleDateString('de-DE');
     const word = beleg ? belegNext() : $('#stampText').value;   // fortlaufende Belegnummer (js/pro.js)
-    const w = 0.26, h = w * 0.36 * p.w / p.h;
-    const a = { id: ++uid, type: 'stamp', text: word + ($('#stampDate').checked ? '\n' + today : ''), color: beleg ? '#1e3a8a' : STAMP_COLORS[word] || '#c8102e', ...(beleg ? { beleg: true } : {}),
-      x: clamp(s.x - w / 2, 0, 1 - w), y: clamp(s.y - h / 2, 0, 1 - h), w, h };
+    const w = 0.26, h0 = w * 0.36 * p.w / p.h;
+    // app-v388: Name und Uhrzeit (z. B. „GEPRÜFT / 10.12.2026 / M. Muster, 14:05“)
+    const who = $('#stampWho')?.checked ? [S.author || LS.get('signName', ''), new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })].filter(Boolean).join(', ') : '';
+    const lines = 1 + ($('#stampDate').checked ? 1 : 0) + (who ? 1 : 0), h = h0 * (lines > 2 ? 1.35 : 1);
+    const a = { id: ++uid, type: 'stamp', text: word + ($('#stampDate').checked ? '\n' + today : '') + (who ? '\n' + who : ''), color: beleg ? '#1e3a8a' : STAMP_COLORS[word] || '#c8102e', ...(beleg ? { beleg: true } : {}),
+      x: clamp(s.x - w / 2, 0, 1 - w), y: clamp(s.y - h / 2, 0, 1 - h), w, h };   // h: Höhe je nach Zeilenzahl
     p.annots.push(a); state.annSel = a.id; state.dirty = true; renderAnns();
     status(`Stempel „${word}“ gesetzt. Weitere Klicks setzen weitere Stempel, Esc beendet.`);
   } else if (state.tool === 'sign') {
@@ -1857,13 +1946,13 @@ function updateToolbar() {
   $('#scanOpts').hidden = !p || p.kind !== 'image';
 }
 // Zuschneiden: Ausschnitt der aktuellen Seite auf alle Seiten übertragen bzw. aufheben
-$('#cropAll').onclick = () => {
+$('#cropAll').onclick = () => undoGroup(() => {   // ein Rückgängig-Schritt für alle Seiten (vorher je Seite, ab 60 Seiten nicht mehr vollständig)
   const c = cur()?.annots.find(a => a.type === 'crop');
   if (!c) return status('Zuerst auf dieser Seite einen Ausschnitt aufziehen.');
   let n = 0;
   for (const q of state.pages) { if (q === cur()) continue; pushUndo(q); q.annots = q.annots.filter(a => a.type !== 'crop'); q.annots.push({ id: ++uid, type: 'crop', x: c.x, y: c.y, w: c.w, h: c.h }); n++; }
   state.dirty = true; renderThumbs(); status(n ? `Ausschnitt auf ${n} weitere Seite(n) übertragen.` : 'Das Dokument hat nur diese Seite.');
-};
+});
 $('#cropOff').onclick = () => {
   const p = cur(); if (!p || !p.annots.some(a => a.type === 'crop')) return status('Diese Seite ist nicht zugeschnitten.');
   pushUndo(p); p.annots = p.annots.filter(a => a.type !== 'crop'); state.dirty = true; renderAnns(); status('Zuschnitt aufgehoben.');
@@ -1912,6 +2001,14 @@ $('#imgIn').onchange = async e => {
     status('Bild eingefügt – zum Verschieben ziehen, Größe am Anfasser unten rechts, Entf löscht.');
   } catch (err) { console.warn(err); status('Das Bild konnte nicht gelesen werden – bitte PNG oder JPG wählen.'); }
 };
+// Schriftart, Fett, Kursiv für das Text-Werkzeug (app-v388); wirken auch auf das ausgewählte Textfeld
+const textStyle = () => { const o = {}, f = $('#tfont').value; if (f && f !== 'sans') o.font = f; if ($('#tbold').getAttribute('aria-pressed') === 'true') o.bold = true; if ($('#titalic').getAttribute('aria-pressed') === 'true') o.italic = true; return o; };
+const textStyleApply = () => {
+  const p = cur(), a = p?.annots.find(x => x.id === state.annSel && x.type === 'text' && !x.cover); if (!a) return;
+  pushUndo(p); const st = textStyle(); delete a.font; delete a.bold; delete a.italic; delete a.ofont; Object.assign(a, st); state.dirty = true; renderAnns();
+};
+$('#tfont').onchange = textStyleApply;
+for (const id of ['tbold', 'titalic']) $('#' + id).onclick = () => { const b = $('#' + id); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); textStyleApply(); };
 ['fs', 'color'].forEach(id => $('#' + id).onchange = () => {
   const p = cur(), a = p?.annots.find(x => x.id === state.annSel && (x.type === 'text' || x.type === 'ink'));
   if (a) { pushUndo(p); if (a.type === 'text') a.fs = +$('#fs').value; a.color = $('#color').value; renderAnns(); }
@@ -1961,6 +2058,12 @@ async function redactSearch() {
   status(n ? `${n} Fundstelle(n) von „${term}“ geschwärzt – bitte prüfen. Beim Speichern wird der Inhalt entfernt (auch aus der Textebene).` : `„${term}“ kommt im Dokument nicht vor.`);
 }
 // Schwärzungen für alle Fundstellen setzen: find(text) → [{ start, end, kind }]
+// Grund der Schwärzung (S19, app-v388): steht weiß in der schwarzen Fläche – nur als Bild, nicht als Text
+function rdLabel(tool) { const v = tool === 'rd' && window.Schwaerzen ? Schwaerzen.cleanLabel($('#rdLabel')?.value || '') : ''; return v ? { label: v } : {}; }
+$('#rdLabel')?.addEventListener('change', () => {
+  const p = cur(), a = p?.annots.find(x => x.id === state.annSel && x.type === 'rd'); if (!a) return;
+  pushUndo(p); const v = rdLabel('rd').label; if (v) a.label = v; else delete a.label; state.dirty = true; renderAnns();
+});
 async function redactWhere(find) {
   await waitForOcr(state.pages);
   let n = 0; const kinds = new Set();
@@ -1978,7 +2081,7 @@ async function redactWhere(find) {
       for (const w of ws) { const l = lines.find(l => Math.abs(l.y + l.h / 2 - (w.y + w.h / 2)) < Math.max(l.h, w.h) * 0.6); if (l) { const x2 = Math.max(l.x + l.w, w.x + w.w), y2 = Math.max(l.y + l.h, w.y + w.h); l.x = Math.min(l.x, w.x); l.y = Math.min(l.y, w.y); l.w = x2 - l.x; l.h = y2 - l.y; } else lines.push({ x: w.x, y: w.y, w: w.w, h: w.h }); }
       for (const l of lines) {
         if (p.annots.some(a => a.type === 'rd' && overlaps(a, l))) continue;
-        p.annots.push({ id: ++uid, type: 'rd', x: l.x - 0.003, y: l.y - 0.003, w: l.w + 0.006, h: l.h + 0.006, kind: h.kind }); n++;
+        p.annots.push({ id: ++uid, type: 'rd', x: l.x - 0.003, y: l.y - 0.003, w: l.w + 0.006, h: l.h + 0.006, kind: h.kind, ...rdLabel('rd') }); n++;
       }
       kinds.add(h.kind);
     }
@@ -2035,9 +2138,11 @@ $('#cropApply').onclick = () => {
   // Fotos: Seitenverhältnis behalten und nicht nach Textzeilen geraderichten
   let c = Imaging.warp(p.orig, state.crop.corners, !p.photo);
   if (S.autoDeskew && !p.photo) c = Imaging.deskew(c).canvas;
+  // Anmerkungen passen nach dem Entzerren nicht mehr an ihre Stelle – entfernen, aber mit Rückgängig (vorher still verloren)
+  const lost = p.annots.length; pushUndo(p, true);
   p.orig = c; p.autoMode = null; p.annots = []; p.ocr = null; p.failed = false; p.orientChecked = false;
   reprocess(p); state.crop = null; state.dirty = true; refresh();
-  status(p.photo ? 'Foto zugeschnitten.' : 'Seite zugeschnitten.');
+  status(lost ? I18N.t(`Seite zugeschnitten – ${lost} Anmerkung(en) der Seite entfernt. Strg+Z holt sie zurück.`) : p.photo ? 'Foto zugeschnitten.' : 'Seite zugeschnitten.');
   if (S.autoOcr) runOcrAll();
 };
 
@@ -3245,9 +3350,20 @@ async function libFor(d) {
 }
 
 // Kopfzeile oben mittig, Fußzeile unten links, Bates-Nummer unten rechts – mit Platzhaltern {seite} {seiten} {datum} {datei} {bates}
+// Seitenzahl (app-v388): Lage (unten mittig/rechts/links, oben rechts/mittig), Form („1 / 5“, „Seite 1 von 5“, „1“),
+// Startwert und „erste Seite ohne Nummer“ (Deckblatt zählt mit). Ergebnis null = auf dieser Seite keine Nummer.
+function pnInfo(i, n, o) {
+  if (!o.pageNumbers || o.pageNumbers === 'none' || (o.pnSkipFirst && i === 0)) return null;
+  const st = Math.max(0, Math.floor(+o.pnStart || 1)), k = st + i, m = st + n - 1;
+  const t = o.pnFmt === 'seite' ? I18N.t(`Seite ${k} von ${m}`) : o.pnFmt === 'n' ? String(k) : `${k} / ${m}`;
+  const pos = o.pageNumbers, h = /right/.test(pos) ? 'right' : /left/.test(pos) ? 'left' : 'center';
+  return { t, h, top: /^top/.test(pos) };
+}
 function stampTexts(i, n, o) {
-  const v = { seite: i + 1, seiten: n, datum: o.date || new Date().toLocaleDateString('de-DE'), datei: o.docName || '', bates: o.bates ? Tools.bates(o.bates.prefix, o.bates.start + i) : '' };
-  return { head: Tools.fillStamp(o.header, v).trim(), foot: Tools.fillStamp(o.footer, v).trim(), bates: v.bates };
+  const v = { seite: i + 1, seiten: n, datum: o.date || new Date().toLocaleDateString('de-DE'), datei: o.docName || '', bates: o.bates ? Tools.bates(o.bates.prefix, o.bates.start + i) : '',
+    uhrzeit: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }), name: S.author || LS.get('signName', '') || '' };
+  // Wasserzeichen mit Platzhaltern, z. B. „KOPIE {datum} – {name}“ (app-v388)
+  return { head: Tools.fillStamp(o.header, v).trim(), foot: Tools.fillStamp(o.footer, v).trim(), bates: v.bates, wm: Tools.fillStamp(o.watermark, v).trim() };
 }
 const hasStamp = o => !!o.filesDirty || (o.pageNumbers && o.pageNumbers !== 'none') || !!o.watermark || !!o.header || !!o.footer || !!o.bates || !!o.letterhead || !!o.clean || !!o.trim || !!o.a4 || !!o.gray || !!o.invert || !!o.flat || !!o.romanFront || (!!o.sheet && o.sheet !== '1');
 // Bereich mit Inhalt je Seite (PDF-Koordinaten) für „Weiße Ränder entfernen“: die fertige PDF grob zeichnen und dunkle Pixel suchen.
@@ -3289,20 +3405,24 @@ async function underlay(out, lhBytes) {
   }
 }
 
+const WM_COLORS = { rot: [0.75, 0.1, 0.1], grau: [0.35, 0.35, 0.35], blau: [0.1, 0.25, 0.7], gruen: [0.1, 0.5, 0.2] };
 function stampPdf(page, font, W, H, ox, oy, i, n, o) {
   const T = stampTexts(i, n, o), sf = o.safe || (t => t), size = 9, grey = rgb(0.3, 0.3, 0.3);
   if (T.head) { const t = sf(T.head), tw = font.widthOfTextAtSize(t, size); page.drawText(t, { x: ox + (W - tw) / 2, y: oy + H - 24, size, font, color: grey }); }
   if (T.foot) page.drawText(sf(T.foot), { x: ox + 28, y: oy + 18, size, font, color: grey });
   if (T.bates) { const t = sf(T.bates), sz = 10, tw = font.widthOfTextAtSize(t, sz); page.drawText(t, { x: ox + W - 28 - tw, y: oy + (o.pageNumbers === 'right' ? 32 : 18), size: sz, font, color: rgb(0, 0, 0) }); }
-  if (o.pageNumbers && o.pageNumbers !== 'none') {
-    const t = `${i + 1} / ${n}`, size = 9, tw = font.widthOfTextAtSize(t, size);
-    page.drawText(t, { x: ox + (o.pageNumbers === 'right' ? W - 28 - tw : (W - tw) / 2), y: oy + 18, size, font, color: rgb(0.35, 0.35, 0.35) });
+  const pn = pnInfo(i, n, o);
+  if (pn) {
+    const t = sf(pn.t), size = 9, tw = font.widthOfTextAtSize(t, size);
+    page.drawText(t, { x: ox + (pn.h === 'right' ? W - 28 - tw : pn.h === 'left' ? 28 : (W - tw) / 2), y: oy + (pn.top ? H - 24 - (T.head && pn.h === 'center' ? 12 : 0) : 18 + (T.foot && pn.h === 'left' ? 12 : 0)), size, font, color: rgb(0.35, 0.35, 0.35) });
   }
-  if (o.watermark) {
-    const t = o.watermark, ang = Math.atan2(H, W);
-    const size = Math.min(Math.hypot(W, H) * 0.7 / font.widthOfTextAtSize(t, 1), H * 0.2), tw = font.widthOfTextAtSize(t, size);
-    const x = ox + W / 2 - Math.cos(ang) * tw / 2 + Math.sin(ang) * size * 0.35, y = oy + H / 2 - Math.sin(ang) * tw / 2 - Math.cos(ang) * size * 0.35;
-    page.drawText(t, { x, y, size, font, color: rgb(0.75, 0.1, 0.1), opacity: 0.18, rotate: degrees(ang * 180 / Math.PI) });
+  if (T.wm) {
+    // app-v388: Lage (schräg, waagrecht mittig, oben), Deckkraft und Farbe wählbar
+    const t = sf(T.wm), pos = o.wmPos || 'diag', ang = pos === 'diag' ? Math.atan2(H, W) : 0, op = +o.wmOpacity || 0.18, col = WM_COLORS[o.wmColor] || WM_COLORS.rot;
+    const size = pos === 'top' ? Math.min(28, (W - 56) / font.widthOfTextAtSize(t, 1)) : Math.min((pos === 'diag' ? Math.hypot(W, H) : W) * 0.7 / font.widthOfTextAtSize(t, 1), H * 0.2), tw = font.widthOfTextAtSize(t, size);
+    const x = pos === 'diag' ? ox + W / 2 - Math.cos(ang) * tw / 2 + Math.sin(ang) * size * 0.35 : ox + (W - tw) / 2;
+    const y = pos === 'diag' ? oy + H / 2 - Math.sin(ang) * tw / 2 - Math.cos(ang) * size * 0.35 : pos === 'top' ? oy + H - 60 : oy + H / 2 - size * 0.35;
+    page.drawText(t, { x, y, size, font, color: rgb(...col), opacity: op, rotate: degrees(ang * 180 / Math.PI) });
   }
 }
 
@@ -3778,8 +3898,8 @@ async function buildPdf(pages, meta, { pdfa = false, bea = false, onPage, size =
 }
 buildPdf.queue = Promise.resolve();
 async function buildPdfInner(pages, meta, { pdfa = false, bea = false, onPage, size = 'balanced', pageNumbers = 'none', watermark = '', noOcr = false,
-  header = '', footer = '', bates = null, docName = '', date = '', bookmarks = true, letterhead: lhBytes = null, clean = false, trim = false, a4 = false, files = null, gray = false, invert = false, flat = false, romanFront = 0, memo = false } = {}) {
-  const preset = SIZES[size] || SIZES.balanced, stamps = { pageNumbers, watermark: (watermark || '').trim(), header, footer, bates, docName, date };
+  header = '', footer = '', bates = null, docName = '', date = '', bookmarks = true, letterhead: lhBytes = null, clean = false, trim = false, a4 = false, files = null, gray = false, invert = false, flat = false, romanFront = 0, memo = false, pnFmt = '', pnStart = 1, pnSkipFirst = false, wmPos = 'diag', wmOpacity = 0.18, wmColor = 'rot' } = {}) {
+  const preset = SIZES[size] || SIZES.balanced, stamps = { pageNumbers, pnFmt, pnStart, pnSkipFirst, wmPos, wmOpacity, wmColor, watermark: (watermark || '').trim(), header, footer, bates, docName, date };
   const hasStamps = hasStamp(stamps);
   const out = await PDFDocument.create({ updateMetadata: false });
   out.registerFontkit(await loadFontkit());
@@ -3871,7 +3991,7 @@ async function buildPdfInner(pages, meta, { pdfa = false, bea = false, onPage, s
       if (cover.length) {
         const k = Imaging.canvas(c.width, c.height), x = k.getContext('2d');
         x.drawImage(c, 0, 0);
-        for (const a of cover) { x.fillStyle = a.type === 'rd' ? '#000' : a.fill || '#fff'; x.fillRect(a.x * c.width - 1, a.y * c.height - 1, a.w * c.width + 2, a.h * c.height + 2); }
+        for (const a of cover) { x.fillStyle = a.type === 'rd' ? '#000' : a.fill || '#fff'; x.fillRect(a.x * c.width - 1, a.y * c.height - 1, a.w * c.width + 2, a.h * c.height + 2); if (a.type === 'rd' && a.label) window.Schwaerzen?.drawLabel(x, a, c.width, c.height, { scale: c.width / 595 }); }
         protMarkCanvas(x, p, c.width, c.height, c.width / 595);   // Kontoauszug/Urkunde: Änderungen rot markiert + Vermerk
         c = k;
       }
@@ -4092,6 +4212,9 @@ async function buildPdfInner(pages, meta, { pdfa = false, bea = false, onPage, s
   if (T) T.finish();
   await retargetLinks(linked, placed);
   if (pdfa) await makePdfA(out, { title, author, subject, keywords: keywords.join('; '), now, ua: !!T, lang });
+  // Geschwärzte Begriffe auch aus Metadaten, Lesezeichen, Anhängen, Formularwerten und Kommentaren entfernen (app-v388)
+  const redT = window.Schwaerzen && redactedTokens(pages);
+  if (redT?.size) { try { const r = await Schwaerzen.scrubPdf(out, redT, { pdfa, prune: false }); const msg = Schwaerzen.summary(r); if (msg) toast(msg, r.remaining?.length ? 15000 : 9000); } catch (e) { console.warn('Schwärzen-Prüfung', e); } }
   pruneOrphans(out);
   return out.save();
 }
@@ -4351,19 +4474,38 @@ async function getCrypt() {
   return cryptLib;
 }
 const randomPw = () => [...crypto.getRandomValues(new Uint8Array(18))].map(b => 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 56]).join('');
+// Passwortstärke (S22, app-v388): grobe Schätzung nach Länge und Zeichenarten – nur Anzeige, nichts verlässt das Gerät
+function pwScore(pw) {
+  if (!pw) return -1;
+  const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter(r => r.test(pw)).length;
+  let s = pw.length >= 16 ? 3 : pw.length >= 12 ? 2 : pw.length >= 8 ? 1 : 0;
+  if (kinds >= 3 && s < 3 && pw.length >= 10) s++;
+  if (/^(.)\1+$/.test(pw) || /^(123|abc|passw|qwert|hallo)/i.test(pw)) s = 0;
+  return s;
+}
+window.pwScore = pwScore;
+function pwStrength() {
+  const el = $('#x-pwStr'); if (!el) return;
+  const lock = $('#x-lockOnly').checked; $('#x-pw').disabled = $('#x-pw2').disabled = lock;
+  const s = lock ? -1 : pwScore($('#x-pw').value);
+  el.textContent = s < 0 ? '' : I18N.t(['Passwort: sehr schwach', 'Passwort: schwach', 'Passwort: gut', 'Passwort: stark'][s]);
+  el.style.color = s < 0 ? '' : ['#b91c1c', '#c2410c', '#15803d', '#15803d'][s];
+}
+$('#x-pw')?.addEventListener('input', pwStrength);
+$('#x-lockOnly')?.addEventListener('change', pwStrength);
 async function encryptPdf(bytes, o) {
   const C = await getCrypt();
   const doc = await C.PDFDocument.load(bytes, { updateMetadata: false }), ownerPw = randomPw();
   // AES-256 (AESV3): pdf-lib wählt es nur bei Kopfzeile „1.7ext3“ – danach PDF 1.7 mit Adobe-Erweiterungsstufe 8 (wie Acrobat)
   doc.context.header = C.PDFHeader.forVersion(1, '7ext3');
-  doc.encrypt({ userPassword: o.password, ownerPassword: ownerPw, permissions: {
+  doc.encrypt({ userPassword: o.password || '', ownerPassword: ownerPw, permissions: {
     printing: o.allowPrint ? 'highResolution' : undefined, copying: !!o.allowCopy, modifying: false, annotating: false,
     fillingForms: true, contentAccessibility: true, documentAssembly: false } });
   doc.context.header = C.PDFHeader.forVersion(1, 7);
   doc.catalog.set(C.PDFName.of('Extensions'), doc.context.obj({ ADBE: { BaseVersion: C.PDFName.of('1.7'), ExtensionLevel: 8 } }));
   // Passwort-Einträge nach ISO 32000-2 Revision 6 (Hash 2.B) statt Revision 5
   const fk = doc.context.security.encryptionKey, fileKey = Uint8Array.from({ length: fk.sigBytes }, (_, i) => fk.words[i >> 2] >>> (24 - 8 * (i & 3)) & 255);
-  const r6 = await PdfCrypt.entries(o.password, ownerPw, fileKey), ed = doc.context.lookup(doc.context.trailerInfo.Encrypt);
+  const r6 = await PdfCrypt.entries(o.password || '', ownerPw, fileKey), ed = doc.context.lookup(doc.context.trailerInfo.Encrypt);
   const hex = b => C.PDFHexString.of([...b].map(x => x.toString(16).padStart(2, '0')).join(''));
   ed.set(C.PDFName.of('R'), C.PDFNumber.of(6));
   for (const k of ['U', 'UE', 'O', 'OE']) ed.set(C.PDFName.of(k), hex(r6[k]));
@@ -4395,7 +4537,7 @@ async function drawAnnotsInner(x, p, W, H) {
         if (a.style === 'ul' || a.style === 'st') { x.fillStyle = hlLine(a); const lw = Math.max(1.5, rh * 0.07); x.fillRect(rx, a.style === 'ul' ? ry + rh * 0.9 - lw / 2 : ry + rh * 0.55 - lw / 2, rw, lw); }
         else { x.fillStyle = hlRgba(a.color, 0.42); x.fillRect(rx, ry, rw, rh); } }
       x.restore(); }
-    else if (a.type === 'rd' || a.type === 'wo') { x.fillStyle = a.type === 'rd' ? '#000' : a.fill || '#fff'; x.fillRect(ax - 1, ay - 1, aw + 2, ah + 2); }
+    else if (a.type === 'rd' || a.type === 'wo') { x.fillStyle = a.type === 'rd' ? '#000' : a.fill || '#fff'; x.fillRect(ax - 1, ay - 1, aw + 2, ah + 2); if (a.type === 'rd' && a.label) window.Schwaerzen?.drawLabel(x, a, W, H, { scale: W / 595 }); }
     else if (a.type === 'sign' || a.type === 'img') { const im = new Image(); im.src = a.img; await im.decode(); x.drawImage(im, ax, ay, aw, ah); }
     else if (a.type === 'shape') {
       const lw = Math.max(1, a.lw * W); x.save(); x.strokeStyle = x.fillStyle = a.color; x.lineWidth = lw; x.lineCap = 'round'; x.beginPath();
@@ -4443,24 +4585,27 @@ function stampCanvas(x, W, H, i, n, o, ptScale) {
   if (T.foot) x.fillText(T.foot, 28 * ptScale, H - 18 * ptScale);
   if (T.bates) { x.fillStyle = '#000'; x.font = `${10 * ptScale}px "DejaVu Sans"`; x.fillText(T.bates, W - 28 * ptScale - x.measureText(T.bates).width, H - (o.pageNumbers === 'right' ? 32 : 18) * ptScale); }
   x.restore();
-  if (o.pageNumbers && o.pageNumbers !== 'none') {
-    const t = `${i + 1} / ${n}`; x.font = `${9 * ptScale}px "DejaVu Sans"`; x.fillStyle = '#595959'; x.textBaseline = 'alphabetic';
+  const pn = pnInfo(i, n, o);
+  if (pn) {
+    const t = pn.t; x.font = `${9 * ptScale}px "DejaVu Sans"`; x.fillStyle = '#595959'; x.textBaseline = 'alphabetic';
     const tw = x.measureText(t).width;
-    x.fillText(t, o.pageNumbers === 'right' ? W - 28 * ptScale - tw : (W - tw) / 2, H - 18 * ptScale);
+    x.fillText(t, pn.h === 'right' ? W - 28 * ptScale - tw : pn.h === 'left' ? 28 * ptScale : (W - tw) / 2,
+      pn.top ? (24 + (T.head && pn.h === 'center' ? 12 : 0)) * ptScale : H - (18 + (T.foot && pn.h === 'left' ? 12 : 0)) * ptScale);
   }
-  if (o.watermark) {
-    x.save(); x.translate(W / 2, H / 2); x.rotate(-Math.atan2(H, W));
-    x.font = '100px "DejaVu Sans"'; const unit = x.measureText(o.watermark).width / 100;
-    const sz = Math.min(Math.hypot(W, H) * 0.7 / unit, H * 0.2);
-    x.font = `${sz}px "DejaVu Sans"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = 0.18; x.fillStyle = '#bf1a1a';
-    x.fillText(o.watermark, 0, 0); x.restore();
+  if (T.wm) {
+    const pos = o.wmPos || 'diag', col = (WM_COLORS[o.wmColor] || WM_COLORS.rot).map(c => Math.round(c * 255));
+    x.save(); x.translate(W / 2, pos === 'top' ? 60 * ptScale : H / 2); if (pos === 'diag') x.rotate(-Math.atan2(H, W));
+    x.font = '100px "DejaVu Sans"'; const unit = x.measureText(T.wm).width / 100;
+    const sz = pos === 'top' ? Math.min(28 * ptScale, (W - 56 * ptScale) / unit) : Math.min((pos === 'diag' ? Math.hypot(W, H) : W) * 0.7 / unit, H * 0.2);
+    x.font = `${sz}px "DejaVu Sans"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = +o.wmOpacity || 0.18; x.fillStyle = `rgb(${col.join(',')})`;
+    x.fillText(T.wm, 0, 0); x.restore();
   }
 }
 
 const baseName = () => filename().replace(/\.pdf$/i, '');
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 // Stempel-Optionen aus dem Export-Dialog für PDF und Bilder
-const stampOpts = (o, base) => ({ pageNumbers: o.pageNumbers, watermark: o.watermark, header: o.header, footer: o.footer,
+const stampOpts = (o, base) => ({ pageNumbers: o.pageNumbers, pnFmt: o.pnFmt, pnStart: o.pnStart, pnSkipFirst: o.pnSkipFirst, wmPos: o.wmPos, wmOpacity: o.wmOpacity, wmColor: o.wmColor, watermark: o.watermark, header: o.header, footer: o.footer,
   bates: o.batesOn ? { prefix: o.batesPrefix, start: o.batesStart } : null, docName: base, date: new Date().toLocaleDateString('de-DE'),
   clean: !!o.clean, gray: !!o.gray && (o.format === 'pdf' || o.format === 'pdfa'), invert: !!o.invert && o.format === 'pdf', flat: !!o.flat && o.format === 'pdf', romanFront: o.format === 'pdf' || o.format === 'pdfa' ? +o.romanFront || 0 : 0, filesDirty: !!state.filesDirty, trim: !!o.trim, a4: !!o.a4, letterhead: o.letterhead && o.format === 'pdf' && typeof letterhead !== 'undefined' && letterhead?.bytes ? letterhead.bytes : null });
 // Kleiner Dialog „fertig – jetzt speichern“: Der Klick darauf darf das Speichern-Fenster öffnen
@@ -4521,16 +4666,41 @@ async function doExport(o) {
   const st = stampOpts(o, base);
   if (o.format === 'docx') {
     await waitForOcr(pages);
-    data = Tools.docx(await Promise.all(pages.map(pageRich)), { title: meta.subject || base, author: meta.sender, lang: docLang(pages) });
+    const rich = await Promise.all(pages.map(pageRich));
+    // Bilder der PDF-Seiten mit ins Word-Dokument (E25, app-v388): Lage aus der Befehlsliste, Ausschnitt aus dem gerenderten Bild –
+    // samt Schwärzungen und Stempeln, damit nichts Abgedecktes in Word wieder auftaucht
+    if (Tools.imageBoxes) for (const [i, p] of pages.entries()) {
+      if (p.kind !== 'pdf' || !rich[i]) continue;
+      try {
+        const pg = await state.docs[p.docIdx].js.getPage(p.pageIdx + 1), vp = pg.getViewport({ scale: 1, rotation: p.rotation });
+        const boxes = Tools.imageBoxes(await pg.getOperatorList(), pdfjsLib.OPS, vp); if (!boxes.length) continue;
+        status(`Bilder für Word: Seite ${i + 1} …`, i / pages.length);
+        const c = await renderPdf(p, 150), x = c.getContext('2d'); await drawAnnotsCanvas(x, p, c.width, c.height);
+        const images = [];
+        for (const b of boxes.slice(0, 20)) {
+          const w = Math.max(1, Math.round(b.w * c.width)), h = Math.max(1, Math.round(b.h * c.height)), k = Imaging.canvas(w, h);
+          k.getContext('2d').drawImage(c, Math.round(b.x * c.width), Math.round(b.y * c.height), w, h, 0, 0, w, h);
+          images.push({ data: await canvasToJpeg(k, 0.85), x: b.x, y: b.y, w: b.w, h: b.h }); freeCanvas(k);
+        }
+        freeCanvas(c); rich[i] = { ...rich[i], images };
+      } catch (e) { console.warn('Word-Bilder', e); }
+    }
+    data = Tools.docx(rich, { title: meta.subject || base, author: meta.sender, lang: docLang(pages) });
     name = base + '.docx'; mime = DOCX;
   } else if (o.format === 'xlsx') {
     await waitForOcr(pages);
-    const sheets = [];
-    for (const [i, p] of pages.entries()) {
-      const words = unredacted(p, p.ocr?.words || (p.kind === 'pdf' && p.native ? await nativeWords(p) : null) || []);
-      sheets.push({ name: `Seite ${i + 1}`, rows: Tools.tableRows(words) });
-    }
+    const pw = [];
+    for (const p of pages) pw.push(unredacted(p, p.ocr?.words || (p.kind === 'pdf' && p.native ? await nativeWords(p) : null) || []));
+    // Tabellen über mehrere Seiten zusätzlich als ein Blatt (E23, app-v388); die Blätter „Seite n“ bleiben vollständig
+    const sheets = Tools.tableSheets ? Tools.tableSheets(pw) : pw.map((w, i) => ({ name: `Seite ${i + 1}`, rows: Tools.tableRows(w) }));
     data = Tools.xlsx(sheets); name = base + '.xlsx'; mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  } else if (o.format === 'csv') {
+    // CSV für Excel und Buchhaltung (E23, app-v388): erste (ggf. seitenübergreifende) Tabelle, sonst alle Zeilen
+    await waitForOcr(pages);
+    const pw = [];
+    for (const p of pages) pw.push(unredacted(p, p.ocr?.words || (p.kind === 'pdf' && p.native ? await nativeWords(p) : null) || []));
+    const sh = Tools.tableSheets(pw), t = sh.find(s => s.pages) || { rows: sh.filter(s => !s.pages).flatMap(s => s.rows) };
+    data = new TextEncoder().encode(Tools.csv(t.rows)); name = base + '.csv'; mime = 'text/csv';
   } else if (o.format === 'md' || o.format === 'html') {
     // Markdown/HTML mit Gliederung (Überschriften, Absätze, Aufzählungen, Tabellen) – z. B. für KI-Werkzeuge oder Webseiten
     await waitForOcr(pages);
@@ -4558,9 +4728,14 @@ async function doExport(o) {
       const words = unredacted(p, p.ocr?.words || (p.kind === 'pdf' && p.native !== false ? await nativeWords(p) : null) || []);
       const lines = textLines(words).map(l => { const x0 = Math.min(...l.map(w => w.x)), y0 = Math.min(...l.map(w => w.y)), x1 = Math.max(...l.map(w => w.x + w.w)), y1 = Math.max(...l.map(w => w.y + w.h)); return { t: l.map(w => w.t).join(' '), x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; });
       const wPt = p.kind === 'image' ? imgPageW(p) : k.width * 72 / preset.dpi, hPt = p.kind === 'image' ? imgPageW(p) * k.height / k.width : k.height * 72 / preset.dpi;
+      // Bearbeitbar (E24, app-v388): Textfelder decken den Text im Bild mit der Hintergrundfarbe links neben der Zeile ab
+      if (o.pptxEdit) for (const l of lines) {
+        const px = clamp(Math.round(l.x * k.width) - 4, 0, k.width - 1), py = clamp(Math.round((l.y + l.h / 2) * k.height), 0, k.height - 1), c = x.getImageData(px, py, 1, 1).data;
+        l.fill = [c[0], c[1], c[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      }
       slides.push({ jpeg: await canvasToJpeg(k, preset.q), w: wPt, h: hPt, lines, lang: docLang([p]) });
     }
-    await window.lateReady(); data = Pptx.build(slides, { title: meta.subject || base, author: S.author || '' }); name = base + '.pptx'; mime = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+    await window.lateReady(); data = Pptx.build(slides, { title: meta.subject || base, author: S.author || '', editable: !!o.pptxEdit }); name = base + '.pptx'; mime = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
   } else if (o.format === 'img') {
     await document.fonts.load('16px "DejaVu Sans"');
     const preset = SIZES[o.size] || SIZES.balanced, files = [];
@@ -4582,9 +4757,9 @@ async function doExport(o) {
     else if (pages.some(p => p.kind === 'image' && !p.ocr && !p.blank)) await waitForOcr(pages.filter(p => p.kind === 'image'));
     await flushForms();
     const opts = { pdfa: o.format === 'pdfa', size: o.size, ...st };
-    const orig = einvOriginal(pages, { ...st, password: o.password });
-    const sOrig = !orig && signedOriginal(pages, { ...st, password: o.password });
-    const fKeep = !orig && !sOrig && o.format === 'pdf' ? (o.sign ? sigFieldOriginal(pages, { ...st, password: o.password }) : keptForm(pages, { ...st, password: o.password })) : null;
+    const orig = einvOriginal(pages, { ...st, password: o.password || o.lockOnly });
+    const sOrig = !orig && signedOriginal(pages, { ...st, password: o.password || o.lockOnly });
+    const fKeep = !orig && !sOrig && o.format === 'pdf' ? (o.sign ? sigFieldOriginal(pages, { ...st, password: o.password || o.lockOnly }) : keptForm(pages, { ...st, password: o.password || o.lockOnly })) : null;
     if (orig) { data = orig; status('E-Rechnung: Original unverändert gespeichert (mit eingebettetem XML).'); }
     else if (sOrig) { data = sOrig.slice(); status(o.sign ? 'Signiertes Original unverändert übernommen – Ihre Signatur wird angehängt.' : 'Signiertes Original unverändert gespeichert – die Signaturen bleiben gültig.'); }
     else if (fKeep) { data = fKeep.slice(); keptOrig = false; }
@@ -4594,11 +4769,11 @@ async function doExport(o) {
       const alt = await buildPdf(pages, meta, { ...opts, size: 'balanced' });
       if (alt.length < data.length) data = alt;
       // Schon optimal (z. B. schlanke Text-PDF): wird nichts kleiner und wurde nichts geändert, das Original unverändert behalten
-      const u = !o.password && !o.sign ? untouchedOriginal(pages, st) : null;
+      const u = !o.password && !o.lockOnly && !o.sign ? untouchedOriginal(pages, st) : null;
       if (u && u.length <= data.length) { data = u.slice(); keptOrig = true; }
     }
     if (o.format === 'pdf' && o.sheet && o.sheet !== '1' && !keptOrig) { status('Seiten auf Bögen verteilen …'); data = await sheetLayout(data, o.sheet); }
-    if (o.password) { status('Verschlüsseln …'); data = await encryptPdf(data, o); }
+    if (o.password || o.lockOnly) { status('Verschlüsseln …'); data = await encryptPdf(data, o); }
     if (o.sign) { const sd = await signFlow(data); if (!sd) { status('Nicht gespeichert – Signieren abgebrochen.'); return; } data = sd; }
     name = o.name || filename(); mime = 'application/pdf';
   }
@@ -4686,10 +4861,10 @@ function exportLosses(format) {
 function readExport() {
   return {
     format: xv('x-format'), size: xv('x-size'), imgFmt: $('#x-imgfmt').value || 'jpg', pages: exportPages(), name: $('#x-name').value.trim(),
-    pageNumbers: $('#x-pnum').value, watermark: $('#x-wm').value.trim(), dropBlank: $('#x-blank').checked,
+    pageNumbers: $('#x-pnum').value, pnFmt: $('#x-pnfmt')?.value || '', pnStart: +($('#x-pnstart')?.value || 1), pnSkipFirst: !!$('#x-pnskip')?.checked, wmPos: $('#x-wmpos')?.value || 'diag', wmOpacity: +($('#x-wmop')?.value || 0.18), wmColor: $('#x-wmcol')?.value || 'rot', watermark: $('#x-wm').value.trim(), dropBlank: $('#x-blank').checked,
     header: $('#x-head').value.trim(), footer: $('#x-foot').value.trim(), batesOn: $('#x-bates').checked,
     batesPrefix: $('#x-bpre').value.trim(), batesStart: Math.max(1, parseInt($('#x-bstart').value, 10) || 1),
-    password: $('#x-pw').value, allowPrint: $('#x-print').checked, allowCopy: $('#x-copy').checked, sign: $('#x-sign').checked,
+    pptxEdit: !!$('#x-pptx-edit')?.checked, password: $('#x-lockOnly').checked ? '' : $('#x-pw').value, lockOnly: $('#x-lockOnly').checked, allowPrint: $('#x-print').checked, allowCopy: $('#x-copy').checked, sign: $('#x-sign').checked,
     orig: !$('#x-orig-row').hidden && $('#x-orig').checked, letterhead: $('#x-lh').checked, clean: $('#x-clean').checked,
     trim: $('#x-trim').checked, a4: $('#x-a4').checked, gray: $('#x-gray').checked, sheet: $('#x-sheet').value,
     invert: $('#x-invert').checked, flat: $('#x-flat').checked, romanFront: $('#x-roman').checked ? Math.max(1, parseInt($('#x-roman-n').value, 10) || 1) : 0, ai: !!state.exportAi && xv('x-format') === 'md',
@@ -4700,9 +4875,18 @@ function readExport() {
 const FLOW_KEYS = ['format', 'size', 'pageNumbers', 'watermark', 'dropBlank', 'header', 'footer', 'batesOn', 'batesPrefix', 'letterhead', 'clean', 'trim', 'a4', 'gray', 'invert', 'flat', 'romanFront', 'sheet'];
 const flows = () => { const l = LS.get('flows', []); return Array.isArray(l) ? l.filter(f => f && f.name && f.o) : []; };
 const flowFrom = o => Object.fromEntries(FLOW_KEYS.map(k => [k, o[k]]));
+// Zusatzangaben zur Seitenzahl nur zeigen, wenn eine gewählt ist (app-v388)
+const pnSync = (o = null) => {
+  if (o) { $('#x-pnfmt').value = o.pnFmt || ''; $('#x-pnstart').value = o.pnStart ?? 1; $('#x-pnskip').checked = !!o.pnSkipFirst; }
+  $('#x-pnopts').hidden = $('#x-pnum').value === 'none';
+};
+$('#x-pnum').addEventListener('change', () => pnSync());
+// Wasserzeichen-Optionen nur zeigen, wenn ein Text eingetragen ist (app-v388)
+const wmSync = () => { $('#x-wmopts').hidden = !$('#x-wm').value.trim(); };
+$('#x-wm').addEventListener('input', wmSync);
 function flowApply(f) {
   setRadio('x-format', f.format || 'pdf'); setRadio('x-size', f.size || 'balanced');
-  $('#x-pnum').value = f.pageNumbers || 'none'; $('#x-wm').value = f.watermark || ''; $('#x-head').value = f.header || ''; $('#x-foot').value = f.footer || '';
+  $('#x-pnum').value = f.pageNumbers || 'none'; pnSync(f); $('#x-wm').value = f.watermark || ''; wmSync(); $('#x-head').value = f.header || ''; $('#x-foot').value = f.footer || '';
   if (!$('#x-blank-row').hidden) $('#x-blank').checked = !!f.dropBlank;
   $('#x-bates').checked = !!f.batesOn; $('#x-bpre').value = f.batesPrefix || '';
   $('#x-lh').checked = !!f.letterhead && !$('#x-lh').disabled; $('#x-clean').checked = !!f.clean; $('#x-trim').checked = !!f.trim; $('#x-a4').checked = !!f.a4; $('#x-gray').checked = !!f.gray; $('#x-invert').checked = !!f.invert; $('#x-flat').checked = !!f.flat; $('#x-roman').checked = !!f.romanFront; $('#x-roman-n').value = f.romanFront || 1;
@@ -4743,13 +4927,13 @@ function openExport(pre = {}) {
   $('#x-all-n').textContent = state.pages.length; $('#x-picked-n').textContent = nPicked;
   $('#x-picked').disabled = nPicked < 1;
   $('#x-name').value = filename().replace(/\.pdf$/i, ''); delete $('#x-name').dataset.touched;
-  $('#x-pnum').value = last.pageNumbers || 'none'; $('#x-wm').value = '';
+  $('#x-pnum').value = last.pageNumbers || 'none'; pnSync(last); $('#x-wm').value = ''; wmSync();
   $('#x-head').value = last.header || ''; $('#x-foot').value = last.footer || ''; $('#x-bates').checked = !!pre.bates;
   $('#x-bpre').value = last.batesPrefix ?? ''; $('#x-bstart').value = LS.get('batesNext', 1);
   $('#x-trim').checked = !!pre.trim; $('#x-a4').checked = !!pre.a4; $('#x-gray').checked = !!pre.gray; $('#x-sheet').value = pre.sheet || '1';
   $('#x-invert').checked = !!pre.invert; $('#x-flat').checked = !!pre.flat; $('#x-roman').checked = !!pre.roman; $('#x-roman-n').value = 1; if (pre.clean) $('#x-clean').checked = true;
   state.exportAi = !!pre.ai;
-  $('#x-pw').value = ''; $('#x-pw2').value = ''; $('#x-print').checked = true; $('#x-copy').checked = false;
+  $('#x-pw').value = ''; $('#x-pw2').value = ''; $('#x-lockOnly').checked = false; pwStrength(); $('#x-print').checked = true; $('#x-copy').checked = false;
   const blanks = state.pages.filter(p => p.blank && !p.keepBlank).length;
   $('#x-blank').checked = blanks > 0; $('#x-blank-n').textContent = blanks; $('#x-blank-row').hidden = !blanks;
   // In Originaldatei speichern: nur wenn alles aus einer geöffneten PDF mit Datei-Verweis stammt (Chrome/Edge)
@@ -4769,7 +4953,7 @@ function openExport(pre = {}) {
 $('#btnSaveAs').onclick = () => openExport({ saveAs: true });
 let estTimer = null, estSeq = 0;
 function updateExportUi() {
-  const o = readExport(), isPdf = o.format === 'pdf' || o.format === 'pdfa', textOnly = ['txt', 'docx', 'xlsx', 'md', 'html'].includes(o.format);
+  const o = readExport(), isPdf = o.format === 'pdf' || o.format === 'pdfa', textOnly = ['txt', 'docx', 'xlsx', 'csv', 'md', 'html'].includes(o.format);
   $('#x-size-row').hidden = textOnly;
   $('#x-imgfmt-row').hidden = o.format !== 'img';
   $('#x-sec-pdf').hidden = !isPdf;
@@ -4778,14 +4962,15 @@ function updateExportUi() {
   $('#x-sheet-wrap').hidden = o.format !== 'pdf';   // Bögen (2/4 pro Blatt, Broschüre) nur für normale PDF – zum Drucken gedacht   // Briefbogen nur für normale PDF (bei PDF/A wird die Seite als Bild neu aufgebaut)
   if (origDoc()) $('#x-orig-row').hidden = !isPdf;
   for (const id of ['#x-stamp-row', '#x-hf-row', '#x-bates-row', '#x-ph']) $(id).hidden = textOnly;
-  $('#x-fmt-row').hidden = !isPdf;   // Ränder, A4 und Bögen nur für PDF
+  $('#x-fmt-row').hidden = !isPdf;
+  $('#x-pptx-row').hidden = o.format !== 'pptx';   // Ränder, A4 und Bögen nur für PDF
   $('#x-range').disabled = false;
   let err = '';
   if (!o.pages) err = 'Seitenbereich ungültig – z. B. „1-3, 5“.';
   else if (!o.pages.length) err = 'Keine Seiten ausgewählt.';
   else if (o.password && o.password !== $('#x-pw2').value) err = 'Die Passwörter stimmen nicht überein.';
-  else if (o.password && o.format === 'pdfa') err = 'PDF/A erlaubt keine Verschlüsselung – bitte Format „PDF“ wählen.';
-  else if (o.sign && o.password) err = 'Signieren und Passwortschutz gleichzeitig geht nicht – bitte eines von beiden wählen.';
+  else if ((o.password || o.lockOnly) && o.format === 'pdfa') err = 'PDF/A erlaubt keine Verschlüsselung – bitte Format „PDF“ wählen.';
+  else if (o.sign && (o.password || o.lockOnly)) err = 'Signieren und Passwortschutz gleichzeitig geht nicht – bitte eines von beiden wählen.';
   else if (o.sign && !window.signCertName?.()) err = 'Zum Signieren zuerst „Zertifikat wählen …“ (.p12/.pfx).';
   { const w = exportLosses(o.format); $('#x-warn').hidden = !w; $('#x-warn').textContent = w; }
   $('#x-err').textContent = err; $('#x-go').disabled = $('#x-saveas').disabled = !!err;
@@ -5025,7 +5210,7 @@ async function useInbox(dir, catchUp) {
   for await (const [name, h] of dir.entries()) {
     if (h.kind !== 'file') continue;
     const f = await h.getFile();
-    if (f.lastModified > since && /\.(pdf|jpe?g|png|webp|bmp)$/i.test(name)) missed++;
+    if (f.lastModified > since && /\.(pdf|jpe?g|png|webp|bmp|tiff?|heic|heif)$/i.test(name)) missed++;
     else state.seen.add(name + '|' + f.lastModified);
   }
   idb.set('inDir', dir); LS.set('inboxSince', Date.now());
@@ -5180,6 +5365,7 @@ function applyScanKind() {
   c.textContent = ''; for (const [v, t] of SCAN_COLORS[kind] || SCAN_COLORS.doc) c.append(new Option(t, v));
   c.value = LS.get({ auto: 'scanAutoColor', photo: 'scanPhotoColor' }[kind] || 'scanColor', { auto: 'auto', photo: 'color' }[kind] || 'gray'); if (!c.value) c.selectedIndex = 0;
   src.disabled = photo; src.value = photo ? 'platen' : LS.get('scanSource', 'auto');
+  if ($('#scanDpi')) { $('#scanDpiRow').hidden = photo; $('#scanDpi').value = LS.get('scanDpi', '300'); }   // Fotos: immer 600 dpi
   $('#scanPhotoHint').hidden = !photo; $('#scanHint').hidden = photo;
   updateScanOpts();
 }
@@ -5217,6 +5403,7 @@ async function openScanDialog() {
     return;
   }
   showScan('wait'); $('#scanWait').textContent = 'Verbinde …';
+  $('#scanHereRow').hidden = !(state.pages.length > 1 && state.sel < state.pages.length - 1); $('#scanHere').checked = false;
   if (!$('#scanDlg').open) $('#scanDlg').showModal();
   if (await scanHelperRunning()) {
     // Ältere Programmversion? Update anbieten (die neue ersetzt die alte beim Öffnen automatisch)
@@ -5278,20 +5465,28 @@ $('#scanGo').onclick = async () => {
   const kind = $('#scanKind').value, photo = kind === 'photo';
   LS.set('scanner', sel.value); LS.set('scanKind', kind); LS.set({ auto: 'scanAutoColor', photo: 'scanPhotoColor' }[kind] || 'scanColor', $('#scanColor').value);
   if (!photo && !$('#scanSource').disabled) LS.set('scanSource', $('#scanSource').value);
+  if (!photo && $('#scanDpi')) LS.set('scanDpi', $('#scanDpi').value);   // Auflösung wählbar (app-v388)
   if (!$('#scanDuplexRow').hidden) LS.set('scanDuplex', $('#scanDuplex').checked);
   const flip = !$('#scanFlipRow').hidden && $('#scanFlip').checked;
   if (!$('#scanFlipRow').hidden) LS.set('scanFlip', flip);
   // Fotos: vom Glas, 600 dpi, Farbe oder Graustufen
   const req = photo ? { id: sel.value, duplex: false, color: $('#scanColor').value === 'gray' ? 'gray' : 'color', dpi: 600, source: 'platen', photo: true }
-    : { id: sel.value, duplex: $('#scanDuplex').checked && !$('#scanDuplexRow').hidden, color: $('#scanColor').value === 'auto' ? 'color' : $('#scanColor').value, dpi: 300, source: flip ? 'feeder' : $('#scanSource').value };
+    : { id: sel.value, duplex: $('#scanDuplex').checked && !$('#scanDuplexRow').hidden, color: $('#scanColor').value === 'auto' ? 'color' : $('#scanColor').value, dpi: +($('#scanDpi')?.value || 300), source: flip ? 'feeder' : $('#scanSource').value };
   $('#scanDlg').close();
   state.scanPhoto = photo ? req.color : kind === 'auto' ? 'auto' : null;
+  // An der aktuellen Stelle einfügen (app-v388): nach dem Scan hinter die angezeigte Seite umsetzen
+  const here = !$('#scanHereRow').hidden && $('#scanHere').checked ? cur() : null;
+  const placeHere = list => {
+    if (!here || !list.length || !state.pages.includes(here)) return;
+    const set = new Set(list), rest = state.pages.filter(p => !set.has(p)), at = rest.indexOf(here) + 1;
+    rest.splice(at, 0, ...list); state.pages = rest; state.sel = at; state.dirty = true; refresh();
+  };
   try {
     const fronts = await scanRun(req, flip ? 'Vorderseite' : 'Seite');
-    if (!flip || !fronts.length) return;
+    if (!flip || !fronts.length) return placeHere(fronts);
     if (!await askFlip(fronts.length)) { status(`${fronts.length} Vorderseite(n) gescannt – ohne Rückseiten.`); return; }
     const backs = await scanRun(req, 'Rückseite');
-    flipMerge(fronts, backs);
+    flipMerge(fronts, backs); placeHere(state.pages.filter(p => fronts.includes(p) || backs.includes(p)));
   } catch (e) { if (e.busy) { status(e.message); toast(e.message, 9000); } else showScanError(e); } finally { state.scanPhoto = null; }
 };
 // Ein Scanauftrag: Seiten abholen, sobald sie fertig sind (sie erscheinen sofort im Dokument); liefert die neuen Seiten
@@ -5300,6 +5495,9 @@ async function scanRun(req, word) {
   status('Scanne … bitte warten', 0.05);
   const added = [];
   state.scanning = (state.scanning || 0) + 1;
+  // Abbrechen (app-v388): weitere Seiten nicht mehr abholen; ein Blatt, das der Scanner schon einzieht, läuft noch durch
+  let stopped = false; const stopBtn = $('#scanStop');
+  stopBtn.hidden = false; stopBtn.onclick = () => { stopped = true; stopBtn.hidden = true; status(I18N.t('Scan wird abgebrochen …'), 0.9); };
   try {
     const r = await scanApi('/scan', { method: 'POST', body: JSON.stringify(req) }), d = await r.json();
     if (r.status === 409) { const err = new Error(I18N.t('pdfmy Scan arbeitet noch an einem vorigen Scan (vielleicht aus einem anderen Fenster). Bitte warten, bis er fertig ist, und dann erneut scannen.')); err.busy = true; throw err; }
@@ -5320,7 +5518,7 @@ async function scanRun(req, word) {
         if (req.duplex) state.pages.slice(n0).forEach(p => { p.sheet = d.job + ':' + Math.floor((got - 1) / 2); p.side = (got - 1) % 2 ? 'Rückseite' : 'Vorderseite'; });
         added.push(...state.pages.slice(n0));
       }
-      if (st.state !== 'running') break;
+      if (st.state !== 'running' || stopped) break;
       await new Promise(res => setTimeout(res, 600));
     }
     state.scanDone = true; window.renderTodo?.();
@@ -5329,7 +5527,8 @@ async function scanRun(req, word) {
     if (st.note) toast(st.note, 9000);
     else if (req.duplex && got % 2 === 1) toast(`Beidseitig angefordert, aber ${got} Seite(n) erhalten. Falls Rückseiten fehlen: im Scan-Fenster auf „Protokoll“ klicken und es uns schicken.`, 12000);
   } catch (e) { logLine('Scan fehlgeschlagen: ' + (e?.message || e)); throw e; }
-  finally { state.scanning--; }
+  finally { state.scanning--; stopBtn.hidden = true; }
+  if (stopped) { state.scanDone = true; window.renderTodo?.(); status(I18N.t(`Scan abgebrochen – ${added.length} Seite(n) übernommen. Liegt noch Papier im Einzug, bitte herausnehmen.`)); }
   return added;
 }
 // Beidseitig durch Wenden: nach den Vorderseiten um das Wenden des Stapels bitten
@@ -5415,7 +5614,7 @@ async function pollInbox() {
   try {
     const fresh = [];
     for await (const [name, h] of state.inDir.entries()) {
-      if (h.kind !== 'file' || !/\.(pdf|jpe?g|png|webp|bmp)$/i.test(name)) continue;
+      if (h.kind !== 'file' || !/\.(pdf|jpe?g|png|webp|bmp|tiff?|heic|heif)$/i.test(name)) continue;   // Multifunktionsgeräte scannen oft als (mehrseitiges) TIFF
       const f = await h.getFile(), key = name + '|' + f.lastModified;
       if (state.seen.has(key)) continue;
       if (state.sizes[key] !== f.size) { state.sizes[key] = f.size; continue; } // Scanner schreibt noch
@@ -5423,7 +5622,13 @@ async function pollInbox() {
     }
     if (fresh.length) { fresh.sort((a, b) => a.lastModified - b.lastModified); state.fromScanner = true; state.scanDone = false; await importFiles(fresh); state.scanDone = true; window.renderTodo?.(); }
     if (!Object.keys(state.sizes).some(k => !state.seen.has(k))) LS.set('inboxSince', Date.now() - 5000);
-  } catch (e) { console.warn(e); } finally { state.polling = false; }
+  } catch (e) {
+    // Ordner weg (Netzlaufwerk getrennt, umbenannt) oder Zugriff entzogen: einmal melden statt still keine Scans mehr (app-v388)
+    console.warn(e);
+    if (!state.inboxErr) { state.inboxErr = true; status(I18N.t('Scan-Ordner nicht erreichbar – neue Scans kommen erst wieder an, wenn er verfügbar ist. Über „Scanner“ neu verbinden.')); }
+    return;
+  } finally { state.polling = false; }
+  state.inboxErr = false;
 }
 
 /* ---------- Import-Wege, Neu ---------- */
@@ -5431,6 +5636,53 @@ $('#fileIn').onchange = e => { const f = [...e.target.files]; e.target.value = '
 $('#camIn').onchange = e => { importFiles([...e.target.files], { fromCamera: true }); e.target.value = ''; };
 addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); document.body.classList.add('dropping'); } });
 addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dropping'); });
+// Strg+V: Bild (Bildschirmausschnitt) oder Datei aus der Zwischenablage als Seite übernehmen (app-v388) – nicht in Eingabefeldern und Dialogen
+addEventListener('paste', e => {
+  if (VIEW_ONLY || e.defaultPrevented || e.target.closest?.('input, textarea, [contenteditable], dialog') || document.querySelector('dialog[open]')) return;
+  const stamp = new Date().toLocaleString('sv').replace(/[: ]/g, '-').slice(0, 16);
+  const files = [...(e.clipboardData?.files || [])].filter(f => /^image\/|^application\/pdf$/.test(f.type))
+    .map((f, i) => new File([f], f.name && f.name !== 'image.png' ? f.name : `Zwischenablage-${stamp}${i ? '-' + (i + 1) : ''}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`, { type: f.type }));
+  if (!files.length) { if (annClip && cur() && state.view === 'page') { e.preventDefault(); pasteAnn(annClip); } return; }
+  e.preventDefault(); importFiles(files);
+});
+// Touch (app-v388): Erklärungen stehen im title und sind am Handy/Tablet unsichtbar – langes Drücken zeigt sie unten an
+{
+  let t = null, sx = 0, sy = 0;
+  addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const el = e.target.closest?.('[title]:not(svg):not(iframe)'); if (!el || !el.title.trim() || el.closest('#overlay')) return;
+    sx = e.clientX; sy = e.clientY; clearTimeout(t);
+    t = setTimeout(() => { t = null; toast(el.title, 5000); el.dataset.tipShown = '1'; }, 550);
+  }, { passive: true });
+  const stop = e => { if (t && (e.type !== 'pointermove' || Math.hypot(e.clientX - sx, e.clientY - sy) > 10)) { clearTimeout(t); t = null; } };
+  for (const ev of ['pointerup', 'pointercancel', 'pointermove']) addEventListener(ev, stop, { passive: true });
+  // Nach einem langen Druck nicht zusätzlich auslösen (Kontextmenü bzw. Klick verschlucken)
+  addEventListener('click', e => { const el = e.target.closest?.('[data-tip-shown]'); if (el) { delete el.dataset.tipShown; e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('contextmenu', e => { if (e.target.closest?.('[data-tip-shown]')) e.preventDefault(); }, true);
+}
+// Objekte (Text, Stempel, Formen, Unterschrift …): Strg+C kopiert, Strg+V fügt auf der aktuellen Seite ein, Strg+D dupliziert (app-v388)
+let annClip = null;
+function pasteAnn(src, dx = 0.02) {
+  const p = cur(); if (!p) return;
+  pushUndo(p);
+  const a = JSON.parse(JSON.stringify(src)); a.id = ++uid;
+  a.x = clamp((a.x || 0) + dx, 0, 1 - (a.w || 0)); a.y = clamp((a.y || 0) + dx, 0, 1 - (a.h || 0));
+  delete a.cover; delete a.orig; delete a.beleg;
+  p.annots.push(a); state.annSel = a.id; state.dirty = true; renderAnns();
+  status(I18N.t('Objekt eingefügt – mit den Pfeiltasten verschieben, Entf löscht.'));
+}
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || VIEW_ONLY || state.view !== 'page' || !cur()) return;
+  if (e.target.matches?.('input,textarea,select,[contenteditable="true"]') || document.querySelector('dialog[open]') || state.editing) return;
+  const k = e.key.toLowerCase(), a = cur().annots.find(x => x.id === state.annSel);
+  if (!a || (k !== 'c' && k !== 'd' && k !== 'x') || (k !== 'd' && getSelection()?.toString())) return;   // markierter Text: normales Kopieren
+  if (a.type === 'rd' || a.cover) return;   // Schwärzungen und „Text ändern“ nicht vervielfältigen
+  e.preventDefault();
+  if (k === 'd') return pasteAnn(a);
+  annClip = JSON.parse(JSON.stringify(a));
+  if (k === 'x') { pushUndo(cur()); cur().annots = cur().annots.filter(x => x !== a); state.annSel = null; state.dirty = true; renderAnns(); }
+  status(I18N.t(k === 'x' ? 'Objekt ausgeschnitten – Strg+V fügt es ein (auch auf einer anderen Seite).' : 'Objekt kopiert – Strg+V fügt es ein (auch auf einer anderen Seite).'));
+});
 addEventListener('drop', e => {
   document.body.classList.remove('dropping');
   if (!e.dataTransfer.types.includes('Files')) return;
@@ -5445,7 +5697,18 @@ addEventListener('drop', e => {
     window.rememberRecent?.(fh);
   });
 });
+/* Speicher von pdf.js freigeben (app-v388): vorher blieb jedes geöffnete Dokument bis zum Schließen des Fensters im Speicher.
+   Erst nach 30 s und nur, was weder der aktuelle Reiter, ein anderer Reiter noch „Wieder öffnen“ (20 s) braucht. */
+function freeDocsLater(docs) {
+  const old = (docs || []).filter(d => d?.js);
+  if (old.length) setTimeout(() => {
+    const live = new Set([...(state.docs || []), ...(window.liveDocs?.() || [])].map(d => d?.js).filter(Boolean));
+    for (const d of old) if (d.js && !live.has(d.js)) { try { d.js.destroy(); } catch {} }
+  }, 30000);
+}
+function freeJsLater(js) { if (js) setTimeout(() => { if (!(state.docs || []).some(d => d?.js === js) && !(window.liveDocs?.() || []).some(d => d?.js === js)) try { js.destroy(); } catch {} }, 10000); }
 function resetDoc() {
+  freeDocsLater(state.docs);
   if ($('#taskBar')) $('#taskBar').hidden = true;   // Aufgabenleiste gehört zum vorigen Dokument
   $('#assignee').value = ''; $('#akte').value = ''; state.akteTouched = false; $('#tags').value = '';
   $('#formHint').hidden = true;
@@ -5535,7 +5798,15 @@ addEventListener('load', () => {
 });
 // Android: über „Teilen“ / „Öffnen mit → PDFMy“ übergebene Dateien (share_target; der Service Worker hat sie kurz im Gerätespeicher abgelegt)
 addEventListener('load', async () => {   // erst wenn alle Programmteile geladen sind
-  const q = new URLSearchParams(location.search); if (!q.has('geteilt')) return;
+  const q = new URLSearchParams(location.search);
+  if (!q.has('geteilt')) {
+    // Liegt noch eine geteilte Datei von einer gescheiterten Übernahme? Nicht unbemerkt im Gerätespeicher lassen (app-v388)
+    try {
+      if (VIEW_ONLY || !(await caches.has('pdfmy-teilen'))) return;
+      const c = await caches.open('pdfmy-teilen'), keys = await c.keys(); if (!keys.length) return caches.delete('pdfmy-teilen');
+      if (!confirm(I18N.t(`Eine geteilte Datei wartet noch auf dem Gerät (${keys.length}). Jetzt öffnen? „Abbrechen“ löscht sie.`))) return caches.delete('pdfmy-teilen');
+    } catch { return; }
+  }
   history.replaceState(null, '', location.pathname + location.hash);
   state.importing = (state.importing || 0) + 1;   // kein Update-Neuladen, bis die Datei übernommen ist
   try {
@@ -6083,6 +6354,7 @@ function renderGrid() {
     <button data-a="all">${k === n ? 'Auswahl aufheben' : 'Alle auswählen'}</button>
     <button data-a="rotl" title="Links drehen">⟲</button><button data-a="rotr" title="Rechts drehen">⟳</button>
     <button data-a="dup">Duplizieren</button><button data-a="blank">Leerseite einfügen</button><button data-a="del">Löschen</button>
+    <select class="gsort" aria-label="Seiten anordnen, einfügen, ersetzen" title="Markierte Seiten (oder alle) umsortieren, Dateien an dieser Stelle einfügen oder eine Seite ersetzen – Strg+Z macht es rückgängig"><option value="">Anordnen …</option><option value="reverse">Reihenfolge umkehren</option><option value="name">Nach Dateiname sortieren</option><option value="insert">Datei nach der aktuellen Seite einfügen …</option><option value="replace">Aktuelle Seite durch Datei ersetzen …</option></select>
     <button data-a="add">Dateien hinzufügen</button><button data-a="extract">Auswahl speichern …</button><button data-a="each">Einzelseiten speichern</button></div>
     <div class="cards"></div>`;
   const cards = g.querySelector('.cards');
@@ -6118,11 +6390,13 @@ function renderGrid() {
       const rest = state.pages.filter(x => !state.picked.has(x.id));
       const at = rest.indexOf(p) + (i > state.pages.indexOf(moving[0]) ? 1 : 0);
       rest.splice(at, 0, ...moving);
+      pushPagesUndo();
       const selId = cur()?.id; state.pages = rest; state.sel = state.pages.findIndex(x => x.id === selId);
       state.dirty = true; refresh(); analyze();
     };
     cards.append(c);
   });
+  g.querySelector('.gsort').onchange = e => { const v = e.target.value; e.target.value = ''; if (v === 'insert' || v === 'replace') pickInsert(v); else if (v) reorderPages(v); };
   g.querySelector('.gridbar').onclick = async e => {
     const a = e.target.closest('button')?.dataset.a; if (!a) return;
     if (a === 'all') { state.picked = k === n ? new Set() : new Set(state.pages.map(p => p.id)); refresh(); }
@@ -6229,8 +6503,10 @@ function renderForm() {
     for (const f of d.fields) {
       const wrap = document.createElement('div'); wrap.className = 'field';
       const id = 'f-' + Math.random().toString(36).slice(2, 9), v = d.values[f.name] ?? f.value;
-      const label = `<label for="${id}">${f.name.replace(/[<>&]/g, '')}</label>`;
-      if (f.kind === 'check') wrap.innerHTML = `<label class="cb"><input id="${id}" type="checkbox" ${v ? 'checked' : ''} ${f.ro ? 'disabled' : ''}> ${f.name.replace(/[<>&]/g, '')}</label>`;
+      // Beschriftung: Kurzinfo (TU) des Felds, wenn vorhanden – statt technischer Namen wie „Text1“ oder „form1[0].Seite1[0]…“ (app-v388)
+      const shown = (f.tip && f.tip.trim().length <= 120 ? f.tip.trim() : f.name.replace(/^.*\.(?=[^.\]]+(\[\d+\])?$)/, '').replace(/\[\d+\]$/, '')).replace(/[<>&]/g, '');
+      const label = `<label for="${id}" title="${f.name.replace(/[<>&"]/g, '')}">${shown}</label>`;
+      if (f.kind === 'check') wrap.innerHTML = `<label class="cb" title="${f.name.replace(/[<>&"]/g, '')}"><input id="${id}" type="checkbox" ${v ? 'checked' : ''} ${f.ro ? 'disabled' : ''}> ${shown}</label>`;
       else if (f.kind === 'select') {
         wrap.innerHTML = label + `<select id="${id}" ${f.ro ? 'disabled' : ''}><option value=""></option></select>`;
         for (const o of f.options) { const op = new Option(o, o, false, o === v); wrap.querySelector('select').append(op); }
@@ -6276,6 +6552,13 @@ function applyForm(d) {
   const run = (d.applying || Promise.resolve()).then(() => applyFormRun(d));
   return d.applying = run.finally(() => { if (d.applying === run) d.applying = null; });
 }
+// Formular zurücksetzen (app-v388): alle Eingaben leeren – berechnete und schreibgeschützte Felder bleiben
+$('#fReset').onclick = async () => {
+  const docs = state.docs.filter(d => d?.fields?.length && state.pages.some(p => p.kind === 'pdf' && state.docs[p.docIdx] === d));
+  if (!docs.length || !confirm(I18N.t('Alle Eingaben im Formular leeren?'))) return;
+  for (const d of docs) { for (const f of d.fields) if (!f.ro && !f.calc) d.values[f.name] = f.kind === 'check' ? false : ''; await applyForm(d); }
+  state.dirty = true; renderForm(); status(I18N.t('Formular geleert.'));
+};
 async function flushForms() {
   for (const d of state.docs) {
     if (!d) continue;
@@ -6289,7 +6572,7 @@ async function applyFormRun(d) {
   try {
     const { keep, filled, bad } = await fillFormBytes(d.base || d.bytes, d.values);   // base: ohne übernommene Markierungen
     const js = await openPdf(filled.slice());
-    d.filledForm = keep; d.filled = filled; d.lib = null; d.js = js;
+    const oldJs = d.js; d.filledForm = keep; d.filled = filled; d.lib = null; d.js = js; if (oldJs !== js) freeJsLater(oldJs);
     for (const p of state.pages) if (p.kind === 'pdf' && state.docs[p.docIdx] === d) { await renderPdfPreview(p); p.thumbL = null; }
     renderThumbs(); renderStage(); if (state.view === 'grid') renderGrid();
     if (bad) toast(I18N.t(`${bad} Feld(er) konnten nicht übernommen werden.`), 8000);
@@ -6350,17 +6633,54 @@ async function fillFormBytes(src, values, { flatten = true } = {}) {
   return { keep, filled, bad };
 }
 
+// Ein-Tasten-Kürzel abschaltbar (WCAG 2.1.4, app-v388): Spracheingabe und Screenreader lösen sonst Aktionen aus
+const oneKey = e => S.oneKeys !== false && !e.ctrlKey && !e.metaKey && !e.altKey;
+window.oneKey = oneKey;
 document.addEventListener('keydown', e => {
   if (e.target.matches('input,textarea,select,[contenteditable="true"]') || !state.pages.length || $('#expDlg').open) return;
-  if (e.key.toLowerCase() === 'g' && !e.ctrlKey && !e.metaKey && !e.altKey) setView(state.view === 'grid' ? 'page' : 'grid');
-  else if (e.key.toLowerCase() === 'd' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]')) setSpread(!state.spread);
-  else if (e.key.toLowerCase() === 'i' && !e.ctrlKey && !e.metaKey && !e.altKey && !$('#btnToc').hidden && !document.querySelector('dialog[open]')) window.openToc?.();
+  // Zoom wie in jedem Betrachter: Strg+Plus/Minus, Strg+0 = 100 % (app-v388)
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && state.view === 'page' && cur() && !document.querySelector('dialog[open]') && ['+', '=', '-', '0'].includes(e.key)) {
+    e.preventDefault(); state.zoom = e.key === '0' ? 1 : clamp(state.zoom * (e.key === '-' ? 1 / 1.2 : 1.2), 0.4, 4); renderStage(); status(I18N.t(`Zoom ${Math.round(state.zoom * 100)} %`)); return;
+  }
+  if (e.key.toLowerCase() === 'g' && oneKey(e)) setView(state.view === 'grid' ? 'page' : 'grid');
+  else if (e.key.toLowerCase() === 'd' && oneKey(e) && !document.querySelector('dialog[open]')) setSpread(!state.spread);
+  else if (e.key.toLowerCase() === 'i' && oneKey(e) && !$('#btnToc').hidden && !document.querySelector('dialog[open]')) window.openToc?.();
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && state.view === 'grid') { e.preventDefault(); state.picked = new Set(state.pages.map(p => p.id)); refresh(); }
   else if (e.key === 'Delete' && state.view === 'grid' && state.picked.size) deletePages([...state.picked]);
+  // Alt+Pfeil: aktuelle bzw. markierte Seite(n) eine Stelle nach vorn/hinten (Tastatur statt Ziehen, app-v388)
+  else if (e.altKey && !e.ctrlKey && !e.metaKey && state.view === 'grid' && /^Arrow(Left|Right|Up|Down)$/.test(e.key) && !document.querySelector('dialog[open]')) {
+    e.preventDefault();
+    const back = /Left|Up/.test(e.key), sel = state.picked.size ? state.pages.filter(p => state.picked.has(p.id)) : [cur()].filter(Boolean);
+    if (!sel.length) return;
+    const idx = sel.map(p => state.pages.indexOf(p));
+    if (back ? Math.min(...idx) === 0 : Math.max(...idx) === state.pages.length - 1) return;
+    pushPagesUndo();
+    const order = back ? idx.slice().sort((a, b) => a - b) : idx.slice().sort((a, b) => b - a), selId = cur()?.id;
+    for (const i of order) { const j = back ? i - 1 : i + 1; [state.pages[i], state.pages[j]] = [state.pages[j], state.pages[i]]; }
+    state.sel = state.pages.findIndex(p => p.id === selId); state.dirty = true; refresh(); analyze();
+    status(I18N.t(`Seite verschoben – jetzt an Stelle ${state.sel + 1}.`));
+  }
 });
+// Zwei-Finger-Zoom am Handy/Tablet (app-v388): während der Geste nur per CSS skalieren, beim Loslassen scharf neu zeichnen
+{
+  const v = $('#viewer'); let d0 = 0, z0 = 1, f = 1;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  v.addEventListener('touchstart', e => { if (e.touches.length === 2 && state.view === 'page' && cur()) { d0 = dist(e.touches); z0 = state.zoom; f = 1; } }, { passive: true });
+  v.addEventListener('touchmove', e => {
+    if (!d0 || e.touches.length !== 2) return;
+    e.preventDefault();
+    f = clamp(z0 * dist(e.touches) / d0, 0.4, 4) / z0;
+    const st = $('#stage'); if (st) { st.style.transformOrigin = 'center top'; st.style.transform = `scale(${f})`; }
+  }, { passive: false });
+  v.addEventListener('touchend', e => {
+    if (!d0 || e.touches.length >= 2) return;
+    d0 = 0; const st = $('#stage'); if (st) st.style.transform = '';
+    if (Math.abs(f - 1) > 0.02) { state.zoom = clamp(z0 * f, 0.4, 4); renderStage(); }
+  }, { passive: true });
+}
 $('#viewer').addEventListener('wheel', e => {
   if (!e.ctrlKey || state.view !== 'page' || !cur()) return;
-  e.preventDefault(); state.zoom = clamp(state.zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), 0.4, 3); renderStage();
+  e.preventDefault(); state.zoom = clamp(state.zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), 0.4, 4); renderStage();   // bis 400 % (Pläne, Kleingedrucktes)
 }, { passive: false });
 
 /* ---------- Mehr-Menü: Drucken, Teilen, Einstellungen, Hilfe ---------- */
@@ -6376,7 +6696,10 @@ function printDoc() {
   const n = state.pages.length;
   $('#prAllN').textContent = `(${n})`; $('#prCurN').textContent = `(Seite ${state.sel + 1})`;
   $('#prErr').hidden = true; $('#prRange').value = '';
-  document.querySelector('input[name=prWhat][value=all]').checked = true;
+  const pk = state.view === 'grid' ? state.picked.size : 0;   // app-v388: in der Seitenübersicht markierte Seiten
+  $('#prPickRow').hidden = !pk; $('#prPickN').textContent = pk ? `(${pk})` : '';
+  document.querySelector(`input[name=prWhat][value=${pk ? 'picked' : 'all'}]`).checked = true;
+  $('#prParity').value = 'all';
   $('#printDlg').showModal();
 }
 // 2 oder 4 Seiten pro Blatt bzw. Broschüre (js/layout.js)
@@ -6415,9 +6738,29 @@ $('#moreMenu').addEventListener('toggle', () => {
   const r = ml.getBoundingClientRect(); if (r.left < 8) ml.style.right = (r.left - 8) + 'px';
 });
 $('#moreMenu').addEventListener('click', e => { if (e.target.closest('.mi') && !e.target.closest('label')) closeMenu(); });
-$('#moreMenu').addEventListener('keydown', e => { if (e.key === 'Escape' && $('#moreMenu').open) { e.stopPropagation(); closeMenu(); $('#moreMenu summary')?.focus(); } });
-// Dialog aus dem zugeklappten Menü geschlossen: Fokus nicht im Nichts lassen, sondern zurück auf „Mehr“
-document.addEventListener('close', e => { if (e.target?.tagName === 'DIALOG') setTimeout(() => { if (document.activeElement === document.body && !document.querySelector('dialog[open]')) $('#moreMenu summary')?.focus({ preventScroll: true }); }, 0); }, true);
+$('#moreMenu').addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#moreMenu').open) { e.stopPropagation(); closeMenu(); $('#moreMenu summary')?.focus(); return; }
+  // Pfeiltasten, Pos1/Ende zwischen den Einträgen (app-v388; vorher nur Tab durch ~60 Einträge)
+  if (!$('#moreMenu').open || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+  const items = [...$('#moreMenu').querySelectorAll('.menu-list .mi, .menu-list label[role=button]')].filter(x => x.offsetParent && !x.disabled);
+  if (!items.length) return;
+  const i = items.indexOf(document.activeElement.closest('.mi, label[role=button]'));
+  const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : i < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1) : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+  e.preventDefault(); items[n].focus();
+});
+// Wegtabben schließt das Menü (vorher blieb es offen über dem Inhalt stehen)
+$('#moreMenu').addEventListener('focusout', e => { if ($('#moreMenu').open && e.relatedTarget && !$('#moreMenu').contains(e.relatedTarget)) closeMenu(); });
+// Dialog geschlossen: Fokus zurück an den Auslöser (WCAG 2.4.3), sonst auf „Mehr“
+let lastFocus = null;
+document.addEventListener('focusin', e => { if (!e.target.closest?.('dialog')) lastFocus = e.target; });
+document.addEventListener('close', e => {
+  if (e.target?.tagName !== 'DIALOG') return;
+  setTimeout(() => {
+    if (document.activeElement !== document.body || document.querySelector('dialog[open]')) return;
+    const back = lastFocus?.isConnected && lastFocus.offsetParent && !lastFocus.closest('#moreMenu .menu-list') ? lastFocus : $('#moreMenu summary');
+    back?.focus({ preventScroll: true });
+  }, 0);
+}, true);
 $('#camIn').addEventListener('change', closeMenu);
 document.addEventListener('click', e => { if (!e.target.closest('#moreMenu')) closeMenu(); });
 $('#btnPrint').onclick = $('#btnPrintTb').onclick = printDoc;
@@ -6428,12 +6771,19 @@ $('#printForm').addEventListener('submit', e => {
   const what = document.querySelector('input[name=prWhat]:checked').value, n = state.pages.length;
   let idx;
   if (what === 'cur') idx = [state.sel];
+  else if (what === 'picked') idx = state.pages.map((p, i) => state.picked.has(p.id) ? i : -1).filter(i => i >= 0);
   else if (what === 'range') {
     idx = Tools.parseRange($('#prRange').value, n);
     if (!idx) { $('#prErr').textContent = `Bitte Seiten von 1 bis ${n} angeben, z. B. „1-3, 5“.`; $('#prErr').hidden = false; $('#prRange').focus(); return; }
   }
+  // app-v388: ungerade/gerade (Nummern im Dokument, für beidseitigen Druck von Hand) und ohne Anmerkungen
+  let pages = idx ? idx.map(i => state.pages[i]) : docPages();
+  const par = $('#prParity').value;
+  if (par !== 'all') pages = pages.filter(p => (state.pages.indexOf(p) % 2 === 0) === (par === 'odd'));
+  if (!pages.length) { $('#prErr').textContent = I18N.t('Keine Seite passt zu dieser Auswahl.'); $('#prErr').hidden = false; return; }
+  if ($('#prNoAnn').checked) pages = pages.map(p => ({ ...p, annots: (p.annots || []).filter(a => a.type !== 'note' && a.type !== 'hl') }));   // nur Kommentare und Textmarker – Schwärzungen, Text, Unterschriften bleiben
   $('#printDlg').close();
-  printPages(idx ? idx.map(i => state.pages[i]) : docPages(), $('#prSheet').value);
+  printPages(pages, $('#prSheet').value);
 });
 $('#btnShare').onclick = shareDoc;
 $('#btnHelp').onclick = () => $('#helpDlg').showModal();
@@ -6460,10 +6810,14 @@ $('#quality').oninput = e => { S.quality = +e.target.value; saveSettings(); $('#
   $('#ocrLang').innerHTML = opt('auto', I18N.t('Automatisch (Deutsch + Erkennung)'), S.ocrLang === 'auto') + byName(ocrL).map(l => opt(l.ocr, l.name, S.ocrLang === l.ocr)).join('');
   $('#ocrLang').onchange = e => { S.ocrLang = e.target.value; saveSettings(); resetWorker('Dokumentsprache geändert'); };
 }
-for (const k of ['autoOcr', 'autoDeskew', 'autoOrient', 'autoCrop', 'pdfa', 'byYear', 'byType', 'saveIcs', 'compact', 'scanPdf', 'autopilot', 'inStamp']) {
-  const el = $('#s-' + k); el.checked = !!S[k];
+for (const k of ['autoOcr', 'autoDeskew', 'autoOrient', 'autoCrop', 'pdfa', 'byYear', 'byType', 'saveIcs', 'compact', 'scanPdf', 'autopilot', 'inStamp', 'oneKeys']) {
+  const el = $('#s-' + k); if (!el) continue; el.checked = k === 'oneKeys' ? S.oneKeys !== false : !!S[k];
   el.onchange = () => { S[k] = el.checked; saveSettings(); renderSide(); };
 }
+// Erscheinungsbild hell/dunkel/System (app-v388) – die Farben stehen schon für [data-theme] in index.html
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(LS.get('theme', ''));
+if ($('#s-theme')) { $('#s-theme').value = LS.get('theme', ''); $('#s-theme').onchange = e => { LS.set('theme', e.target.value); applyTheme(e.target.value); }; }
 $('#keepSign').checked = LS.get('keepSign', true);
 $('#keepSign').onchange = e => {
   LS.set('keepSign', e.target.checked);
@@ -6561,6 +6915,8 @@ async function versionLabel(report) {   // report: für Fehlerberichte immer deu
     return `Stand ${I18N.fmtDate(d)}, ${I18N.fmtTime(d)} Uhr`;
   } catch { return ''; }
 }
+// Neuerungen für den Hinweis nach einem Update – bei jeder Auslieferung mit Neuem für Nutzer die id ändern (höchstens 3 kurze Punkte)
+const NEWS = { id: '2026-12-v388', items: ['Strg+V fügt Bildschirmausschnitte als Seite ein', 'Seitenaktionen lassen sich mit Strg+Z zurücknehmen', 'Word-Export mit Bildern, Excel und CSV mit Tabellen über mehrere Seiten', 'Signaturprüfung mit Zeitstempel, Änderungsliste und Prüfbericht'] };
 function toast(msg, ms = 6000) {
   const t = $('#toast'); t.textContent = msg; t.hidden = false; requestAnimationFrame(() => t.classList.add('show'));
   clearTimeout(t._h); t._h = setTimeout(() => { t.classList.remove('show'); setTimeout(() => { t.hidden = true; }, 250); }, ms);
@@ -6672,6 +7028,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !NAT
       sessionStorage.removeItem('mpdf.updated');
       const back = !!sessionStorage.getItem('mpdf.resume');
       setTimeout(() => resumeAfterUpdate().catch(e => console.warn('Nach Update wieder öffnen', e)), 300);
+      // „Was ist neu“ (app-v388): einmal je Neuerungsstand nach dem Update-Hinweis zeigen
+      if (LS.get('newsSeen', '') !== NEWS.id) setTimeout(() => { LS.set('newsSeen', NEWS.id); toast(I18N.t('Neu:') + ' ' + NEWS.items.map(s => I18N.t(s)).join(' · '), 15000); }, 7500);
       versionLabel().then(v => { status(`${APP.name} wurde aktualisiert${v ? ` (${v})` : ''}.`); toast(back ? `${APP.name} wurde automatisch aktualisiert${v ? ` (${v})` : ''} – Ihr Dokument ist wieder geöffnet.` : `${APP.name} wurde auf die neue Version aktualisiert${v ? ` (${v})` : ''}.`, 7000); });
     }
   } catch {}

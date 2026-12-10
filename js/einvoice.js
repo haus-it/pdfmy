@@ -91,6 +91,14 @@
   /* Schnellprüfung einer E-Rechnung: Pflichtangaben und Rechenregeln nach EN 16931 (BR-…, BR-CO-…), bei XRechnung zusätzlich
      die deutschen Regeln (BR-DE-…). Ersetzt nicht die vollständige amtliche Prüfung (KoSIT-Validator, über 300 Regeln).
      Ergebnis: { ok, format, items: [{ level: 'fehler'|'hinweis'|'ok', rule, text }] } */
+  const r2 = v => Math.round((v + Number.EPSILON) * 100) / 100;
+  function ibanOk(iban) {
+    const s = String(iban).toUpperCase().replace(/\s/g, '');
+    if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) return false;
+    const r = (s.slice(4) + s.slice(0, 4)).replace(/[A-Z]/g, c => String(c.charCodeAt(0) - 55));
+    let m = 0; for (const ch of r) m = (m * 10 + +ch) % 97;
+    return m === 1;
+  }
   function check(xml) {
     xml = String(xml || '').replace(/^﻿/, '');
     const d = parse(xml); if (!d) return { ok: false, format: '', items: [{ level: 'fehler', rule: '', text: 'Keine E-Rechnung (weder CII noch UBL)' }] };
@@ -128,7 +136,30 @@
         lines: all(xml, credit ? 'CreditNoteLine' : 'InvoiceLine').map(l => ({ id: txt(l, 'ID'), name: txt(l, 'Item', 'Name'), qty: n(txt(l, credit ? 'CreditedQuantity' : 'InvoicedQuantity')), unit: attr(l, credit ? 'CreditedQuantity' : 'InvoicedQuantity', 'unitCode'),
           price: n(txt(l, 'Price', 'PriceAmount')), net: n(txt(l, 'LineExtensionAmount')) })) };
     }
+    // app-v388: Steueraufteilung, Bankverbindung und Fälligkeit für die Zusatzprüfungen
+    if (cii) {
+      const set = el(el(xml, 'SupplyChainTradeTransaction') || '', 'ApplicableHeaderTradeSettlement') || '';
+      f.taxes = all(set, 'ApplicableTradeTax').map(t => ({ basis: n(txt(t, 'BasisAmount')), tax: n(txt(t, 'CalculatedAmount')), rate: n(txt(t, 'RateApplicablePercent')), cat: txt(t, 'CategoryCode') }));
+      f.iban = txt(set, 'PayeePartyCreditorFinancialAccount', 'IBANID').replace(/\s/g, '');
+      f.due = txt(set, 'SpecifiedTradePaymentTerms', 'DueDateDateTime');
+    } else {
+      f.taxes = all(el(xml, 'TaxTotal') || '', 'TaxSubtotal').map(t => ({ basis: n(txt(t, 'TaxableAmount')), tax: n(txt(t, 'TaxAmount')), rate: n(txt(t, 'TaxCategory', 'Percent')), cat: txt(t, 'TaxCategory', 'ID') }));
+      f.iban = /^(30|31|58|59)$/.test(f.payMeans) ? txt(xml, 'PaymentMeans', 'PayeeFinancialAccount', 'ID').replace(/\s/g, '') : '';
+      f.due = txt(xml, 'DueDate');
+    }
     const xr = /xrechnung/i.test(f.spec), fmt = d.format, eur = v => (+v).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    // Steuer je Kategorie und Satz (BR-CO-17): Steuerbetrag = Bemessungsgrundlage × Satz, auf 1 Cent gerundet
+    for (const t of f.taxes) if (t.basis != null && t.tax != null && t.rate != null && Math.abs(r2(t.basis * t.rate / 100) - t.tax) > 0.011)
+      err('BR-CO-17', `Umsatzsteuer ${t.rate} % auf ${eur(t.basis)}: angegeben ${eur(t.tax)}, richtig wäre ${eur(r2(t.basis * t.rate / 100))}`);
+    if (f.taxes.length && f.s110 != null) { const st = f.taxes.reduce((s, t) => s + (t.tax || 0), 0); if (!eq(st, f.s110)) err('BR-CO-14', `Summe der Steuerbeträge je Satz ${eur(st)} ≠ Umsatzsteuer gesamt ${eur(f.s110)}`); }
+    // Menge × Preis ≈ Positionsbetrag (Hinweis: Preisbasismenge und Positionsrabatte können abweichen lassen)
+    f.lines.forEach((l, i) => { if (l.qty != null && l.price != null && l.net != null && Math.abs(r2(l.qty * l.price) - l.net) > 0.011)
+      hint('', `Position ${l.id || i + 1}: Menge × Preis = ${eur(r2(l.qty * l.price))}, Positionsbetrag ${eur(l.net)} – bitte prüfen (Rabatt oder Preiseinheit?)`); });
+    // IBAN-Prüfziffer (ISO 13616) – ein Tippfehler leitet die Zahlung sonst ins Leere oder zu jemand anderem
+    if (f.iban && !ibanOk(f.iban)) err('', `IBAN ${f.iban} hat eine falsche Prüfziffer – vor dem Bezahlen beim Absender nachfragen`);
+    // Fälligkeit vor dem Rechnungsdatum
+    const ymd = s => String(s || '').replace(/-/g, '').slice(0, 8);
+    if (f.due && f.date && /^\d{8}$/.test(ymd(f.due)) && ymd(f.due) < ymd(f.date)) hint('', 'Fälligkeitsdatum liegt vor dem Rechnungsdatum');
     // Pflichtangaben (EN 16931)
     if (!f.spec) err('BR-01', 'Kennung der Spezifikation fehlt');
     if (!f.no) err('BR-02', 'Rechnungsnummer fehlt');

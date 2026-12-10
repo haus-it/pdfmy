@@ -112,3 +112,62 @@ test('Ausweis-Aufnahmen paarweise (Vorder-, Rückseite), andere einzeln; fehlend
   assert.deepEqual(C.groupShots(['id', 'id', 'book', 'book', 'id', 'id']), [[0, 1], [2], [3], [4, 5]]);
   assert.deepEqual(C.groupShots([]), []);
 });
+
+test('Kamera auswählen: verständliche Namen, Doppelte nummeriert (app-v388)', () => {
+  assert.deepEqual(C.camLabels([{ label: 'camera2 0, facing back' }, { label: 'camera2 1, facing front' }, { label: 'camera2 2, facing back' }]), ['Rückkamera 1', 'Frontkamera', 'Rückkamera 2']);
+  assert.deepEqual(C.camLabels([{ label: 'IPEVO V4K' }, { label: '' }]), ['IPEVO V4K', 'Kamera 2']);
+  assert.deepEqual(C.camLabels([{ label: 'Rückseitige Ultraweitwinkelkamera' }]), ['Rückseitige Ultraweitwinkelkamera']);
+});
+
+test('Kamera auswählen: gemerkte Kamera genau anfordern, sonst Grundeinstellung (app-v388)', () => {
+  const base = { audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 4096 } } };
+  assert.equal(C.camConstraints(base, ''), base);
+  const c = C.camConstraints(base, 'abc');
+  assert.deepEqual(c.video, { width: { ideal: 4096 }, deviceId: { exact: 'abc' } });
+  assert.ok(base.video.facingMode, 'Grundeinstellung bleibt unverändert');
+});
+
+test('Antippen zum Scharfstellen: Bildschirmpunkt → Stelle im Video, Rand → null (app-v388)', () => {
+  const r = { left: 0, top: 0, width: 400, height: 800 };   // Video 4:3 quer im Hochformat-Bildschirm: Balken oben und unten
+  assert.deepEqual(C.toVideoPoint(200, 400, r, 1600, 1200), { x: 0.5, y: 0.5 });
+  assert.equal(C.toVideoPoint(200, 50, r, 1600, 1200), null);
+  const p = C.toVideoPoint(100, 400 - 75, r, 1600, 1200);
+  assert.ok(Math.abs(p.x - 0.25) < 1e-9 && Math.abs(p.y - 0.25) < 1e-9);
+  assert.equal(C.toVideoPoint(1, 1, r, 0, 0), null);
+});
+
+test('Zoom mit zwei Fingern: Verhältnis, Grenzen und Schrittweite (app-v388)', () => {
+  const cap = { min: 1, max: 8, step: 0.1 };
+  assert.equal(C.pinchZoom(2, 100, 200, cap), 4);
+  assert.equal(C.pinchZoom(2, 100, 10, cap), 1);
+  assert.equal(C.pinchZoom(4, 100, 1000, cap), 8);
+  assert.equal(C.pinchZoom(1, 100, 133, cap), 1.3);
+});
+
+test('Buch von rechts nach links: Hälften getauscht, Original unverändert (app-v388)', () => {
+  const p = ['links', 'rechts'];
+  assert.deepEqual(C.spreadOrder(p, true), ['rechts', 'links']);
+  assert.deepEqual(C.spreadOrder(p, false), ['links', 'rechts']);
+  assert.deepEqual(p, ['links', 'rechts']);
+});
+
+test('Reisepass ID-3 in Originalgröße auf A4: Datenseite quer, Doppelseite hochkant (app-v388)', () => {
+  const mm = px => px / 300 * 25.4;
+  const a = C.passLayout(1250, 880);
+  assert.equal(a.spread, false); assert.equal(a.W, 2480); assert.equal(a.H, 3508);
+  assert.ok(Math.abs(mm(a.rect.w) - 125) < 0.2 && Math.abs(mm(a.rect.h) - 88) < 0.2);
+  assert.equal(a.rect.x, Math.round((a.W - a.rect.w) / 2));
+  const b = C.passLayout(880, 1760);
+  assert.equal(b.spread, true);
+  assert.ok(Math.abs(mm(b.rect.h) - 176) < 0.2 && b.rect.y + b.rect.h < b.H);
+  assert.deepEqual(C.groupShots(['pass', 'pass', 'id', 'id']), [[0], [1], [2, 3]], 'Reisepass-Aufnahmen einzeln');
+});
+
+test('Seite löschen mit Rückgängig: an alter Stelle zurück, sonst ans Ende (app-v388)', () => {
+  const l = ['a', 'b', 'c'];
+  const rec = C.removeAt(l, 1); assert.deepEqual(l, ['a', 'c']);
+  assert.equal(C.restoreAt(l, rec), 1); assert.deepEqual(l, ['a', 'b', 'c']);
+  const r2 = C.removeAt(l, 2); l.length = 1;
+  assert.equal(C.restoreAt(l, r2), 1); assert.deepEqual(l, ['a', 'c']);
+  assert.equal(C.removeAt(l, 5), null); assert.equal(C.restoreAt(l, null), -1);
+});

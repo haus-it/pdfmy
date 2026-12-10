@@ -84,7 +84,9 @@ test('pain.008.001.08 gültig nach amtlichem ISO-20022-Schema (Python/lxml, sons
   for (let i = 0; i < 30; i++) liste.push(['Mitglied', String(i), 'DE02120300000000202051', i % 2 ? 'BYLADEM1001' : '', String(10 + i), 'M-1' + i, '01.01.2025', i % 3 ? '' : 'FRST', '']);
   const { posten, fehler } = S.ausTabelle(liste, { heute, zweck: 'Mitgliedsbeitrag 2027' });
   assert.equal(fehler.length, 0); assert.equal(posten.length, 33);
-  for (const [n, v, p] of [['mit-bic', verein, posten], ['ohne-bic', { ...verein, bic: '' }, posten.filter(x => x.seq === 'RCUR')], ['einzeln', verein, posten.slice(0, 1)]]) {
+  for (const [n, v, p] of [['mit-bic', verein, posten], ['ohne-bic', { ...verein, bic: '' }, posten.filter(x => x.seq === 'RCUR')], ['einzeln', verein, posten.slice(0, 1)],
+    // app-v388: Mandatsänderungen (gleiche Bank, Bankwechsel SMNDA, neue Referenz, alles zusammen) nach Schema gültig
+    ['aenderung', verein, posten.slice(0, 4).map((x, i) => ({ ...x, prevIban: i % 2 ? 'DE89370400440532013000' : i ? '' : 'DE62120300000000202051', prevMandat: i > 1 ? 'ALT-' + i : '' }))]]) {
     const f = path.join(dir, n + '.xml'); fs.writeFileSync(f, S.xml(v, p, { jetzt: new Date(Date.UTC(2026, 10, 20, 10)) })); datei.push(f);
   }
   const r = spawnSync(py, ['-I', path.join(__dirname, 'sepa-xsd', 'pruefe.py'), path.join(__dirname, 'sepa-xsd', 'pain.008.001.08.xsd'), ...datei], { encoding: 'utf8' });
@@ -116,4 +118,40 @@ test('Vorabankündigung (v326): je Mitglied ein Schreiben, Klartextname, gekürz
   await assert.rejects(S.vorab(L, verein, []), /Keine Lastschriften/);
   const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'pro.js'), 'utf8'), html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="sepaVorab" checked/); assert.match(src, /await SepaLastschrift\.vorab\(PDFLib, \{ \.\.\.g, anschrift, faellig \}, t\.posten, await zuwOpts\(\)\)/);
+});
+
+test('app-v388: Mandatsänderung (AmdmntInd, OrgnlDbtrAcct, SMNDA, OrgnlMndtId) und Verfall nach 36 Monaten', () => {
+  const liste = [['Name', 'IBAN', 'Bisherige IBAN', 'Alte Mandatsreferenz', 'Betrag', 'Mandatsreferenz', 'Mandatsdatum', 'Datum letzter Einzug', 'Lastschriftart'],
+    ['Gleiche Bank', 'DE89370400440532013000', 'DE62370400440532013001', '', '10', 'M-1', '01.01.2020', '01.12.2025', ''],
+    ['Andere Bank', 'DE89370400440532013000', 'DE02120300000000202051', '', '10', 'M-2', '01.01.2020', '01.12.2025', ''],
+    ['Neue Referenz', 'DE89370400440532013000', '', 'ALT-3', '10', 'M-3', '01.01.2020', '', ''],
+    ['Unverändert', 'DE89370400440532013000', 'DE89 3704 0044 0532 0130 00', '', '10', 'M-4', '01.01.2020', '', ''],
+    ['Verfallen', 'DE89370400440532013000', '', '', '10', 'M-5', '01.01.2020', '15.11.2023', ''],
+    ['Erst alt', 'DE89370400440532013000', '', '', '10', 'M-6', '30.11.2023', '', 'FRST'],
+    ['Erst knapp', 'DE89370400440532013000', '', '', '10', 'M-7', '02.12.2023', '', 'FRST'],
+    ['Bisher falsch', 'DE89370400440532013000', 'DE00123', '', '10', 'M-8', '01.01.2020', '', '']];
+  const t = S.ausTabelle(liste, { heute, faellig: verein.faellig });
+  assert.deepEqual(t.fehler.map(f => f.replace(/:.*/, '')), ['Zeile 6 (Verfallen)', 'Zeile 7 (Erst alt)', 'Zeile 9 (Bisher falsch)'], t.fehler.join('\n'));
+  assert.match(t.fehler[0], /letzte Einzug am 15\.11\.2023 liegt über 36 Monate zurück/); assert.match(t.fehler[1], /Mandat vom 30\.11\.2023 wurde über 36 Monate nicht genutzt/);
+  assert.equal(t.posten.length, 5); assert.equal(t.posten[0].letzterEinzug.getFullYear(), 2025, 'Spalte „Datum letzter Einzug“ ist nicht das Mandatsdatum');
+  assert.equal(t.posten[0].mandatsdatum.getFullYear(), 2020);
+  assert.deepEqual(t.posten.map(p => S.aenderung(p) && [S.aenderung(p).iban, S.aenderung(p).bank, S.aenderung(p).mandat]), [[true, false, false], [true, true, false], [false, false, true], null, null]);
+  assert.equal(t.hinweise.length, 3); assert.match(t.hinweise[1], /anderen Bank \(bisher DE02 \*\*\*\* 2051\)/);
+  const x = S.xml(verein, t.posten, { jetzt: new Date(Date.UTC(2026, 10, 20, 10)) });
+  assert.match(x, /<MndtId>M-1<\/MndtId><DtOfSgntr>2020-01-01<\/DtOfSgntr><AmdmntInd>true<\/AmdmntInd><AmdmntInfDtls><OrgnlDbtrAcct><Id><IBAN>DE62370400440532013001<\/IBAN><\/Id><\/OrgnlDbtrAcct><\/AmdmntInfDtls><\/MndtRltdInf>/);
+  assert.match(x, /<MndtId>M-2<\/MndtId><DtOfSgntr>2020-01-01<\/DtOfSgntr><AmdmntInd>true<\/AmdmntInd><AmdmntInfDtls><OrgnlDbtrAgt><FinInstnId><Othr><Id>SMNDA<\/Id><\/Othr><\/FinInstnId><\/OrgnlDbtrAgt><\/AmdmntInfDtls>/);
+  assert.match(x, /<MndtId>M-3<\/MndtId><DtOfSgntr>2020-01-01<\/DtOfSgntr><AmdmntInd>true<\/AmdmntInd><AmdmntInfDtls><OrgnlMndtId>ALT-3<\/OrgnlMndtId><\/AmdmntInfDtls>/);
+  assert.match(x, /<MndtId>M-4<\/MndtId><DtOfSgntr>2020-01-01<\/DtOfSgntr><\/MndtRltdInf>/);
+  // Bankvergleich: BIC vor BLZ, andere Länder, unbekanntes Land → Bankwechsel
+  assert.equal(S.gleicheBank('DE02120300000000202051', 'DE89370400440532013000', 'COBADEFFXXX', 'COBADEFF001'), true);
+  assert.equal(S.gleicheBank('AT611904300234573201', 'DE89370400440532013000'), false);
+  assert.equal(S.gleicheBank('MT84MALT011000012345MTLCAST001S', 'MT84MALT011000012345MTLCAST001S'), false);
+  // xml() verweigert verfallene Mandate auch bei direkt übergebenen Posten
+  assert.throws(() => S.xml(verein, [{ ...t.posten[0], letzterEinzug: new Date(2023, 0, 1) }]), /Mandat verfallen.*Gleiche Bank/);
+  // gemerkter Stand: merken, vergleichen (über Mandatsreferenz, sonst eindeutigen Namen)
+  const stand = S.standMerken(t.posten, verein.faellig);
+  assert.deepEqual(stand[3], { name: 'Unverändert', mandat: 'M-4', iban: 'DE89370400440532013000', bic: '', einzug: '2026-12-01' });
+  const neu = S.mitStand([{ ...t.posten[3], prevIban: '', iban: 'DE02120300000000202051', letzterEinzug: null }, { ...t.posten[2], mandat: 'M-33', prevMandat: '' }, { klar: 'Fremd', mandat: 'X' }], stand);
+  assert.deepEqual([neu[0].prevIban, neu[0].letzterEinzug.getDate(), S.aenderung(neu[0]).bank], ['DE89370400440532013000', 1, true]);
+  assert.equal(neu[1].prevMandat, 'M-3'); assert.equal(neu[2].prevIban, undefined);
 });

@@ -56,5 +56,14 @@ test('PDF: Beitragsrechnung mit lesbarem GiroCode-Inhalt, Übersicht, Erinnerung
 test('Oberfläche angebunden', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), src = fs.readFileSync(path.join(__dirname, '..', 'js', 'pro.js'), 'utf8'), sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
   assert.match(html, /id="btnBw"/); assert.match(html, /<script src="js\/beitrag\.js"><\/script>/); assert.match(sw, /'js\/beitrag\.js'/);
-  assert.match(src, /Beitrag\.abgleich\(bwListe, txs\)/); assert.match(src, /erinnerung: true/);
+  assert.match(src, /Beitrag\.abgleich\(bwListe, txs, \{ ab \}\)/); assert.match(src, /erinnerung: true/);
+});
+
+test('Abgleich: Vorjahreszahlung zählt über den Namen nicht (app-v388)', () => {
+  const B = require('../js/beitrag.js');
+  const m = [{ name: 'Erika Muster', betrag: 50, ref: 'B27-0001' }];
+  const tx = [{ date: '2026-02-01', amount: 50, name: 'Erika Muster', purpose: 'Beitrag' }];
+  assert.equal(B.abgleich(m, tx).mitglieder[0].status, 'bezahlt');
+  assert.equal(B.abgleich(m, tx, { ab: '2026-10-01' }).mitglieder[0].status, 'offen');
+  assert.equal(B.abgleich(m, [{ ...tx[0], purpose: 'B27-0001 Beitrag' }], { ab: '2026-10-01' }).mitglieder[0].status, 'bezahlt');
 });

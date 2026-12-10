@@ -19,10 +19,10 @@
     // Kennung im XMP: pdfaid:part / conformance
     const meta = get(cat, 'Metadata'); let xmp = '';
     try { if (meta) xmp = new TextDecoder().decode(PL.decodePDFRawStream ? PL.decodePDFRawStream(meta).decode() : meta.getContents()); } catch { xmp = ''; }
-    const part = (/pdfaid:part(?:>|="|\s*=\s*")\s*(\d)/.exec(xmp) || [])[1], conf = (/pdfaid:conformance(?:>|="|\s*=\s*")\s*([ABU])/i.exec(xmp) || [])[1];
+    const part = (/pdfaid:part(?:>|="|\s*=\s*")\s*(\d)/.exec(xmp) || [])[1], conf = (/pdfaid:conformance(?:>|="|\s*=\s*")\s*([ABUEF])/i.exec(xmp) || [])[1];
     const claim = part ? `PDF/A-${part}${(conf || '').toLowerCase()}` : null;
     add('claim', claim ? true : false, 'Als PDF/A gekennzeichnet', claim ? `Die Datei gibt an: ${claim}.` : 'Keine PDF/A-Kennung in den Metadaten (XMP) – die Datei ist kein PDF/A.');
-    add('header', /^%PDF-1\.[0-7]/.test(head) && /^%PDF-1\.\d\r?\n%[\x80-\xff]{4}/.test(head), 'Dateikopf nach Norm', /^%PDF-/.test(head) ? (/%[\x80-\xff]{4}/.test(head.slice(0, 40)) ? `Version ${head.slice(5, 8)}, Binärkennung vorhanden.` : 'Die Binärkennung in der zweiten Zeile fehlt (Hinweis für Archivsysteme).') : 'Kein gültiger PDF-Dateikopf.');
+    add('header', /^%PDF-(1\.[0-7]|2\.0)/.test(head) && /^%PDF-[12]\.\d\r?\n%[\x80-\xff]{4}/.test(head), 'Dateikopf nach Norm', /^%PDF-/.test(head) ? (/%[\x80-\xff]{4}/.test(head.slice(0, 40)) ? `Version ${head.slice(5, 8)}, Binärkennung vorhanden.` : 'Die Binärkennung in der zweiten Zeile fehlt (Hinweis für Archivsysteme).') : 'Kein gültiger PDF-Dateikopf.');
 
     // Verschlüsselung ist verboten
     const enc = ctx.trailerInfo.Encrypt;
@@ -60,7 +60,10 @@
         const sub = String(get(a, 'Subtype')), F = Number(String(get(a, 'F') ?? 0));
         if (sub === '/Popup' || sub === '/Link') continue;
         if (!(F & 4) || (F & 1) || (F & 2) || (F & 32)) annBad++;   // Drucken muss gesetzt sein, nicht versteckt/unsichtbar
-        const ap = get(a, 'AP'); if (!(ap instanceof PL.PDFDict) || !get(ap, 'N')) annNoAp++;
+        // Felder der Größe null (unsichtbare Signatur) brauchen kein Erscheinungsbild (ISO 19005-2, 6.3.3)
+        const ap = get(a, 'AP'), r = get(a, 'Rect'), n = r instanceof PL.PDFArray && r.size() === 4 ? [0, 1, 2, 3].map(i => Number(String(r.lookup(i)))) : null;
+        const zero = n && n[0] === n[2] && n[1] === n[3];
+        if (!zero && (!(ap instanceof PL.PDFDict) || !get(ap, 'N'))) annNoAp++;
       }
       const g = get(page.node, 'Group'); if (g && String(get(g, 'S')) === '/Transparency' && !get(g, 'CS')) transpGroup++;
     }

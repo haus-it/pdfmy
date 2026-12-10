@@ -6,7 +6,9 @@
    (DFÜ-Abkommen Anlage 3; das ältere pain.008.001.02 nehmen die Banken ab November 2026 nicht mehr an). Die Datei lädt der
    Verein selbst im Online-Banking hoch („SEPA-Datei hochladen“). Basislastschrift (CORE), Entgelt geteilt (SLEV), keine
    Anschriften (innerhalb des EWR nicht nötig). Prüft IBAN, BIC, Gläubiger-ID, Beträge und Mandatsdaten; Zeichen werden auf den
-   SEPA-Zeichensatz gebracht (ä → ae, ş → s). Alles lokal – die Kontodaten verlassen das Gerät nicht. */
+   SEPA-Zeichensatz gebracht (ä → ae, ş → s). Alles lokal – die Kontodaten verlassen das Gerät nicht.
+   app-v388: optionale Spalten „Bisherige IBAN“/„Bisherige BIC“/„Alte Mandatsreferenz“ (oder gemerkter Stand, mitStand) → Mandatsänderung
+   (AmdmntInd, OrgnlDbtrAcct bzw. SMNDA, OrgnlMndtId); „Datum letzter Einzug“ → verfallene Mandate (36 Monate ohne Einzug) werden abgewiesen. */
 (function (root) {
   'use strict';
 
@@ -32,9 +34,16 @@
   /* ---------- Tabelle lesen ---------- */
   const norm = s => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
   function spalten(header) {
-    const h = header.map(norm);
-    const f = (...keys) => { for (const k of keys) { const i = k[0] === '=' ? h.indexOf(k.slice(1)) : h.findIndex(x => x.includes(k)); if (i >= 0) return i; } return -1; };
-    return { inhaber: f('kontoinhaber', 'inhaber', 'zahlungspflichtig'), name: f('=name', 'mitglied', 'nachname', 'name'), vorname: f('vorname'),
+    const h = header.map(norm), weg = new Set();
+    const f = (...keys) => { for (const k of keys) { const i = k[0] === '=' ? h.indexOf(k.slice(1)) : h.findIndex((x, j) => !weg.has(j) && x.includes(k)); if (i >= 0 && !weg.has(i)) return i; } return -1; };
+    // bisheriger Stand (app-v388): alte IBAN/BIC/Mandatsreferenz und letzter Einzug zuerst suchen und für die übrigen Spalten sperren,
+    // damit „alte IBAN“ nicht als IBAN und „Datum letzter Einzug“ nicht als Mandatsdatum gelesen wird
+    const prev = { prevIban: f('alteiban', 'bisherigeiban', 'vorherigeiban', 'fruehereiban', 'ibanalt', 'ibanbisher', 'ibanvorher'),
+      prevBic: f('altebic', 'bisherigebic', 'vorherigebic', 'frueherebic', 'bicalt', 'bicbisher', 'bicvorher'),
+      prevMandat: f('altemandatsref', 'bisherigemandatsref', 'vorherigemandatsref', 'frueheremandatsref', 'mandatsreferenzalt', 'mandatsreferenzbisher', 'altesmandat', 'bisherigesmandat'),
+      letzter: f('letztereinzug', 'letzteeinzug', 'letzteinzug', 'letztelastschrift', 'letzterlastschrift', 'letzteabbuchung', 'zuletzteingezogen') };
+    Object.values(prev).forEach(i => { if (i >= 0) weg.add(i); });
+    return { ...prev, inhaber: f('kontoinhaber', 'inhaber', 'zahlungspflichtig'), name: f('=name', 'mitglied', 'nachname', 'name'), vorname: f('vorname'),
       iban: f('iban'), bic: f('bic', 'swift'), betrag: f('=betrag', 'betrag', 'beitrag', 'summe'), mandat: f('mandatsreferenz', 'mandatsref', 'mandatsnummer', 'mandatsid', '=mandat', 'referenz'),
       datum: f('mandatsdatum', 'datumdesmandats', 'unterschrift', 'unterzeichnet', 'erteilt', 'datum'), zweck: f('verwendungszweck', 'zweck', 'text'), seq: f('sequenz', 'lastschriftart', 'erstlastschrift', 'art'),
       strasse: f('strasse', 'anschrift', 'adresse'), plz: f('plz', 'postleitzahl'), ort: f('=ort', 'wohnort', 'stadt'), email: f('email', 'mail') };
@@ -48,12 +57,13 @@
     m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); if (m) return new Date(+m[1], m[2] - 1, +m[3]);
     return null;
   };
-  // opts: { zweck: Standard-Verwendungszweck, vergeben: fehlende Mandatsreferenzen vergeben, praefix: z. B. 'MITGL-2026-', heute }
+  // opts: { zweck: Standard-Verwendungszweck, vergeben: fehlende Mandatsreferenzen vergeben, praefix: z. B. 'MITGL-2026-', heute,
+  //         faellig: Stichtag für die 36-Monats-Frist (app-v388, sonst heute) }
   function ausTabelle(rows, opts = {}) {
     rows = (rows || []).filter(r => r && r.some(x => String(x ?? '').trim()));
     const [header = [], ...data] = rows, c = spalten(header), fehler = [], posten = [], heute = opts.heute || new Date();
-    if (c.iban < 0 || c.betrag < 0 || (c.name < 0 && c.inhaber < 0)) return { posten, fehler: ['Die Liste braucht mindestens die Spalten „Name“ (oder „Kontoinhaber“), „IBAN“ und „Betrag“.'], vergeben: [] };
-    let nr = 0; const vergeben = [], seen = new Set();
+    if (c.iban < 0 || c.betrag < 0 || (c.name < 0 && c.inhaber < 0)) return { posten, fehler: ['Die Liste braucht mindestens die Spalten „Name“ (oder „Kontoinhaber“), „IBAN“ und „Betrag“.'], vergeben: [], hinweise: [] };
+    let nr = 0; const vergeben = [], seen = new Set(), hinweise = [];
     data.forEach((r, i) => {
       const z = `Zeile ${i + 2}`, get = k => c[k] >= 0 ? String(r[c[k]] ?? '').trim() : '';
       const name = get('inhaber') || [get('vorname'), get('name')].filter(Boolean).join(' ');
@@ -71,13 +81,81 @@
         vergeben.push({ name, mandat });
       }
       if (seen.has(mandat)) return fehler.push(`${z} (${name}): Mandatsreferenz ${mandat} kommt doppelt vor.`);
+      // bisheriger Stand (app-v388): alte Bankverbindung/Mandatsreferenz → Mandatsänderung; letzter Einzug → 36-Monats-Frist
+      const prevIban = cleanIban(get('prevIban')), prevBic = get('prevBic').replace(/\s+/g, '').toUpperCase(), prevMandat = sepaRef(get('prevMandat'));
+      const le = c.letzter >= 0 && get('letzter') ? datum(r[c.letzter]) : null;
+      if (prevIban && !ibanOk(prevIban)) return fehler.push(`${z} (${name}): Bisherige IBAN ungültig.`);
+      if (c.letzter >= 0 && get('letzter') && !le) return fehler.push(`${z} (${name}): Datum des letzten Einzugs nicht lesbar.`);
+      if (le && le > heute) return fehler.push(`${z} (${name}): Datum des letzten Einzugs liegt in der Zukunft.`);
       seen.add(mandat);
       const erst = c.seq >= 0 && /erst|first|frst/i.test(get('seq'));
-      posten.push({ name: sepaText(name, 70), iban, bic, betrag, mandat, mandatsdatum: md, zweck: sepaText(get('zweck') || opts.zweck || 'Mitgliedsbeitrag', 140), seq: erst ? 'FRST' : 'RCUR',
+      const p = { name: sepaText(name, 70), iban, bic, betrag, mandat, mandatsdatum: md, zweck: sepaText(get('zweck') || opts.zweck || 'Mitgliedsbeitrag', 140), seq: erst ? 'FRST' : 'RCUR',
         // für die Vorabankündigung (app-v326): Name und Zweck im Klartext, Anschrift und E-Mail, wenn die Liste sie hat
-        klar: name, zweckKlar: get('zweck') || opts.zweck || 'Mitgliedsbeitrag', strasse: get('strasse'), plzOrt: [get('plz'), get('ort')].filter(Boolean).join(' '), email: get('email') });
+        klar: name, zweckKlar: get('zweck') || opts.zweck || 'Mitgliedsbeitrag', strasse: get('strasse'), plzOrt: [get('plz'), get('ort')].filter(Boolean).join(' '), email: get('email'),
+        prevIban, prevBic, prevMandat, letzterEinzug: le };
+      const v = verfall(p, opts.faellig || heute);
+      if (v) { seen.delete(mandat); return fehler.push(`${z} (${name}): ${v}`); }
+      posten.push(p);
+      const a = aenderung(p); if (a) hinweise.push(aenderungText(p, a));
     });
-    return { posten, fehler, vergeben };
+    return { posten, fehler, vergeben, hinweise };
+  }
+
+  /* ---------- Mandatsänderung und Verfall – app-v388 ----------
+     Neue IBAN oder Mandatsreferenz seit dem letzten Einzug: die Bank des Zahlers muss die Änderung erfahren (AmdmntInd = true):
+     gleiche Bank → bisherige IBAN in OrgnlDbtrAcct; Wechsel zu einer anderen Bank → OrgnlDbtrAgt „SMNDA“ (Same Mandate New Debtor
+     Agent); neue Mandatsreferenz → OrgnlMndtId. Ein Mandat verfällt, wenn 36 Monate lang nicht eingezogen wurde (SEPA-Regelwerk). */
+  // Stellen der Bankleitzahl in der IBAN (Länderkennung und Prüfziffer = Stellen 0–3)
+  const BLZ = { DE: [4, 12], AT: [4, 9], CH: [4, 9], LI: [4, 9], NL: [4, 8], BE: [4, 7], LU: [4, 7], FR: [4, 9], MC: [4, 9], IT: [5, 10], SM: [5, 10], ES: [4, 8], PT: [4, 8],
+    IE: [4, 8], GB: [4, 8], PL: [4, 7], DK: [4, 8], SE: [4, 7], FI: [4, 7], NO: [4, 8], CZ: [4, 8], SK: [4, 8], HU: [4, 7], GR: [4, 7], HR: [4, 11], SI: [4, 9], EE: [4, 6], LV: [4, 8], LT: [4, 9] };
+  function gleicheBank(altIban, neuIban, altBic, neuBic) {
+    const a = cleanIban(altIban), n = cleanIban(neuIban), ab = String(altBic || '').replace(/\s+/g, '').toUpperCase(), nb = String(neuBic || '').replace(/\s+/g, '').toUpperCase();
+    if (ab && nb) return ab.slice(0, 8) === nb.slice(0, 8);
+    if (a.slice(0, 2) !== n.slice(0, 2)) return false;
+    const s = BLZ[a.slice(0, 2)]; if (!s) return false;   // unbekanntes Land: lieber als Bankwechsel melden
+    return a.slice(...s) === n.slice(...s);
+  }
+  // p: Posten mit optional prevIban, prevBic, prevMandat → null oder { iban, bank, mandat, prevIban, prevMandat }
+  function aenderung(p) {
+    const prevIban = cleanIban(p.prevIban), prevMandat = sepaRef(p.prevMandat || '');
+    const iban = !!prevIban && prevIban !== cleanIban(p.iban), mandat = !!prevMandat && prevMandat !== p.mandat;
+    if (!iban && !mandat) return null;
+    return { iban, bank: iban && !gleicheBank(prevIban, p.iban, p.prevBic, p.bic), mandat, prevIban: iban ? prevIban : '', prevMandat: mandat ? prevMandat : '' };
+  }
+  const aenderungText = (p, a) => `${p.klar || p.name}: ${[a.iban ? (a.bank ? `neue Bankverbindung bei einer anderen Bank (bisher ${ibanKurz(a.prevIban)})` : `neue IBAN bei derselben Bank (bisher ${ibanKurz(a.prevIban)})`) : '', a.mandat ? `neue Mandatsreferenz (bisher ${a.prevMandat})` : ''].filter(Boolean).join(', ')} – die Datei meldet der Bank die Mandatsänderung.`;
+  const amdmntXml = p => {
+    const a = aenderung(p); if (!a) return '';
+    return '<AmdmntInd>true</AmdmntInd><AmdmntInfDtls>' + (a.mandat ? `<OrgnlMndtId>${esc(a.prevMandat)}</OrgnlMndtId>` : '') +
+      (a.iban && !a.bank ? `<OrgnlDbtrAcct><Id><IBAN>${a.prevIban}</IBAN></Id></OrgnlDbtrAcct>` : '') +
+      (a.bank ? '<OrgnlDbtrAgt><FinInstnId><Othr><Id>SMNDA</Id></Othr></FinInstnId></OrgnlDbtrAgt>' : '') + '</AmdmntInfDtls>';
+  };
+  // 36 Monate ohne Einzug: Bezug ist der letzte Einzug, bei einer Erstlastschrift ohne bekannten Einzug das Mandatsdatum
+  function verfall(p, stichtag = new Date()) {
+    const le = p.letzterEinzug ? (p.letzterEinzug instanceof Date ? p.letzterEinzug : datum(p.letzterEinzug)) : null;
+    const ref = le || (p.seq === 'FRST' && p.mandatsdatum ? (p.mandatsdatum instanceof Date ? p.mandatsdatum : datum(p.mandatsdatum)) : null);
+    const s = stichtag instanceof Date ? stichtag : datum(stichtag);
+    if (!ref || !s) return '';
+    const grenze = new Date(ref.getFullYear(), ref.getMonth() + 36, ref.getDate());
+    if (tag0(s) <= grenze) return '';
+    return le ? `Mandat verfallen – der letzte Einzug am ${deDatum(ref)} liegt über 36 Monate zurück. Bitte ein neues Mandat einholen.`
+      : `Mandat verfallen – das Mandat vom ${deDatum(ref)} wurde über 36 Monate nicht genutzt. Bitte ein neues Mandat einholen.`;
+  }
+  // Gemerkter Stand nach dem Einzug: je Mitglied Name, Mandatsreferenz, IBAN, BIC und Datum des Einzugs (zum Speichern in der App)
+  const standMerken = (posten, faellig) => posten.map(p => ({ name: p.klar || p.name, mandat: p.mandat, iban: cleanIban(p.iban), bic: p.bic || '', einzug: iso(faellig instanceof Date ? faellig : datum(faellig)) }));
+  // Neuen Stand mit dem gemerkten vergleichen: Zuordnung über die Mandatsreferenz, sonst eindeutig über den Namen.
+  // Ergänzt prevIban/prevBic (IBAN geändert), prevMandat (Referenz geändert) und letzterEinzug, sofern nicht schon aus der Liste bekannt.
+  function mitStand(posten, stand = []) {
+    const nm = s => norm(s), proName = new Map();
+    for (const s of stand) proName.set(nm(s.name), proName.has(nm(s.name)) ? null : s);
+    return posten.map(p => {
+      const s = stand.find(x => x.mandat && x.mandat === p.mandat) || proName.get(nm(p.klar || p.name));
+      if (!s) return p;
+      const q = { ...p };
+      if (!q.prevIban && s.iban && cleanIban(s.iban) !== cleanIban(p.iban)) { q.prevIban = cleanIban(s.iban); q.prevBic = s.bic || ''; }
+      if (!q.prevMandat && s.mandat && s.mandat !== p.mandat) q.prevMandat = s.mandat;
+      if (!q.letzterEinzug && s.einzug) q.letzterEinzug = datum(s.einzug);
+      return q;
+    });
   }
 
   /* ---------- Fälligkeit ---------- */
@@ -171,7 +249,11 @@
     if (!ibanOk(g.iban)) throw new Error('IBAN des Vereins ungültig.');
     if (g.bic && !bicOk(g.bic)) throw new Error('BIC des Vereins ungültig.');
     if (!glaeubigerOk(g.glaeubigerId)) throw new Error('Gläubiger-Identifikationsnummer ungültig.');
-    const f = g.faellig instanceof Date ? iso(g.faellig) : String(g.faellig).slice(0, 10), stamp = jetzt.toISOString().replace(/\.\d+Z$/, '');
+    // app-v388: verfallene Mandate (36 Monate ohne Einzug) dürfen nicht eingezogen werden
+    const stichtag = g.faellig instanceof Date ? g.faellig : datum(g.faellig) || jetzt;
+    const verfallen = posten.filter(p => verfall(p, stichtag));
+    if (verfallen.length) throw new Error(`Mandat verfallen (über 36 Monate ohne Einzug): ${verfallen.map(p => p.klar || p.name).join(', ')}. Bitte neue Mandate einholen.`);
+    const f =g.faellig instanceof Date ? iso(g.faellig) : String(g.faellig).slice(0, 10), stamp = jetzt.toISOString().replace(/\.\d+Z$/, '');
     const id = sepaRef(msgId || `PDFMY-${stamp.replace(/\D/g, '')}`), sum = a => betragTxt(a.reduce((s, p) => s + Math.round(p.betrag * 100), 0) / 100);
     const name = sepaText(g.name, 70), gid = cleanIban(g.glaeubigerId);
     const gruppen = ['FRST', 'RCUR'].map(s => [s, posten.filter(p => p.seq === s)]).filter(([, a]) => a.length);
@@ -189,7 +271,7 @@
       for (const p of a) {
         e2e++;
         out.push('<DrctDbtTxInf>', `<PmtId><EndToEndId>${esc(sepaRef(`${id.slice(0, 26)}-${e2e}`))}</EndToEndId></PmtId><InstdAmt Ccy="EUR">${betragTxt(p.betrag)}</InstdAmt>`,
-          `<DrctDbtTx><MndtRltdInf><MndtId>${esc(p.mandat)}</MndtId><DtOfSgntr>${iso(p.mandatsdatum)}</DtOfSgntr></MndtRltdInf></DrctDbtTx>`,
+          `<DrctDbtTx><MndtRltdInf><MndtId>${esc(p.mandat)}</MndtId><DtOfSgntr>${iso(p.mandatsdatum)}</DtOfSgntr>${amdmntXml(p)}</MndtRltdInf></DrctDbtTx>`,
           `<DbtrAgt>${agent(p.bic)}</DbtrAgt><Dbtr><Nm>${esc(p.name)}</Nm></Dbtr><DbtrAcct><Id><IBAN>${p.iban}</IBAN></Id></DbtrAcct>`,
           `<RmtInf><Ustrd>${esc(p.zweck)}</Ustrd></RmtInf>`, '</DrctDbtTxInf>');
       }
@@ -202,6 +284,7 @@
   const cell = s => { s = String(s ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const vergebenCsv = list => '﻿' + ['Name;Mandatsreferenz', ...list.map(v => `${cell(v.name)};${cell(v.mandat)}`)].join('\r\n') + '\r\n';
 
-  const api = { ibanOk, bicOk, glaeubigerOk, sepaText, sepaRef, ausTabelle, bankarbeitstag, fruehestens, faelligkeitPruefen, xml, vergebenCsv, datum, ibanKurz, vorabFrist, vorab };
+  const api = { ibanOk, bicOk, glaeubigerOk, sepaText, sepaRef, ausTabelle, bankarbeitstag, fruehestens, faelligkeitPruefen, xml, vergebenCsv, datum, ibanKurz, vorabFrist, vorab,
+    gleicheBank, aenderung, verfall, standMerken, mitStand };   // app-v388
   if (typeof module === 'object' && module.exports) module.exports = api; else root.SepaLastschrift = api;
 })(typeof self !== 'undefined' ? self : globalThis);

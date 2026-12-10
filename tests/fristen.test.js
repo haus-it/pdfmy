@@ -51,3 +51,44 @@ test('Kalenderdatei enthält Fristablauf und Vorfrist', () => {
   const t = F.ics(r, 'Einspruch Steuerbescheid');
   assert.match(t, /DTSTART;VALUE=DATE:20261207/); assert.match(t, /DTSTART;VALUE=DATE:20261130/); assert.match(t, /FRISTABLAUF/);
 });
+
+test('Sozial- und Arbeitsrecht, Mahnbescheid (app-v388)', () => {
+  const F = require('../js/fristen.js');
+  const w = F.berechne({ art: 'sggwiderspruch', datum: '2026-12-10', land: 'NW', weg: 'post' });
+  assert.equal(w.beginn, '2026-12-14'); assert.equal(w.ende, '2027-01-14'); assert.match(w.schritte[0], /§ 37 Abs. 2 SGB X/);
+  assert.equal(F.berechne({ art: 'sggklage', datum: '2026-12-10', land: 'NW', weg: 'post' }).ende, '2027-01-14');
+  assert.equal(F.berechne({ art: 'mahnbescheid', datum: '2026-12-10', land: 'NW' }).ende, '2026-12-24');
+  assert.equal(F.berechne({ art: 'arbgberufung', datum: '2026-12-10', land: 'NW' }).ende, '2027-01-11');   // 10.1.2027 ist ein Sonntag
+  assert.ok(F.artenFuer('NW').some(a => a.grp === 'Sozialrecht'));
+});
+
+test('Schweiz: Kanton wählbar, kantonale Feiertage verschieben das Fristende (app-v388)', () => {
+  assert.equal(F.KANTONE.length, 26);
+  assert.equal(F.staat('CH-ZH'), 'CH'); assert.equal(F.staat('BE'), 'DE'); assert.equal(F.staat('CH-BE'), 'CH');
+  assert.ok(F.artenFuer('CH-ZH').some(a => a.id === 'ch_berufung'));
+  assert.ok(!F.artenFuer('CH-ZH').some(a => a.id === 'berufung'));
+  // 16.3.2027 + 10 Tage = Karfreitag 26.3.2027
+  assert.equal(ende({ art: 'ch_summarisch', datum: '2027-03-16', land: 'CH' }), '2027-03-26');      // ohne Kanton: nur gemeinsame Feiertage
+  assert.equal(ende({ art: 'ch_summarisch', datum: '2027-03-16', land: 'CH-ZH' }), '2027-03-30');   // Karfreitag, Wochenende, Ostermontag
+  assert.equal(ende({ art: 'ch_summarisch', datum: '2027-03-16', land: 'CH-VS' }), '2027-03-26');   // Wallis: kein Karfreitag
+  assert.equal(ende({ art: 'ch_summarisch', datum: '2027-03-16', land: 'CH-TI' }), '2027-03-26');   // Tessin: kein Karfreitag
+  assert.equal(F.holidays(2026, 'CH').size, 4);
+  assert.equal(F.holidays(2026, 'CH-ZH').get('2026-01-02'), 'Berchtoldstag');
+  assert.equal(F.holidays(2026, 'CH-ZH').get('2026-12-26'), 'Stephanstag');
+  assert.equal(F.holidays(2026, 'CH-GE').get('2026-09-10'), 'Genfer Bettag');
+  assert.equal(F.holidays(2026, 'CH-GE').get('2026-12-26'), undefined);
+  assert.equal(F.holidays(2026, 'CH-VD').get('2026-09-21'), 'Bettagsmontag');
+  assert.equal(F.holidays(2026, 'CH-GL').get('2026-04-02'), 'Näfelser Fahrt');
+  assert.equal(F.holidays(2026, 'CH-NE').get('2026-03-01'), 'Jahrestag der Ausrufung der Republik');
+  assert.equal(F.holidays(2026, 'CH-LU').get('2026-06-04'), 'Fronleichnam');
+  assert.equal(F.holidays(2026, 'CH-ZH').get('2026-06-04'), undefined);
+  assert.equal(F.holidays(2026, 'BE').get('2026-03-08'), 'Internationaler Frauentag');   // Berlin bleibt Berlin
+  assert.match(F.berechne({ art: 'ch_berufung', datum: '2026-10-01', land: 'CH-ZH' }).hinweise.join(' '), /Kantons Zürich/);
+  assert.match(F.berechne({ art: 'ch_berufung', datum: '2026-10-01', land: 'CH' }).hinweise.join(' '), /in allen Kantonen/);
+});
+test('Schweiz: Fristenstillstand (Art. 145 ZPO) gilt auch mit Kanton (app-v388)', () => {
+  const r = F.berechne({ art: 'ch_berufung', datum: '2026-07-10', land: 'CH-BE' });
+  assert.equal(r.ende, '2026-09-10');
+  assert.ok(r.schritte.some(s => /Fristenstillstand/.test(s)));
+  assert.equal(r.ende, F.berechne({ art: 'ch_berufung', datum: '2026-07-10', land: 'CH' }).ende);
+});

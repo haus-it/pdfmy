@@ -52,7 +52,7 @@
     }
     return byText;
   }
-  const ORG_RE = /\b(GmbH|AG|KG|OHG|e\.\s?V\.|mbH|SE|UG|Ltd\.?|Inc\.?|Bank|Sparkasse|Versicherung|Finanzamt|Stadtwerke|Krankenkasse|AOK|Agentur|Amt|Stadt|Gemeinde|Kanzlei|Rechtsanw\w+|Notar\w*|Verwaltung|Landratsamt|Bundes\w+|\w*[Gg]ericht|Amtsgericht|Landgericht|Staatsanwaltschaft|Polizei\w*|Jobcenter|Agentur für Arbeit|Familienkasse|Rentenversicherung|Berufsgenossenschaft|Kreis\w*|Bezirks\w*)\b/;
+  const ORG_RE = /\b(GmbH|AG|KG|OHG|e\.\s?V\.|mbH|SE|UG|Ltd\.?|Inc\.?|Bank|Sparkasse|Versicherung|Finanzamt|Stadtwerke|Krankenkasse|AOK|Agentur|Amt|Stadt|Gemeinde|Kanzlei|Rechtsanw\w+|Notar\w*|Verwaltung|Landratsamt|Bundes\w+|\w*[Gg]ericht|Amtsgericht|Landgericht|Staatsanwaltschaft|Polizei\w*|Jobcenter|Agentur für Arbeit|Familienkasse|Rentenversicherung|Berufsgenossenschaft|Kreis\w*|Bezirks\w*|Bezirkshauptmannschaft|Magistrat|Betreibungsamt|Ausgleichskasse|Steueramt|Gemeindeverwaltung|Einwohnerkontrolle|Sozialversicherungsanstalt|Österreichische Gesundheitskasse|ÖGK|SVA|AMS|Arbeitsmarktservice|RAV|SUVA|Kanton\w*)\b/;
   const WEEKDAY = /^(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mo|di|mi|do|fr|sa|so)\b/i;
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const AMOUNT_RE = /(?:€|EUR)\s*(-?\d{1,3}(?:\.\d{3})*,\d{2})|(-?\d{1,3}(?:\.\d{3})*,\d{2})\s*(?:€|EUR|Euro)/gi;
@@ -128,6 +128,11 @@
       const l = allLines.find(x => re.test(x) && !/zeitraum|vom \d/i.test(x) && parseDates(x).length);
       if (l) { r.deadline = parseDates(l).pop(); break; }
     }
+    // Zahlungsziel ohne Datum: „zahlbar innerhalb von 14 Tagen“, „binnen 30 Tagen netto“ → ab Briefdatum (app-v388)
+    if (!r.deadline && r.date) {
+      const m = all.match(/(?:zahlbar|zahlung|überweis\w*|begleichen)[^\n]{0,40}?(?:innerhalb|binnen|innert)\s+(?:von\s+)?(\d{1,3})\s*(?:Kalender)?tag/i);
+      if (m && +m[1] > 0 && +m[1] <= 120) { const d = new Date(r.date + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + +m[1]); r.deadline = d.toISOString().slice(0, 10); }
+    }
     if (!r.deadline) {
       // Ladung: "Der neue Termin ist am … Donnerstag, 29.10.2026, 10:30 Uhr" – spätester Termin (alte, abgesagte liegen davor)
       const dates = [];
@@ -147,12 +152,12 @@
     }
     // Bescheid mit Rechtsbehelfsbelehrung: Einspruchs-/Widerspruchsfrist aus dem Bescheiddatum berechnen
     r.appealRule = appealRule(all);
-    if (r.appealRule && r.date) { r.appeal = appealDeadline(r.date); if (!r.deadline || r.deadline === r.date) r.deadline = r.appeal; }
+    if (r.appealRule && r.date) { r.appeal = appealFrist(r.date, r.appealRule); if (!r.deadline || r.deadline === r.date) r.deadline = r.appeal; }
 
     // Anschriftfeld: Empfängerzeile (Herrn/Frau/z. Hd.), Straße mit Hausnummer, Postfach, PLZ + Ort – nie Betreff oder Absender
     const recipLine = l => /^(herrn?|frau|firma|an\s+(die|den|das|herrn?|frau)\b|z\.\s?hd\.?|zu\s+händen)\b/i.test(l);
     const streetLine = l => /^[A-Za-zÄÖÜäöüß.\- ]{3,40}\s\d{1,4}\s?[a-z]?(\s?[-–]\s?\d+[a-z]?)?$/.test(l) || /^postfach\s+\d/i.test(l);
-    const cityLine = l => /^(D-)?\d{5}\s+[A-ZÄÖÜ]/.test(l) && l.length < 45;
+    const cityLine = l => (/^(D-)?\d{5}\s+[A-ZÄÖÜ]/.test(l) || /^(A-|CH-)\d{4}\s+[A-ZÄÖÜ]/.test(l) || /^\d{4}\s+[A-ZÄÖÜ][a-zäöüß]/.test(l)) && l.length < 45;   // auch Österreich und Schweiz (4-stellig, app-v388)
     const addrLine = l => recipLine(l) || streetLine(l) || cityLine(l);
 
     // Betreff: "Betreff:" oder die Zeile über der Anrede (DIN 5008)
@@ -253,12 +258,15 @@
     const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
     return new Date(Date.UTC(y, month - 1, day));
   }
-  function holidays(y) {   // bundesweite gesetzliche Feiertage
+  function holidays(y, staat = 'DE') {   // bundesweite gesetzliche Feiertage
     const e = easter(y), off = n => { const d = new Date(e); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+    // Österreich (§ 7 Abs. 2 ARG) und Schweiz (nur, was in allen Kantonen gilt) für Fristen aus Rechtsmittelbelehrungen (app-v388)
+    if (staat === 'AT') return new Set([`${y}-01-01`, `${y}-01-06`, off(1), `${y}-05-01`, off(39), off(50), off(60), `${y}-08-15`, `${y}-10-26`, `${y}-11-01`, `${y}-12-08`, `${y}-12-25`, `${y}-12-26`]);
+    if (staat === 'CH') return new Set([`${y}-01-01`, off(39), `${y}-08-01`, `${y}-12-25`]);
     return new Set([`${y}-01-01`, off(-2), off(1), `${y}-05-01`, off(39), off(50), `${y}-10-03`, `${y}-12-25`, `${y}-12-26`]);
   }
-  const workday = dt => { const w = dt.getUTCDay(); return w !== 0 && w !== 6 && !holidays(dt.getUTCFullYear()).has(iso(dt)); };
-  function nextWorkday(dt) { const d = new Date(dt); while (!workday(d)) d.setUTCDate(d.getUTCDate() + 1); return d; }
+  const workday = (dt, staat) => { const w = dt.getUTCDay(); return w !== 0 && w !== 6 && !holidays(dt.getUTCFullYear(), staat).has(iso(dt)); };
+  function nextWorkday(dt, staat) { const d = new Date(dt); while (!workday(d, staat)) d.setUTCDate(d.getUTCDate() + 1); return d; }
   function appealDeadline(dateIso, days = 4) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIso || '')) return '';
     const [y, m, d] = dateIso.split('-').map(Number);
@@ -271,9 +279,45 @@
   function appealRule(text) {
     const t = String(text || '').replace(/\s+/g, ' ');
     const m = t.match(/\b(einspruch|widerspruch)\b[^.]{0,200}?(innerhalb|binnen) (eines|von einem) monats?\b|\b(innerhalb|binnen) (eines|von einem) monats? nach (der )?bekanntgabe[^.]{0,200}?\b(einspruch|widerspruch)|frist für die einlegung des (einspruchs|widerspruchs) beträgt (einen|1) monat/i);
-    if (!m) return '';
+    if (!m) return appealTerm(text);
     return /widerspruch/i.test(m[0]) && !/einspruch/i.test(m[0]) ? 'widerspruch' : 'einspruch';
   }
+
+  /* Rechtsmittelbelehrung mit Wochen- oder Tagesfrist (app-v388): Österreich „binnen vier Wochen“ / „binnen zwei Wochen“,
+     Schweiz „innert 30 Tagen“ / „innert 10 Tagen“, Deutschland „binnen zwei Wochen“ / „innerhalb von zwei Wochen“
+     (Einspruch gegen Bußgeldbescheid, Strafbefehl, Versäumnisurteil …). Ergebnis: 'art:n:einheit:staat', z. B.
+     'beschwerde:4:wochen:AT' oder 'einsprache:30:tage:CH' (Monatsfristen bleiben 'einspruch' bzw. 'widerspruch'), sonst ''.
+     Die Frist läuft ab Zustellung, die der Brief nicht kennt – gerechnet wird ab Briefdatum: das ist nie zu spät. */
+  const ZAHLWORT = { zwei: 2, drei: 3, vier: 4, sechs: 6, acht: 8, zehn: 10, vierzehn: 14, zwanzig: 20, dreißig: 30, dreissig: 30 };
+  const RB = 'einspruch|widerspruch|beschwerde|berufung|einsprache|rekurs|rechtsvorschlag';
+  const RB_FRIST = '(?:innerhalb von|innerhalb|binnen|innert)\\s+(\\d{1,2}|zwei|drei|vier|sechs|acht|zehn|vierzehn|zwanzig|drei(?:ß|ss)ig)\\s+(wochen|tagen|tage)\\b';
+  const RB_RE = new RegExp(`\\b(${RB})\\b[^.]{0,200}?${RB_FRIST}|${RB_FRIST}[^.]{0,200}?\\b(${RB})\\b`, 'i');
+  function appealTerm(text) {
+    // Punkte nach Abkürzungen („Art. 50 Abs. 1 VwVG“) beenden keinen Satz
+    const t = String(text || '').replace(/\s+/g, ' ').replace(/\b(Art|Abs|Nr|lit|Ziff|bzw|vgl|gem|gemäss|ggf|Bst|lt|z\.\s?B)\./gi, '$1');
+    const m = t.match(RB_RE);
+    if (!m) return '';
+    // nur eine Belehrung („kann … erhoben werden“), keine Eingangsbestätigung („Ihre Beschwerde … bearbeiten wir innerhalb von 14 Tagen“)
+    const satz = t.slice(0, m.index).split('.').pop() + t.slice(m.index).split('.')[0];
+    if (!/\b(eingelegt|erhoben|einlegen|erheben|einzulegen|einzureichen|eingereicht|einreichen|angefochten|anfechten|zulässig|eingebracht|einbringen|einzubringen)\b/i.test(satz) &&!/rechts(?:behelfs|mittel)belehrung/i.test(t)) return '';
+    const art = (m[1] || m[6]).toLowerCase(), zahl = (m[2] || m[4]).toLowerCase(), n = ZAHLWORT[zahl.replace('ß', 'ss')] || ZAHLWORT[zahl] || +zahl;
+    const einheit = /woche/i.test(m[3] || m[5]) ? 'wochen' : 'tage';
+    if (!(n > 0) || (einheit === 'wochen' ? n > 8 : n > 90)) return '';
+    const staat = /\binnert\b|\b(einsprache|rekurs|rechtsvorschlag)\b|\bArt \d+[a-z]?(?: Abs \d+)? (?:ZPO|VwVG|DBG|StPO|SchKG|BGG)\b|\bCHF\b/i.test(t) ? 'CH'
+      : /\b(AVG|VwGVG|BAO|VStG|Bezirkshauptmannschaft|Landesverwaltungsgericht|Bundesfinanzgericht)\b/.test(t) || (/\bbinnen\b/i.test(m[0]) && n === 4 && einheit === 'wochen') ? 'AT' : 'DE';
+    return `${art}:${n}:${einheit}:${staat}`;
+  }
+  // Frist aus der erkannten Belehrung: Monatsfrist wie bisher (Bekanntgabe + 1 Monat), sonst Briefdatum + N Wochen/Tage,
+  // Ende am Wochenende oder Feiertag → nächster Werktag (§ 222 Abs. 2 ZPO, § 33 Abs. 2 AVG, Art. 142 Abs. 3 ZPO) (app-v388)
+  function appealFrist(dateIso, rule) {
+    const p = String(rule || '').split(':');
+    if (p.length < 4) return rule ? appealDeadline(dateIso) : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIso || '')) return '';
+    const [y, m, d] = dateIso.split('-').map(Number), n = +p[1];
+    return iso(nextWorkday(new Date(Date.UTC(y, m - 1, d + (p[2] === 'wochen' ? 7 * n : n))), p[3]));
+  }
+  // Anzeigename des Rechtsbehelfs: 'widerspruch' → „Widerspruch“, 'einsprache:30:tage:CH' → „Einsprache“
+  const appealLabel = rule => { const a = String(rule || '').split(':')[0]; return a ? a[0].toUpperCase() + a.slice(1) : 'Einspruch'; };
 
   /* Vertragsakte (Wettbewerbsanalyse Empfehlung 9): Laufzeit, Kündigungsfrist und Verlängerung aus Vertrag, Versicherungsschein,
      Vertragsbestätigung erkennen und berechnen, bis wann die Kündigung beim Vertragspartner eingegangen sein muss.
@@ -346,7 +390,7 @@
     const tone = days == null ? 'info' : days < 0 ? 'late' : days <= 3 ? 'soon' : 'info';
     const amount = String(m.amount || '').trim(), from = m.sender ? ` von ${m.sender}` : '';
     const actions = [];
-    const appeal = m.appealRule && m.date ? appealDeadline(m.date) : '', appealTxt = appeal ? ` · ${m.appealRule === 'widerspruch' ? 'Widerspruch' : 'Einspruch'} bis ${de(appeal)}` : '';
+    const appeal = m.appealRule && m.date ? appealFrist(m.date, m.appealRule) : '', appealTxt = appeal ? ` · ${appealLabel(m.appealRule)} bis ${de(appeal)}` : '';   // auch Wochen-/Tagesfristen (app-v388)
     // Vertrag: wie lange er läuft und bis wann gekündigt sein muss (Eingang beim Vertragspartner)
     const c = m.contract;
     if (c && c.jederzeit && c.frist && /vertrag|versicherungsschein/i.test(type)) {   // jederzeit kündbar: Hinweis, keine Frist
@@ -368,7 +412,7 @@
       return { tone: t, text: `${type} über ${amount}${from}${m.deadline && m.deadline !== appeal ? ` – zahlbar bis ${de(m.deadline)}${rel}` : ''}${appealTxt}`, actions };
     }
     if (m.deadline) {
-      const what = /ladung|termin|einladung/i.test(type) ? `Termin am ${de(m.deadline)}` : m.deadline === appeal ? `${m.appealRule === 'widerspruch' ? 'Widerspruch' : 'Einspruch'} bis ${de(m.deadline)}` : `Frist bis ${de(m.deadline)}`;
+      const what = /ladung|termin|einladung/i.test(type) ? `Termin am ${de(m.deadline)}` : m.deadline === appeal ? `${appealLabel(m.appealRule)} bis ${de(m.deadline)}` : `Frist bis ${de(m.deadline)}`;
       return { tone, text: `${type}${from}: ${what}${rel}`, actions: ['cal', 'fwd', 'file'] };
     }
     return { tone: 'info', text: `${type}${from}${m.date ? ` vom ${de(m.date)}` : ''}${appealTxt || ' – keine Frist erkannt.'}`, actions: appeal ? ['cal', 'fwd', 'file'] : ['fwd', 'file'] };
@@ -613,6 +657,14 @@
     return { ok: true, reason: '' };
   }
 
+  const luhn = d => { let s = 0; for (let i = 0; i < d.length; i++) { let x = +d[d.length - 1 - i]; if (i % 2) { x *= 2; if (x > 9) x -= 9; } s += x; } return s % 10 === 0; };
+  const ean13 = d => d.length === 13 && (10 - [...d.slice(0, 12)].reduce((s, c, i) => s + +c * (i % 2 ? 3 : 1), 0) % 10) % 10 === +d[12];
+  // Krankenversichertennummer (§ 290 SGB V): Buchstabe → 01–26, dann 8 Ziffern; Gewichte 1,2,1,2 … mit Quersumme, Summe mod 10 = Prüfziffer
+  function kvnrValid(g) {
+    const n = String(g.charCodeAt(0) - 64).padStart(2, '0') + g.slice(1, 9);
+    let s = 0; for (let i = 0; i < 10; i++) { let x = +n[i] * (i % 2 ? 2 : 1); s += x > 9 ? x - 9 : x; }
+    return s % 10 === +g[9];
+  }
   /* Persönliche Daten für Schwärzen-Vorschläge: Bereiche [start, end) im Text */
   function findSensitive(text) {
     const out = [], add = (s, e, kind) => out.push({ start: s, end: e, kind });
@@ -630,6 +682,12 @@
     run(/(?:Steuer-?ID|Steueridentifikationsnummer|Identifikationsnummer|IdNr\.?)\D{0,20}(\d{2} ?\d{3} ?\d{3} ?\d{3})\b/gi, 'Steuer-ID');
     run(/geb(?:oren|\.)?(?: am)?\s*:?\s*(\d{1,2}\.\d{1,2}\.\d{2,4})/gi, 'Geburtsdatum');
     run(/\b(\d{2} ?\d{6} ?[A-Z] ?\d{3})\b/g, 'Sozialvers.-Nr.');
+    // app-v388: Kreditkarte (Luhn), BIC, Krankenversichertennummer (Prüfziffer), Schweizer AHV-Nummer (EAN-13), Ausweis-/Passnummer nach Stichwort
+    run(/\b(\d{4}(?:[ -]?\d{4}){2}[ -]?\d{1,7})\b/g, 'Kreditkarte', g => { const d = g.replace(/\D/g, ''); return d.length >= 13 && d.length <= 19 && /^[2-6]/.test(d) && luhn(d); });
+    run(/\bBIC\b\s*:?\s*([A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?)\b/g, 'BIC');
+    run(/\b([A-Z]\d{9})\b/g, 'Krankenvers.-Nr.', kvnrValid);
+    run(/\b(756[. ]?\d{4}[. ]?\d{4}[. ]?\d{2})\b/g, 'AHV-Nr.', g => ean13(g.replace(/\D/g, '')));
+    run(/(?:Ausweis|Personalausweis|Reisepass|Pass)(?:-?Nr\.?|nummer|-Nummer)\s*:?\s*([CFGHJKLMNPRTVWXYZ0-9]{9})\b/gi, 'Ausweis-Nr.');
     // Namen nach einer Anrede („Frau Erika Mustermann“, „Herrn Dr. Max Muster“), nicht „Damen und Herren“
     run(/\b(?:Herrn?|Frau)[ \t]+((?:(?:Dr|Prof)\.[ \t]*)*[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?(?:[ \t]+(?:von[ \t]+|van[ \t]+|de[ \t]+)?[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?)?)/g, 'Name',
       g => !/^(und|oder|Kollegin|Kollege|Vorsitzende[rn]?|Präsident(in)?|Bürgermeister(in)?|Direktor(in)?|Richter(in)?|Rechtsanwalt|Rechtsanwältin|Doktor)\b/.test(g));
@@ -717,6 +775,6 @@
     if (/\b(?:bereits|schon)\s+(?:bezahlt|beglichen|ausgeglichen)|\bBetrag\b[^.]{0,40}\bdankend erhalten|\b(?:Rechnung|Betrag)\s+(?:ist\s+)?(?:bezahlt|beglichen)\b|\bbar bezahlt\b|\bZahlung (?:per|mit) (?:Kreditkarte|PayPal|EC-Karte)\b/i.test(t)) return 'bezahlt';
     return '';
   }
-  const api = { realWords, scriptWins, noDeadlineReason, contractTerms, plusMonate, paragraphAround, protectedKind, parseDates, analyzeLetter, keyData, ibanValid, buildFilename, buildIcs, folderName, epcPayload, parsePaymentQr, pickRoute, senderAddress, replyDraft, TEMPLATES, fillTemplate, todoFor, appealDeadline, appealRule, holidays, autopilotCheck, detectLang, scriptOf, cyrLang, lineAround, findSensitive, splitPoints };
+  const api = { realWords, scriptWins, noDeadlineReason, contractTerms, plusMonate, paragraphAround, protectedKind, parseDates, analyzeLetter, keyData, ibanValid, buildFilename, buildIcs, folderName, epcPayload, parsePaymentQr, pickRoute, senderAddress, replyDraft, TEMPLATES, fillTemplate, todoFor, appealDeadline, appealRule, appealTerm, appealFrist, appealLabel, holidays, autopilotCheck, detectLang, scriptOf, cyrLang, lineAround, findSensitive, splitPoints };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Letter = api;
 })(typeof self !== 'undefined' ? self : this);

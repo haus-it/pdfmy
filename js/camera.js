@@ -131,7 +131,51 @@
     }
     return out;
   }
-  const api = { moveItem, groupShots, quadArea, quadDelta, anglesOk, plausible, fpDiff, AutoShutter, smoothCorners, tooDark, lightStats, lightIssue, bestShift, glareMerge };
+  /* Kamera auswählen (app-v388): verständliche Namen für die Auswahlliste. devs: videoinput-Geräte aus enumerateDevices().
+     Android liefert „camera2 0, facing back“ → „Rückkamera“ (mehrere: „Rückkamera 2“ …); andere Namen (Dokumentenkamera am PC,
+     iPhone „Ultraweitwinkel“) bleiben, wie sie sind; ohne Namen „Kamera 1“, „Kamera 2“ … */
+  function camLabels(devs) {
+    const base = devs.map((d, i) => {
+      const m = /^camera\d*\s+\d+,\s*facing\s+(back|front)$/i.exec(String(d.label || '').trim());
+      return m ? (m[1].toLowerCase() === 'back' ? 'Rückkamera' : 'Frontkamera') : (String(d.label || '').trim() || `Kamera ${i + 1}`);
+    });
+    const seen = {};
+    return base.map(b => { const n = base.filter(x => x === b).length; if (n < 2) return b; seen[b] = (seen[b] || 0) + 1; return `${b} ${seen[b]}`; });
+  }
+  // Anforderung an getUserMedia: mit gemerkter Kamera genau diese (statt „Rückkamera bevorzugt“), sonst die Grundeinstellung (app-v388)
+  function camConstraints(base, id) {
+    if (!id) return base;
+    const { facingMode, ...video } = base.video;
+    return { ...base, video: { ...video, deviceId: { exact: id } } };
+  }
+  /* Antippen zum Scharfstellen (app-v388): Bildschirmpunkt → Stelle im Videobild (0–1). Das Video wird mit object-fit:contain
+     gezeigt (Ränder oben/unten oder links/rechts); Tippen auf den Rand → null. r: getBoundingClientRect() des Videos. */
+  function toVideoPoint(cx, cy, r, vw, vh) {
+    if (!vw || !vh || !r.width || !r.height) return null;
+    const k = Math.min(r.width / vw, r.height / vh), w = vw * k, h = vh * k, ox = r.left + (r.width - w) / 2, oy = r.top + (r.height - h) / 2;
+    const x = (cx - ox) / w, y = (cy - oy) / h;
+    return x < 0 || x > 1 || y < 0 || y > 1 ? null : { x, y };
+  }
+  // Zoom mit zwei Fingern (app-v388): Abstand d0 → d1 bei Start-Zoom z0, begrenzt auf die Kamera (cap: { min, max, step })
+  function pinchZoom(z0, d0, d1, cap) {
+    const step = cap.step > 0 ? cap.step : 0.1, z = z0 * (d1 / (d0 || 1));
+    const v = Math.max(cap.min, Math.min(cap.max, Math.round((z - cap.min) / step) * step + cap.min));
+    return +v.toFixed(4);
+  }
+  // Buch von rechts nach links (Arabisch, Hebräisch, Japanisch): die rechte Hälfte der Doppelseite ist die erste Seite (app-v388)
+  const spreadOrder = (parts, rtl) => rtl ? parts.slice().reverse() : parts.slice();
+  /* Reisepass (ID-3, 125 × 88 mm) in Originalgröße auf A4 (app-v388). Quer aufgenommen = Datenseite 125 × 88 mm; hochkant = aufgeschlagene
+     Doppelseite 125 × 176 mm (beide haben fast dasselbe Seitenverhältnis, darum entscheidet die Lage). w, h: Bildgröße in Pixel. */
+  const A4 = { w: 210, h: 297 }, ID3 = { w: 125, h: 88 };
+  function passLayout(w, h, dpi = 300) {
+    const px = mm => Math.round(mm / 25.4 * dpi), spread = h > w;
+    const mw = ID3.w, mh = spread ? ID3.h * 2 : ID3.h;
+    return { W: px(A4.w), H: px(A4.h), spread, rect: { x: Math.round((px(A4.w) - px(mw)) / 2), y: px(40), w: px(mw), h: px(mh) } };
+  }
+  // Seite löschen mit Rückgängig (app-v388): herausnehmen → Merkzettel; zurücklegen an die alte Stelle (oder ans Ende, falls kürzer)
+  function removeAt(list, i) { if (!(i >= 0 && i < list.length)) return null; return { item: list.splice(i, 1)[0], i }; }
+  function restoreAt(list, rec) { if (!rec) return -1; const j = Math.min(rec.i, list.length); list.splice(j, 0, rec.item); return j; }
+  const api = { camLabels, camConstraints, toVideoPoint, pinchZoom, spreadOrder, passLayout, removeAt, restoreAt, moveItem, groupShots, quadArea, quadDelta, anglesOk, plausible, fpDiff, AutoShutter, smoothCorners, tooDark, lightStats, lightIssue, bestShift, glareMerge };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.CamLogic = api;
 
@@ -189,6 +233,8 @@
     return lightIssue(lightStats(grayOf(cv, ax + mx, ay + my, bx - mx, by - my)));
   }
   // Seiten als JPEG im Speicher: unkomprimiert wären es rund 19 MB je Seite, bei langen Stapeln schließt Android sonst den Tab
+  // Art der Aufnahme (Ausweis, Whiteboard, Buch) und Doppelseiten-Zuordnung beim Drehen, Ecken-Anpassen und Entspiegeln behalten (app-v388)
+  const keepKind = (from, to) => { if (from.mode) to.mode = from.mode; if (from.spread) to.spread = from.spread; };
   async function packShot(c, cropped) {
     const sh = { w: c.width, h: c.height, cropped, blurry: false, glare: false, thumb: Imaging.scaled(c, 120).toDataURL('image/jpeg', 0.7) };
     try { sh.blurry = looksBlurry(c); } catch (e) { console.warn('Schärfe:', e); }
@@ -266,9 +312,12 @@
   function setHint(t) { $('#camHint').textContent = t; }
   // Rückseite fehlt noch: Zahl der Ausweis-Aufnahmen am Ende der Liste ist ungerade
   const idOpen = () => { let n = 0; for (let i = shots.length - 1; i >= 0 && shots[i].mode === 'id'; i--) n++; return n % 2 === 1; };
+  const isBook = m => m === 'book' || m === 'bookr';   // „bookr“: Buch von rechts nach links (app-v388)
   function modeHint() {
     if (retake >= 0) return `Seite ${retake + 1} neu aufnehmen – Blatt ins Bild halten`;
     if (mode === 'id') return idOpen() ? 'Ausweis: jetzt die Rückseite ins Bild' : 'Ausweis: Vorderseite auf eine dunkle Fläche legen';
+    if (mode === 'pass') return 'Reisepass: Datenseite (oder die aufgeschlagene Doppelseite) auf eine dunkle Fläche legen';
+    if (mode === 'bookr') return 'Buch aufgeschlagen ins Bild halten – PDFMy teilt die Doppelseite, rechte Seite zuerst';
     if (mode === 'book') return 'Buch aufgeschlagen ins Bild halten – PDFMy teilt die Doppelseite';
     if (mode === 'wb') return 'Whiteboard oder Tafel ganz ins Bild nehmen und auslösen';
     return '';
@@ -324,7 +373,7 @@
     $('#camRing').style.setProperty('--p', st.state === 'hold' ? st.progress : 0);
     if (st.state === 'fire') capture(det);
     else if (glareFix && (st.state === 'wait' || st.state === 'hold')) setHint(st.state === 'hold' && quadDelta(det.corners, glareFix.corners) > 0.035 ? 'Ruhig halten – zweite Aufnahme gegen die Spiegelung …' : auto ? 'Spiegelung erkannt – Handy etwas kippen, dann nimmt PDFMy das Blatt noch einmal auf und entfernt sie' : 'Spiegelung erkannt – Handy etwas kippen und noch einmal auslösen, PDFMy entfernt sie');
-    else if (st.state === 'wait') setHint(shotNote(shots.at(-1), shots.length) || (mode === 'id' && idOpen() ? 'Vorderseite aufgenommen – Karte umdrehen für die Rückseite' : mode === 'book' ? 'Doppelseite aufgenommen – umblättern' : `Seite ${shots.length} aufgenommen – nächstes Blatt hinlegen oder „Fertig“`));
+    else if (st.state === 'wait') setHint(shotNote(shots.at(-1), shots.length) || (mode === 'id' && idOpen() ? 'Vorderseite aufgenommen – Karte umdrehen für die Rückseite' : isBook(mode) ? 'Doppelseite aufgenommen – umblättern' : mode === 'pass' ? 'Reisepass aufgenommen – nächste Seite ins Bild oder „Fertig“' : `Seite ${shots.length} aufgenommen – nächstes Blatt hinlegen oder „Fertig“`));
     else if (st.state === 'hold') {
       const li = ok ? sheetLight(small, det) : '';
       setHint(li === 'dark' ? darkHint() : li === 'glare' ? 'Spiegelung auf dem Blatt – Handy etwas schräg halten oder Licht von der Seite' : auto ? 'Blatt erkannt – ruhig halten …' : 'Blatt erkannt – auf den Auslöser tippen');
@@ -396,7 +445,7 @@
           const prev = shots[gi], a = await shotCanvas(prev), m = mergeGlare(a, page);
           if (a !== prev.canvas) { a.width = 0; a.height = 0; }
           page.width = 0; page.height = 0;
-          const n = await packShot(m.canvas, true); n.source = prev.source; n.corners = prev.corners; n.deglared = true;
+          const n = await packShot(m.canvas, true); n.source = prev.source; n.corners = prev.corners; n.deglared = true; keepKind(prev, n);
           shots[gi] = n; persist();
           msg = n.glare ? `Seite ${gi + 1}: Spiegelung verringert – antippen zum Prüfen` : `Seite ${gi + 1}: Spiegelung entfernt`;
         } catch (e) { console.warn('glareMerge:', e); msg = 'Spiegelung ließ sich nicht entfernen – die erste Aufnahme bleibt.'; }
@@ -407,7 +456,8 @@
         return;
       }
       // Buch: Doppelseite am Bundsteg in zwei Seiten teilen (Ecken anpassen gilt dann für beide Hälften nicht – Ausgangsbild bleibt beim Neu-Aufnehmen)
-      const parts = mode === 'book' && typeof ScanPlus !== 'undefined' ? ScanPlus.splitSpread(page) : [page];
+      // von rechts nach links (Arabisch, Hebräisch, Japanisch): rechte Hälfte zuerst (app-v388)
+      const parts = isBook(mode) && typeof ScanPlus !== 'undefined' ? spreadOrder(ScanPlus.splitSpread(page), mode === 'bookr') : [page];
       if (parts.length > 1) { page.width = 0; page.height = 0; }
       const made = [], sp = parts.length > 1 ? ++spreadNo : 0;
       for (const part of parts) {
@@ -433,6 +483,13 @@
       renderStrip();
       if (!auto) shutter.fire(performance.now(), lastDet && plausible(lastDet) ? fingerprint(small, lastDet) : null);
     } finally { busy = false; }
+  }
+  // Reisepass in Originalgröße auf ein weißes A4-Blatt (300 dpi) setzen – wie die Ausweiskopie, nur im Format ID-3 (app-v388)
+  function composePass(c) {
+    const L = passLayout(c.width, c.height), out = Imaging.canvas(L.W, L.H), x = out.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, L.W, L.H); x.imageSmoothingQuality = 'high';
+    x.drawImage(c, L.rect.x, L.rect.y, L.rect.w, L.rect.h);
+    return out;
   }
   function mergeGlare(a, b) {
     const w = a.width, h = a.height, sw = Math.min(1, 480 / Math.max(w, h)), W2 = Math.max(1, Math.round(w * sw)), H2 = Math.max(1, Math.round(h * sw));
@@ -501,10 +558,35 @@
     let page = Imaging.warp(src, c);
     src.width = 0; src.height = 0;
     if (Math.max(page.width, page.height) > CAP) { const s = Imaging.scaled(page, CAP); if (s !== page) page.width = 0; page = s; }
-    const n = await packShot(page, true); n.source = sh.source; n.corners = c;
+    const n = await packShot(page, true); n.source = sh.source; n.corners = c; keepKind(sh, n);
     shots[i] = n; persist(); cornClose(); renderStrip(); review(i);
   }
   function closeReview() { reviewIdx = -1; $('#camReview').hidden = true; }
+  // Übersetzung, wo vorhanden (neue Texte ab app-v388); {n} wird ersetzt
+  const T = (s, n) => { const t = typeof I18N !== 'undefined' && I18N.t ? I18N.t(s) : s; return n == null ? t : t.replace('{n}', n); };
+  const mk = (tag, props = {}, style = {}) => { const e = Object.assign(document.createElement(tag), props); Object.assign(e.style, style); return e; };
+  /* Rückgängig nach dem Löschen (app-v388): Leiste über dem Auslöser, verschwindet nach 7 Sekunden. Nur das zuletzt Gelöschte
+     lässt sich zurückholen. Der Zwischenstand hat das Bild schon entfernt – beim Zurückholen wird es neu gesichert. */
+  let undoRec = null, undoTimer = 0;
+  function undoBar() {
+    let b = $('#camUndo'); if (b) return b;
+    b = mk('div', { id: 'camUndo' }, { position: 'absolute', left: '50%', bottom: 'calc(130px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)', zIndex: '6', display: 'none', alignItems: 'center', gap: '12px', padding: '8px 8px 8px 18px', borderRadius: '999px', background: 'rgba(0,0,0,.82)', color: '#fff', fontSize: '15px', whiteSpace: 'nowrap' });
+    const t = mk('span', { id: 'camUndoText' }), btn = mk('button', { type: 'button', id: 'camUndoBtn', className: 'camrevbtn ok', textContent: T('Rückgängig') });
+    btn.onclick = undoDelete; b.append(t, btn); $('#camDlg').append(b);
+    return b;
+  }
+  function showUndo(rec) {
+    undoRec = rec; const b = undoBar();
+    $('#camUndoText').textContent = T('Seite {n} gelöscht', rec.i + 1); b.style.display = 'flex';
+    clearTimeout(undoTimer); undoTimer = setTimeout(hideUndo, 7000);
+  }
+  function hideUndo() { clearTimeout(undoTimer); undoRec = null; const b = $('#camUndo'); if (b) b.style.display = 'none'; }
+  function undoDelete() {
+    const rec = undoRec; hideUndo(); if (!rec) return;
+    rec.item.saved = false;   // Bild im Zwischenstand neu ablegen
+    const j = restoreAt(shots, rec); glareFix = null; persist(); renderStrip();
+    window.toast?.(T('Seite {n} ist wieder da', j + 1), 2500);
+  }
   async function torch(on) {
     const tr = stream?.getVideoTracks()[0];
     try { await tr.applyConstraints({ advanced: [{ torch: on }] }); return true; } catch { return false; }
@@ -541,9 +623,153 @@
     if (tr && tr.readyState === 'live' && !tr.muted) { try { await v.play(); } catch {} return; }
     try {
       stream?.getTracks().forEach(t => t.stop());
-      stream = await navigator.mediaDevices.getUserMedia(CAM_VIDEO);
-      v.srcObject = stream; await v.play();
+      stream = await getStream();
+      v.srcObject = stream; await v.play(); await setupTrack();
     } catch (e) { console.warn('Kamera neu starten:', e); setHint('Kamera startet …'); }
+  }
+  /* Kamera auswählen (app-v388): Dokumentenkamera am PC, Weitwinkel/Tele am Handy. Die Wahl bleibt in diesem Browser gemerkt;
+     ist die Kamera nicht mehr da (abgesteckt), gilt wieder die Grundeinstellung (Rückkamera). */
+  const DEV_KEY = 'mpdf.camDev';
+  const savedDev = () => { try { return localStorage.getItem(DEV_KEY) || ''; } catch { return ''; } };
+  const saveDev = id => { try { id ? localStorage.setItem(DEV_KEY, id) : localStorage.removeItem(DEV_KEY); } catch {} };
+  async function getStream(id = savedDev()) {
+    if (!id) return navigator.mediaDevices.getUserMedia(CAM_VIDEO);
+    try { return await navigator.mediaDevices.getUserMedia(camConstraints(CAM_VIDEO, id)); }
+    catch (e) {
+      if (e.name !== 'OverconstrainedError' && e.name !== 'NotFoundError' && e.name !== 'NotReadableError') throw e;
+      console.warn('Gemerkte Kamera nicht verfügbar:', e); saveDev('');
+      return navigator.mediaDevices.getUserMedia(CAM_VIDEO);
+    }
+  }
+  // Auswahlliste neben „Art der Vorlage“ – nur sichtbar, wenn es mehr als eine Kamera gibt
+  function devSelect() {
+    let s = $('#camDev'); if (s) return s;
+    s = mk('select', { id: 'camDev', className: 'cammode', hidden: true, title: T('Kamera wählen, z. B. Dokumentenkamera oder Weitwinkel') });
+    s.setAttribute('aria-label', T('Kamera wählen'));
+    s.onchange = () => switchCam(s.value);
+    $('#camMode').after(s);
+    return s;
+  }
+  async function fillDevices() {
+    const s = devSelect();
+    try {
+      const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && d.deviceId);
+      const cur = stream?.getVideoTracks()[0]?.getSettings?.().deviceId || '', names = camLabels(devs);
+      s.replaceChildren(...devs.map((d, i) => mk('option', { value: d.deviceId, textContent: names[i], selected: d.deviceId === cur })));
+      s.hidden = devs.length < 2;
+    } catch (e) { console.warn('Kameras auflisten:', e); s.hidden = true; }
+  }
+  let switching = false;
+  async function switchCam(id) {
+    if (switching || !stream) return;
+    switching = true; busy = true;
+    const v = $('#camVideo');
+    try {
+      stream.getTracks().forEach(t => t.stop());
+      stream = await getStream(id); saveDev(id);
+      v.srcObject = stream; try { await v.play(); } catch {}
+      smooth = null; lastDet = null; camWDet = null; shutter = new AutoShutter();
+      await setupTrack();
+    } catch (e) {
+      console.warn('Kamera wechseln:', e); window.toast?.(T('Diese Kamera lässt sich nicht öffnen – PDFMy nimmt wieder die Standardkamera.'), 5000);
+      try { saveDev(''); stream = await getStream(''); v.srcObject = stream; await v.play(); await setupTrack(); } catch (e2) { console.warn(e2); }
+    } finally { switching = false; busy = false; }
+  }
+  /* Nach jedem Kamerastart: höchste Auflösung, Dauerfokus, Licht, Zoom und Antippen-Fokus nach den Fähigkeiten der Kamera.
+     Was die Kamera nicht kann, bleibt unsichtbar (app-v388; vorher fest in open). */
+  let caps = {};
+  async function setupTrack() {
+    const v = $('#camVideo'), track = stream?.getVideoTracks()[0]; if (!track) return;
+    caps = track.getCapabilities?.() || {};
+    // Viele Handys starten mit mittlerer Auflösung – die höchste anfordern (iPhone oft 4K), damit auch kleine Schrift scharf ist
+    if (caps.width?.max && caps.height?.max && caps.width.max > (v.videoWidth || 0)) {
+      try { await track.applyConstraints({ width: { ideal: caps.width.max }, height: { ideal: caps.height.max } }); } catch (e) { console.warn('Auflösung:', e); }
+    }
+    if (caps.focusMode?.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+    $('#camTorch').hidden = !caps.torch; $('#camTorch').setAttribute('aria-pressed', 'false');
+    const z = zoomInput(), zc = caps.zoom;
+    if (zc && zc.max > zc.min) {
+      Object.assign(z, { min: zc.min, max: zc.max, step: zc.step || 0.1, value: track.getSettings?.().zoom ?? zc.min }); z.hidden = false;
+    } else z.hidden = true;
+    fillDevices();
+  }
+  /* Zoom (app-v388): Schieberegler oben und zwei Finger auf dem Bild – nur wenn die Kamera Zoom meldet (Chrome/Android). */
+  function zoomInput() {
+    let z = $('#camZoom'); if (z) return z;
+    z = mk('input', { id: 'camZoom', type: 'range', hidden: true, title: T('Zoom') }, { width: '110px', accentColor: '#4ade80' });
+    z.setAttribute('aria-label', T('Zoom'));
+    z.oninput = () => setZoom(+z.value);
+    $('#camMode').parentNode.append(z);
+    return z;
+  }
+  let zoomRaf = 0, zoomWant = null;
+  function setZoom(val) {
+    if (!caps.zoom) return;
+    zoomWant = val; $('#camZoom').value = val;
+    if (zoomRaf) return;
+    zoomRaf = requestAnimationFrame(() => { zoomRaf = 0; stream?.getVideoTracks()[0]?.applyConstraints({ advanced: [{ zoom: zoomWant }] }).catch(e => console.warn('Zoom:', e)); });
+  }
+  /* Antippen zum Scharfstellen (app-v388): Stelle für Fokus und Belichtung (pointsOfInterest), wo der Browser das kann – sonst geschieht nichts.
+     Mit Dauerfokus bleibt die Kamera an dieser Stelle scharf, sonst einmal scharfstellen. */
+  const canFocusTap = () => !!(navigator.mediaDevices?.getSupportedConstraints?.().pointsOfInterest && caps.focusMode?.length);
+  async function focusAt(cx, cy) {
+    const v = $('#camVideo'), p = toVideoPoint(cx, cy, v.getBoundingClientRect(), v.videoWidth, v.videoHeight);
+    if (!p || !canFocusTap()) return;
+    const fm = caps.focusMode.includes('continuous') ? 'continuous' : caps.focusMode.includes('single-shot') ? 'single-shot' : null;
+    try { await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ pointsOfInterest: [p], ...(fm ? { focusMode: fm } : {}) }] }); } catch (e) { console.warn('Fokus:', e); return; }
+    // kurzer Ring an der Stelle als Rückmeldung
+    const st = $('.camstage'), r = st.getBoundingClientRect(), ring = mk('div', {}, { position: 'absolute', left: cx - r.left - 32 + 'px', top: cy - r.top - 32 + 'px', width: '64px', height: '64px', border: '2px solid #fde047', borderRadius: '50%', pointerEvents: 'none', transition: 'opacity .6s', zIndex: '1' });
+    st.append(ring); setTimeout(() => { ring.style.opacity = '0'; }, 700); setTimeout(() => ring.remove(), 1400);
+  }
+  function wireGestures() {
+    const st = $('.camstage'); if (!st) return;
+    st.style.touchAction = 'none';   // zwei Finger zoomen die Kamera, nicht die Seite
+    const pts = new Map(); let pinch = null, tap = null;
+    const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    st.addEventListener('pointerdown', e => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 1) tap = { x: e.clientX, y: e.clientY, t: performance.now() };
+      else { tap = null; if (pts.size === 2 && caps.zoom && caps.zoom.max > caps.zoom.min) pinch = { d0: dist(), z0: +$('#camZoom').value || caps.zoom.min }; }
+    });
+    st.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 12) tap = null;
+      if (pinch && pts.size === 2) setZoom(pinchZoom(pinch.z0, pinch.d0, dist(), caps.zoom));
+    });
+    const up = e => {
+      pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+      if (e.type === 'pointerup' && tap && !pts.size && performance.now() - tap.t < 400) focusAt(e.clientX, e.clientY);
+      if (!pts.size) tap = null;
+    };
+    st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+  }
+  /* Kamera nicht erlaubt (app-v388): Bisher öffnete „Galerie“ wieder die Kamera (Dateiauswahl mit capture). Jetzt ein eigenes Fenster;
+     dessen Knopf öffnet die echte Galerie – #camIn kurz ohne capture-Merkmal, danach wieder wie vorher (für „Foto-App“). */
+  function pickGallery() {
+    const inp = $('#camIn'); if (!inp) return;
+    const cap = inp.getAttribute('capture');
+    inp.removeAttribute('capture');
+    const back = () => { if (cap != null) inp.setAttribute('capture', cap); inp.removeEventListener('change', back); inp.removeEventListener('cancel', back); removeEventListener('focus', later); };
+    const later = () => setTimeout(back, 1500);   // ältere Browser ohne „cancel“: nach Rückkehr aus der Auswahl
+    inp.addEventListener('change', back); inp.addEventListener('cancel', back); addEventListener('focus', later);
+    inp.click();
+  }
+  function deniedDialog() {
+    let d = $('#camDenied');
+    if (!d) {
+      d = mk('dialog', { id: 'camDenied', className: 'sharedlg' });
+      const h = mk('h3', { className: 'dlgtitle', textContent: T('Kamera nicht freigegeben') });
+      const p = mk('p', { textContent: T('Der Kamerazugriff wurde nicht erlaubt. Sie können die Kamera in den Browser-Einstellungen für diese Seite freigeben – oder ein vorhandenes Foto aus der Galerie wählen.') });
+      const row = mk('div', { className: 'dlgrow' });
+      const gal = mk('button', { type: 'button', className: 'primary', textContent: T('Foto aus der Galerie wählen') });
+      const no = mk('button', { type: 'button', textContent: T('Schließen') });
+      gal.onclick = () => { d.close(); pickGallery(); };   // eigener Klick → der Browser lässt die Dateiauswahl sicher zu
+      no.onclick = () => d.close();
+      row.append(no, gal); d.append(h, p, row); document.body.append(d);
+      h.id = 'camDeniedT'; d.setAttribute('aria-labelledby', 'camDeniedT');
+    }
+    d.showModal(); d.querySelector('.primary').focus();
   }
   let closing = false;
   async function close(deliver) {
@@ -552,7 +778,7 @@
     guardOff(); wakeOff();
     cancelAnimationFrame(raf); raf = 0;
     stream?.getTracks().forEach(t => t.stop()); stream = null;
-    $('#camDlg').close();
+    $('#camDlg').close(); hideUndo();
     if (revUrl) { URL.revokeObjectURL(revUrl); revUrl = ''; }
     const list = [], id = cid;
     cid = '';
@@ -561,6 +787,7 @@
         const cs = []; for (const k of g) cs.push(await shotCanvas(shots[k]));
         const m = shots[g[0]].mode;
         if (m === 'id' && typeof ScanPlus !== 'undefined') { const c = ScanPlus.composeId(cs); cs.forEach(x => { x.width = 0; }); c.scanMode = 'id'; list.push(c); }
+        else if (m === 'pass') for (const c of cs) { const p = composePass(c); c.width = 0; p.scanMode = 'id'; list.push(p); }   // Reisepass ID-3 (app-v388)
         else for (const c of cs) { if (m === 'wb') c.scanMode = 'whiteboard'; list.push(c); }
       }
       shots = [];
@@ -574,10 +801,11 @@
     onDone = done;
     if (!navigator.mediaDevices?.getUserMedia) { fallback?.(); return; }
     try {
-      stream = await navigator.mediaDevices.getUserMedia(CAM_VIDEO);
+      stream = await getStream();
     } catch (e) {
       console.warn('Kamera:', e);
-      if (e.name === 'NotAllowedError') alert('Der Kamerazugriff wurde nicht erlaubt. Bitte in den Browser-Einstellungen die Kamera für diese Seite freigeben – oder ein Foto aus der Galerie wählen.');
+      // nicht erlaubt: Fenster mit „Foto aus der Galerie wählen“ (öffnet wirklich die Galerie, nicht wieder die Kamera) (app-v388)
+      if (e.name === 'NotAllowedError' && $('#camIn')) { deniedDialog(); return; }
       fallback?.(); return;
     }
     shots = []; glareFix = null; retake = -1; mode = 'doc'; if ($('#camMode')) $('#camMode').value = 'doc'; cid = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); shutter = new AutoShutter(); auto =(() => { try { return localStorage.getItem('mpdf.camAuto') !== '0'; } catch { return true; } })();
@@ -585,20 +813,19 @@
     const v = $('#camVideo'); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.muted = true; v.playsInline = true; v.srcObject = stream;
     $('#camDlg').showModal(); guardOn(); wakeOn(); renderStrip();
     try { await v.play(); } catch {}
-    const track = stream.getVideoTracks()[0], caps = track.getCapabilities?.() || {};
-    // Viele Handys starten mit mittlerer Auflösung – die höchste anfordern (iPhone oft 4K), damit auch kleine Schrift scharf ist
-    if (caps.width?.max && caps.height?.max && caps.width.max > (v.videoWidth || 0)) {
-      try { await track.applyConstraints({ width: { ideal: caps.width.max }, height: { ideal: caps.height.max } }); } catch (e) { console.warn('Auflösung:', e); }
-    }
-    if (caps.focusMode?.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
-    smooth = null; searchSince = 0; lastDet = null; camWDet = null; closeReview();
-    $('#camTorch').hidden = !caps.torch; $('#camTorch').setAttribute('aria-pressed', 'false');
+    await setupTrack();
+    smooth = null; searchSince = 0; lastDet = null; camWDet = null; closeReview(); hideUndo();
     raf = requestAnimationFrame(tick);
   }
   document.addEventListener('DOMContentLoaded', () => {});
   if (document.readyState !== 'loading') wire(); else document.addEventListener('DOMContentLoaded', wire);
   function wire() {
     if (!$('#camDlg')) return;
+    // Weitere Arten der Vorlage (app-v388): Buch von rechts nach links und Reisepass (ID-3) – nur ergänzen, falls index.html sie noch nicht hat
+    const ms = $('#camMode');
+    if (ms && !ms.querySelector('option[value="bookr"]')) ms.querySelector('option[value="book"]')?.after(mk('option', { value: 'bookr', textContent: T('Buch (rechts → links)') }));
+    if (ms && !ms.querySelector('option[value="pass"]')) ms.querySelector('option[value="id"]')?.after(mk('option', { value: 'pass', textContent: T('Reisepass') }));
+    wireGestures();
     $('#camDlg').addEventListener('cancel', e => { e.preventDefault(); onBack(); });   // Android-Zurück schließt Dialoge sonst selbst, die Kamera liefe weiter
     $('#camShutter').onclick = () => capture(lastDet);
     // Foto-App: volle Auflösung der Handykamera (iPhone liefert im Browser nur ein Videobild); bisherige Aufnahmen werden übernommen
@@ -613,8 +840,9 @@
       b.onpointermove = e => { if (!b.dataset.drag || !edit) return; const r = $('#camCornBox').getBoundingClientRect(); edit.c[k] = [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; cornDraw(); };
       b.onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || !edit) return; e.preventDefault(); const s = e.shiftKey ? 0.002 : 0.01; edit.c[k] = [Math.max(0, Math.min(1, edit.c[k][0] + d[0] * s)), Math.max(0, Math.min(1, edit.c[k][1] + d[1] * s))]; cornDraw(); };
     });
-    $('#camRevDel').onclick = () => { shots.splice(reviewIdx, 1); glareFix = null; persist(); renderStrip(); closeReview(); };
-    $('#camRevRot').onclick = async () => { const i = reviewIdx, sh = shots[i]; if (!sh) return; const c = await shotCanvas(sh), r = Imaging.rotate90(c, 90); c.width = 0; const { blurry, glare } = sh; shots[i] = await packShot(r, sh.cropped); Object.assign(shots[i], { blurry, glare }); persist(); renderStrip(); review(i); };
+    // Löschen mit Rückgängig (app-v388): Seite verschwindet sofort, lässt sich aber einige Sekunden lang zurückholen
+    $('#camRevDel').onclick = () => { const i = reviewIdx, rec = removeAt(shots, i); if (!rec) return; glareFix = null; persist(); renderStrip(); closeReview(); showUndo(rec); };
+    $('#camRevRot').onclick = async () => { const i = reviewIdx, sh = shots[i]; if (!sh) return; const c = await shotCanvas(sh), r = Imaging.rotate90(c, 90); c.width = 0; const { blurry, glare } = sh; shots[i] = await packShot(r, sh.cropped); Object.assign(shots[i], { blurry, glare }); keepKind(sh, shots[i]); persist(); renderStrip(); review(i); };
     $('#camDone').onclick = () => close(true);
     // Neu aufnehmen, Blättern, Reihenfolge ändern (app-v383)
     $('#camRevRetake').onclick = () => { if (reviewIdx < 0) return; retake = reviewIdx; mode = shots[retake].mode || 'doc'; $('#camMode').value = mode; closeReview(); shutter = new AutoShutter(); setHint(modeHint()); };

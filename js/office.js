@@ -814,6 +814,186 @@
     return out.replace(/\n{3,}/g, '\n\n').trim();
   }
 
+  /* ---------- RTF mit Formatierung (app-v388, Lücke K25) → { blocks, page, font } wie Office.docx ----------
+     fett, kursiv, unterstrichen (runs: { t, b, i, u }), Schriftgröße (große Zeilen → Überschrift, ≤ 8,5 pt → klein), Ausrichtung,
+     Absätze und Leerzeilen, Seitenumbruch, Aufzählungen und nummerierte Listen (\listtext/\pntext: das sichtbare Zeichen), Tabellen
+     (\intbl … \cell … \row), Links (HYPERLINK-Felder), PNG-/JPEG-Bilder (\pict), Seitenformat und Hauptschrift. Verborgener Text (\v)
+     und Kopf-/Fußzeilen, Fußnoten, Kommentare bleiben außen vor. Die einfache Textfassung bleibt Office.rtf. */
+  const RTF_SKIP = /^(colortbl|stylesheet|info|object|header|footer|headerl|headerr|headerf|footerl|footerr|footerf|themedata|datastore|latentstyles|listtable|listoverridetable|rsidtbl|generator|xmlnstbl|footnote|annotation|atnid|atnauthor|nonshppict|mmathPr|pgdsctbl|revtbl|filetbl|colorschememapping|fldtype|wgrffmtfilter|pnseclvl|pn)$/;
+  function imgSize(b, mime) {   // Pixelmaße aus PNG-Kopf bzw. JPEG-SOF
+    if (mime === 'image/png' && b.length > 24) return [(b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19]) >>> 0, (b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23]) >>> 0];
+    for (let i = 2; i + 9 < b.length;) {
+      if (b[i] !== 0xFF) { i++; continue; }
+      const mk = b[i + 1], len = b[i + 2] << 8 | b[i + 3];
+      if (mk >= 0xC0 && mk <= 0xCF && mk !== 0xC4 && mk !== 0xC8 && mk !== 0xCC) return [b[i + 7] << 8 | b[i + 8], b[i + 5] << 8 | b[i + 6]];
+      i += 2 + len;
+    }
+    return [0, 0];
+  }
+  function rtfDoc(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    const raw = new TextDecoder('latin1').decode(u8);
+    if (!raw.startsWith('{\\rtf')) throw new Error('Keine RTF-Datei.');
+    const cp = /\\ansicpg(\d+)/.exec(raw)?.[1] || '1252';
+    let dec; try { dec = new TextDecoder('windows-' + cp); } catch { dec = new TextDecoder('windows-1252'); }
+    const fonts = new Map(), deff = /\\deff(\d+)/.exec(raw)?.[1];
+    let paper = null, margin = null;
+    const blocks = [];
+    // Zeichenformat je Gruppe; Absatzformat (pp) gilt bis \pard
+    let g = { skip: false, uc: 1, b: false, i: false, u: false, v: false, fs: 24, dest: null, field: null, link: null };
+    const stack = [];
+    let pp = { align: null, intbl: false, ls: false, ilvl: 0, outline: null };
+    let para = { runs: [], label: null, imgs: [] }, cell = [], cellBold = [], row = [], rows = [], rowBold = [];
+    let hexes = [], drop = 0, star = false, first = false, pict = null, fontId = null;
+    const txtOut = s => {
+      if (!s) return;
+      if (g.dest === 'fonttbl') { if (fontId !== null) fonts.set(fontId, (fonts.get(fontId) || '') + s); return; }
+      if (g.dest === 'fldinst') { if (g.field) g.field.inst += s; return; }
+      if (g.dest === 'listtext') { para.label = (para.label || '') + s; return; }
+      if (g.dest === 'pict') return;
+      if (g.v) return;
+      const r = para.runs[para.runs.length - 1], h = g.link || undefined;
+      if (r && r.b === g.b && r.i === g.i && r.u === g.u && r.fs === g.fs && r.h === h) r.t += s;
+      else para.runs.push({ t: s, b: g.b, i: g.i, u: g.u, fs: g.fs, h });
+    };
+    const flush = () => { if (hexes.length) { const s = dec.decode(Uint8Array.from(hexes)); hexes = []; txtOut(s); } };
+    const runsOut = runs => runs.filter(r => r.t).map(r => ({ t: r.t, ...(r.b ? { b: true } : {}), ...(r.i ? { i: true } : {}), ...(r.u ? { u: true } : {}), ...(r.h ? { h: r.h } : {}) }));
+    const flushTable = () => {
+      if (!rows.length) return;
+      const n = Math.max(...rows.map(r => r.length));
+      blocks.push({ type: 'table', rows: rows.map(r => Array.from({ length: n }, (_, i) => r[i] ?? '')), head: rows.length > 1 && rowBold[0] === true });
+      rows = []; rowBold = [];
+    };
+    const endPara = () => {
+      flush();
+      const runs = para.runs, text = runs.map(r => r.t).join('').replace(/\s+$/, ''), vis = runs.filter(r => r.t.trim());
+      const allBold = vis.length > 0 && vis.every(r => r.b);
+      if (pp.intbl) { cell.push(text); cellBold.push(allBold || !text.trim()); para = { runs: [], label: null, imgs: [] }; return; }
+      flushTable();
+      for (const im of para.imgs) blocks.push({ ...im, align: pp.align || undefined });
+      const label = para.label, imgs = para.imgs.length;
+      para = { runs: [], label: null, imgs: [] };
+      if (!text.trim()) { if (!imgs && blocks.length && blocks[blocks.length - 1].type !== 'gap') blocks.push({ type: 'gap' }); return; }
+      // Schriftgröße nach Textmenge gewichtet (ein großes Initial macht keine Überschrift)
+      const size = vis.reduce((a, r) => a + r.fs * r.t.trim().length, 0) / Math.max(1, vis.reduce((a, r) => a + r.t.trim().length, 0)) / 2, mixed = vis.some(r => r.b !== vis[0].b || r.i !== vis[0].i || r.u) || vis.some(r => r.i || r.h);
+      const one = !/\n/.test(text) && text.length < 150;
+      // Liste: sichtbares Aufzählungszeichen aus \listtext bzw. \pntext; nummeriert, wenn es wie „1.“, „a)“, „iv.“ aussieht
+      if (label !== null || pp.ls) {
+        const l = String(label || '').replace(/[\t\s]+/g, '').trim(), ord = /^(\d+|[a-zA-Z]|[ivxlcIVXLC]+)[.)]$/.test(l);
+        blocks.push({ type: 'li', ordered: ord, label: ord ? l : /^[–-]$/.test(l) ? '–' : '•', depth: Math.min(3, pp.ilvl), text: text.replace(/^\s+/, ''), ...(mixed ? { runs: runsOut(runs) } : {}) });
+        return;
+      }
+      // Überschrift: Gliederungsebene (\outlinelevel) oder große Schrift in einer kurzen Zeile
+      const lvl = pp.outline !== null ? Math.min(6, pp.outline + 1) : one && size >= 18 ? 1 : one && size >= 15 ? 2 : one && size >= 13 && allBold ? 3 : 0;
+      if (lvl) { blocks.push({ type: 'h', level: lvl, text: text.trim() }); return; }
+      blocks.push({ type: 'p', text, ...(pp.align ? { align: pp.align } : {}), ...(allBold ? { bold: true } : {}), ...(size <= 8.5 ? { small: true } : {}), ...(mixed ? { runs: runsOut(runs) } : {}) });
+    };
+    // Zellende: Absatz in die Zelle, Zelle in die Zeile (auch wenn \intbl fehlt)
+    let rowCellBold = [];
+    const endCell = () => { pp.intbl = true; endPara(); row.push(cell.join('\n').trim()); rowCellBold.push(cellBold.every(Boolean)); cell = []; cellBold = []; };
+    const re = /\\([a-zA-Z]+)(-?\d+)? ?|\\'([0-9a-fA-F]{2})|\\([^a-zA-Z])|([{}])|\r|\n|([^\\{}\r\n]+)/g;
+    let m;
+    while ((m = re.exec(raw))) {
+      if (m[5] === '{') { flush(); stack.push(g); g = { ...g }; first = true; star = false; continue; }
+      if (m[5] === '}') {
+        flush();
+        if (g.dest === 'pict' && pict && !g.skip && (pict.png || pict.jpg)) {
+          const hex = pict.hex.replace(/[^0-9a-fA-F]/g, ''), data = new Uint8Array(hex.length >> 1);
+          for (let i = 0; i < data.length; i++) data[i] = parseInt(hex.substr(i * 2, 2), 16);
+          const mime = pict.png ? 'image/png' : 'image/jpeg', [pw, ph] = imgSize(data, mime);
+          const w = (pict.goalw ? pict.goalw / 20 : pw * 0.75) * pict.sx / 100, h = (pict.goalh ? pict.goalh / 20 : ph * 0.75) * pict.sy / 100;
+          if (data.length > 8 && w > 0 && h > 0) para.imgs.push({ type: 'img', bytes: data, mime, w, h });
+        }
+        if (g.dest === 'pict') pict = null;
+        if (g.dest === 'fonttbl' && stack[stack.length - 1]?.dest !== 'fonttbl') fontId = null;
+        const s = stack.pop(); if (s) g = s; first = false; star = false; continue;
+      }
+      if (m[4] === '*') { star = true; continue; }
+      if (m[1]) {
+        flush();
+        const w = m[1], n = m[2] === undefined ? null : +m[2];
+        if (w === 'bin') { re.lastIndex += Math.max(0, n || 0); continue; }   // Binärdaten (selten) überspringen
+        if (first) {
+          if (w === 'fonttbl') { g.dest = 'fonttbl'; first = false; star = false; continue; }
+          if (w === 'fldinst') { g.dest = 'fldinst'; g.skip = false; first = false; star = false; continue; }
+          if (w === 'fldrslt') { const url = /HYPERLINK\s+"([^"]+)"/i.exec(g.field?.inst || '')?.[1]; g.link = url && /^(https?:|mailto:)/i.test(url) ? url : null; }
+          if (w === 'shppict') { first = false; star = false; continue; }   // {\*\shppict{\pict …}} – das Bild in Word
+          if (w === 'listtext' || w === 'pntext') { g.dest = 'listtext'; para.label = ''; first = false; star = false; continue; }
+          if (w === 'pict') { g.dest = 'pict'; pict = { hex: '', png: false, jpg: false, goalw: 0, goalh: 0, sx: 100, sy: 100 }; first = false; star = false; continue; }
+          if (star || RTF_SKIP.test(w)) g.skip = true;
+        }
+        first = false; star = false;
+        if (g.skip) continue;
+        if (g.dest === 'fonttbl') { if (w === 'f') fontId = n; continue; }
+        if (g.dest === 'pict') {
+          if (w === 'pngblip') pict.png = true; else if (w === 'jpegblip') pict.jpg = true;
+          else if (w === 'picwgoal') pict.goalw = n; else if (w === 'pichgoal') pict.goalh = n;
+          else if (w === 'picscalex') pict.sx = n || 100; else if (w === 'picscaley') pict.sy = n || 100;
+          continue;
+        }
+        const lt = g.dest === 'listtext';   // im Aufzählungszeichen: \pard/\plain nur für das Zeichen selbst
+        switch (w) {
+          case 'uc': g.uc = n ?? 1; break;
+          case 'u': txtOut(String.fromCharCode(n < 0 ? n + 65536 : n)); drop = g.uc; break;
+          case 'b': g.b = n !== 0; break;
+          case 'i': g.i = n !== 0; break;
+          case 'ul': case 'ulw': case 'uld': case 'uldb': case 'uldash': case 'ulth': case 'ulwave': g.u = n !== 0; break;
+          case 'ulnone': g.u = false; break;
+          case 'v': g.v = n !== 0; break;
+          case 'fs': g.fs = n || 24; break;
+          case 'plain': g.b = g.i = g.u = g.v = false; g.fs = 24; break;
+          case 'field': g.field = { inst: '' }; break;
+          case 'pard': if (!lt) pp = { align: null, intbl: false, ls: false, ilvl: 0, outline: null }; break;
+          case 'ql': case 'qj': if (!lt) pp.align = null; break;
+          case 'qc': if (!lt) pp.align = 'center'; break;
+          case 'qr': if (!lt) pp.align = 'right'; break;
+          case 'intbl': if (!lt) pp.intbl = true; break;
+          case 'ls': if (!lt) pp.ls = true; break;
+          case 'ilvl': if (!lt) pp.ilvl = n || 0; break;
+          case 'outlinelevel': if (!lt) pp.outline = n >= 0 && n < 9 ? n : null; break;
+          case 'paperw': paper = [n / 20, paper?.[1] || 841.89]; break;
+          case 'paperh': paper = [paper?.[0] || 595.28, n / 20]; break;
+          case 'margl': margin = n / 20; break;
+          case 'par': if (!lt) endPara(); break;
+          case 'sect': endPara(); break;
+          case 'page': endPara(); flushTable(); if (blocks.length) blocks.push({ type: 'pagebreak' }); break;
+          case 'line': txtOut('\n'); break;
+          case 'tab': txtOut('\t'); break;
+          case 'cell': endCell(); break;
+          case 'nestcell': txtOut(' '); break;
+          case 'row': if (cell.length || para.runs.some(r => r.t.trim())) endCell(); if (row.length) { rows.push(row); rowBold.push(row.some(Boolean) && rowCellBold.every(Boolean)); } row = []; rowCellBold = []; break;
+          case 'bullet': txtOut('•'); break;
+          case 'emdash': txtOut('—'); break;
+          case 'endash': txtOut('–'); break;
+          case 'lquote': txtOut('‘'); break;
+          case 'rquote': txtOut('’'); break;
+          case 'ldblquote': txtOut('“'); break;
+          case 'rdblquote': txtOut('”'); break;
+        }
+        continue;
+      }
+      first = false; star = false;
+      if (g.skip) continue;
+      if (m[3]) { if (drop > 0) { drop--; continue; } hexes.push(parseInt(m[3], 16)); continue; }
+      if (m[4]) { if (drop > 0) { drop--; continue; } flush(); txtOut(m[4] === '~' ? ' ' : m[4] === '-' || m[4] === '_' ? '' : m[4]); continue; }
+      if (m[6]) {
+        flush(); let t = m[6];
+        if (g.dest === 'pict') { if (pict) pict.hex += t; continue; }
+        if (drop > 0) { const d = Math.min(drop, t.length); t = t.slice(d); drop -= d; }
+        txtOut(t);
+      }
+    }
+    if (para.runs.some(r => r.t.trim()) || para.imgs.length) { pp.intbl = false; endPara(); }
+    if (row.length) { rows.push(row); rowBold.push(false); }
+    flushTable();
+    while (blocks.length && ['gap', 'pagebreak'].includes(blocks[blocks.length - 1].type)) blocks.pop();
+    while (blocks.length && blocks[0].type === 'gap') blocks.shift();
+    if (!blocks.length) throw new Error('Die RTF-Datei enthält keinen lesbaren Text.');
+    const font = (fonts.get(deff !== undefined ? +deff : 0) || '').replace(/;.*$/, '').trim() || null;
+    const page = { size: paper && paper[0] > 100 && paper[1] > 100 ? paper : null, margin: margin ? Math.max(28, Math.min(85, margin)) : null };
+    return { blocks, page, font };
+  }
+
   // ---------- XPS: Text mit Position und Bilder je Seite ----------
   async function xps(bytes) {
     const z = readZip(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
@@ -821,21 +1001,43 @@
     if (!names.length) throw new Error('Keine XPS-Datei (keine Seiten gefunden).');
     const mul = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3], a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]];
     const parseM = s => { const n = String(s || '').split(/[\s,]+/).map(Number); return n.length === 6 && n.every(Number.isFinite) ? n : null; };
+    /* Linien und Flächen (app-v388, Lücke K25): <Path> mit Data (Kurzschreibweise M L H V C Q S A Z, F0/F1) oder PathGeometry/PathFigure
+       (PolyLine-, PolyBezier-, PolyQuadraticBezier-, ArcSegment), Fill/Stroke als Farbe (#RRGGBB, #AARRGGBB, sc#…), SolidColorBrush oder
+       Verlauf (Mittelwert der Farbstufen – vereinfacht), StrokeThickness, StrokeDashArray, Opacity, {StaticResource …} aus den
+       Ressourcen der Seite. Ergebnis je Seite zusätzlich paths: [{ segs, fill, stroke, width, dash, evenOdd, fillOpacity, strokeOpacity, z }]
+       in Seitenkoordinaten (1/96 Zoll, y nach unten); texts und images haben ebenfalls z (Zeichenreihenfolge). Zeichnen: Office.xpsPaint. */
+    const resolveSrc = (page, src) => { src = String(src || ''); return src.startsWith('/') ? src.slice(1) : resolve(page, src); };
     const pages = [];
     for (const name of names) {
       const root = parseXml(await z.text(name) || ''), fp = all(root, 'FixedPage')[0]; if (!fp) continue;
-      const pg = { w: +fp.attrs.Width || 816, h: +fp.attrs.Height || 1056, texts: [], images: [] };
+      const pg = { w: +fp.attrs.Width || 816, h: +fp.attrs.Height || 1056, texts: [], images: [], paths: [] };
+      // Ressourcen (x:Key), auch aus verknüpften Wörterbüchern (Source="…")
+      const res = new Map();
+      for (const rd of (function f(e, out = []) { for (const k of els(e)) { if (tag(k) === 'resourcedictionary') out.push(k); f(k, out); } return out; })(fp)) {
+        let src = rd;
+        if (rd.attrs.Source) { const x = await z.text(resolveSrc(name, rd.attrs.Source)).catch(() => null); src = x ? all(parseXml(x), 'ResourceDictionary')[0] || parseXml(x) : null; }
+        if (src) for (const k of els(src)) if (k.attrs['x:Key']) res.set(k.attrs['x:Key'], k);
+      }
+      const ref = v => { const r = /^\{StaticResource\s+([^}\s]+)\s*\}$/.exec(String(v || '').trim()); return r ? res.get(r[1]) || null : undefined; };
+      let zi = 0;
       const walk = async (el, M) => {
         for (const k of els(el)) {
-          const own = parseM(k.attrs.RenderTransform) || parseM(els(k).find(c => /\.RenderTransform$/.test(tag(c)))?.kids?.map?.(x => x.attrs?.Matrix).find(Boolean));
-          const T = own ? mul(own, M) : M, t = tag(k);
+          const t = tag(k);
+          if (/\.resources$/.test(t)) continue;   // Ressourcen werden nur über {StaticResource} benutzt, nicht selbst gezeichnet
+          // RenderTransform als Attribut, Ressource oder Kindelement <X.RenderTransform><MatrixTransform Matrix="…"/> (Vergleich in Kleinbuchstaben)
+          const rt = ref(k.attrs.RenderTransform);
+          const own = parseM(rt === undefined ? k.attrs.RenderTransform : rt?.attrs?.Matrix) || parseM(els(k).find(c => /\.rendertransform$/.test(tag(c)))?.kids?.map?.(x => x.attrs?.Matrix).find(Boolean));
+          const T = own ? mul(own, M) : M;
           if (t === 'glyphs' && k.attrs.UnicodeString) {
             const x = +k.attrs.OriginX || 0, y = +k.attrs.OriginY || 0, size = (+k.attrs.FontRenderingEmSize || 12) * Math.abs(T[3] || 1);
-            pg.texts.push({ text: k.attrs.UnicodeString.replace(/^\{\}/, ''), x: x * T[0] + y * T[2] + T[4], y: x * T[1] + y * T[3] + T[5], size });
+            const col = brush(k.attrs.Fill !== undefined ? k.attrs.Fill : childBrush(k, 'glyphs.fill'), ref);
+            pg.texts.push({ text: k.attrs.UnicodeString.replace(/^\{\}/, ''), x: x * T[0] + y * T[2] + T[4], y: x * T[1] + y * T[3] + T[5], size, ...(col && col.rgb.some(c => c > 0.01) ? { color: col.rgb } : {}), z: zi++ });
           } else if (t === 'imagebrush') {
-            const v = String(k.attrs.Viewport || '').split(/[\s,]+/).map(Number), src = String(k.attrs.ImageSource || '').replace(/^\//, '');
+            const v = String(k.attrs.Viewport || '').split(/[\s,]+/).map(Number), src = resolveSrc(name, k.attrs.ImageSource);
             const data = src && (await z.get(src) || await z.get(decodeURI(src)));
-            if (data && v.length === 4 && /\.(jpe?g|png)$/i.test(src)) pg.images.push({ data, jpg: /\.jpe?g$/i.test(src), x: v[0] * T[0] + v[1] * T[2] + T[4], y: v[0] * T[1] + v[1] * T[3] + T[5], w: v[2] * T[0], h: v[3] * T[3] });
+            if (data && v.length === 4 && /\.(jpe?g|png)$/i.test(src)) pg.images.push({ data, jpg: /\.jpe?g$/i.test(src), x: v[0] * T[0] + v[1] * T[2] + T[4], y: v[0] * T[1] + v[1] * T[3] + T[5], w: v[2] * T[0], h: v[3] * T[3], z: zi++ });
+          } else if (t === 'path') {
+            const p = xpsPath(k, T, ref); if (p) pg.paths.push({ ...p, z: zi++ });
           }
           await walk(k, T);
         }
@@ -844,6 +1046,169 @@
       pages.push(pg);
     }
     return pages;
+  }
+  // Farbe: #RGB-Varianten und scRGB (sc#a,r,g,b bzw. sc#r,g,b, linear → sRGB) → { rgb: [0..1], a }
+  function xpsColor(s) {
+    s = String(s || '').trim();
+    let m = /^#([0-9a-f]{6}|[0-9a-f]{8})$/i.exec(s);
+    if (m) { const h = m[1], a = h.length === 8 ? parseInt(h.slice(0, 2), 16) / 255 : 1, o = h.length === 8 ? 2 : 0; return { rgb: [0, 2, 4].map(i => parseInt(h.slice(o + i, o + i + 2), 16) / 255), a }; }
+    m = /^sc#\s*([\d.eE+-]+(?:\s*,\s*[\d.eE+-]+){2,3})$/.exec(s);
+    if (m) {
+      const n = m[1].split(/\s*,\s*/).map(Number), a = n.length === 4 ? n.shift() : 1;
+      const g = c => { c = Math.max(0, Math.min(1, c)); return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; };
+      return { rgb: n.map(c => Math.round(g(c) * 1e4) / 1e4), a: Math.max(0, Math.min(1, a)) };
+    }
+    return null;
+  }
+  // Kindelement <Path.Fill>/<Path.Stroke>/<Glyphs.Fill> → der Pinsel darin
+  const childBrush = (el, name) => { const c = els(el).find(k => tag(k) === name); return c ? els(c)[0] || null : null; };
+  // Pinsel (Farbtext, Ressourcenverweis oder Element) → { rgb, a } | { image: true } | null
+  function brush(v, ref) {
+    if (v === undefined || v === null || v === '') return null;
+    if (typeof v === 'string') { const r = ref(v); return r === undefined ? xpsColor(v) : r ? brush(r, ref) : null; }
+    const t = tag(v), op = v.attrs.Opacity !== undefined ? Math.max(0, Math.min(1, +v.attrs.Opacity)) : 1;
+    if (t === 'solidcolorbrush') { const c = xpsColor(v.attrs.Color); return c && { rgb: c.rgb, a: c.a * op }; }
+    if (t === 'lineargradientbrush' || t === 'radialgradientbrush') {   // vereinfacht: Mittelwert der Farbstufen
+      const st = all(v, 'GradientStop').map(s => xpsColor(s.attrs.Color)).filter(Boolean); if (!st.length) return null;
+      return { rgb: [0, 1, 2].map(i => st.reduce((a, c) => a + c.rgb[i], 0) / st.length), a: st.reduce((a, c) => a + c.a, 0) / st.length * op };
+    }
+    if (t === 'imagebrush' || t === 'visualbrush') return { image: true };
+    return null;
+  }
+  // Pfadgeometrie in Kurzschreibweise → Liste von Figuren mit absoluten Segmenten (nur M, L, C, Z)
+  function xpsGeometry(d) {
+    const out = [], toks = String(d || '').match(/[A-DF-Za-df-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g) || [];
+    let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0, cx = null, cy = null, qx = null, qy = null, evenOdd = true;
+    const num = () => +toks[i++], isNum = () => i < toks.length && !/^[a-zA-Z]$/.test(toks[i]);
+    while (i < toks.length) {
+      if (/^[a-zA-Z]$/.test(toks[i])) cmd = toks[i++];
+      else if (!cmd) { i++; continue; }
+      const rel = cmd === cmd.toLowerCase() && cmd !== 'F' && cmd !== 'f', C = cmd.toUpperCase();
+      if (C === 'F') { evenOdd = num() === 0; cmd = ''; continue; }
+      if (C === 'Z') { out.push(['Z']); x = sx; y = sy; cx = qx = null; cmd = ''; continue; }
+      if (!isNum()) { cmd = ''; continue; }
+      if (C === 'M') { x = (rel ? x : 0) + num(); y = (rel ? y : 0) + num(); sx = x; sy = y; out.push(['M', x, y]); cmd = rel ? 'l' : 'L'; cx = qx = null; continue; }
+      if (C === 'L') { x = (rel ? x : 0) + num(); y = (rel ? y : 0) + num(); out.push(['L', x, y]); cx = qx = null; continue; }
+      if (C === 'H') { x = (rel ? x : 0) + num(); out.push(['L', x, y]); cx = qx = null; continue; }
+      if (C === 'V') { y = (rel ? y : 0) + num(); out.push(['L', x, y]); cx = qx = null; continue; }
+      if (C === 'C' || C === 'S') {
+        let x1, y1;
+        if (C === 'C') { x1 = (rel ? x : 0) + num(); y1 = (rel ? y : 0) + num(); } else { x1 = cx === null ? x : 2 * x - cx; y1 = cy === null ? y : 2 * y - cy; }
+        const x2 = (rel ? x : 0) + num(), y2 = (rel ? y : 0) + num(), ex = (rel ? x : 0) + num(), ey = (rel ? y : 0) + num();
+        out.push(['C', x1, y1, x2, y2, ex, ey]); cx = x2; cy = y2; qx = null; x = ex; y = ey; continue;
+      }
+      if (C === 'Q') {
+        const x1 = (rel ? x : 0) + num(), y1 = (rel ? y : 0) + num(), ex = (rel ? x : 0) + num(), ey = (rel ? y : 0) + num();
+        out.push(quad(x, y, x1, y1, ex, ey)); qx = x1; qy = y1; cx = null; x = ex; y = ey; continue;
+      }
+      if (C === 'A') {
+        const rx = num(), ry = num(), rot = num(), large = num(), sweep = num(), ex = (rel ? x : 0) + num(), ey = (rel ? y : 0) + num();
+        out.push(...arc(x, y, rx, ry, rot, !!large, !!sweep, ex, ey)); x = ex; y = ey; cx = qx = null; continue;
+      }
+      i++;   // unbekannter Befehl: Zahl überspringen
+    }
+    return { segs: out.filter(s => s.slice(1).every(Number.isFinite)), evenOdd };
+  }
+  const quad = (x0, y0, x1, y1, x, y) => ['C', x0 + 2 / 3 * (x1 - x0), y0 + 2 / 3 * (y1 - y0), x + 2 / 3 * (x1 - x), y + 2 / 3 * (y1 - y), x, y];
+  // Ellipsenbogen (Endpunkt-Schreibweise wie SVG) → kubische Bézierkurven, höchstens 90° je Stück
+  function arc(x0, y0, rx, ry, rotDeg, large, sweep, x, y) {
+    if (!rx || !ry) return [['L', x, y]];
+    if (x0 === x && y0 === y) return [];
+    rx = Math.abs(rx); ry = Math.abs(ry);
+    const phi = rotDeg * Math.PI / 180, cs = Math.cos(phi), sn = Math.sin(phi);
+    const dx = (x0 - x) / 2, dy = (y0 - y) / 2, x1 = cs * dx + sn * dy, y1 = -sn * dx + cs * dy;
+    const lam = x1 * x1 / (rx * rx) + y1 * y1 / (ry * ry); if (lam > 1) { rx *= Math.sqrt(lam); ry *= Math.sqrt(lam); }
+    const num = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1, den = rx * rx * y1 * y1 + ry * ry * x1 * x1;
+    const co = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, num / den)), cxp = co * rx * y1 / ry, cyp = -co * ry * x1 / rx;
+    const ccx = cs * cxp - sn * cyp + (x0 + x) / 2, ccy = sn * cxp + cs * cyp + (y0 + y) / 2;
+    const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+    const t1 = ang(1, 0, (x1 - cxp) / rx, (y1 - cyp) / ry); let dt = ang((x1 - cxp) / rx, (y1 - cyp) / ry, (-x1 - cxp) / rx, (-y1 - cyp) / ry);
+    if (!sweep && dt > 0) dt -= 2 * Math.PI; else if (sweep && dt < 0) dt += 2 * Math.PI;
+    const n = Math.ceil(Math.abs(dt) / (Math.PI / 2) - 1e-9), step = dt / n, kk = 4 / 3 * Math.tan(step / 4), out = [];
+    const pt = a => [ccx + rx * Math.cos(a) * cs - ry * Math.sin(a) * sn, ccy + rx * Math.cos(a) * sn + ry * Math.sin(a) * cs];
+    const dv = a => [-rx * Math.sin(a) * cs - ry * Math.cos(a) * sn, -rx * Math.sin(a) * sn + ry * Math.cos(a) * cs];
+    for (let j = 0; j < n; j++) {
+      const a0 = t1 + j * step, a1 = a0 + step, p0 = pt(a0), p1 = j === n - 1 ? [x, y] : pt(a1), d0 = dv(a0), d1 = dv(a1);
+      out.push(['C', p0[0] + kk * d0[0], p0[1] + kk * d0[1], p1[0] - kk * d1[0], p1[1] - kk * d1[1], p1[0], p1[1]]);
+    }
+    return out;
+  }
+  // <PathGeometry> mit Figures-Attribut oder <PathFigure>-Kindern → { segs, evenOdd }, dazu ihre eigene Transform
+  function xpsPathGeometry(g, ref) {
+    const fr = g.attrs.FillRule ? g.attrs.FillRule !== 'NonZero' : true;
+    const segs = [];
+    if (g.attrs.Figures) segs.push(...xpsGeometry(g.attrs.Figures).segs);
+    const P = s => String(s || '').split(/[\s,]+/).filter(Boolean).map(Number);
+    for (const f of els(g).filter(k => tag(k) === 'pathfigure')) {
+      const st = P(f.attrs.StartPoint); if (st.length < 2) continue;
+      let x = st[0], y = st[1]; segs.push(['M', x, y]);
+      for (const s of els(f)) {
+        const t = tag(s), p = P(s.attrs.Points);
+        if (t === 'polylinesegment') for (let i = 0; i + 1 < p.length; i += 2) { x = p[i]; y = p[i + 1]; segs.push(['L', x, y]); }
+        else if (t === 'polybeziersegment') for (let i = 0; i + 5 < p.length; i += 6) { segs.push(['C', ...p.slice(i, i + 6)]); x = p[i + 4]; y = p[i + 5]; }
+        else if (t === 'polyquadraticbeziersegment') for (let i = 0; i + 3 < p.length; i += 4) { segs.push(quad(x, y, p[i], p[i + 1], p[i + 2], p[i + 3])); x = p[i + 2]; y = p[i + 3]; }
+        else if (t === 'arcsegment') {
+          const e = P(s.attrs.Point), sz = P(s.attrs.Size); if (e.length < 2 || sz.length < 2) continue;
+          segs.push(...arc(x, y, sz[0], sz[1], +s.attrs.RotationAngle || 0, s.attrs.IsLargeArc === 'true', s.attrs.SweepDirection === 'Clockwise', e[0], e[1])); x = e[0]; y = e[1];
+        }
+      }
+      if (f.attrs.IsClosed === 'true') segs.push(['Z']);
+    }
+    const tr = ref(g.attrs.Transform), M = String(g.attrs.Transform || '').split(/[\s,]+/).map(Number);
+    const G = tr ? String(tr.attrs?.Matrix || '').split(/[\s,]+/).map(Number) : M;
+    return { segs, evenOdd: fr, G: G.length === 6 && G.every(Number.isFinite) ? G : null };
+  }
+  // <Path> → Linie/Fläche in Seitenkoordinaten oder null (nichts Sichtbares)
+  function xpsPath(k, T, ref) {
+    let geo = null;
+    const dataAttr = k.attrs.Data, r = dataAttr !== undefined ? ref(dataAttr) : undefined;
+    if (dataAttr !== undefined && r === undefined) geo = { ...xpsGeometry(dataAttr), G: null };
+    else if (r && tag(r) === 'pathgeometry') geo = xpsPathGeometry(r, ref);
+    else { const pd = childBrush(k, 'path.data'); if (pd && tag(pd) === 'pathgeometry') geo = xpsPathGeometry(pd, ref); }
+    if (!geo || !geo.segs.some(s => s[0] !== 'M' && s[0] !== 'Z')) return null;
+    const fill = brush(k.attrs.Fill !== undefined ? k.attrs.Fill : childBrush(k, 'path.fill'), ref);
+    const stroke = brush(k.attrs.Stroke !== undefined ? k.attrs.Stroke : childBrush(k, 'path.stroke'), ref);
+    const op = k.attrs.Opacity !== undefined ? Math.max(0, Math.min(1, +k.attrs.Opacity)) : 1;
+    const F = fill && !fill.image && fill.a * op > 0.004 ? fill : null, S = stroke && !stroke.image && stroke.a * op > 0.004 ? stroke : null;
+    if (!F && !S) return null;
+    const mul = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3], a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]];
+    const X = geo.G ? mul(geo.G, T) : T, pt = (x, y) => [x * X[0] + y * X[2] + X[4], x * X[1] + y * X[3] + X[5]];
+    const segs = geo.segs.map(s => s[0] === 'Z' ? ['Z'] : s[0] === 'C' ? ['C', ...pt(s[1], s[2]), ...pt(s[3], s[4]), ...pt(s[5], s[6])] : [s[0], ...pt(s[1], s[2])]);
+    const sc = Math.sqrt(Math.abs(X[0] * X[3] - X[1] * X[2])) || 1, w = (+k.attrs.StrokeThickness || 1) * sc;
+    const dash = S && k.attrs.StrokeDashArray ? String(k.attrs.StrokeDashArray).split(/[\s,]+/).map(Number).filter(n => Number.isFinite(n) && n >= 0).map(n => n * w) : null;
+    return { segs, fill: F ? F.rgb : null, stroke: S ? S.rgb : null, width: w, ...(dash?.length && dash.some(n => n > 0) ? { dash } : {}), evenOdd: geo.evenOdd,
+      fillOpacity: F ? F.a * op : 1, strokeOpacity: S ? S.a * op : 1 };
+  }
+  /* XPS-Seite auf eine pdf-lib-Seite zeichnen (app-v388): Flächen, Linien, Bilder und Text in der Reihenfolge der Datei.
+     page: pdf-lib-Seite in Größe pg.w × pg.h · 72/96; font: eingebettete Schrift; has(codepoint): Zeichen in der Schrift vorhanden. */
+  async function xpsPaint(L, doc, page, pg, { font, has = () => true } = {}) {
+    const k = 72 / 96, H = pg.h, items = [...(pg.paths || []).map(p => ['p', p]), ...pg.images.map(i => ['i', i]), ...pg.texts.map(t => ['t', t])];
+    items.sort((a, b) => (a[1].z ?? 0) - (b[1].z ?? 0));
+    const P = (x, y) => [x * k, (H - y) * k];
+    for (const [kind, it] of items) {
+      if (kind === 'p') {
+        const ops = [L.pushGraphicsState()];
+        if ((it.fill && it.fillOpacity < 1) || (it.stroke && it.strokeOpacity < 1)) {
+          try { const gs = page.maybeEmbedGraphicsState?.({ opacity: it.fillOpacity, borderOpacity: it.strokeOpacity }); if (gs) ops.push(L.setGraphicsState(gs)); } catch { /* ohne Deckkraft */ }
+        }
+        if (it.fill) ops.push(L.setFillingColor(L.rgb(...it.fill)));
+        if (it.stroke) ops.push(L.setStrokingColor(L.rgb(...it.stroke)), L.setLineWidth(it.width * k), L.setDashPattern((it.dash || []).map(n => n * k), 0));
+        for (const s of it.segs) {
+          if (s[0] === 'M') ops.push(L.moveTo(...P(s[1], s[2])));
+          else if (s[0] === 'L') ops.push(L.lineTo(...P(s[1], s[2])));
+          else if (s[0] === 'C') ops.push(L.appendBezierCurve(...P(s[1], s[2]), ...P(s[3], s[4]), ...P(s[5], s[6])));
+          else ops.push(L.closePath());
+        }
+        const eo = it.evenOdd ? '*' : '';
+        ops.push(L.PDFOperator.of(it.fill && it.stroke ? 'B' + eo : it.fill ? 'f' + eo : 'S'), L.popGraphicsState());
+        page.pushOperators(...ops);
+      } else if (kind === 'i') {
+        try { const e = it.jpg ? await doc.embedJpg(it.data) : await doc.embedPng(it.data); page.drawImage(e, { x: it.x * k, y: (H - it.y - it.h) * k, width: it.w * k, height: it.h * k }); } catch (err) { console.warn('XPS-Bild', err); }
+      } else {
+        const s = [...it.text].filter(ch => has(ch.codePointAt(0))).join(''); if (!s.trim()) continue;
+        page.drawText(s, { x: it.x * k, y: (H - it.y) * k, size: Math.max(1, it.size * k), font, color: it.color ? L.rgb(...it.color) : L.rgb(0, 0, 0) });
+      }
+    }
   }
   /* ---------- Alte Office-Formate (97–2003) aus der OLE-Verbunddatei (js/email.js readCfb) ----------
      Word .doc: Text über die Stückliste (Clx/PlcPcd, MS-DOC 2.4.1) – Absätze, Zeilen- und Seitenumbrüche, Tabellen (Zellmarken),
@@ -1307,6 +1672,6 @@
     return { blocks };
   }
 
-  const api = { doc, xls, readZip, archive, archiveList, psd, parseXml, parseHtml, html, docx, xlsx, odt, ods, epub, rtf, xps };
+  const api = { doc, xls, readZip, archive, archiveList, psd, parseXml, parseHtml, html, docx, xlsx, odt, ods, epub, rtf, rtfDoc, xps, xpsPaint };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Office = api;
 })(typeof self !== 'undefined' ? self : this);

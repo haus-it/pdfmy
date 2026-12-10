@@ -6,8 +6,35 @@
    (Datum_Absender_Betreff), Original danach in „_erledigt“. Läuft in einem eigenen PDFMy-Fenster (?automatik=1), damit es dem
    Dokument, an dem man gerade arbeitet, nie in die Quere kommt – solange dieses Fenster offen ist (Edge/Chrome: Ordnerzugriff). */
 (() => {
-  const SUPPORTED = /\.(pdf|jpe?g|png|webp|bmp|gif|tiff?|heic|heif|docx|xlsx|odt|ods|epub|txt|md|csv)$/i;
+  // dieselben Formate wie „Öffnen“ (app-v388; vorher fehlten u. a. .doc, .pptx, E-Mails, E-Rechnungs-XML und ZIP)
+  const SUPPORTED = /\.(pdf|jpe?g|png|webp|bmp|gif|tiff?|heic|heif|psd|docx|docm|dotx|xlsx|xlsm|xltx|odt|ott|ods|ots|epub|doc|xls|pptx|ppsx|potx|odp|rtf|xps|oxps|html?|mht|mhtml|eml|msg|xml|zip|txt|md|csv)$/i;
   const DONE = '_erledigt', FAIL = '_fehler', TICK = 5000;
+  /* Unterordner (app-v388, Lücke K11): Dateien in Unterordnern des Eingangsordners werden mit verarbeitet – bis MAX_DEPTH Ebenen tief.
+     Ausgenommen: „_erledigt“ und „_fehler“, versteckte Ordner (. ~ $) und ein Ziel-/Ablageordner, der im Eingangsordner liegt (sonst würde
+     jedes Ergebnis wieder verarbeitet). Die Unterordnerstruktur bleibt im Zielordner und in „_erledigt“/„_fehler“ erhalten. */
+  const MAX_DEPTH = 5, MAX_FILES = 5000;
+  // Ordner rekursiv lesen → [{ h, dir, path: ['Unterordner', …], name }]; skip: Liste von Pfaden (Arrays) relativ zum Eingangsordner
+  async function scanDir(root, { sub = true, skip = [], depth = MAX_DEPTH } = {}) {
+    const out = [], same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+    const walk = async (dir, path) => {
+      for await (const [name, h] of dir.entries()) {
+        if (out.length >= MAX_FILES) return;
+        if (/^[.~$]/.test(name)) continue;
+        if (h.kind === 'file') { if (SUPPORTED.test(name)) out.push({ h, dir, path, name }); continue; }
+        if (h.kind !== 'directory' || !sub || path.length + 1 > depth) continue;
+        if (!path.length && (name === DONE || name === FAIL)) continue;
+        const p = [...path, name];
+        if (skip.some(s => same(s, p))) continue;
+        await walk(h, p);
+      }
+    };
+    await walk(root, []);
+    return out;
+  }
+  // Unterordner im Zielordner anlegen bzw. öffnen (Struktur des Eingangsordners)
+  async function subDir(base, path) { let d = base; for (const n of path) d = await d.getDirectoryHandle(n, { create: true }); return d; }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { scanDir, subDir, SUPPORTED, DONE, FAIL, MAX_DEPTH };
+  if (typeof document === 'undefined') return;
   const HOT = new URLSearchParams(location.search).get('automatik') === '1';
   window.HOT_MODE = HOT;
   const ACTS = { ocr: 'Durchsuchbar machen', pdfa: 'Archivieren (PDF/A)', small: 'Verkleinern', file: 'Briefe ablegen' };
@@ -17,7 +44,8 @@
   let cfg = null;
   async function openHot() {
     if (!window.showDirectoryPicker) return status('„Ordner überwachen“ braucht Edge oder Chrome am Computer (Ordnerzugriff).');
-    cfg = { act: 'ocr', name: 'auto', move: true, ...((await idb.get('hot').catch(() => null)) || {}) };
+    // sub: Unterordner mit überwachen (app-v388) – neu eingerichtet: ja; alte Einstellungen ohne sub bleiben beim bisherigen Verhalten
+    cfg = { act: 'ocr', name: 'auto', move: true, sub: true, ...((await idb.get('hot').catch(() => null)) || {}) };
     const d = $('#hotDlg');
     $('#hotFlows').replaceChildren(...flows().map((f, i) => [f, i]).filter(([f]) => f.o.format === 'pdf' || f.o.format === 'pdfa').map(([f, i]) => {
       const l = document.createElement('label'); l.className = 'prrow';
@@ -27,6 +55,7 @@
     (d.querySelector(`[name=hotAct][value="${cfg.act}"]`) || d.querySelector('[name=hotAct][value=ocr]')).checked = true;
     d.querySelector(`[name=hotName][value="${cfg.name}"]`).checked = true;
     $('#hotMove').checked = cfg.move !== false;
+    if ($('#hotSub')) $('#hotSub').checked = cfg.sub !== false;   // Kästchen „Unterordner mit überwachen“ (index.html, falls vorhanden)
     sync(); $('#hotErr').textContent = '';
     if (!d.open) d.showModal();
   }
@@ -45,6 +74,7 @@
   $('#hotCancel').onclick = () => $('#hotDlg').close();
   $('#hotGo').onclick = async () => {
     const d = $('#hotDlg'); cfg.act = d.querySelector('[name=hotAct]:checked').value; cfg.name = d.querySelector('[name=hotName]:checked').value; cfg.move = $('#hotMove').checked;
+    cfg.sub = $('#hotSub') ? $('#hotSub').checked : true;
     const err = !cfg.inDir ? 'Bitte den Eingangsordner wählen.' : cfg.act === 'file' ? (!state.outDir ? 'Bitte zuerst einen Ablageordner einrichten (Mehr → Einrichtung).' : '')
       : !cfg.outDir ? 'Bitte den Zielordner wählen.' : (await cfg.inDir.isSameEntry(cfg.outDir) ? 'Eingangs- und Zielordner müssen verschieden sein – sonst würde jedes Ergebnis wieder verarbeitet.' : '');
     if (err) { $('#hotErr').textContent = err; return; }
@@ -75,7 +105,7 @@
     cfg = await idb.get('hot').catch(() => null);
     if (!cfg?.inDir) { say('Keine Einstellungen gefunden – im PDFMy-Hauptfenster „Ordner überwachen“ wählen.'); return false; }
     doneKeys = new Set((await idb.get('hotDone').catch(() => null)) || []);
-    $('#hotInfo').textContent = `Eingang: „${cfg.inDir.name}“ · ${actLabel(cfg)}` + (cfg.act === 'file' ? (state.outDir ? ` · Ablage: „${state.outDir.name}“` : '') : ` · Ziel: „${cfg.outDir.name}“`) + (cfg.move ? ` · Originale nach „${DONE}“` : '');
+    $('#hotInfo').textContent = `Eingang: „${cfg.inDir.name}“ · ${actLabel(cfg)}` + (cfg.act === 'file' ? (state.outDir ? ` · Ablage: „${state.outDir.name}“` : '') : ` · Ziel: „${cfg.outDir.name}“`) + (cfg.move ? ` · Originale nach „${DONE}“` : '') + (cfg.sub === true ? ' · mit Unterordnern' : '');
     const need = [[cfg.inDir, cfg.move ? 'readwrite' : 'read'], ...(cfg.act === 'file' ? [[state.outDir || (await idb.get('outDir')), 'readwrite']] : [[cfg.outDir, 'readwrite']])];
     for (const [h, mode] of need) if (!h || !(await permitted(h, mode, false).catch(() => false))) { $('#hotGrant').hidden = false; say('Bitte einmal auf „Ordner freigeben“ klicken – der Browser fragt nach dem Zugriff.'); return false; }
     if (cfg.act === 'file' && !state.outDir) useOutDir(await idb.get('outDir'));
@@ -88,17 +118,23 @@
   };
   $('#hotPause').onclick = () => { paused = !paused; $('#hotPause').textContent = paused ? 'Fortsetzen' : 'Anhalten'; say(paused ? 'Angehalten.' : 'Überwacht …'); if (!paused) tick(); };
   function run() { clearInterval(timer); timer = setInterval(tick, TICK); tick(); }
-  const keyOf = f => `${f.name}|${f.size}|${f.lastModified}`;
+  // Schlüssel mit Unterordnerpfad (app-v388); oberste Ebene wie bisher „Name|Größe|Datum“, damit gemerkte Dateien gemerkt bleiben
+  const keyOf = (f, path = []) => `${[...path, f.name].join('/')}|${f.size}|${f.lastModified}`;
+  // Ziel- bzw. Ablageordner, die im Eingangsordner liegen, auslassen (resolve: Pfad oder null)
+  async function inside() {
+    const out = [];
+    for (const d of [cfg.act === 'file' ? state.outDir : cfg.outDir]) { try { const p = d && await cfg.inDir.resolve(d); if (p?.length) out.push(p); } catch { /* anderer Datenträger */ } }
+    return out;
+  }
   async function tick() {
     if (busy || paused) return; busy = true;
     try {
       const fresh = [];
-      for await (const [name, h] of cfg.inDir.entries()) {
-        if (h.kind !== 'file' || !SUPPORTED.test(name) || /^[.~]/.test(name)) continue;
-        const f = await h.getFile(), k = keyOf(f);
+      for (const it of await scanDir(cfg.inDir, { sub: cfg.sub === true, skip: await inside() })) {
+        const f = await it.h.getFile(), k = keyOf(f, it.path), rel = [...it.path, it.name].join('/');
         if (doneKeys.has(k)) continue;
-        if (sizes.get(name) !== f.size) { sizes.set(name, f.size); continue; }   // wird noch geschrieben (Scanner, Kopie) – beim nächsten Durchgang
-        fresh.push({ h, f, k });
+        if (sizes.get(rel) !== f.size) { sizes.set(rel, f.size); continue; }   // wird noch geschrieben (Scanner, Kopie) – beim nächsten Durchgang
+        fresh.push({ ...it, f, k, rel });
       }
       fresh.sort((a, b) => a.f.lastModified - b.f.lastModified);
       for (const it of fresh) { if (paused) break; await one(it); }
@@ -106,15 +142,17 @@
     } catch (e) { console.warn(e); say('Ordner nicht erreichbar: ' + e.message + ' – neuer Versuch in wenigen Sekunden.'); }
     finally { busy = false; }
   }
-  async function moveTo(h, f, sub) {
-    const dir = await cfg.inDir.getDirectoryHandle(sub, { create: true });
+  // Original nach „_erledigt“/„_fehler“ – aus Unterordnern in denselben Unterordner darunter (app-v388)
+  async function moveTo({ h, f, dir: from = cfg.inDir, path = [] }, sub) {
+    const dir = await subDir(cfg.inDir, [sub, ...path]);
     try { if (h.move) { let n = f.name, k = 2; while (await exists(dir, n)) n = f.name.replace(/(\.[^.]+)$/, ` (${k++})$1`); await h.move(dir, n); return; } } catch {}
     await writeUnique(dir, f.name, new Uint8Array(await f.arrayBuffer()));
-    await cfg.inDir.removeEntry(f.name);
+    await from.removeEntry(f.name);
   }
-  async function one({ h, f, k }) {
-    const li = row(f.name, 'wird verarbeitet …');
-    say(`Verarbeite „${f.name}“ …`);
+  async function one(it) {
+    const { f, k, path = [] } = it, shown = it.rel || f.name;
+    const li = row(shown, 'wird verarbeitet …');
+    say(`Verarbeite „${shown}“ …`);
     resetDoc(); state.intent = null; state.dirty = false;
     try {
       window.hotfolderImport = true; try { await importFiles([f]); } finally { window.hotfolderImport = false; }
@@ -146,15 +184,16 @@
         }
         let name = base + '.pdf';
         if (cfg.name === 'auto') { analyze(); const n = filename(); if (n && !/^Scan(_|\.)/i.test(n)) name = n; }
-        result = '→ ' + await writeUnique(cfg.outDir, name, data);
+        // Unterordnerstruktur des Eingangs im Zielordner beibehalten (app-v388)
+        result = '→ ' + [...path, await writeUnique(await subDir(cfg.outDir, path), name, data)].join('/');
       }
-      if (cfg.move) await moveTo(h, f, DONE); else { doneKeys.add(k); await idb.set('hotDone', [...doneKeys].slice(-5000)); }
+      if (cfg.move) await moveTo(it, DONE); else { doneKeys.add(k); await idb.set('hotDone', [...doneKeys].slice(-5000)); }
       okN++; setRow(li, result, 'ok');
     } catch (e) {
       console.error(e);
       const n = (fails.get(k) || 0) + 1; fails.set(k, n);
       if (n >= 2) {   // zweimal gescheitert: beiseitelegen, damit die Schlange nicht hängen bleibt
-        try { if (cfg.move) await moveTo(h, f, FAIL); else { doneKeys.add(k); await idb.set('hotDone', [...doneKeys]); } } catch {}
+        try { if (cfg.move) await moveTo(it, FAIL); else { doneKeys.add(k); await idb.set('hotDone', [...doneKeys]); } } catch {}
         badN++; setRow(li, `Fehler: ${e.message || e}` + (cfg.move ? ` – nach „${FAIL}“ gelegt` : ''), 'bad');
       } else setRow(li, `Fehler: ${e.message || e} – neuer Versuch`, 'bad');
     } finally { resetDoc(); state.dirty = false; }

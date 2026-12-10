@@ -52,3 +52,17 @@ test('UBL: Positionssumme falsch', () => {
   assert.deepEqual(rules(r), ['BR-CO-10']);
   assert.equal(E.check(UBL.replace('90.00</cbc:LineExtensionAmount>', '100.00</cbc:LineExtensionAmount>')).ok, true);
 });
+
+test('Zusatzprüfungen: USt je Satz, IBAN-Prüfziffer, Menge × Preis (app-v388)', () => {
+  const E = require('../js/einvoice.js'), O = require('../js/einvoice-out.js');
+  const inv = { number: 'R-1', date: '2026-12-10', due: '2026-12-24', seller: { name: 'A GmbH', street: 'x 1', zip: '33100', city: 'Paderborn', country: 'DE', vatId: 'DE123456789', iban: 'DE89370400440532013000' },
+    buyer: { name: 'B', street: 'y', zip: '2', city: 'd', country: 'DE' }, lines: [{ name: 'Leistung', qty: 3, unit: 'Stück', price: 10, vat: 19 }] };
+  const x = String(O.build(inv).xml || O.build(inv));
+  const ok = E.check(x); assert.equal(ok.ok, true, JSON.stringify(ok.items));
+  const badIban = E.check(x.replace('DE89370400440532013000', 'DE89370400440532013001'));
+  assert.equal(badIban.ok, false); assert.ok(badIban.items.some(i => /Prüfziffer/.test(i.text)));
+  const badTax = E.check(x.replace(/(<ram:ApplicableTradeTax>\s*<ram:CalculatedAmount>)5\.70/, '$15.80'));
+  assert.ok(badTax.items.some(i => i.rule === 'BR-CO-17' || i.rule === 'BR-CO-14'), JSON.stringify(badTax.items));
+  const qp = E.check(x.replace(/(<ram:NetPriceProductTradePrice><ram:ChargeAmount>)10\.00/, '$111.00'));
+  assert.ok(qp.items.some(i => /Menge × Preis/.test(i.text)));
+});

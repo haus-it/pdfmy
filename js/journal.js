@@ -25,7 +25,9 @@
     e.done = isClosed(e);
     return e;
   }
-  const q = v => { const s = String(v ?? ''); return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  // Formelschutz für Excel (CSV-Injektion): Text, der mit = + @ oder - (ohne Zahl) beginnt, bekommt ein ' vorangestellt
+  const safe = s => /^[=+@\t\r]|^-(?![\d.,]+(\s?€)?$)/.test(s) ? "'" + s : s;
+  const q = v => { const s = safe(String(v ?? '')); return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 
   function toCsv(entries) {
     return '﻿' + [COLS.map(c => c[1]).join(';'), ...entries.map(e => norm({ ...e })).map(e => COLS.map(([k]) => q(k === 'done' ? (e.done ? 'ja' : '') : e[k])).join(';'))].join('\r\n') + '\r\n';
@@ -51,7 +53,7 @@
     const keyOf = h => (COLS.find(c => c[1] === h || c[0] === h) || [])[0];
     return rows.filter(r => r.some(c => c.trim())).map(r => {
       const e = {};
-      head.forEach((h, i) => { const k = keyOf(h); if (k) e[k] = r[i] ?? ''; });
+      head.forEach((h, i) => { const k = keyOf(h); if (k) e[k] = String(r[i] ?? '').replace(/^'(?=[=+@\-\t\r])/, ''); });   // Formelschutz beim Einlesen zurücknehmen
       e.done = /^(ja|x|1|true|erledigt)$/i.test(String(e.done || '').trim());
       e.pages = e.pages ? +e.pages || e.pages : '';
       return norm(e);
@@ -205,8 +207,11 @@ ${names.map(n => `    <document>\n      <extension xsi:type="File" name="${x(n)}
     [/bescheid|steuer|finanzamt/i, 10, 'Bescheid'],
     [/angebot|kostenvoranschlag|auftrag|bestellung|brief|schreiben|anfrage|information|einladung|ladung|werbung|antrag|protokoll/i, 6, 'Geschäftsbrief'],
   ];
-  function retention(e, today = new Date()) {
-    const r = RETAIN.find(([re]) => re.test(e.type || '')) || [null, 10, 'unbekannt'];
+  // app-v388: Österreich 7 Jahre (§ 132 BAO: Bücher, Aufzeichnungen, Belege, Geschäftspapiere), Schweiz 10 Jahre (Art. 958f OR);
+  // Verträge/Urkunden bleiben überall „unbefristet prüfen“
+  function retention(e, today = new Date(), land = 'DE') {
+    let r = RETAIN.find(([re]) => re.test(e.type || '')) || [null, 10, 'unbekannt'];
+    if (r[1] && (land === 'AT' || land === 'CH')) r = [r[0], land === 'AT' ? 7 : 10, r[2]];
     const d = e.date || (e.savedAt || '').slice(0, 10), y = +String(d).slice(0, 4);
     if (!r[1] || !y) return { years: r[1], kind: r[2], until: '', expired: false };
     const until = `${y + r[1]}-12-31`, t = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;

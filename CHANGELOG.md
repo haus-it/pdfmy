@@ -2,6 +2,20 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-10
+
+### 100 Lücken geschlossen (app-v388)
+Abgleich mit Acrobat, Foxit, PDF24, Adobe Scan und den Behörden-/Vereinsabläufen; Liste mit Stand je Punkt in `docs/Luecken-2026-12.md`.
+- **Bearbeiten:** Strg+Z auch für Löschen, Verschieben, Sortieren, Einfügen und Ersetzen von Seiten; Seiten per Alt+Pfeil verschieben; Reihenfolge umkehren oder nach Dateiname sortieren; Dateien hinter der aktuellen Seite einfügen oder eine Seite ersetzen; Objekte mit Strg+C/X/V/D kopieren, auch auf andere Seiten; Textwerkzeug mit Schriftart, Fett, Kursiv und mehr Farben; Stempel mit eigenem Text, Name und Uhrzeit; Seitenzahlen mit Startwert, „Seite x von y“, ab Seite 2 und Position; Wasserzeichen mit Lage, Deckkraft, Farbe und Platzhaltern; Zoom per Strg+Plus/Minus/0 und mit zwei Fingern.
+- **Drucken und Speichern:** nur ausgewählte, gerade oder ungerade Seiten, ohne Notizen; Word mit Bildern; Excel führt Tabellen über mehrere Seiten zusammen, neu CSV; PowerPoint wahlweise mit bearbeitbarem Text; Passwortschutz mit Stärkeanzeige und „nur Bearbeiten sperren“.
+- **Signaturen:** Zeitstempel kryptografisch geprüft; Nachträge nach dem Signieren aufgeschlüsselt (Zertifizierung, Feldsperren); „Signierte Fassung anzeigen“; Prüfbericht als PDF; RSA-PSS; Hinweis, wenn der sichtbare Stempel nicht gesetzt werden konnte.
+- **Schwärzen:** geschwärzte Begriffe auch aus Metadaten, Lesezeichen, Anhängen, Formularwerten und Kommentaren; Grund in der Schwärzung (z. B. § 5 IFG); Schwärzungsmarkierungen anderer Programme werden übernommen und beim Speichern angewendet; mehr Vorschläge (Kreditkarte, KVNR, Ausweis, BIC, Kennzeichen, AHV).
+- **Rechnungen, Bank, Verein:** E-Rechnung mit Reverse Charge, innergemeinschaftlicher Lieferung, Ausfuhr, AT/CH-Sätzen, Nachlass, Skonto, Leistungszeitraum, Gutschrift und Rechnungskorrektur, Kundenliste und Liste der Ausgangsrechnungen; Prüfung von USt je Kategorie, IBAN und Fälligkeit; SEPA mit Mandatsänderung, Mandatsverfall und Rücklastschriften; Kontoabgleich mit Zahlungsrichtung, Skonto und Windows-1252; Beitragsjahr wird fortgeschrieben, Vorjahreszahlungen zählen nicht.
+- **Fristen und Länder:** Sozial- und Arbeitsrecht, Mahnbescheid, Zahlungsziel ohne Datum; Schweiz mit Kantonen und Feiertagen; Rechtsbehelfsfristen AT/CH; Aufbewahrungsfristen nach Land.
+- **Scannen und Öffnen:** Scan-Auflösung wählbar, Scan abbrechen, Scans hinter der aktuellen Seite einfügen; Kamera wählbar, Zoom und Fokus per Antippen, Löschen mit Rückgängig, Buch rechts→links, Reisepass; Galerie, wenn die Kamera verweigert wird; Ordner überwachen mit Unterordnern und allen Formaten; RTF mit Formatierung, XPS mit Linien und Flächen; weitere Office-Vorlagenformate; Strg+V fügt Bilder und PDFs ein.
+- **Bedienung:** Hell/Dunkel/System; Ein-Tasten-Kürzel abschaltbar (WCAG 2.1.4); Menü per Pfeiltasten; Erklärungen per langem Drücken am Handy; „Was ist neu“ nach dem Update; Hilfe offline; fortlaufende Ansicht gibt Speicher frei; Barrierefreiheitsprüfung mit Links, Feldbeschreibungen und Überschriftenfolge; Kommentar-Zusammenfassung als PDF und Tabelle.
+- **Qualität:** `i18n-check --streng` im Freigabeweg; neuer Test `tests/globale-namen.test.js` verhindert doppelte globale Namen zwischen den Skripten (hätte das Zusatzmodul still lahmgelegt).
+
 ## 2026-12-09
 
 ### Nachlieferung Statusleisten-Symbol (app-v387)
