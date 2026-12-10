@@ -6,9 +6,9 @@
    Updates laden nur geänderte Dateien (Update-Strategie, KONZEPT.md): Der Offline-Speicher bleibt über Versionen bestehen; beim
    Installieren wird jede gespeicherte Datei mit ihrer Prüfsumme in pruefsummen.json verglichen und nur bei Abweichung neu geladen.
    Bei 100.000 Nutzern spart das je Veröffentlichung Terabytes (vorher: alle ~18 MB je Gerät bei jeder neuen VERSION). */
-const VERSION = 'app-v385';
+const VERSION = 'app-v386';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'js/app.js', 'js/config.js', 'js/i18n.js', 'js/bea.js', 'js/letter.js', 'js/fristen.js', 'js/formdaten.js', 'js/kommentare.js', 'js/qrstempel.js', 'js/qr.js', 'js/patchcode.js', 'js/formdetect.js', 'js/formcalc.js', 'js/formprofile.js', 'js/reflow.js', 'js/pdfbild.js', 'js/fragen.js', 'js/zuwendung.js', 'js/vereinsvorlagen.js', 'js/kassenbericht.js', 'js/sepalastschrift.js', 'js/versammlung.js', 'js/beitrag.js', 'js/bewerbung.js', 'js/land.js', 'js/qrrechnung.js','js/preflight.js', 'js/hotfolder.js', 'js/a11ycheck.js', 'js/bank.js', 'js/pdfsign.js', 'js/pdfcrypt.js', 'js/sigreq.js', 'js/sigqr.js', 'js/pdfinc.js', 'js/layout.js', 'js/textpdf.js', 'js/glyphless.js', 'js/office.js', 'js/pdfacheck.js', 'js/pptx.js', 'js/slides.js', 'js/pdfverify.js', 'js/docdetect.js', 'js/imaging.js', 'js/compactw.js', 'js/scanw.js', 'js/camera.js', 'js/camw.js', 'js/scanplus.js', 'js/ansicht.js', 'js/tools.js', 'js/journal.js', 'js/einvoice.js', 'js/einvoice-out.js', 'js/email.js', 'js/pro.js', 'js/laden.js',
-  'icons/mentor-192.png', 'icons/mentor-512.png', 'icons/mentor-group.png'];
+  'icons/mentor-192.png', 'icons/mentor-512.png', 'icons/mentor-group.png', 'icons/app-192.png', 'icons/badge-96.png'];
 const VENDOR = ['vendor/pdf-lib.min.js', 'vendor/fontkit.umd.min.js', 'vendor/pdfjs/loader.js', 'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/pdfjs/wasm/openjpeg.wasm', 'vendor/pdfjs/wasm/jbig2.wasm', 'vendor/pdfjs/wasm/qcms_bg.wasm',
   'vendor/tesseract/tesseract.min.js', 'vendor/tesseract/worker.min.js', 'vendor/DejaVuSans.ttf', 'vendor/dejavu/DejaVuSerif.ttf', 'vendor/dejavu/DejaVuSans-Bold.ttf', 'vendor/sRGB.icc', 'vendor/pdf-lib-crypt.min.js', 'vendor/qrcode.js', 'vendor/jsqr.js', 'vendor/utif/UTIF.js', 'vendor/utif/pako_inflate.min.js',
   'vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js', 'vendor/tesseract/core/tesseract-core-lstm.wasm.js',
@@ -75,6 +75,17 @@ async function stored(req) {
   }
   return null;
 }
+
+// Klick auf die Fristen-Mitteilung (js/pro.js remindDeadlines): offenes PDFMy-Fenster nach vorn und Frist zeigen, sonst PDFMy mit ?frist= öffnen
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const id = e.notification.data?.frist;
+  e.waitUntil((async () => {
+    const win = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find(c => new URL(c.url).pathname.startsWith(new URL(self.registration.scope).pathname) && !/einbetten|hilfe/.test(c.url));
+    if (win) { await win.focus().catch(() => {}); if (id != null) win.postMessage({ type: 'pdfmy:frist', id }); return; }
+    await self.clients.openWindow('./' + (id != null ? '?frist=' + encodeURIComponent(id) : ''));
+  })());
+});
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

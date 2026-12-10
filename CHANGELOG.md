@@ -2,6 +2,15 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-09
+
+### Fristen-Mitteilung auch am Handy, mit PDFMy-Symbol (app-v386)
+Anlass: Frage, ob am Handy statt des Chrome-Symbols das PDFMy-Symbol erscheinen kann.
+- **Android:** Die tägliche Fristen-Erinnerung lief über `new Notification()`, das Android nicht kennt – sie kam am Handy nie an. Jetzt über den Service Worker (`showNotification`), so wie Android es verlangt.
+- **Symbol:** In der Mitteilung steht das PDFMy-App-Symbol (bisher Mentor-Logo), in der Statusleiste ein einfarbiges Blatt (`icons/badge-96.png`) statt einer leeren Glocke. Beide liegen im Offline-Vorrat.
+- **Antippen** öffnet das Posteingangsbuch mit der fälligen Frist – im offenen Fenster oder in einem neuen (`?frist=`).
+- Mitteilungen, die Chrome selbst zeigt (z. B. „Kamera wird verwendet“, Downloads), tragen weiter das Chrome-Symbol; darauf hat eine Web-App keinen Einfluss.
+
 ## 2026-12-07
 
 ### Betrachter-Modus für Portale: ansehen ohne Download, nichts im Browser abgelegt (app-v385)

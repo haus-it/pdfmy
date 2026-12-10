@@ -171,10 +171,13 @@ function remindDeadlines(due) {
   if (urgent && 'Notification' in window && Notification.permission === 'granted' && LS.get('remindDay', '') !== today) {
     LS.set('remindDay', today);
     const first = due[0], what = [first.type, first.sender].filter(Boolean).join(' · ') || first.file;
-    try {
-      const n = new Notification(I18N.t(`PDFMy: ${urgent > 1 ? `${urgent} Fristen` : `${urgent} Frist`} heute fällig oder überfällig`), { body: what + (urgent > 1 ? ' ' + I18N.t(`und ${urgent - 1} weitere`) : ''),   /* Benachrichtigung ist kein DOM – selbst übersetzen */ icon: 'icons/mentor-192.png', tag: 'pdfmy-fristen' });
-      n.onclick = () => { focus(); openJournal('', first.id, 'open'); n.close(); };
-    } catch {}
+    const title = I18N.t(`PDFMy: ${urgent > 1 ? `${urgent} Fristen` : `${urgent} Frist`} heute fällig oder überfällig`);   /* Benachrichtigung ist kein DOM – selbst übersetzen */
+    /* App-Symbol in der Mitteilung, einfarbiges Blatt in der Statusleiste (badge). Über den Service Worker – Android kennt
+       „new Notification()“ nicht (warf still, die Erinnerung kam am Handy nie an); Klick öffnet die Frist (sw.js notificationclick). */
+    const opts = { body: what + (urgent > 1 ? ' ' + I18N.t(`und ${urgent - 1} weitere`) : ''), icon: 'icons/app-192.png', badge: 'icons/badge-96.png', tag: 'pdfmy-fristen', data: { frist: first.id } };
+    const viaWindow = () => { try { const n = new Notification(title, opts); n.onclick = () => { focus(); openJournal('', first.id, 'open'); n.close(); }; } catch {} };
+    if (navigator.serviceWorker?.controller) navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(viaWindow);
+    else viaWindow();
   }
 }
 async function enableReminders() {
@@ -185,6 +188,10 @@ async function enableReminders() {
 }
 // Läuft PDFMy den ganzen Tag: einmal pro Stunde nachsehen (neuer Tag → neue Erinnerung)
 setInterval(() => { try { renderDeadlines(); } catch {} }, 3600 * 1000);
+// Klick auf die Fristen-Mitteilung (sw.js): offenes Fenster bekommt eine Nachricht, ein neues Fenster startet mit ?frist=
+navigator.serviceWorker?.addEventListener('message', e => { if (e.data?.type === 'pdfmy:frist') openJournal('', e.data.id, 'open').catch(() => {}); });
+{ const q = new URLSearchParams(location.search), id = q.get('frist');
+  if (id) { q.delete('frist'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); setTimeout(() => openJournal('', /^\d+$/.test(id) ? +id : id, 'open').catch(() => {}), 0); } }
 
 /* Posteingangsbuch-Fenster: suchen, filtern, erledigt abhaken, Brief öffnen, als Excel speichern */
 let jList = [], jShown = null;   // jShown: zuletzt angezeigte Zeilen (Umfang für „KI fragen …“)
