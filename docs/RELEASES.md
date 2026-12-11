@@ -391,3 +391,4 @@ Automatisch geschrieben von tools\deploy.ps1 bei jeder Veröffentlichung.
 | 2026-12-07 02:41 | pdfmy-202612070132-v385 | 1.24.0 | 065b86623c620288… | 651/651 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (außerhalb 8–16 Uhr): GF 07.12.2026: Betrachter-Modus für caller-id.app, sofortiges Ausrollen angeordnet | 211 | Administrator | bb1d764fd2fe746e |
 | 2026-12-10 13:27 | pdfmy-202612101154-v386 | 1.24.0 | 065b86623c620288… | 651/651 Tests bestanden, Probelauf bestanden | 66 | Administrator | 8b18171e7ca69804 |
 | 2026-12-10 13:58 | pdfmy-202612101244-v387 | 1.24.0 | 065b86623c620288… | 651/651 Tests bestanden, Probelauf bestanden | 60 | Administrator | fb03981b80b635a8 |
+| 2026-12-11 08:33 | pdfmy-202612110709-v388 | 1.24.0 | 065b86623c620288… | 711/711 Tests bestanden, Probelauf bestanden | 232 | Administrator | a497715461c6f8f7 |
