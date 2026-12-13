@@ -2,6 +2,12 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-13
+
+### pdfmy Scan 1.25.0 (Windows): auch für pdfmy.ge
+- pdfmy Scan nimmt Aufträge jetzt auch von `https://pdfmy.ge` und `https://www.pdfmy.ge` an, der georgischen Fassung der Georgien.Now LLC (Lizenz PDFMy-L-2026-002, `LIZENZEN.md`). Andere Seiten bleiben ausgeschlossen. Die Fassung ist wie bisher von der Mentor GmbH signiert; pdfmy.ge bekommt die Web-App über den signierten Update-Kanal für eigene Server.
+- Neu: `LIZENZEN.md` listet die erteilten kommerziellen Lizenzen (Verweis in `NOTICE` und `README.md`).
+
 ## 2026-12-10
 
 ### 100 Lücken geschlossen (app-v388)
