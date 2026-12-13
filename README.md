@@ -63,6 +63,8 @@ Zusätzliche Bedingungen (Details in [NOTICE](NOTICE)):
 - Der Name „PDFMy“ und das Logo sind nicht Teil der Lizenz.
 - **Ausnahme:** Die Nextcloud-App in `tools/pdfmy-nextcloud/` steht unter der **AGPL-3.0-or-later** (eigene Datei `LICENSE` dort; Voraussetzung für den Nextcloud-App-Store, Entscheidung der Geschäftsführung vom 15.11.2026).
 
+Erteilte kommerzielle Lizenzen stehen in [LIZENZEN.md](LIZENZEN.md).
+
 Die Nutzung von [www.pdfmy.de](https://www.pdfmy.de) selbst bleibt für alle kostenlos – auch für Unternehmen.
 
 ## Kontakt und Kanäle
