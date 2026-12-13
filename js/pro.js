@@ -2577,9 +2577,22 @@ function renderCmds() {
   if (cmdList.length) $('#cmdQ').setAttribute('aria-activedescendant', 'cmd-' + cmdSel); else $('#cmdQ').removeAttribute('aria-activedescendant');
 }
 function runCmd(c) { if (!c) return; $('#cmdDlg').close(); setTimeout(() => c.el.click(), 30); }
-// Schließen ohne Esc: Knopf ✕ und Tippen/Klicken neben das Fenster – am Handy gibt es kein Esc (Meldung pdfmy.ge, 13.12.2026)
-$('#cmdClose').onclick = () => $('#cmdDlg').close();
-$('#cmdDlg').addEventListener('click', e => { if (e.target === $('#cmdDlg')) { const r = $('#cmdDlg').getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('#cmdDlg').close(); } });
+// Schließen ohne Esc: Knopf ✕ und Tippen/Klicken neben das Fenster – am Handy gibt es kein Esc. Lösung von Davit Kidzinidze
+// (pdfmy.ge, 14.12.2026): Nur ein Tipp, der außerhalb beginnt UND endet, schließt; der folgende Klick wird abgefangen, damit kein
+// Treffer und nichts unter dem Fenster ausgelöst wird. Markieren/Ziehen/Scrollen im Fenster schließt nicht.
+(function installSearchDismissal(dialog) {
+  const outside = e => { const box = dialog.getBoundingClientRect(); return e.clientX < box.left || e.clientX >= box.right || e.clientY < box.top || e.clientY >= box.bottom; };
+  let start = null;
+  dialog.addEventListener('pointerdown', e => { start = e.isPrimary && e.button === 0 && outside(e) ? e.pointerId : null; }, true);
+  dialog.addEventListener('pointercancel', () => { start = null; });
+  dialog.addEventListener('pointerup', e => { if (e.pointerId !== start || !outside(e)) start = null; }, true);
+  dialog.addEventListener('click', e => { const dismiss = start !== null; start = null; if (dismiss) { e.preventDefault(); e.stopPropagation(); dialog.close(); } }, true);
+  dialog.addEventListener('close', () => { start = null; });
+  $('#cmdClose').addEventListener('click', () => dialog.close());
+  // Eingeblendete Tastatur und Drehen: Höhe und Versatz nachführen – Suchzeile und ✕ bleiben sichtbar, nur die Liste scrollt
+  const fit = () => { const v = window.visualViewport; if (!v) return; dialog.style.setProperty('--searchTop', v.offsetTop + 'px'); dialog.style.setProperty('--searchH', v.height + 'px'); };
+  fit(); window.visualViewport?.addEventListener('resize', fit); window.visualViewport?.addEventListener('scroll', fit);
+})($('#cmdDlg'));
 function openCmd() { if ($('#cmdDlg').open) return; document.querySelectorAll('dialog[open]').forEach(d => d.close()); closeMenu(); $('#cmdQ').value = ''; cmdSel = 0; renderCmds(); $('#cmdDlg').showModal(); $('#cmdQ').focus(); }
 $('#cmdQ').addEventListener('input', () => { cmdSel = 0; renderCmds(); });
 $('#cmdQ').addEventListener('keydown', e => {

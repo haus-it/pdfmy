@@ -32,6 +32,9 @@ test('Funktionssuche lässt sich ohne Esc schließen', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), pro = fs.readFileSync(path.join(root, 'js', 'pro.js'), 'utf8');
   assert.match(html, /<dialog id="cmdDlg"[\s\S]*?id="cmdClose"[\s\S]*?<\/dialog>/);
   assert.match(html, /@media \(hover:none\),\(pointer:coarse\)\{\.cmdfoot\{display:none\}\}/);
-  assert.match(pro, /\$\('#cmdClose'\)\.onclick = \(\) => \$\('#cmdDlg'\)\.close\(\);/);
-  assert.match(pro, /\$\('#cmdDlg'\)\.addEventListener\('click', e => \{ if \(e\.target === \$\('#cmdDlg'\)\)/);
+  assert.match(pro, /\$\('#cmdClose'\)\.addEventListener\('click', \(\) => dialog\.close\(\)\);/);
+  // nur Tipp außen beginnend und endend schließt, Klick in der Capture-Phase abgefangen; Tastatur/Drehung über visualViewport
+  assert.match(pro, /dialog\.addEventListener\('pointerdown', e => \{ start = e\.isPrimary && e\.button === 0 && outside\(e\)/);
+  assert.match(pro, /if \(dismiss\) \{ e\.preventDefault\(\); e\.stopPropagation\(\); dialog\.close\(\); \} \}, true\);/);
+  assert.match(pro, /window\.visualViewport\?\.addEventListener\('resize', fit\)/);
 });

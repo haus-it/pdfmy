@@ -1083,7 +1083,18 @@ body:not(.has-doc) #btnShareTop{display:none}
 .cmddlg{width:min(620px,94vw);padding:0;margin-top:12vh}
 .cmdq{display:flex;align-items:center;gap:10px;padding:6px 16px;border-bottom:1px solid var(--line)}
 .cmdq .ic{color:var(--muted);width:20px;height:20px}
-.cmdq #cmdClose{flex:none} @media (hover:none),(pointer:coarse){.cmdfoot{display:none}}   /* Handy: keine Tastatur-Hinweise */
+/* Suche schließen ohne Tastatur (nach pdfmy.ge, 14.12.2026): großes, gut sichtbares ✕; Suchzeile bleibt bei Tastatur/Drehung sichtbar */
+#cmdDlg .cmdq{padding-right:8px;gap:8px;position:sticky;top:0;z-index:2;background:var(--panel)}
+#cmdDlg #cmdQ{min-width:0;flex:1 1 0;font-size:16px}
+#cmdDlg #cmdClose{flex:0 0 46px;width:46px;min-width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;border-radius:50%;background:var(--hover);color:var(--accent);cursor:pointer;touch-action:manipulation}
+#cmdDlg #cmdClose .ic{width:24px;height:24px;stroke-width:2.6}
+#cmdDlg #cmdClose:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#cmdDlg[open]{display:flex;flex-direction:column;max-height:min(82dvh,var(--searchH,82dvh));overflow:hidden}
+#cmdDlg .cmdout{min-height:0;overscroll-behavior:contain}
+#cmdDlg #cmdOut .cmd{min-height:44px;height:auto;padding-block:8px;white-space:normal;line-height:1.4}
+#cmdDlg .cmd>span{min-width:0;overflow-wrap:anywhere} #cmdDlg .cmd>small,#cmdDlg .cmd>.ic{flex:none}
+@media(max-width:800px),(max-height:560px){#cmdDlg[open]{margin-top:calc(var(--searchTop,0px) + 10px);width:94vw;max-height:calc(var(--searchH,95dvh) - 20px)}}
+@media (hover:none),(pointer:coarse){.cmdfoot{display:none}}   /* Handy: keine Tastatur-Hinweise */
 .cmdq input{border:0!important;box-shadow:none!important;background:transparent!important;font-size:17px;height:52px;flex:1;padding:0!important}
 .cmdout{max-height:min(420px,55vh);overflow:auto;padding:6px}
 .cmd{display:flex;width:100%;align-items:center;gap:12px;height:40px;border:0;background:none;padding:0 12px;text-align:left}

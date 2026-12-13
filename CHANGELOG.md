@@ -2,6 +2,11 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-14
+
+### PDFMy app-v391: Funktionssuche nach der Lösung von pdfmy.ge
+- Die Funktionssuche übernimmt die Lösung von Davit Kidzinidze (pdfmy.ge): großes, gut sichtbares ✕ (46 × 46 Pixel); ein Tipp neben das Fenster schließt nur, wenn er außen beginnt und endet – dabei wird kein Treffer und nichts unter dem Fenster ausgelöst. Bei eingeblendeter Tastatur und nach dem Drehen bleiben Suchzeile und ✕ sichtbar (visualViewport), nur die Trefferliste scrollt.
+
 ## 2026-12-13
 
 ### PDFMy app-v389/v390: Meldungen der georgischen Fassung (pdfmy.ge)
