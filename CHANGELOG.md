@@ -4,14 +4,14 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-13
 
-### PDFMy: Meldungen der georgischen Fassung (pdfmy.ge)
+### PDFMy app-v389: Meldungen der georgischen Fassung (pdfmy.ge)
 - Behoben: Die id `stScan` war doppelt vergeben (Knopf „Wie gescannt“ im Geraderücken und Schritt „Scanner“ der Einrichtung). Der Schritt heißt jetzt `stScanner`; am Handy werden die Downloads für Windows und Mac wieder ausgeblendet, der Knopf „Wie gescannt“ bleibt. Neuer Test: keine doppelten ids in `index.html` und den Website-Seiten.
 - Behoben: Langes Drücken am Handy zeigt die Erklärung ohne Tastenkürzel wie „(Strg+Z)“ – in allen Sprachen.
 - Behoben: Im Paket für eigene Server führten „Hilfe“ und „Scanner einrichten“ im Scan-Fenster auf fehlende Seiten (404); sie zeigen jetzt auf pdfmy.de.
 - Neu: Meldungen („Direkt senden“) gehen von freigegebenen Partnerfassungen (pdfmy.ge) direkt an pdfmy.de; `melden.php` erlaubt dafür nur diese Herkunft und vermerkt sie. Datenschutzerklärung ergänzt.
 
-### pdfmy Scan 1.25.0 (Windows): auch für pdfmy.ge
-- pdfmy Scan nimmt Aufträge jetzt auch von `https://pdfmy.ge` und `https://www.pdfmy.ge` an, der georgischen Fassung der Georgien.Now LLC (Lizenz PDFMy-L-2026-002, `LIZENZEN.md`). Andere Seiten bleiben ausgeschlossen. Die Fassung ist wie bisher von der Mentor GmbH signiert.
+### pdfmy Scan 1.25.0 (Windows) und 1.15.0 (Mac/Linux): auch für pdfmy.ge
+- pdfmy Scan nimmt Aufträge jetzt auch von `https://pdfmy.ge` und `https://www.pdfmy.ge` an, der georgischen Fassung der Georgien.Now LLC (Lizenz PDFMy-L-2026-002, `LIZENZEN.md`). Dasselbe gilt für pdfmy Scan für Mac und Linux ab 1.15.0. Andere Seiten bleiben ausgeschlossen. Die Fassung ist wie bisher von der Mentor GmbH signiert.
 - Neu: `LIZENZEN.md` listet die erteilten kommerziellen Lizenzen (Verweis in `NOTICE` und `README.md`).
 
 ## 2026-12-10
