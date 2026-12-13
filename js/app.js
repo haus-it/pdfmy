@@ -5645,14 +5645,21 @@ addEventListener('paste', e => {
   if (!files.length) { if (annClip && cur() && state.view === 'page') { e.preventDefault(); pasteAnn(annClip); } return; }
   e.preventDefault(); importFiles(files);
 });
-// Touch (app-v388): Erklärungen stehen im title und sind am Handy/Tablet unsichtbar – langes Drücken zeigt sie unten an
+// Touch (app-v388): Erklärungen stehen im title und sind am Handy/Tablet unsichtbar – langes Drücken zeigt sie unten an.
+// Tastenkürzel in Klammern („(Strg+Z)“, georgisch „(Ctrl+Z)“, „(Umschalt: Linie gerade)“) helfen am Handy nicht und fallen weg
+// (Meldung der georgischen Fassung pdfmy.ge, 13.12.2026). Erkannt an Tastennamen oder an „Taste+Taste“ – sprachunabhängig.
+function touchTip(s) {
+  const key = /(^|[\s+\/,:-])(Strg|Ctrl|Control|Umschalt|Shift|Alt|AltGr|Cmd|Command|⌘|⇧|⌥|Entf|Del|Delete|Enter|Return|Esc|Tab|Space|Leertaste|Pos1|Home|End|Ende|Bild|PgUp|PgDn|F\d{1,2})(?=$|[\s+\/,:-])/i;
+  const out = String(s || '').replace(/\s*\(([^()]*)\)/g, (m, inner) => key.test(inner) || /\S\+\S/.test(inner) ? '' : m).replace(/\s{2,}/g, ' ').trim();
+  return out || String(s || '').trim();
+}
 {
   let t = null, sx = 0, sy = 0;
   addEventListener('pointerdown', e => {
     if (e.pointerType !== 'touch') return;
     const el = e.target.closest?.('[title]:not(svg):not(iframe)'); if (!el || !el.title.trim() || el.closest('#overlay')) return;
     sx = e.clientX; sy = e.clientY; clearTimeout(t);
-    t = setTimeout(() => { t = null; toast(el.title, 5000); el.dataset.tipShown = '1'; }, 550);
+    t = setTimeout(() => { t = null; toast(touchTip(el.title), 5000); el.dataset.tipShown = '1'; }, 550);
   }, { passive: true });
   const stop = e => { if (t && (e.type !== 'pointermove' || Math.hypot(e.clientX - sx, e.clientY - sy) > 10)) { clearTimeout(t); t = null; } };
   for (const ev of ['pointerup', 'pointercancel', 'pointermove']) addEventListener(ev, stop, { passive: true });

@@ -25,6 +25,21 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 
+/* Partner mit eigener Fassung (Lizenzverzeichnis LIZENZEN.md) dürfen Meldungen direkt hierher schicken – GF 13.12.2026.
+   Nur Melden und Stand abfragen; die Betreiber-Funktionen bleiben ohne CORS (eigener Kopf X-Melde-Key, nicht freigegeben). */
+const PARTNER = ['https://pdfmy.ge' => 'pdfmy.ge', 'https://www.pdfmy.ge' => 'pdfmy.ge'];
+$herkunft = '';
+$origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+if (isset(PARTNER[$origin]) && !isset($_GET['admin'])) {
+  $herkunft = PARTNER[$origin];
+  header("Access-Control-Allow-Origin: $origin");
+  header('Vary: Origin');
+  header('Access-Control-Allow-Methods: GET, POST');
+  header('Access-Control-Allow-Headers: content-type');
+  header('Access-Control-Max-Age: 86400');
+  if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
+}
+
 function antwort(int $code, array $daten): void { http_response_code($code); echo json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
 function ordner(string $d): void {
   if (!is_dir($d)) { @mkdir($d, 0700, true); }
@@ -140,7 +155,7 @@ if (!begrenzen($DIR)) antwort(429, ['ok' => false, 'fehler' => 'zu viele']);
 $token = bin2hex(random_bytes(16));
 $m = ['id' => neueId($DIR), 'token' => hash('sha256', $token), 'eingang' => gmdate('c'), 'art' => ($ein['art'] ?? '') === 'idea' ? 'idea' : 'bug',
   'betreff' => sauber((string)($ein['betreff'] ?? ''), 200), 'text' => $text, 'email' => $email, 'app' => sauber((string)($ein['app'] ?? ''), 60),
-  'sprache' => sauber((string)($ein['sprache'] ?? ''), 10), 'status' => 'neu'];
+  'sprache' => sauber((string)($ein['sprache'] ?? ''), 10), 'herkunft' => $herkunft, 'status' => 'neu'];
 schreiben("$DIR/{$m['id']}.json", $m);
 mailEingang($m);
 antwort(200, ['ok' => true, 'id' => $m['id'], 'token' => $token]);

@@ -69,9 +69,19 @@ test('PDFMy: „Direkt senden“ angebunden, Rückfall auf den Mail-Weg, Datensc
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), src = fs.readFileSync(path.join(__dirname, '..', 'js', 'pro.js'), 'utf8');
   const web = fs.readFileSync(path.join(__dirname, '..', 'tools', 'build-web.js'), 'utf8');
   assert.match(html, /class="primary" id="repDirekt"/); assert.match(html, /id="repEmail" type="email"/); assert.match(html, /id="repDankDlg"/);
-  assert.match(src, /const MELDE_URL = 'melden\.php';/, 'gleiche Herkunft (CSP connect-src self)');
+  // auf pdfmy.de gleiche Herkunft (CSP connect-src self), auf Partner-Servern (pdfmy.ge) direkt an pdfmy.de
+  assert.match(src, /const MELDE_URL = APP\.edition === 'web' && \/\(\^\|\\\.\)pdfmy\\\.de\$\/\.test\(location\.hostname\) \? 'melden\.php' : 'https:\/\/pdfmy\.de\/melden\.php';/);
   assert.match(src, /LS\.set\('meineMeldungen'/); assert.match(src, /Direkt senden ist gerade nicht möglich – bitte „E-Mail-Programm“ wählen/);
   assert.match(web, /copy\('tools\/site\/melden\.php', 'melden\.php'\)/);
   assert.match(web, /<b>Direkt senden:<\/b>.*Ihre IP-Adresse speichern wir nicht mit der Meldung/);
   assert.match(web, /löschen wir Bericht und E-Mail-Adresse nach 90 Tagen/);
+});
+
+test('melden.php: Partner pdfmy.ge darf direkt melden, sonst keine fremde Herkunft, Betreiber-Funktionen ohne CORS', () => {
+  const php = fs.readFileSync(path.join(__dirname, '..', 'tools', 'site', 'melden.php'), 'utf8');
+  assert.match(php, /const PARTNER = \['https:\/\/pdfmy\.ge' => 'pdfmy\.ge', 'https:\/\/www\.pdfmy\.ge' => 'pdfmy\.ge'\];/);
+  assert.match(php, /if \(isset\(PARTNER\[\$origin\]\) && !isset\(\$_GET\['admin'\]\)\)/);
+  assert.doesNotMatch(php, /Access-Control-Allow-Origin: \*/);
+  assert.doesNotMatch(php, /Access-Control-Allow-Headers:[^']*x-melde-key/i);
+  assert.match(php, /'herkunft' => \$herkunft/);
 });

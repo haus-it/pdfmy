@@ -2902,7 +2902,10 @@ $('#btnReport').onclick = () => openReport('');
 /* Direkt senden an pdfmy.de (app-v329, Entscheidung GF 22.11.2026): ohne Mailprogramm, gleicher Inhalt wie in der Vorschau, keine
    Dokumente. Antwort: Meldungsnummer und Token (nur auf diesem Gerät gespeichert) für „Meine Meldungen“. Klappt es nicht (offline,
    eigener Server ohne Empfänger), bleiben die Wege über das Mailprogramm. */
-const MELDE_URL = 'melden.php';
+// Meldungen gehen immer an pdfmy.de: auf pdfmy.de selbst relativ, sonst (eigener Server, Partner wie pdfmy.ge) absolut. melden.php
+// nimmt fremde Herkunft nur von freigegebenen Partnern an (CORS) – bei allen anderen scheitert die Vorabfrage, es geht nichts raus,
+// und PDFMy bietet wie bisher den Weg per E-Mail an (Ziel GF 13.12.2026: Fehler von pdfmy.ge direkt an uns).
+const MELDE_URL = APP.edition === 'web' && /(^|\.)pdfmy\.de$/.test(location.hostname) ? 'melden.php' : 'https://pdfmy.de/melden.php';
 const meineMeldungen = () => { const l = LS.get('meineMeldungen', []); return Array.isArray(l) ? l : []; };
 const MELDE_STAND = { neu: 'angekommen', 'in Arbeit': 'in Arbeit', 'in Prüfung': 'wird geprüft', erledigt: 'erledigt', 'kein Fehler': 'geprüft – kein Fehler gefunden', beantwortet: 'beantwortet' };
 const meldeStandText = s => I18N.t(MELDE_STAND[s.status] || s.status) + (s.status === 'erledigt' && s.version ? ' ' + I18N.t('(in Version {0})').replace('{0}', String(s.version).replace(/^app-/, '')) : '');
@@ -3321,8 +3324,10 @@ async function renderSetup() {
   $('#setOut').textContent = saved ? 'Anderen Ordner wählen …' : 'Ordner wählen …';
   $('#setAutoRow').hidden = !saved; $('#setAuto').checked = !!S.autopilot;
   const helper = !IS_HANDHELD && await scanHelperRunning();
-  $('#stScan').hidden = IS_HANDHELD;   // auch Tablets im Desktop-Modus (z. B. Redmi Pad): kein pdfmy Scan
-  $('#stScan').classList.toggle('ok', helper || (IS_MAC && !!state.inDir));
+  // Schritt „Scanner“ heißt #stScanner – #stScan ist der Knopf „Wie gescannt“ im Geraderücken-Dialog (bis app-v388 doppelt vergeben:
+  // am Handy wurde dann dieser Knopf ausgeblendet statt der Windows-/Mac-Downloads; Meldung pdfmy.ge 13.12.2026)
+  $('#stScanner').hidden = IS_HANDHELD;   // auch Tablets im Desktop-Modus (z. B. Redmi Pad): kein pdfmy Scan
+  $('#stScanner').classList.toggle('ok', helper || (IS_MAC && !!state.inDir));
   $('#setScanInfo').textContent = helper ? `pdfmy Scan ${state.scanVersion} läuft – Scanner im Netzwerk und am PC werden gefunden.` : 'Für Scanner und Multifunktionsgeräte am PC braucht PDFMy das kleine Programm „pdfmy Scan“ (einmal öffnen, es richtet sich selbst ein).';
   // Beide Systeme anbieten: das erkannte als Hauptknopf, das andere daneben
   $('#setScan').hidden = $('#setScanAlt').hidden = helper;
@@ -3332,7 +3337,7 @@ async function renderSetup() {
   if (IS_CHROMEOS) {   // Chromebook: Scannen mit der App „Scannen“ von Chrome OS in einen Ordner, den PDFMy überwacht – kein Zusatzprogramm
     $('#setScanInfo').textContent = state.inDir ? I18N.t(`Scan-Ordner „${state.inDir.name}“ ist verbunden – neue Scans erscheinen automatisch.`) : I18N.t('Chromebook: mit der eingebauten App „Scannen“ in einen Ordner scannen und diesen hier verbinden – kein Zusatzprogramm nötig.');
     $('#setScan').hidden = false; $('#setScan').textContent = I18N.t('Scan-Ordner verbinden …'); $('#setScanAlt').hidden = true;
-    $('#stScan').classList.toggle('ok', !!state.inDir);
+    $('#stScanner').classList.toggle('ok', !!state.inDir);
   }
   if (IS_LINUX && !helper) $('#setScanInfo').textContent = 'Für Scanner unter Linux: das kleine Programm „pdfmy Scan für Linux“ – Netzwerkscanner ohne Treiber (z. B. Epson, Dell, Samsung), USB-Scanner über SANE. Einrichtung im Terminal, ohne sudo.';
   // Schritt 4: am PC PDF-Standard (über pdfmy Scan), am Handy die App installieren
@@ -3363,7 +3368,7 @@ $('#setPdf').onclick = () => { if (IS_HANDHELD) $('#btnInstall').click(); else $
 $('#setDone').onclick = $('#setLater').onclick = () => { LS.set('setupSeen', 1); $('#setupDlg').close(); };
 $('#setupDlg').addEventListener('close', () => { LS.set('setupSeen', 1); renderSetupHint(); });
 // Während der Dialog offen ist: pdfmy Scan nach dem Download automatisch erkennen
-setInterval(() => { if ($('#setupDlg').open && !$('#stScan').classList.contains('ok')) renderSetup(); }, 4000);
+setInterval(() => { if ($('#setupDlg').open && !$('#stScanner').classList.contains('ok')) renderSetup(); }, 4000);
 // Erster Start: früher öffnete sich hier das Einrichtungsfenster von selbst. Wer nur schnell PDFs zusammenfügen oder unterschreiben
 // wollte, musste es erst wegklicken, und es verdeckte die Werkzeuge (Prüfung 06.11.2026 – PDF24, iLovePDF, Smallpdf zeigen sofort die
 // Werkzeuge). Jetzt nur ein Hinweis auf der Startseite; die Einrichtung öffnet sich erst auf Klick.
