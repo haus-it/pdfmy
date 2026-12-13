@@ -26,3 +26,12 @@ test('Einrichtung: Scanner-Schritt hat eine eigene id', () => {
   assert.match(html, /<div class="setstep" id="stScanner">/);
   assert.match(html, /<button type="button" id="stScan">/);
 });
+
+// Funktionssuche: am Handy gibt es kein Esc – Knopf ✕, Tippen daneben schließt, keine Tastatur-Hinweise (Meldung pdfmy.ge, 13.12.2026)
+test('Funktionssuche lässt sich ohne Esc schließen', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), pro = fs.readFileSync(path.join(root, 'js', 'pro.js'), 'utf8');
+  assert.match(html, /<dialog id="cmdDlg"[\s\S]*?id="cmdClose"[\s\S]*?<\/dialog>/);
+  assert.match(html, /@media \(hover:none\),\(pointer:coarse\)\{\.cmdfoot\{display:none\}\}/);
+  assert.match(pro, /\$\('#cmdClose'\)\.onclick = \(\) => \$\('#cmdDlg'\)\.close\(\);/);
+  assert.match(pro, /\$\('#cmdDlg'\)\.addEventListener\('click', e => \{ if \(e\.target === \$\('#cmdDlg'\)\)/);
+});

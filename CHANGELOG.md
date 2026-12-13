@@ -4,8 +4,9 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-13
 
-### PDFMy app-v389: Meldungen der georgischen Fassung (pdfmy.ge)
+### PDFMy app-v389/v390: Meldungen der georgischen Fassung (pdfmy.ge)
 - Behoben: Die id `stScan` war doppelt vergeben (Knopf „Wie gescannt“ im Geraderücken und Schritt „Scanner“ der Einrichtung). Der Schritt heißt jetzt `stScanner`; am Handy werden die Downloads für Windows und Mac wieder ausgeblendet, der Knopf „Wie gescannt“ bleibt. Neuer Test: keine doppelten ids in `index.html` und den Website-Seiten.
+- Behoben: Die Funktionssuche (Lupe, Strg+K) ließ sich nur mit Esc schließen – am Handy gar nicht. Jetzt mit Knopf ✕ und durch Tippen neben das Fenster; am Handy ohne Tastatur-Hinweise.
 - Behoben: Langes Drücken am Handy zeigt die Erklärung ohne Tastenkürzel wie „(Strg+Z)“ – in allen Sprachen.
 - Behoben: Im Paket für eigene Server führten „Hilfe“ und „Scanner einrichten“ im Scan-Fenster auf fehlende Seiten (404); sie zeigen jetzt auf pdfmy.de.
 - Neu: Meldungen („Direkt senden“) gehen von freigegebenen Partnerfassungen (pdfmy.ge) direkt an pdfmy.de; `melden.php` erlaubt dafür nur diese Herkunft und vermerkt sie. Datenschutzerklärung ergänzt.

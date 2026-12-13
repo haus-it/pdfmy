@@ -1083,6 +1083,7 @@ body:not(.has-doc) #btnShareTop{display:none}
 .cmddlg{width:min(620px,94vw);padding:0;margin-top:12vh}
 .cmdq{display:flex;align-items:center;gap:10px;padding:6px 16px;border-bottom:1px solid var(--line)}
 .cmdq .ic{color:var(--muted);width:20px;height:20px}
+.cmdq #cmdClose{flex:none} @media (hover:none),(pointer:coarse){.cmdfoot{display:none}}   /* Handy: keine Tastatur-Hinweise */
 .cmdq input{border:0!important;box-shadow:none!important;background:transparent!important;font-size:17px;height:52px;flex:1;padding:0!important}
 .cmdout{max-height:min(420px,55vh);overflow:auto;padding:6px}
 .cmd{display:flex;width:100%;align-items:center;gap:12px;height:40px;border:0;background:none;padding:0 12px;text-align:left}
@@ -2348,7 +2349,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
 </dialog>
 
 <dialog id="cmdDlg" class="cmddlg" aria-label="Funktion suchen">
-  <div class="cmdq"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="cmdQ" role="combobox" aria-expanded="true" aria-controls="cmdOut" aria-autocomplete="list" aria-label="Funktion suchen" placeholder="Was möchten Sie tun? z. B. schwärzen, Word, Fristen …" autocomplete="off" spellcheck="false"></div>
+  <div class="cmdq"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="cmdQ" role="combobox" aria-expanded="true" aria-controls="cmdOut" aria-autocomplete="list" aria-label="Funktion suchen" placeholder="Was möchten Sie tun? z. B. schwärzen, Word, Fristen …" autocomplete="off" spellcheck="false"><button type="button" id="cmdClose" class="iconbtn" title="Schließen" aria-label="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div id="cmdOut" class="cmdout" role="listbox" aria-label="Gefundene Funktionen"></div>
   <p id="cmdCount" class="sr-only" role="status" aria-live="polite"></p>
   <p class="hint cmdfoot"><kbd>↑</kbd> <kbd>↓</kbd> auswählen · <kbd>Enter</kbd> ausführen · <kbd>Esc</kbd> schließen</p>

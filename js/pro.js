@@ -2577,6 +2577,9 @@ function renderCmds() {
   if (cmdList.length) $('#cmdQ').setAttribute('aria-activedescendant', 'cmd-' + cmdSel); else $('#cmdQ').removeAttribute('aria-activedescendant');
 }
 function runCmd(c) { if (!c) return; $('#cmdDlg').close(); setTimeout(() => c.el.click(), 30); }
+// Schließen ohne Esc: Knopf ✕ und Tippen/Klicken neben das Fenster – am Handy gibt es kein Esc (Meldung pdfmy.ge, 13.12.2026)
+$('#cmdClose').onclick = () => $('#cmdDlg').close();
+$('#cmdDlg').addEventListener('click', e => { if (e.target === $('#cmdDlg')) { const r = $('#cmdDlg').getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('#cmdDlg').close(); } });
 function openCmd() { if ($('#cmdDlg').open) return; document.querySelectorAll('dialog[open]').forEach(d => d.close()); closeMenu(); $('#cmdQ').value = ''; cmdSel = 0; renderCmds(); $('#cmdDlg').showModal(); $('#cmdQ').focus(); }
 $('#cmdQ').addEventListener('input', () => { cmdSel = 0; renderCmds(); });
 $('#cmdQ').addEventListener('keydown', e => {
