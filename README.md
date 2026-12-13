@@ -5,6 +5,8 @@ Briefe scannen, Texterkennung (OCR), Briefdaten erkennen, ablegen, Fristen im Bl
 
 👉 **Live ausprobieren: [www.pdfmy.de](https://www.pdfmy.de)**
 
+🇬🇪 **Georgische Fassung: [www.pdfmy.ge](https://www.pdfmy.ge)** – betrieben von der Georgien.Now LLC (Lizenz PDFMy-L-2026-002, siehe [LIZENZEN.md](LIZENZEN.md))
+
 Entwickelt von **Wolfgang-Udo Mertens** ([LinkedIn](https://www.linkedin.com/in/wolfgang-udo-mertens75)) · **Haus iT**, ein Geschäftsbereich der Mentor GmbH ([LinkedIn](https://www.linkedin.com/company/haus-it) · [YouTube](https://www.youtube.com/@haus-it) · [Facebook](https://www.facebook.com/hausit24) · [haus-it.de](https://www.haus-it.de))
 
 > **Wir freuen uns, wenn Sie PDFMy weiterentwickeln!** Fehler melden, Ideen einbringen, Übersetzungen verbessern, Code beitragen – jeder Beitrag ist willkommen. Wie es geht, steht in [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -77,4 +79,4 @@ Die Nutzung von [www.pdfmy.de](https://www.pdfmy.de) selbst bleibt für alle kos
 
 ---
 
-*English: PDFMy is a free, privacy-first PDF and mail-inbox tool that runs entirely in the browser (no upload, no account). Contributions are very welcome – see [CONTRIBUTING.md](CONTRIBUTING.md). Copyright © 2026 Mentor GmbH. **The source code is licensed for non-commercial use only** (PolyForm Noncommercial 1.0.0); commercial use requires a written license from Mentor GmbH. The Mentor GmbH / Haus iT banner and the "powered by Mentor Group" notice must remain visible, and any use of the code must credit "Based on PDFMy – www.pdfmy.de" with a link. Using www.pdfmy.de itself stays free for everyone.*
+*English: PDFMy is a free, privacy-first PDF and mail-inbox tool that runs entirely in the browser (no upload, no account). Contributions are very welcome – see [CONTRIBUTING.md](CONTRIBUTING.md). Copyright © 2026 Mentor GmbH. **The source code is licensed for non-commercial use only** (PolyForm Noncommercial 1.0.0); commercial use requires a written license from Mentor GmbH. The Mentor GmbH / Haus iT banner and the "powered by Mentor Group" notice must remain visible, and any use of the code must credit "Based on PDFMy – www.pdfmy.de" with a link. Using www.pdfmy.de itself stays free for everyone. Georgian edition: www.pdfmy.ge (Georgien.Now LLC, license PDFMy-L-2026-002).*
