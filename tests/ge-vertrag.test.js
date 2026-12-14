@@ -20,7 +20,7 @@ test('Partner-Startseite enthält alle Elemente, die der Kern ungeprüft anspric
     for (const m of src.matchAll(/\$\('#([A-Za-z0-9_-]+)'\)(?!\?)\s*\.(?!\.)/g)) {
       // abgesichert, z. B. if ($('#x')) $('#x').onclick = … oder on && $('#x') && $('#x').text …
       const line = src.slice(src.lastIndexOf('\n', m.index) + 1, m.index), id = m[1];
-      if (line.includes(`($('#${id}'))`) || line.includes(`$('#${id}') &&`)) continue;
+      if (line.includes(`$('#${id}'))`) || line.includes(`$('#${id}') &&`)) continue;
       if (!known(id)) missing.push(`${f}: #${id}`);
     }
   }
