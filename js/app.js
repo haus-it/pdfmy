@@ -6809,7 +6809,8 @@ $('#quality').oninput = e => { S.quality = +e.target.value; saveSettings(); $('#
 {
   const opt = (v, t, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${t}</option>`;
   const byName = l => [...l].sort((x, y) => x.name.localeCompare(y.name, 'de'));
-  $('#uiLang').innerHTML = byName(I18N.LANGS).map(l => opt(l.code, l.name, l.code === I18N.lang)).join('');
+  // Georgisch: Oberfläche nur auf pdfmy.ge – die Auswahl führt dorthin (I18N.setLang)
+  $('#uiLang').innerHTML = byName(I18N.LANGS).map(l => opt(l.code, I18N.partnerOf(l.code) ? `${l.name} – ${I18N.partnerOf(l.code).replace(/^https:\/\/|\/$/g, '')} ↗` : l.name, l.code === I18N.lang)).join('');
   $('#uiLang').onchange = e => I18N.setLang(e.target.value);
   $('#uiLang').onclick = e => e.stopPropagation();
   $('#docLang').onclick = e => e.stopPropagation();

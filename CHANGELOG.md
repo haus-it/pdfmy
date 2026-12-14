@@ -4,6 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-14
 
+### PDFMy app-v392: Georgisch nur noch auf pdfmy.ge (Entscheidung GF 14.12.2026)
+- Georgisch ist auf pdfmy.de keine Oberflächensprache mehr: In der Sprachauswahl steht „ქართული – pdfmy.ge ↗“ und führt zur georgischen Fassung der Georgien.Now LLC; `?lang=ka` und die bisherigen Seiten unter pdfmy.de/ka/ leiten dauerhaft (301) dorthin. Wer Georgisch gespeichert hatte, bekommt die Sprache seines Browsers. E-Mails an unterschreibende Personen und Übersetzen gibt es weiter auf Georgisch.
+- Angaben „48 Sprachen“ auf Startseite, Hilfe und Presse in allen Sprachen auf 47 geändert.
+- pdfmy Scan für Windows: Die Dateiversion in den Eigenschaften zeigt jetzt 1.25.0 statt 1.24.0.0 (Meldung pdfmy.ge); ein Test hält beide Angaben gleich.
+
 ### PDFMy app-v391: Funktionssuche nach der Lösung von pdfmy.ge
 - Die Funktionssuche übernimmt die Lösung von Davit Kidzinidze (pdfmy.ge): großes, gut sichtbares ✕ (46 × 46 Pixel); ein Tipp neben das Fenster schließt nur, wenn er außen beginnt und endet – dabei wird kein Treffer und nichts unter dem Fenster ausgelöst. Bei eingeblendeter Tastatur und nach dem Drehen bleiben Suchzeile und ✕ sichtbar (visualViewport), nur die Trefferliste scrollt.
 

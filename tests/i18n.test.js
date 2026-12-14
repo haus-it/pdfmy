@@ -49,7 +49,11 @@ test('Sprachliste: Oberfläche, Texterkennung, Sprachdaten vorhanden', () => {
   for (const c of ['ar', 'fa', 'ps', 'ckb']) assert.strictEqual(I18N.byCode(c).dir, 'rtl', c);
   for (const c of ['de', 'kmr', 'so', 'ti', 'ka', 'tr']) assert.strictEqual(I18N.byCode(c).dir, 'ltr', c);
   assert.strictEqual(I18N.pick(['prs-AF']), 'fa'); assert.strictEqual(I18N.pick(['ku']), 'kmr'); assert.strictEqual(I18N.pick(['ku-Arab-IQ']), 'ckb');
-  assert.strictEqual(I18N.pick(['ar-SY']), 'ar'); assert.strictEqual(I18N.pick(['ti-ER']), 'ti'); assert.strictEqual(I18N.pick(['ka-GE']), 'ka');
+  assert.strictEqual(I18N.pick(['ar-SY']), 'ar'); assert.strictEqual(I18N.pick(['ti-ER']), 'ti');
+  // Georgisch (GF 14.12.2026): Oberfläche nur auf pdfmy.ge – auf pdfmy.de nicht wählbar, die Auswahl führt dorthin; E-Mail-Sprache bleibt
+  assert.strictEqual(I18N.pick(['ka-GE']), null); assert.strictEqual(I18N.pick(['ka-GE', 'ru']), 'ru');
+  assert.strictEqual(I18N.partnerOf('ka'), 'https://pdfmy.ge/'); assert.strictEqual(I18N.partnerOf('de'), null);
+  assert.ok(!I18N.UI_LANGS.some(l => l.code === 'ka')); assert.strictEqual(I18N.UI_LANGS.length, I18N.LANGS.length - 1);
 });
 
 test('Sprachwahl aus der Browsersprache', () => {

@@ -426,6 +426,8 @@ ErrorDocument 404 /index.html
   # Teilen am Handy nimmt der Service Worker im Browser an; fehlt er (Websitedaten gelöscht),
   # sofort zurück zur App – der Server verarbeitet und speichert nichts
   RewriteRule ^teilen$ /?geteilt=0 [R=303,L]
+  # Georgisch gibt es nur auf der georgischen Fassung pdfmy.ge (Georgien.Now LLC, GF 14.12.2026) – alte Adressen dauerhaft dorthin
+  RewriteRule ^ka(/.*)?$ https://pdfmy.ge/ [R=301,L]
 </IfModule>
 
 # Richtige Dateitypen; .gz NICHT als Content-Encoding ausliefern (die OCR entpackt selbst)
