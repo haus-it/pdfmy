@@ -133,7 +133,7 @@
       for (const it of await scanDir(cfg.inDir, { sub: cfg.sub === true, skip: await inside() })) {
         const f = await it.h.getFile(), k = keyOf(f, it.path), rel = [...it.path, it.name].join('/');
         if (doneKeys.has(k)) continue;
-        if (sizes.get(rel) !== f.size) { sizes.set(rel, f.size); continue; }   // wird noch geschrieben (Scanner, Kopie) – beim nächsten Durchgang
+        if (!f.size || sizes.get(rel) !== f.size) { sizes.set(rel, f.size); continue; }   // wird noch geschrieben (Scanner, Kopie) – beim nächsten Durchgang
         fresh.push({ ...it, f, k, rel });
       }
       fresh.sort((a, b) => a.f.lastModified - b.f.lastModified);

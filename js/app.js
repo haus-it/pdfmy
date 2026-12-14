@@ -1900,6 +1900,16 @@ async function dblEditText(e) {
   getSelection()?.removeAllRanges();   // Doppelklick markiert sonst ein Wort im Browser
   await editLineAt(p, s);
 }
+// Enter in einem Eingabefeld eines Dialogs löst die Hauptaktion aus (z. B. „Öffnen“ bei einer geschützten PDF), nicht den ersten Knopf
+// im Formular – der ist oft „Abbrechen“ (Meldung pdfmy.ge 14.12.2026). Die Reihenfolge der Knöpfe bleibt, wie man sie kennt.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+  const el = e.target; if (!(el instanceof HTMLInputElement) || /^(button|submit|reset|checkbox|radio|file|range|color|image)$/.test(el.type)) return;
+  const f = el.form; if (!f || f.getAttribute('method') !== 'dialog') return;
+  const first = f.querySelector('button[type=submit],button:not([type]),input[type=submit]'), main = f.querySelector('button.primary[type=submit]');
+  if (!main || main === first || main.disabled) return;
+  e.preventDefault(); main.click();
+}, true);
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!$('#expDlg').open) openExport({ saveAs: e.shiftKey }); return; }
   if (state.poly && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); if (e.key === 'Enter') polyDone(cur()); else { state.poly = null; document.querySelector('#overlay .polyprev')?.remove(); status('Vieleck abgebrochen.'); } return; }
@@ -2509,10 +2519,13 @@ async function ocrPage(p) {
       for (const dir of sideways ? [90, -90, 180] : [180, 90, -90]) {
         status(`Prüfe Ausrichtung ${lbl} (${dir}°) …`);
         const r = await recognize(turn(small, dir));
-        seen[dir] = { conf: r.conf, words: ocrWords(r.text) };
+        seen[dir] = { conf: r.conf, words: ocrWords(r.text), text: r.text };
         if (r.conf > best.conf) best = { dir, conf: r.conf };
       }
-      let turnTo = best.dir && best.conf > res.conf + 15 && best.conf >= 60 ? best.dir : 0;   // klar lesbar – wie bisher
+      // Nur drehen, wenn in der neuen Lage wirklich Text steht (Meldung pdfmy.ge 14.12.2026: auf einer leeren Seite las die Erkennung
+      // eine einzelne „9“ mit hoher Sicherheit). Schriftneutral gezählt, damit auch arabische, chinesische … Seiten gedreht werden.
+      const legible = r => ocrLetters(r.text) >= OCR_MIN_LETTERS;
+      let turnTo = best.dir && legible(seen[best.dir]) && best.conf > res.conf + 15 && best.conf >= 60 ? best.dir : 0;   // klar lesbar
       // Quer, aber kaum lesbar (blasse Urkunde mit Zierrand, fremde Schrift – Meldungen 2026-0005/0007): Die Sicherheit der Erkennung
       // taugt hier nicht (Rauschen in der falschen Lage bekommt 40–50 %). Verlässlich ist die Zahl echter Wörter (≥ 4 Buchstaben mit
       // Vokal): quer liegend fast 0, in den Querlagen ±90° dutzende. Welche der beiden richtig ist, entscheidet die höhere Sicherheit.
@@ -2530,7 +2543,7 @@ async function ocrPage(p) {
               status(dir ? `Prüfe Ausrichtung ${lbl} (${dir}°, ${I18N.ocrName(c)}) …` : `${lbl || 'Seite'}: prüfe ${I18N.ocrName(c)} …`);
               const r = await recognizeLangs(dir ? turn(small, dir) : small, langs);
               s[dir] = { conf: r.conf, words: ocrWords(r.text) };
-              if (dir && r.conf >= 60 && r.conf > res.conf + 15) { turnTo = dir; break; }   // klar lesbar
+              if (dir && legible(r) && r.conf >= 60 && r.conf > res.conf + 15) { turnTo = dir; break; }   // klar lesbar
               // Aufrecht gut lesbar in dieser Schrift (z. B. russische Tabellenseite – die Tabellenlinien täuschen „quer“ vor):
               // nicht weiter drehen und keine weiteren Schriften probieren (Meldung 2026-0008: über 80 s Prüfung)
               if (!dir && r.conf >= 55 && s[0].words >= 8) break;
@@ -2612,6 +2625,9 @@ function spellLang(p, text) {
 let ocrHint = NONLATIN_OCR.has(I18N.info.ocr) ? I18N.info.ocr : null;
 // Zahl „echter“ Wörter im erkannten Text: mindestens 4 Buchstaben einer Schrift mit mindestens einem Vokal (Rauschen erzeugt so etwas kaum)
 const ocrWords = t => Letter.realWords(t);   // js/letter.js
+// Buchstaben jeder Schrift (Ziffern, Striche, Rauschen zählen nicht) – Mindestmenge, ab der eine Drehung als belegt gilt
+const ocrLetters = t => (String(t || '').match(/\p{L}/gu) || []).length;
+const OCR_MIN_LETTERS = 20;
 const scriptProbes = prim => NONLATIN_OCR.has(prim) ? ['deu'] : [...new Set([ocrHint === 'ell' ? 'ell' : ocrHint ? 'rus' : null, 'rus', 'ell'].filter(Boolean))];
 // Weitere Sprachen: eigener Rechenkern, Sprachdatei wird erst bei Bedarf geladen (je 1–4 MB)
 let langWorker = null, langCombo = '', langQueue = Promise.resolve();
@@ -5610,21 +5626,25 @@ scanHelperRunning().then(ok => { if (ok) setScanReady(true); });
 })();
 async function pollInbox() {
   if (state.polling || !state.inDir || /[?&]automatik=1/.test(location.search)) return;   // Fenster „Ordner überwachen“ (js/hotfolder.js) holt selbst
-  state.polling = true;
+  // Während des Durchgangs getrennt oder anderen Ordner gewählt: nichts mehr aus dem alten Ordner übernehmen (Meldung pdfmy.ge 14.12.2026)
+  state.polling = true; const watched = state.inDir, gone = () => state.inDir !== watched;
   try {
     const fresh = [];
-    for await (const [name, h] of state.inDir.entries()) {
+    for await (const [name, h] of watched.entries()) {
+      if (gone()) return;
       if (h.kind !== 'file' || !/\.(pdf|jpe?g|png|webp|bmp|tiff?|heic|heif)$/i.test(name)) continue;   // Multifunktionsgeräte scannen oft als (mehrseitiges) TIFF
       const f = await h.getFile(), key = name + '|' + f.lastModified;
       if (state.seen.has(key)) continue;
-      if (state.sizes[key] !== f.size) { state.sizes[key] = f.size; continue; } // Scanner schreibt noch
+      if (!f.size || state.sizes[key] !== f.size) { state.sizes[key] = f.size; continue; } // Scanner schreibt noch (leer angelegt oder Größe ändert sich)
       state.seen.add(key); fresh.push(f);
     }
+    if (gone()) return;
     if (fresh.length) { fresh.sort((a, b) => a.lastModified - b.lastModified); state.fromScanner = true; state.scanDone = false; await importFiles(fresh); state.scanDone = true; window.renderTodo?.(); }
     if (!Object.keys(state.sizes).some(k => !state.seen.has(k))) LS.set('inboxSince', Date.now() - 5000);
   } catch (e) {
     // Ordner weg (Netzlaufwerk getrennt, umbenannt) oder Zugriff entzogen: einmal melden statt still keine Scans mehr (app-v388)
     console.warn(e);
+    if (gone()) return;
     if (!state.inboxErr) { state.inboxErr = true; status(I18N.t('Scan-Ordner nicht erreichbar – neue Scans kommen erst wieder an, wenn er verfügbar ist. Über „Scanner“ neu verbinden.')); }
     return;
   } finally { state.polling = false; }

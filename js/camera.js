@@ -353,7 +353,7 @@
   function tick(t) {
     raf = requestAnimationFrame(tick);
     const v = $('#camVideo');
-    if (!v.videoWidth || busy || t - lastTick < 150) return;
+    if (!v.videoWidth || busy || edit || reviewIdx >= 0 || t - lastTick < 150) return;   // ruht beim Prüfen/Ecken anpassen (pdfmy.ge 14.12.2026)
     lastTick = t;
     const k = Math.min(1, 320 / Math.max(v.videoWidth, v.videoHeight));
     small.width = Math.round(v.videoWidth * k); small.height = Math.round(v.videoHeight * k);
@@ -384,7 +384,7 @@
     else setHint(modeHint() || (shots.length ? `${shots.length} Seite(n) – nächstes Blatt ins Bild` : 'Blatt auf eine dunkle Fläche legen und ins Bild halten'));
   }
   async function capture(det) {
-    const v = $('#camVideo'); if (!v.videoWidth || busy) return;
+    const v = $('#camVideo'); if (!v.videoWidth || busy || edit || reviewIdx >= 0) return;
     busy = true;
     try {
       // Echtes Foto in voller Sensorauflösung (Android/Chrome: ImageCapture, z. B. 4000×3000) statt des Videobilds (oft nur 1280×720)
@@ -482,6 +482,12 @@
       navigator.vibrate?.(35);
       renderStrip();
       if (!auto) shutter.fire(performance.now(), lastDet && plausible(lastDet) ? fingerprint(small, lastDet) : null);
+      // Blatt nicht sicher erkannt: nicht stillschweigend das ganze Foto (mit Tisch) als Seite lassen, sondern gleich die Ecken
+      // zum Anpassen zeigen (Meldung pdfmy.ge 14.12.2026). „Abbrechen“ dort behält die Aufnahme, wie sie ist.
+      if (!use && made.length === 1 && sh.source && shots.includes(sh)) {
+        review(shots.indexOf(sh)); cornOpen();
+        window.toast?.(T('Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen'), 4500);
+      }
     } finally { busy = false; }
   }
   // Reisepass in Originalgröße auf ein weißes A4-Blatt (300 dpi) setzen – wie die Ausweiskopie, nur im Format ID-3 (app-v388)

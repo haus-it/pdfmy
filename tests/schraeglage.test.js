@@ -30,7 +30,7 @@ test('Ausrichtung: quer liegende Seiten zuerst ±90°, dann mit fremden Schrifte
   assert.match(body, /for \(const dir of sideways \? \[90, -90, 180\] : \[180, 90, -90\]\)/);
   assert.match(body, /for \(const c of scriptProbes\(ocrPrimary\(\)\)\) \{/);
   assert.match(body, /for \(const dir of \[0, 90, -90\]\)/);
-  assert.match(body, /if \(dir && r\.conf >= 60 && r\.conf > res\.conf \+ 15\) \{ turnTo = dir; break; \}/, 'klar lesbar');
+  assert.match(body, /if \(dir && legible\(r\) && r\.conf >= 60 && r\.conf > res\.conf \+ 15\) \{ turnTo = dir; break; \}/, 'klar lesbar – und wirklich Text (pdfmy.ge 14.12.2026)');
   // Meldung 2026-0007: blasse Urkunde – Wortzahl statt Sicherheit; Richtung aus Sicherheit + Wortzahl
   assert.match(body, /return Math\.max\(a\.words, b\.words\) >= Math\.max\(8, 3 \* \(w0 \+ 1\)\) && hi\.words >= 8 && sc\(hi\) >= sc\(lo\) \+ 5 \? dir : 0;/);
 });

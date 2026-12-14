@@ -4,6 +4,13 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-14
 
+### PDFMy app-v393: Korrekturen aus der Prüfliste von pdfmy.ge übernommen
+- **Drehung bei wenig Text:** Eine Seite wird nur noch gedreht, wenn in der neuen Lage wirklich Text steht (mindestens 20 Buchstaben, schriftneutral – auch Arabisch, Chinesisch …). Vorher reichte auf einer leeren Seite eine einzelne zufällig erkannte „9“.
+- **Enter in Dialogen:** Enter in einem Eingabefeld löst die Hauptaktion aus – bei einer geschützten PDF also „Öffnen“, nicht mehr „Abbrechen“. Gilt für alle Fenster, in denen „Abbrechen“ zuerst steht; die Reihenfolge der Knöpfe bleibt.
+- **Scan-Ordner:** Nach dem Trennen oder Wechseln des Ordners wird aus dem alten nichts mehr übernommen; leer angelegte Dateien (Scanner schreibt noch) werden abgewartet – auch im Fenster „Ordner überwachen“.
+- **Kamera:** Wird das Blatt nicht sicher erkannt, öffnet sich gleich „Ecken anpassen“, statt das ganze Foto samt Tisch zu übernehmen. Solange eine Seite geprüft oder ihre Ecken angepasst werden, löst die Kamera nicht aus.
+- Hilfe (alle Sprachen) und Tests (`tests/pdfmy-ge-korrekturen.test.js`) ergänzt. Bereits gleichwertig vorhanden und daher unverändert: Rückfrage beim Schließen der Kamera mit Aufnahmen, kein Neuladen bei ungespeicherter Arbeit.
+
 ### PDFMy app-v392: Georgisch nur noch auf pdfmy.ge (Entscheidung GF 14.12.2026)
 - Georgisch ist auf pdfmy.de keine Oberflächensprache mehr: In der Sprachauswahl steht „ქართული – pdfmy.ge ↗“ und führt zur georgischen Fassung der Georgien.Now LLC; `?lang=ka` und die bisherigen Seiten unter pdfmy.de/ka/ leiten dauerhaft (301) dorthin. Wer Georgisch gespeichert hatte, bekommt die Sprache seines Browsers. E-Mails an unterschreibende Personen und Übersetzen gibt es weiter auf Georgisch.
 - Angaben „48 Sprachen“ auf Startseite, Hilfe und Presse in allen Sprachen auf 47 geändert.
