@@ -5516,7 +5516,9 @@ $('#scanCancel').onclick = $('#scanClose').onclick = () => $('#scanDlg').close()
 $('#scanPhone').onclick = $('#scanPhoneMac').onclick = () => { $('#scanDlg').close(); $('#camIn').click(); };
 // Verbundenen Scan-Ordner anzeigen und trennen können (nach pdfmy.ge, app-v395): sonst verband er sich bei jedem Start wieder,
 // und man konnte ihn nur durch einen anderen Ordner ersetzen
-function inboxRow() { const on = !!state.inDir; $('#scanInboxRow').hidden = !on; if (on) $('#scanInboxName').textContent = state.inDir.name; }
+// Partnerfassungen mit eigener Startseite (z. B. pdfmy.ge) haben die Zeile evtl. noch nicht – dann fehlt nur sie, der Start läuft weiter
+// (Meldung pdfmy.ge 14.12.2026: ohne #scanInboxOff brach die Initialisierung ab, die Funktionssuche öffnete sich nicht)
+function inboxRow() { const row = $('#scanInboxRow'), on = !!state.inDir; if (!row) return; row.hidden = !on; if (on && $('#scanInboxName')) $('#scanInboxName').textContent = state.inDir.name; }
 $('#scanDlg').addEventListener('toggle', () => { if ($('#scanDlg').open) inboxRow(); });
 async function disconnectInbox() {
   const name = state.inDir?.name || '';
@@ -5525,7 +5527,7 @@ async function disconnectInbox() {
   setScanReady(!!state.scanHelper); $('#btnInbox').title = '';
   inboxRow(); status(I18N.t('Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.').replace('{0}', name));
 }
-$('#scanInboxOff').onclick = () => disconnectInbox();
+if ($('#scanInboxOff')) $('#scanInboxOff').onclick = () => disconnectInbox();
 document.querySelectorAll('#scanDlg [data-connect]').forEach(b => b.onclick = async () => {
   try {
     const dir = await showDirectoryPicker({ id: 'mpdf-in', mode: 'read' });

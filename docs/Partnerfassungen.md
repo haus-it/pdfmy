@@ -92,10 +92,12 @@ Sobald der Kern bei allen Partnern gleich ist, wird ein Update einfach: **Kernor
 | 6 | nicht betroffen |
 | 7 Besser | Verbesserungen der Partner fließen geprüft in PDFMy zurück. |
 
-## 8. Offene Entscheidungen (Geschäftsführung)
+## 8. Absprachen mit pdfmy.ge (Stand 14.12.2026)
 
-1. **Lieferweg:**
-   - **(a)** ein privates GitHub-Repository je Partner, in dem das Partnerteam mitarbeitet und Releases abholt,
-   - **(b)** ein Kern-Paket als Download mit Prüfsummen.
-2. **Takt:** am Tag des pdfmy.de-Updates, oder gebündelt, zum Beispiel wöchentlich.
-3. **Ansprechpartner** beim Partner für Berührungsbericht und Rückmeldung.
+1. **Lieferweg:** GF-Entscheidung 14.12.2026 für ein privates GitHub-Repository je Partner (Repository `pdfmy-ge` unter `haus-it` noch anzulegen). Bis dahin – und auf Wunsch von Davit Kidzinidze – kommt das Paket über den Webex-Chat mit Davit.
+2. **Takt:** am Tag des jeweiligen pdfmy.de-Updates (bestätigt von Davit).
+3. **Ansprechpartner:** Davit Kidzinidze; technischer Empfänger für Paket und Prüfbericht ist sein KI-Assistent „Job Assistant“ im Webex-Chat.
+4. **Freigabe beim Partner:** pdfmy.ge prüft jedes Paket zuerst lokal auf der georgischen Fassung; bei Abweichungen wird vor der Veröffentlichung abgestimmt.
+5. **Paketinhalt:** nur Kern-Dateien, Änderungsprotokoll, Prüfbericht (Testlauf der Partnerfassung) und Berührungsbericht. Hinweise für Dateien der Partnerschicht (z. B. die Offline-Liste in `sw.js`) stehen im Berührungsbericht und werden vom Partner selbst eingetragen.
+6. **Vertrag zwischen Kern und Partner-Startseite:** Jedes Element, das der Kern ohne Prüfung anspricht, muss in der Startseite des Partners vorhanden sein; der Partner-Testlauf prüft das (`tests/ge-vertrag.test.js`). Neue Elemente spricht der Kern so an, dass ein Fehlen den Start nicht abbricht (Anlass: `#scanInboxOff`, 14.12.2026).
+7. **Vom Partner gelieferte Dateien** (Schriften, Bilder, `kat.traineddata.gz`, Startseite) dienen nur internen Tests und werden nicht veröffentlicht.
