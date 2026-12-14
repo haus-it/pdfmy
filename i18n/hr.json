@@ -5358,5 +5358,6 @@
  "Zwischenablage-{0}{1}.{2}": "Međuspremnik-{0}{1}.{2}",
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "Međustanje nije moguće sačuvati (memorija uređaja puna?). Snimke ostaju dok je ova stranica otvorena.",
  "Zwischenstand merken:": "Spremanje međustanja:",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "List nije pouzdano prepoznat – povucite četiri kuta na rubove lista"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "List nije pouzdano prepoznat – povucite četiri kuta na rubove lista",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Izravno slanje trenutačno nije moguće – pokušajte ponovno za nekoliko minuta. Vaš tekst ostaje ovdje do tada."
 }

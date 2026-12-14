@@ -5358,5 +5358,6 @@
  "Zwischenablage-{0}{1}.{2}": "Zwischenablage-{0}{1}.{2}",
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "منځنی حالت خوندي نه شو (د وسیلې حافظه ډکه ده؟). عکسونه تر هغو پاتې کېږي چې دا پاڼه خلاصه وي.",
  "Zwischenstand merken:": "منځنی حالت په یاد وساتئ:",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "پاڼه په ډاډ سره ونه پېژندل شوه – مهرباني وکړئ څلور کونجونه د پاڼې څنډو ته کش کړئ"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "پاڼه په ډاډ سره ونه پېژندل شوه – مهرباني وکړئ څلور کونجونه د پاڼې څنډو ته کش کړئ",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "مستقیم لېږل اوس ممکن نه دي – مهرباني وکړئ څو دقیقې وروسته بیا هڅه وکړئ. ستاسو متن تر هغه وخته دلته پاتې کېږي."
 }

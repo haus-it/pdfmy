@@ -5358,5 +5358,6 @@
  "Zwischenablage-{0}{1}.{2}": "کلیپ بورد-{0}{1}.{2}",
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "وضعیت میانی ذخیره نشد (حافظه دستگاه پر است؟). عکس ها تا زمانی که این صفحه باز است می مانند.",
  "Zwischenstand merken:": "به خاطر سپردن وضعیت میانی:",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "برگه با اطمینان شناسایی نشد – لطفاً چهار گوشه را روی لبه‌های برگه بکشید"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "برگه با اطمینان شناسایی نشد – لطفاً چهار گوشه را روی لبه‌های برگه بکشید",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "ارسال مستقیم در حال حاضر ممکن نیست – لطفاً چند دقیقه دیگر دوباره تلاش کنید. متن شما تا آن زمان اینجا می‌ماند."
 }

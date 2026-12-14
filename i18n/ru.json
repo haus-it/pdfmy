@@ -5439,5 +5439,6 @@
  "Dokument wird geöffnet …": "Документ открывается …",
  "Seite drehen": "Повернуть страницу",
  "Warte auf das Dokument …": "Ожидание документа …",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Лист распознан ненадёжно – перетащите четыре угла на края листа"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Лист распознан ненадёжно – перетащите четыре угла на края листа",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Прямая отправка сейчас невозможна – попробуйте ещё раз через несколько минут. Ваш текст останется здесь."
 }

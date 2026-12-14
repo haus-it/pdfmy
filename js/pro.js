@@ -2763,6 +2763,9 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- Problem melden: Fehlerbericht mit Protokoll per E-Mail an den Support ---------- */
 const SUPPORT = APP.supportMail || 'wumertens@mentor-group.de';
+// Meldungen nur direkt ins Meldesystem auf pdfmy.de – kein Weg per E-Mail, keine Adresse sichtbar (GF 14.12.2026). Gilt auf pdfmy.de und
+// beim Partner pdfmy.ge; eigene Server (Selbstbetrieb) behalten den Weg per E-Mail, weil pdfmy.de von dort keine Meldungen annimmt.
+const NUR_DIREKT = !!APP.meldenNurDirekt && /(^|\.)pdfmy\.(de|ge)$/.test(location.hostname);
 let repBase = '';
 async function buildReport(context) {
   const nr = await versionNo(), v = [nr && nr.replace(/^v/, 'Version '), await versionLabel(true)].filter(Boolean).join(', '), running = await scanHelperRunning();
@@ -2802,9 +2805,9 @@ async function openReport(context) {
   document.querySelector(`input[name="repType"][value="${idea ? 'idea' : 'bug'}"]`).checked = true; repTypeChanged();
   document.querySelectorAll('dialog[open]').forEach(d => { if (d.id !== 'reportDlg') d.close(); });
   repBase = await buildReport(context);
-  $('#repTo').textContent = SUPPORT; $('#repMask').checked = true; $('#repText').textContent = repShown();
+  $('#repTo').textContent = NUR_DIREKT ? 'PDFMy (pdfmy.de)' : SUPPORT; $('#repMask').checked = true; $('#repText').textContent = repShown();
   $('#repDid').value = $('#repExpect').value = ''; $('#repWhat').value = /^Programmfehler: /.test(context || '') ? 'Fehlermeldung: ' + context.slice(16) : '';
-  $('#repOutlook').hidden = IS_MOBILE;
+  $('#repOutlook').hidden = IS_MOBILE || NUR_DIREKT; $('#repMailto').hidden = NUR_DIREKT;
   $('#reportDlg').showModal(); $('#repWhat').focus();
 }
 // Datenschutz durch Voreinstellung (Art. 25 Abs. 2 DSGVO): Dateinamen, Absender, E-Mail-Adressen und Windows-Benutzernamen werden unkenntlich gemacht
@@ -2956,7 +2959,8 @@ $('#repDirekt').onclick = async () => {
     $('#repDankDlg').showModal();
   } catch (e) {
     console.warn('Direkt senden', e);
-    $('#repDirektMsg').textContent = e.message === 'zu viele' ? I18N.t('Gerade sind sehr viele Meldungen eingegangen – bitte später noch einmal oder per E-Mail senden.')
+    $('#repDirektMsg').textContent = NUR_DIREKT ? I18N.t('Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.')
+      : e.message === 'zu viele' ? I18N.t('Gerade sind sehr viele Meldungen eingegangen – bitte später noch einmal oder per E-Mail senden.')
       : I18N.t('Direkt senden ist gerade nicht möglich – bitte „E-Mail-Programm“ wählen; der Bericht geht dann über Ihr Mailprogramm.');
   } finally { btn.disabled = false; }
 };

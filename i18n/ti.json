@@ -5358,5 +5358,6 @@
  "Zwischenablage-{0}{1}.{2}": "Clipboard-{0}{1}.{2}",
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "ዝበጽሓ ደረጃ ክዕቀብ ኣይከኣለን (መዐቀኒ መሳርሒ ምሉእ ድዩ?)። እቶም ስእልታት እዚ ገጽ ክፉት ክሳብ ዘሎ ይተርፉ።",
  "Zwischenstand merken:": "ዝበጽሓ ደረጃ ዘክር:",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "ወረቐት ብርግጽ ኣይተለለየን – በጃኹም ነተን ኣርባዕተ ኩርናዓት ናብ ጫፋት ወረቐት ስሓብዎን"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "ወረቐት ብርግጽ ኣይተለለየን – በጃኹም ነተን ኣርባዕተ ኩርናዓት ናብ ጫፋት ወረቐት ስሓብዎን",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "ቀጥታ ምልኣኽ ሕጂ ኣይከኣልን – በጃኹም ድሕሪ ቁሩብ ደቓይቕ እንደገና ፈትኑ። ጽሑፍኩም ክሳብ ሽዑ ኣብዚ ይጸንሕ።"
 }

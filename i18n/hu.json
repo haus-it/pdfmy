@@ -5439,5 +5439,6 @@
  "Dokument wird geöffnet …": "Dokumentum megnyitása …",
  "Seite drehen": "Oldal elforgatása",
  "Warte auf das Dokument …": "Várakozás a dokumentumra …",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "A lapot nem sikerült biztosan felismerni – húzza a négy sarkot a lap széleire"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "A lapot nem sikerült biztosan felismerni – húzza a négy sarkot a lap széleire",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "A közvetlen küldés most nem lehetséges – próbálja újra néhány perc múlva. A szövege addig itt marad."
 }

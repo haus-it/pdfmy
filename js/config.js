@@ -8,7 +8,8 @@ self.APP = {
   homeTitleHtml: 'Post rein. <span>PDF raus.</span>',
   homeSub: 'Briefe scannen, Text erkennen, schwärzen, unterschreiben und ablegen – direkt im Browser. Ihre Dokumente verlassen Ihr Gerät nie.',
   themeColor: '#4A5280',
-  supportMail: 'wumertens@mentor-group.de',   // Fehlerberichte gehen hierhin
+  supportMail: 'wumertens@mentor-group.de',   // Fehlerberichte gehen hierhin (nur eigene Server; auf pdfmy.de nur direkt, siehe meldenNurDirekt)
+  meldenNurDirekt: true,   // GF 14.12.2026: auf pdfmy.de Meldungen nur ins Meldesystem, nicht per E-Mail
 };
 if (self.document && APP.theme) {
   document.documentElement.dataset.brand = APP.theme;

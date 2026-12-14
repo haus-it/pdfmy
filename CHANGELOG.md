@@ -4,6 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-14
 
+### PDFMy app-v394: Meldungen auf pdfmy.de nur noch direkt ins Meldesystem
+- „Problem melden“ bietet auf pdfmy.de (und beim Partner pdfmy.ge) nur noch „Direkt senden“: keine Knöpfe „E-Mail-Programm“ und „E-Mail mit Anhang (Outlook)“, keine Mailadresse im Fenster (GF 14.12.2026). Scheitert das Senden, bleibt der Text stehen und PDFMy bittet, es in ein paar Minuten noch einmal zu versuchen.
+- Eigene Server (Selbstbetrieb) behalten den Weg per E-Mail, weil pdfmy.de von dort keine Meldungen annimmt.
+- Hilfe: der Absatz zum Melden per Mailprogramm entfällt, in allen Sprachen.
+
 ### PDFMy app-v393: Korrekturen aus der Prüfliste von pdfmy.ge übernommen
 - **Drehung bei wenig Text:** Eine Seite wird nur noch gedreht, wenn in der neuen Lage wirklich Text steht (mindestens 20 Buchstaben, schriftneutral – auch Arabisch, Chinesisch …). Vorher reichte auf einer leeren Seite eine einzelne zufällig erkannte „9“.
 - **Enter in Dialogen:** Enter in einem Eingabefeld löst die Hauptaktion aus – bei einer geschützten PDF also „Öffnen“, nicht mehr „Abbrechen“. Gilt für alle Fenster, in denen „Abbrechen“ zuerst steht; die Reihenfolge der Knöpfe bleibt.

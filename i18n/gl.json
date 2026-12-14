@@ -5357,5 +5357,6 @@
 "Zwischenablage-{0}{1}.{2}":"Portapapeis-{0}{1}.{2}",
 "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.":"Non se puido gardar o estado intermedio (memoria do dispositivo chea?). As capturas mantéñense mentres esta páxina siga aberta.",
 "Zwischenstand merken:":"Gardar estado intermedio:",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "A folla non se detectou con seguridade: arrastre as catro esquinas ata os bordos da folla"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "A folla non se detectou con seguridade: arrastre as catro esquinas ata os bordos da folla",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "O envío directo non é posible agora mesmo – volva intentalo dentro duns minutos. O seu texto queda aquí mentres tanto."
 }

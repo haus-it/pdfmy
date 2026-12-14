@@ -5439,5 +5439,6 @@
  "Zusammenfassung als PDF": "Summary as PDF",
  "Zuschlag": "Surcharge",
  "Zwischenablage-{0}{1}.{2}": "Clipboard-{0}{1}.{2}",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Sheet not reliably detected – please drag the four corners onto the edges of the sheet"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Sheet not reliably detected – please drag the four corners onto the edges of the sheet",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direct sending isn’t possible right now – please try again in a few minutes. Your text will stay here until then."
 }

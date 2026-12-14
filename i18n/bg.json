@@ -5439,5 +5439,6 @@
  "Dokument wird geöffnet …": "Документът се отваря …",
  "Seite drehen": "Завъртане на страницата",
  "Warte auf das Dokument …": "Изчакване на документа …",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Листът не е разпознат сигурно – моля, преместете четирите ъгъла върху ръбовете на листа"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Листът не е разпознат сигурно – моля, преместете четирите ъгъла върху ръбовете на листа",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Директното изпращане в момента не е възможно – опитайте отново след няколко минути. Текстът ви остава тук дотогава."
 }

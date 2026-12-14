@@ -5390,5 +5390,6 @@
  "Zusammenfassung als PDF": "შეჯამება PDF-ად",
  "Zuschlag": "დანამატი",
  "Zwischenablage-{0}{1}.{2}": "ბუფერი-{0}{1}.{2}",
- "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "ფურცელი საიმედოდ ვერ ამოიცნო – გადაიტანეთ ოთხივე კუთხე ფურცლის კიდეებზე"
+ "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "ფურცელი საიმედოდ ვერ ამოიცნო – გადაიტანეთ ოთხივე კუთხე ფურცლის კიდეებზე",
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "პირდაპირ გაგზავნა ახლა ვერ ხერხდება – გთხოვთ, რამდენიმე წუთში კიდევ სცადოთ. თქვენი ტექსტი აქ შენარჩუნდება."
 }
