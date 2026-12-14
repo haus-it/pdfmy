@@ -2598,7 +2598,17 @@ function runCmd(c) { if (!c) return; $('#cmdDlg').close(); setTimeout(() => c.el
   const fit = () => { const v = window.visualViewport; if (!v) return; dialog.style.setProperty('--searchTop', v.offsetTop + 'px'); dialog.style.setProperty('--searchH', v.height + 'px'); };
   fit(); window.visualViewport?.addEventListener('resize', fit); window.visualViewport?.addEventListener('scroll', fit);
 })($('#cmdDlg'));
-function openCmd() { if ($('#cmdDlg').open) return; document.querySelectorAll('dialog[open]').forEach(d => d.close()); closeMenu(); $('#cmdQ').value = ''; cmdSel = 0; renderCmds(); $('#cmdDlg').showModal(); $('#cmdQ').focus(); }
+// Per Finger geöffnet (Handy, Tablet): erst stöbern und wischen, die Bildschirmtastatur kommt erst beim Tippen ins Suchfeld – sonst
+// verdeckt sie die halbe Trefferliste (nach pdfmy.ge, 14.12.2026). Mit Maus oder Strg/Cmd+K steht der Cursor wie bisher im Feld.
+const cmdByTouch = ev => !!ev && (ev.pointerType === 'touch' || ev.pointerType === 'pen' || (ev.type === 'click' && !ev.pointerType && matchMedia('(hover: none)').matches));
+function openCmd(ev) {
+  if ($('#cmdDlg').open) return; document.querySelectorAll('dialog[open]').forEach(d => d.close()); closeMenu(); $('#cmdQ').value = ''; cmdSel = 0; renderCmds();
+  const dlg = $('#cmdDlg'), field = $('#cmdQ'), touch = cmdByTouch(ev);
+  dlg.classList.toggle('touchSearch', touch);
+  if (touch) { dlg.setAttribute('autofocus', ''); dlg.tabIndex = -1; field.readOnly = true; }   // showModal fokussiert sonst das Suchfeld und öffnet die Tastatur
+  try { dlg.showModal(); $('#cmdOut').scrollTop = 0; (touch ? dlg : field).focus({ preventScroll: true }); }
+  finally { field.readOnly = false; dlg.removeAttribute('autofocus'); }
+}
 $('#cmdQ').addEventListener('input', () => { cmdSel = 0; renderCmds(); });
 $('#cmdQ').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') { e.preventDefault(); cmdSel = Math.min(cmdSel + 1, cmdList.length - 1); renderCmds(); }
@@ -5557,7 +5567,8 @@ addEventListener('keydown', e => {
   else if (e.key === 'F3' && !$('#findBar').hidden && document.activeElement !== $('#findQ')) { e.preventDefault(); findStep(e.shiftKey ? -1 : 1); }
 });
 // Hilfe-Fenster: Suchbegriff an die ausführliche Hilfe (pdfmy.de/hilfe.html) übergeben
-const helpGo = () => { const v = $('#helpQ').value.trim(); window.open('hilfe.html' + (v ? '#suche=' + encodeURIComponent(v) : ''), '_blank', 'noopener'); };
+// Partnerfassungen können Hilfeseite und Art des Öffnens in js/config.js festlegen (APP.seiten.hilfe, APP.seiteOeffnen) – ohne den Kern zu ändern
+const helpGo = () => { const v = $('#helpQ').value.trim(), url = (APP.seiten?.hilfe || 'hilfe.html') + (v ? '#suche=' + encodeURIComponent(v) : ''); if (typeof APP.seiteOeffnen === 'function') APP.seiteOeffnen(url); else window.open(url, '_blank', 'noopener'); };
 $('#helpQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); helpGo(); } });
 $('#helpQBtn').onclick = helpGo;
 $('#prpCancel').onclick = () => $('#propDlg').close();

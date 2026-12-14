@@ -5455,10 +5455,15 @@ async function openScanDialog() {
     a.href = dlBase + linuxPkgFile(a.dataset.pkg); a.hidden = a.dataset.pkg === linuxPkg();
     a.onclick = () => { try { localStorage.setItem('pdfmy.linuxPkg', a.dataset.pkg); } catch {} document.querySelectorAll('.linuxPkgName').forEach(e => e.textContent = linuxPkgFile(a.dataset.pkg)); document.querySelectorAll('.linuxPkgCmd').forEach(e => e.textContent = linuxPkgCmd(a.dataset.pkg)); };
   });
-  document.querySelectorAll('.linuxGuide').forEach(a => a.href = (APP.edition === 'web' ? '' : 'https://pdfmy.de/') + 'scanner.html#linux');
-  document.querySelectorAll('.devList').forEach(a => a.href = (APP.edition === 'web' ? '' : 'https://pdfmy.de/') + 'scanner-geraete.html');
+  // Partnerfassungen ohne eigene Scanner-Seiten verweisen per APP.seiten.scannerBasis auf pdfmy.de (sonst 404, Meldung pdfmy.ge 13.12.2026)
+  const scanBase = APP.seiten?.scannerBasis ?? (APP.edition === 'web' ? '' : 'https://pdfmy.de/');
+  document.querySelectorAll('.linuxGuide').forEach(a => a.href = scanBase + 'scanner.html#linux');
+  document.querySelectorAll('.devList').forEach(a => a.href = scanBase + 'scanner-geraete.html');
   document.querySelectorAll('.scanVerNew').forEach(e => e.textContent = IS_MAC || IS_LINUX ? SCAN_MAC_LATEST : SCAN_LATEST);
-  $('#guideLink').href = APP.edition === 'web' ? 'scanner.html' : 'https://pdfmy.de/scanner.html';
+  $('#guideLink').href = APP.seiten?.scanner || (APP.edition === 'web' ? 'scanner.html' : 'https://pdfmy.de/scanner.html');
+  if (APP.seiten?.scanner && typeof APP.seiteOeffnen === 'function') {   // eigene Anleitung der Partnerfassung, im selben Fenster wie deren übrige Seiten
+    $('#guideLink').removeAttribute('target'); $('#guideLink').onclick = e => { e.preventDefault(); APP.seiteOeffnen(APP.seiten.scanner); };
+  }
   document.querySelectorAll('#scanDlg [data-connect]').forEach(b => b.disabled = !window.showDirectoryPicker);
   $('#scanSetupMac').hidden = !IS_MAC; $('#scanSetupLinux').hidden = !IS_LINUX; $('#scanSetupCros').hidden = !IS_CHROMEOS; $('#scanSetupWin').hidden = IS_MAC || IS_LINUX || IS_CHROMEOS || IS_HANDHELD; $('#scanMacSafari').hidden = !!window.showDirectoryPicker;
   // Handy und Tablet: kein Programm nötig – Kamera oder Scanner-App mit „Teilen → PDFMy“ (Android) bzw. „In Dateien sichern“ (iPhone, iPad)
