@@ -67,12 +67,9 @@
     { code: 'zh-Hant', name: '中文（繁體）', de: 'Chinesisch (traditionell)', ocr: 'chi_tra', bcp: 'zh-TW' }, { code: 'ja', name: '日本語', de: 'Japanisch', ocr: 'jpn', bcp: 'ja-JP' },
     { code: 'ko', name: '한국어', de: 'Koreanisch', ocr: 'kor', bcp: 'ko-KR' }];
   const byCode = c => LANGS.find(l => l.code === c);
-  /* Oberflächensprachen von Partnerfassungen (GF 14.12.2026): Georgisch gibt es als Oberfläche nur auf pdfmy.ge (Georgien.Now LLC,
-     Lizenz PDFMy-L-2026-002). Auf pdfmy.de und im Selbstbetrieb führt die Auswahl dorthin; Texterkennung, E-Mails an unterschreibende
-     Personen und Übersetzen bleiben in allen Sprachen. Die georgische Fassung (APP.id 'pdfmy-ge') behält ihre Sprache. */
-  const PARTNER = { ka: 'https://pdfmy.ge/' };
-  const partnerOf = c => !(root.APP && root.APP.id === 'pdfmy-ge') && PARTNER[c] || null;
-  const UI_LANGS = LANGS.filter(l => !partnerOf(l.code));
+  /* pdfmy.de und Partnerfassungen sind in der Nutzung unabhängig (GF 14.12.2026): Wer hier eine Sprache wählt – auch Georgisch –,
+     bleibt auf dieser Seite; es gibt keine Weiterleitung zu einer Partnerfassung (z. B. pdfmy.ge). */
+  const UI_LANGS = LANGS;
   const uiByCode = c => UI_LANGS.find(l => l.code === c);
   const byOcr = o => LANGS.find(l => l.ocr === o) || OCR_EXTRA.find(l => l.ocr === o);
   const ocrName = o => (byOcr(o) || {}).de || o;
@@ -95,8 +92,6 @@
   }
   let stored = null; try { stored = localStorage.getItem('mpdf.uiLang'); } catch (e) { /* privater Modus */ }
   let qs = null; try { qs = new URLSearchParams(location.search).get('lang'); } catch (e) { /* kein location */ }
-  // ?lang=ka auf pdfmy.de: ausdrücklich Georgisch gewünscht → zur georgischen Fassung
-  if (qs && partnerOf(qs.toLowerCase().split('-')[0]) && typeof location !== 'undefined') { try { location.replace(partnerOf(qs.toLowerCase().split('-')[0])); } catch (e) { /* egal */ } }
   const fromQs = qs && pick([qs]);
   if (fromQs) { try { localStorage.setItem('mpdf.uiLang', fromQs); } catch (e) { /* egal */ } }
   const nav = typeof navigator !== 'undefined' ? (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) : [];
@@ -300,13 +295,12 @@
   function picker(sel) {
     if (!sel) return;
     sel.innerHTML = '';
-    for (const l of LANGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de'))) {
-      const o = document.createElement('option'); o.value = l.code; o.textContent = partnerOf(l.code) ? l.name + ' – ' + partnerOf(l.code).replace(/^https:\/\/|\/$/g, '') + ' ↗' : l.name; o.lang = l.code; o.setAttribute('translate', 'no'); if (l.code === lang) o.selected = true; sel.append(o);
+    for (const l of UI_LANGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de'))) {
+      const o = document.createElement('option'); o.value = l.code; o.textContent = l.name; o.lang = l.code; o.setAttribute('translate', 'no'); if (l.code === lang) o.selected = true; sel.append(o);
     }
     sel.addEventListener('change', () => setLang(sel.value));
   }
   function setLang(code) {
-    if (partnerOf(code)) { location.href = partnerOf(code); return; }   // Georgisch → pdfmy.ge
     try { if (code) localStorage.setItem('mpdf.uiLang', code); else localStorage.removeItem('mpdf.uiLang'); } catch (e) { /* egal */ }
     // Webseite mit Sprachfassungen: zur gleichen Seite in der gewählten Sprache (Deutsch liegt im Hauptordner)
     if (staticPage && code) { location.href = (code === 'de' ? '/' : '/' + code + '/') + staticPage + location.hash; return; }
@@ -330,6 +324,6 @@
     }
     return foreign.get(code);
   }
-  const api = { dictFor, missing: () => dictMissing, LANGS, UI_LANGS, partnerOf, OCR_EXTRA, lang, info, t, fmtDate, fmtTime, fmtDateTime, fmtNum, fmtMoney, picker, ready: () => ready, apply, translateTree, collect, setLang, byCode, byOcr, ocrName, pick, _compile: compile };
+  const api = { dictFor, missing: () => dictMissing, LANGS, UI_LANGS, OCR_EXTRA, lang, info, t, fmtDate, fmtTime, fmtDateTime, fmtNum, fmtMoney, picker, ready: () => ready, apply, translateTree, collect, setLang, byCode, byOcr, ocrName, pick, _compile: compile };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.I18N = api;
 })(typeof self !== 'undefined' ? self : this);

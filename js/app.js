@@ -2509,6 +2509,7 @@ function resetWorker(reason, slot) {
 const ocrSetup = async w => { await w.setParameters(Imaging.OCR_PARAMS); return w; };
 function startWorker(sl) {
   if (!pool.some(x => x.w)) status('Starte Texterkennung …', 0);
+  LS.set('ocrGenutzt', 1);   // ab jetzt hält der Offline-Vorrat die Sprachdaten vor (vorher lädt der erste Besuch keine Binärdaten, Leitplanke 8)
   sl.w = Tesseract.createWorker(ocrPrimary(), 1, {
     workerPath: abs('vendor/tesseract/worker.min.js'), corePath: abs('vendor/tesseract/core'), langPath: abs('vendor/tesseract/lang'),
     logger: m => { if (m.status === 'recognizing text' && state.ocrLabel && ocrBusyJobs === 1) status(`Texterkennung ${state.ocrLabel}: ${Math.round(m.progress * 100)} %`, m.progress); },
@@ -6891,8 +6892,8 @@ $('#quality').oninput = e => { S.quality = +e.target.value; saveSettings(); $('#
 {
   const opt = (v, t, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${t}</option>`;
   const byName = l => [...l].sort((x, y) => x.name.localeCompare(y.name, 'de'));
-  // Georgisch: Oberfläche nur auf pdfmy.ge – die Auswahl führt dorthin (I18N.setLang)
-  $('#uiLang').innerHTML = byName(I18N.LANGS).map(l => opt(l.code, I18N.partnerOf(l.code) ? `${l.name} – ${I18N.partnerOf(l.code).replace(/^https:\/\/|\/$/g, '')} ↗` : l.name, l.code === I18N.lang)).join('');
+  // Alle Sprachen bleiben auf dieser Seite – keine Weiterleitung zu Partnerfassungen (GF 14.12.2026)
+  $('#uiLang').innerHTML = byName(I18N.UI_LANGS).map(l => opt(l.code, l.name, l.code === I18N.lang)).join('');
   $('#uiLang').onchange = e => I18N.setLang(e.target.value);
   $('#uiLang').onclick = e => e.stopPropagation();
   $('#docLang').onclick = e => e.stopPropagation();
@@ -7132,7 +7133,8 @@ function offlineReady() {
   const c = navigator.connection, heavy = !!c && !c.saveData && c.type !== 'cellular' && !/^(slow-)?2g$/.test(c.effectiveType || '');
   // Offline-Vorrat (Dialog unten): gewählte Sprachen, Office-Schriften und CJK-Schrift bei jedem Start vollständig halten
   const ask = id => navigator.serviceWorker.ready.then(reg => {
-    const v = offVorrat(), langs = [...new Set([...(typeof ocrPrimary === 'function' ? String(ocrPrimary() || '').split('+') : []), ...v.langs])].filter(l => l && l !== 'deu');
+    // Sprache der Texterkennung erst vorhalten, wenn sie schon einmal lief (Leitplanke 8: der erste Besuch lädt keine Binärdaten)
+    const v = offVorrat(), used = !!LS.get('ocrGenutzt', 0), langs = [...new Set([...(used && typeof ocrPrimary === 'function' ? String(ocrPrimary() || '').split('+') : []), ...v.langs])].filter(Boolean);
     reg.active?.postMessage({ type: 'pdfmy:offline', id, langs, ui: I18N.lang, heavy: heavy || v.heavy, cjk: v.cjk, load: navigator.onLine });   // ui: Wörterbuch der Oberflächensprache offline vorhalten
   });
   offAsk = ask;
@@ -7169,7 +7171,7 @@ async function offShow() {
 }
 function offOpen() {
   const v = offVorrat(), box = $('#offLangs'); box.textContent = '';
-  const ocrL = [...I18N.LANGS.filter(l => l.ocr && !l.code.startsWith('en-')), { ocr: 'eng', name: 'English' }, ...I18N.OCR_EXTRA].filter(l => l.ocr && l.ocr !== 'deu')
+  const ocrL = [...I18N.LANGS.filter(l => l.ocr && !l.code.startsWith('en-')), { ocr: 'eng', name: 'English' }, ...I18N.OCR_EXTRA].filter(l => l.ocr)
     .filter((l, i, a) => a.findIndex(x => x.ocr === l.ocr) === i).sort((x, y) => x.name.localeCompare(y.name, 'de'));
   for (const l of ocrL) {
     const lab = document.createElement('label'), c = document.createElement('input'); lab.className = 'cb'; lab.translate = false;

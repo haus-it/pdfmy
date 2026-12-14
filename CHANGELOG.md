@@ -4,6 +4,14 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-14
 
+### PDFMy app-v396: Erster Besuch ohne Binärdaten (Leitplanke 8), Georgisch wieder auf pdfmy.de ohne Weiterleitung
+- **Anlass:** Das Informatikamt des Kantons Thurgau sperrte pdfmy.de, weil der Aufruf „einen automatischen Download“ auslöse. Ein PDF lud die Seite nie; der Service Worker speicherte beim ersten Besuch aber die deutschen Texterkennungsdaten (`deu.traineddata.gz`, 1,3 MB, als `application/octet-stream`) vorab – für Webfilter ein ungefragter Binär-Download.
+- **Erster Besuch:** lädt nur noch HTML, CSS, JavaScript, Schriften, Bilder und WebAssembly. Die Sprachdaten der Texterkennung kommen beim ersten Erkennen und werden ab dann im Offline-Vorrat gehalten; im Dialog „Offline-Vorrat“ ist jetzt auch Deutsch wählbar.
+- **Dateitypen:** `.gz` wird als `application/gzip` ausgeliefert (vorher `application/octet-stream`).
+- **Sicherheitsseite:** neuer Abschnitt „Erster Besuch, Webfilter und Freigabe“ (`sicherheit.html#erster-besuch`) für IT-Abteilungen: was beim Aufruf, was erst bei Nutzung und was nur auf Klick geladen wird, Dateitypen, Empfehlung für die Freigabe, Meldeweg und Selbstbetrieb. Hilfe ergänzt.
+- **Test:** `tests/behoerdennetze.test.js` verhindert Binärdaten, Archive und Dokumente im Startumfang.
+- **pdfmy.de und pdfmy.ge unabhängig (GF 14.12.2026):** Georgisch ist auf pdfmy.de wieder als Oberfläche wählbar (48 Sprachen) und bleibt auf pdfmy.de – keine Weiterleitung mehr zur georgischen Fassung, auch nicht von `/ka/` oder `?lang=ka`. Die georgische Website-Fassung `/ka/` ist wieder da.
+
 ### PDFMy app-v395: ✕ und Tipp daneben für alle Fenster, „Menü ☰“ im Fußbereich, weitere Lücken nach pdfmy.ge geschlossen
 - **Jedes Fenster hat ein ✕** oben rechts, das beim Scrollen sichtbar bleibt. Ein Tipp neben das Fenster schließt es ebenfalls – erst beim Loslassen und ohne dass darunter etwas ausgelöst wird. Wurde im Fenster schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz, damit keine Eingabe verloren geht. Suche und Kamera behalten ihr eigenes Schließen.
 - **Fußbereich am Handy:** eine Zeile mit „Menü ☰“; ein Tipp klappt alle Links auf (Hilfe, Werkzeuge, Presse, Impressum, Datenschutz, Nutzungsbedingungen, Barrierefreiheit, Quellcode). Vorher fehlten diese am Handy, bei einer Statusmeldung sogar die Pflichtangaben. Am PC unverändert. Lösung nach pdfmy.ge.

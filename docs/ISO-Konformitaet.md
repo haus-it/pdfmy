@@ -79,6 +79,8 @@ Vor jeder Veröffentlichung, bei jeder Fehlermeldung und bei jedem Vergleich mit
 
 Nachtrag 14.12.2026 (app-v395): Lückenvergleich mit pdfmy.ge nach diesem Raster. Interaktionsfähigkeit: ✕ und Tipp daneben in allen Fenstern, „Menü ☰“ am Handy, 16-px-Eingabefelder, fortlaufende Einrichtungsschritte. Schutz vor Schaden: Fenster mit Eingaben schließen bei Tipp daneben nicht. Leistungseffizienz/Zuverlässigkeit: Kameragröße nach Arbeitsspeicher, Volltextsuche räumt auf und liest beschädigte PDFs neu. Zuverlässigkeit: Doppeltipp und Schließen während der Aufnahme abgefangen. Funktionale Eignung: Scan-Ordner trennen, Lebenslauf-Dateiname in allen Schriften. Interaktionsfähigkeit (Barrierefreiheit): übersetzte Seitenbeschreibungen. Test: tests/v395-fenster-luecken.test.js.
 
+Nachtrag 14.12.2026 (Sperre Kanton Thurgau): Kompatibilität/Sicherheit – Betrieb hinter Webfiltern als eigene Prüfumgebung; der erste Besuch lädt keine Binärdaten mehr vorab, eindeutige Dateitypen, Leitplanke 8 in KONZEPT.md Abschnitt 4. Umsetzung offen (Freigabe GF).
+
 ## 3. ISO 9001:2015 – Qualitätsnachweise
 
 | Abschnitt | Umsetzung |

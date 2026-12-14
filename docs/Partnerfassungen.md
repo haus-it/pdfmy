@@ -79,7 +79,7 @@ Sobald der Kern bei allen Partnern gleich ist, wird ein Update einfach: **Kernor
 
 - Die Gestaltung des Partners wird nie verändert. Ausnahmen gibt es nur auf ausdrückliche Anweisung der Geschäftsführung, zum Beispiel beim Meldefenster: nur direkt senden, keine Mailadresse.
 - Dateien des Partners (Schriften, Bilder, Logos, Sprachdaten, Texte) veröffentlichen wir nicht ohne seine Zustimmung. Sein Zweig wird nicht ohne Freigabe auf GitHub gestellt.
-- Inhalte werden nicht zwischen pdfmy.de und Partnerseite kopiert. Georgisch gibt es nur auf pdfmy.ge, `pdfmy.de/ka/` leitet dorthin weiter (301).
+- Inhalte werden nicht zwischen pdfmy.de und Partnerseite kopiert. Die Nutzung ist getrennt (GF 14.12.2026): pdfmy.de leitet nie zu einer Partnerfassung weiter. Wer auf pdfmy.de Georgisch wählt, bleibt auf pdfmy.de.
 - Lizenz und Bedingungen der Partnerschaft stehen in `LIZENZEN.md`, ohne Preise.
 
 ## 7. Prüfung gegen die Leitplanken (KONZEPT.md Abschnitt 4)

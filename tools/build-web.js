@@ -427,14 +427,12 @@ ErrorDocument 404 /index.html
   # Teilen am Handy nimmt der Service Worker im Browser an; fehlt er (Websitedaten gelöscht),
   # sofort zurück zur App – der Server verarbeitet und speichert nichts
   RewriteRule ^teilen$ /?geteilt=0 [R=303,L]
-  # Georgisch gibt es nur auf der georgischen Fassung pdfmy.ge (Georgien.Now LLC, GF 14.12.2026) – alte Adressen dauerhaft dorthin
-  RewriteRule ^ka(/.*)?$ https://pdfmy.ge/ [R=301,L]
 </IfModule>
 
 # Richtige Dateitypen; .gz NICHT als Content-Encoding ausliefern (die OCR entpackt selbst)
 RemoveEncoding .gz
 RemoveType .gz
-AddType application/octet-stream .gz
+AddType application/gzip .gz
 AddType application/wasm .wasm
 AddType application/manifest+json .webmanifest
 AddType font/ttf .ttf
@@ -745,6 +743,16 @@ write('sicherheit.html', page('Sicherheit und Compliance', `
 <li><b>Add-ins für Microsoft 365</b> laden <code>office.js</code> von appsforoffice.microsoft.com (Vorgabe von Microsoft). Ohne Add-ins entfällt das.</li>
 <li><b>KI-Assistent:</b> nutzt die KI des Browsers auf dem Gerät; das Modell lädt der Browser einmalig vom Browser-Hersteller. Abschaltbar in PDFMy unter „Mehr → KI-Assistent“ bzw. zentral über die Richtlinien des Browsers. Cloud-KI wird nicht angebunden.</li>
 </ul>
+<h2 id="erster-besuch">Erster Besuch, Webfilter und Freigabe</h2>
+<p>Für Webfilter, Proxy und Sandbox-Analysen: Was ${esc(site.domain)} wann lädt.</p>
+<table class="facts">
+<tr><th scope="row">Beim Aufruf der Seite</th><td>nur Programmbestandteile zum Anzeigen: HTML, CSS, JavaScript, Schriften (<code>font/woff2</code>, <code>font/ttf</code>), Bilder, WebAssembly (<code>application/wasm</code>) und ein Farbprofil. Der Service Worker speichert sie für den Betrieb ohne Netz. <b>Es wird kein Dokument, kein PDF, kein Archiv und kein Installationsprogramm heruntergeladen</b>, und nichts öffnet einen Speichern-Dialog.</td></tr>
+<tr><th scope="row">Erst bei Nutzung</th><td>Sprachdaten der Texterkennung (<code>vendor/tesseract/lang/*.traineddata.gz</code>, <code>application/gzip</code>, je 0,4–4 MB) beim ersten Erkennen; Schriften für Word-Dateien und für Chinesisch, Japanisch, Koreanisch, wenn diese Funktionen gebraucht oder im „Offline-Vorrat“ gewählt werden. Die Dateien bleiben im Browser und werden von PDFMy selbst gelesen, nicht im Dateisystem abgelegt.</td></tr>
+<tr><th scope="row">Nur auf Klick</th><td>Downloads unter <code>/download/</code> (pdfmy Scan, Add-ins, ADMX-Vorlagen, SBOM) und Merkblätter als PDF.</td></tr>
+<tr><th scope="row">Dateitypen</th><td>Jede Datei mit eindeutigem <code>Content-Type</code> und <code>X-Content-Type-Options: nosniff</code>; keine Weiterleitung auf fremde Server.</td></tr>
+<tr><th scope="row">Empfehlung für die Freigabe</th><td>Domain <code>${esc(site.domain)}</code> (HTTPS, TCP 443) freigeben, Kategorie „Software / Informationstechnik“. Prüfsummen aller Dateien: <a href="pruefsummen.txt">pruefsummen.txt</a>.</td></tr>
+</table>
+<p><b>Blockiert Ihr Filter trotzdem etwas?</b> Nennen Sie uns bitte die blockierte Adresse und das Filterprodukt (über <a href="./?melden=1">Fehler melden</a> oder die Kontaktangaben im <a href="impressum.html">Impressum</a>) – wir passen PDFMy an. Ist eine Freigabe nicht möglich, läuft PDFMy auch auf einem eigenen Server im Netz Ihrer Einrichtung, ganz ohne Abruf von ${esc(site.domain)}.</p>
 <h2>Datenschutz</h2>
 <ul>
 <li>Dokumente, erkannter Text und Eingaben erreichen uns nicht. Nach unserer Einschätzung ist deshalb <b>kein Vertrag zur Auftragsverarbeitung</b> (Art. 28 DSGVO) nötig: Wir verarbeiten keine Daten in Ihrem Auftrag. Die Server-Protokolle beim Abruf der Website (IP-Adresse, Zeitpunkt, Datei) verarbeiten wir als eigener Verantwortlicher; Einzelheiten in der <a href="datenschutz.html">Datenschutzerklärung</a> (Nr. 3).</li>
