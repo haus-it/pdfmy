@@ -396,3 +396,4 @@ Automatisch geschrieben von tools\deploy.ps1 bei jeder Veröffentlichung.
 | 2026-12-13 23:45 | pdfmy-202612132220-v390 | 1.25.0 | c6df185aebef152a… | 719/719 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (Wochenende): Funktionssuche ohne Esc (Meldung pdfmy.ge), Freigabe GF 13.12.2026 | 113 | Administrator | d35a724e6dc96c5e |
 | 2026-12-14 00:43 | pdfmy-202612132330-v391 | 1.25.0 | c6df185aebef152a… | 719/719 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (außerhalb 8–16 Uhr): Funktionssuche nach Loesung pdfmy.ge, Freigabe GF 14.12.2026 | 62 | Administrator | d08d3d075d00fd34 |
 | 2026-12-14 11:12 | pdfmy-202612140924-v392 | 1.25.0 | fc7775519fc1537c… | 719/719 Tests bestanden, Probelauf bestanden | 2562 | Administrator | e0eb3434108e605f |
+| 2026-12-14 14:39 | pdfmy-202612141329-v393 | 1.25.0 | fc7775519fc1537c… | 723/723 Tests bestanden, Probelauf bestanden | 204 | Administrator | 91d5132868acbccd |
