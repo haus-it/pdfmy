@@ -5440,5 +5440,13 @@
  "Zuschlag": "Surcharge",
  "Zwischenablage-{0}{1}.{2}": "Clipboard-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Sheet not reliably detected – please drag the four corners onto the edges of the sheet",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direct sending isn’t possible right now – please try again in a few minutes. Your text will stay here until then."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direct sending isn’t possible right now – please try again in a few minutes. Your text will stay here until then.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "The recognised text is on the right under “Recognised text”.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "The photo didn’t work – please take it again.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "The corners couldn’t be applied – please try again.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Scan folder “{0}” disconnected – new files there will no longer be picked up.",
+  "Verbundener Scan-Ordner:": "Connected scan folder:",
+  "– neue Scans erscheinen automatisch.": "– new scans appear automatically.",
+  "Ordner trennen": "Disconnect folder",
+  "Leer": "Blank"
 }

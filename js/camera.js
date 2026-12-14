@@ -393,9 +393,20 @@
         const track = stream?.getVideoTracks()[0];
         if (track && 'ImageCapture' in window) {
           const ic = new ImageCapture(track), caps = await ic.getPhotoCapabilities().catch(() => null);
-          const blob = await ic.takePhoto(caps?.imageWidth?.max ? { imageWidth: caps.imageWidth.max, imageHeight: caps.imageHeight.max } : {});
+          // Nicht blind die volle Sensorgröße: 50–200-Megapixel-Kameras brächten den Tab mit Hunderten MB an Bilddaten zum Absturz
+          // (nach pdfmy.ge, app-v395). A4 mit 300 dpi braucht ~3500 px, 400 dpi ~4700 px – die Grenze richtet sich nach dem Speicher.
+          const mem = navigator.deviceMemory || 4, LIM = mem >= 8 ? 5600 : mem >= 4 ? 4200 : 3000;
+          let opts = {};
+          if (caps?.imageWidth?.max && caps?.imageHeight?.max) {
+            const s = Math.min(1, LIM / Math.max(caps.imageWidth.max, caps.imageHeight.max)), st = caps.imageWidth.step || 1;
+            opts = { imageWidth: Math.max(caps.imageWidth.min || 1, Math.floor(caps.imageWidth.max * s / st) * st), imageHeight: Math.round(caps.imageHeight.max * s) };
+          }
+          const blob = await ic.takePhoto(opts).catch(() => ic.takePhoto());
           const bmp = await createImageBitmap(blob);
-          if (bmp.width > v.videoWidth) { full = Imaging.canvas(bmp.width, bmp.height); full.getContext('2d').drawImage(bmp, 0, 0); }
+          if (bmp.width > v.videoWidth) {
+            const k = Math.min(1, LIM / Math.max(bmp.width, bmp.height)), W = Math.round(bmp.width * k), H = Math.round(bmp.height * k);
+            full = Imaging.canvas(W, H); const g = full.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, W, H);
+          }
           bmp.close?.();
         }
       } catch (e) { console.warn('Foto in voller Auflösung nicht möglich, nehme Videobild:', e); }
@@ -488,7 +499,8 @@
         review(shots.indexOf(sh)); cornOpen();
         window.toast?.(T('Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen'), 4500);
       }
-    } finally { busy = false; }
+    } catch (e) { console.warn('capture', e); window.toast?.(T('Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.'), 6000); }   // statt still zu scheitern (nach pdfmy.ge)
+    finally { busy = false; }
   }
   // Reisepass in Originalgröße auf ein weißes A4-Blatt (300 dpi) setzen – wie die Ausweiskopie, nur im Format ID-3 (app-v388)
   function composePass(c) {
@@ -515,7 +527,7 @@
       const im = new Image(); im.src = sh.thumb ||= Imaging.scaled(sh.canvas, 120).toDataURL('image/jpeg', 0.7); im.alt = `Seite ${i + 1}`;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'camthumb' + (sh.blurry || sh.glare ? ' camblur' : ''); b.title = shotNote(sh, i + 1) || `Seite ${i + 1} ansehen, drehen oder löschen`;
       b.append(im); const n = document.createElement('span'); n.textContent = i + 1; b.append(n);
-      b.onclick = () => review(i);
+      b.onclick = () => { if (!busy && !edit) review(i); };   // nicht mitten in eine Aufnahme oder das Ecken-Anpassen springen (nach pdfmy.ge)
       s.append(b);
     });
     $('#camDone').textContent = shots.length ? `Fertig (${shots.length})` : 'Fertig';
@@ -557,15 +569,20 @@
     $('#camCorners').hidden = false; cornDraw(); $$('.camhandle')[0].focus();
   }
   function cornClose() { edit = null; $('#camCorners').hidden = true; $('#camCornImg').removeAttribute('src'); if (cornUrl) { URL.revokeObjectURL(cornUrl); cornUrl = ''; } }
+  // Doppeltipp auf „Übernehmen“ rechnet nicht zweimal; ein Fehler erscheint als Hinweis, die Seite bleibt wie sie war (nach pdfmy.ge)
   async function cornApply() {
-    if (!edit) return;
+    if (!edit || busy) return;
     const { i, c } = edit, sh = shots[i]; if (!sh) return cornClose();
-    const src = await shotCanvas({ blob: sh.source });
-    let page = Imaging.warp(src, c);
-    src.width = 0; src.height = 0;
-    if (Math.max(page.width, page.height) > CAP) { const s = Imaging.scaled(page, CAP); if (s !== page) page.width = 0; page = s; }
-    const n = await packShot(page, true); n.source = sh.source; n.corners = c; keepKind(sh, n);
-    shots[i] = n; persist(); cornClose(); renderStrip(); review(i);
+    busy = true;
+    try {
+      const src = await shotCanvas({ blob: sh.source });
+      let page = Imaging.warp(src, c);
+      src.width = 0; src.height = 0;
+      if (Math.max(page.width, page.height) > CAP) { const s = Imaging.scaled(page, CAP); if (s !== page) page.width = 0; page = s; }
+      const n = await packShot(page, true); n.source = sh.source; n.corners = c; keepKind(sh, n);
+      shots[i] = n; persist(); cornClose(); renderStrip(); review(i);
+    } catch (e) { console.warn('cornApply', e); window.toast?.(T('Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.'), 6000); }
+    finally { busy = false; }
   }
   function closeReview() { reviewIdx = -1; $('#camReview').hidden = true; }
   // Übersetzung, wo vorhanden (neue Texte ab app-v388); {n} wird ersetzt
@@ -779,7 +796,8 @@
   }
   let closing = false;
   async function close(deliver) {
-    if (closing) return;
+    if (closing || busy) return;   // läuft gerade eine Aufnahme, nicht mittendrin schließen – sie käme sonst nicht mehr an (nach pdfmy.ge)
+    if (edit) cornClose();
     closing = true;
     guardOff(); wakeOff();
     cancelAnimationFrame(raf); raf = 0;

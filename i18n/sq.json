@@ -5440,5 +5440,13 @@
  "Seite drehen": "Rrotullo faqen",
  "Warte auf das Dokument …": "Në pritje të dokumentit …",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Fleta nuk u njoh me siguri – tërhiqni katër qoshet te skajet e fletës",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Dërgimi i drejtpërdrejtë nuk është i mundur tani – provoni përsëri pas disa minutash. Teksti juaj mbetet këtu deri atëherë."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Dërgimi i drejtpërdrejtë nuk është i mundur tani – provoni përsëri pas disa minutash. Teksti juaj mbetet këtu deri atëherë.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Teksti i njohur është djathtas nën „Teksti i njohur“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Fotografimi nuk funksionoi – ju lutemi shkrepni përsëri.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Këndet nuk u zbatuan dot – provoni përsëri.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Dosja e skanimit „{0}“ u shkëput – skedarët e rinj në të nuk merren më.",
+  "Verbundener Scan-Ordner:": "Dosja e lidhur e skanimit:",
+  "– neue Scans erscheinen automatisch.": "– skanimet e reja shfaqen automatikisht.",
+  "Ordner trennen": "Shkëput dosjen",
+  "Leer": "Bosh"
 }

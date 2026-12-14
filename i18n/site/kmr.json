@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Du guhertoyên PDF belaş berhev bike: peyvên lê zêdekirî û rakirî an danîna rûpelan li ser hev bi sor û kesk. Bê barkirin – ji bo peymanan jî.",
 "Zwei Seiten nebeneinander ein/aus":"Du rûpel li kêleka hev vekirî/girtî",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Du belgeyên bûne yek di nêrîna rûpelan de, bişkoka „Lê zêde bike“ û „Tomar bike“",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Du belgeyên bûne yek bi bişkoka „Lê zêde bike“"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Du belgeyên bûne yek bi bişkoka „Lê zêde bike“",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "Di pencereya skankirinê de tê nivîsîn ka kîjan peldank girêdayî ye. Bi <i>„Peldankê qut bike“</i> hûn girêdanê bi dawî dikin – piştre PDFMy êdî tiştekî ji wir nagire.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Her pencereyê bi <b>✕</b> ya jor li rastê an bi tikandina li kêleka wê bigirin. Heke we berê tiştek tê de nivîsandibe, vekirî dimîne û ✕ kurt dibiriqe – bi vî awayî tiştek winda nabe. Li ser têlefonê alîkarî, agahiyên weşanger û hemû girêdanên din li jêr li pişt <b>„Menû ☰“</b> ne."
+}

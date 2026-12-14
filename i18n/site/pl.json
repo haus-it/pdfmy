@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Bezpłatne porównanie dwóch wersji PDF: wstawione i usunięte słowa lub nałożenie stron w kolorze czerwonym i zielonym. Bez przesyłania – także dla umów.",
 "Zwei Seiten nebeneinander ein/aus":"Dwie strony obok siebie wł./wył.",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Dwa połączone dokumenty w przeglądzie stron, przycisk „Dodaj” i „Zapisz”",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dwa połączone dokumenty z przyciskiem „Dodaj”"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dwa połączone dokumenty z przyciskiem „Dodaj”",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "W oknie skanowania widać, który folder jest połączony. Przyciskiem <i>„Odłącz folder”</i> kończysz połączenie – potem PDFMy nic już stamtąd nie pobiera.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Każde okno zamkniesz przyciskiem <b>✕</b> w prawym górnym rogu lub dotykając obok. Jeśli coś już w nim wpisano, zostaje otwarte, a ✕ krótko miga – dzięki temu nic nie ginie. Na telefonie pomoc, nota prawna i wszystkie inne linki są na dole za <b>„Menu ☰”</b>."
+}

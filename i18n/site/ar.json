@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"مقارنة نسختين من PDF مجانًا: الكلمات المضافة والمحذوفة أو تراكب الصفحات بالأحمر والأخضر. بدون رفع – أيضًا للعقود.",
 "Zwei Seiten nebeneinander ein/aus":"تشغيل/إيقاف صفحتين بجانب بعضهما",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"مستندان مدمجان في النظرة العامة على الصفحات، مع زري «إضافة» و«حفظ»",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"مستندان مدمجان مع زر «إضافة»"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"مستندان مدمجان مع زر «إضافة»",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "تعرض نافذة المسح المجلد المتصل. باستخدام <i>„فصل المجلد“</i> تُنهي الاتصال – بعدها لا يأخذ PDFMy منه شيئًا.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "تُغلق كل نافذة بـ <b>✕</b> في الأعلى أو بالنقر بجانبها. إذا كتبت فيها شيئًا تبقى مفتوحة ويومض ✕ قليلًا – فلا يضيع شيء. على الهاتف تجد المساعدة وبيانات الناشر وكل الروابط الأخرى في الأسفل خلف <b>„القائمة ☰“</b>."
+}

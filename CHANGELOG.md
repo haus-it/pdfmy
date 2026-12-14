@@ -4,6 +4,18 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-14
 
+### PDFMy app-v395: ✕ und Tipp daneben für alle Fenster, „Menü ☰“ im Fußbereich, weitere Lücken nach pdfmy.ge geschlossen
+- **Jedes Fenster hat ein ✕** oben rechts, das beim Scrollen sichtbar bleibt. Ein Tipp neben das Fenster schließt es ebenfalls – erst beim Loslassen und ohne dass darunter etwas ausgelöst wird. Wurde im Fenster schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz, damit keine Eingabe verloren geht. Suche und Kamera behalten ihr eigenes Schließen.
+- **Fußbereich am Handy:** eine Zeile mit „Menü ☰“; ein Tipp klappt alle Links auf (Hilfe, Werkzeuge, Presse, Impressum, Datenschutz, Nutzungsbedingungen, Barrierefreiheit, Quellcode). Vorher fehlten diese am Handy, bei einer Statusmeldung sogar die Pflichtangaben. Am PC unverändert. Lösung nach pdfmy.ge.
+- **Scan-Ordner trennen:** Das Scan-Fenster zeigt den verbundenen Ordner und bietet „Ordner trennen“; danach verbindet er sich auch beim nächsten Start nicht wieder.
+- **Kamera:** fordert nicht mehr die volle Sensorgröße an (50–200-Megapixel-Kameras konnten den Tab abstürzen lassen); die Obergrenze richtet sich nach dem Arbeitsspeicher. Doppeltipp auf „Ecken übernehmen“ und Schließen während einer Aufnahme werden abgefangen, Fehler erscheinen als Hinweis.
+- **Eingabefelder am Handy mit 16 px** – kein Zoomsprung mehr auf dem iPhone beim Antippen.
+- **Volltextsuche im Archiv:** Seiten werden aufgeräumt, das PDF immer freigegeben; eine beschädigte Datei wird beim nächsten Mal erneut gelesen statt mit halbem Text als fertig zu gelten.
+- **Lebenslauf-Dateiname:** Namen in Kyrillisch, Griechisch, Arabisch, Georgisch … bleiben erhalten (vorher nur „CV_Bewerbung.pdf“).
+- **Einrichtung:** die sichtbaren Schritte sind fortlaufend nummeriert (am Handy vorher 1, 3, 4).
+- **Screenreader:** Seitenbeschreibungen („Seite 3 von 5“, „Leer“) sind übersetzt.
+- Hilfe in allen Sprachen ergänzt (✕, Tipp daneben, „Menü ☰“, „Ordner trennen“). Tests: tests/v395-fenster-luecken.test.js.
+
 ### PDFMy app-v394: Meldungen auf pdfmy.de nur noch direkt ins Meldesystem
 - „Problem melden“ bietet auf pdfmy.de (und beim Partner pdfmy.ge) nur noch „Direkt senden“: keine Knöpfe „E-Mail-Programm“ und „E-Mail mit Anhang (Outlook)“, keine Mailadresse im Fenster (GF 14.12.2026). Scheitert das Senden, bleibt der Text stehen und PDFMy bittet, es in ein paar Minuten noch einmal zu versuchen.
 - Eigene Server (Selbstbetrieb) behalten den Weg per E-Mail, weil pdfmy.de von dort keine Meldungen annimmt.

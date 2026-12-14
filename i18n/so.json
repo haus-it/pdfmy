@@ -5359,5 +5359,13 @@
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "Xaaladda ku-meel-gaarka ah lama kaydin karin (kaydka qalabka ma buuxaa?). Sawirradu way jirayaan inta boggani furan yahay.",
  "Zwischenstand merken:": "Xasuuso xaaladda ku-meel-gaarka ah:",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Waraaqda si hubaal ah looma aqoonsan – fadlan u jiid afarta gees cidhifyada waraaqda",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Dirista tooska ah hadda lama samayn karo – fadlan isku day mar kale dhowr daqiiqo kadib. Qoraalkaagu halkan ayuu ku sugnaanayaa ilaa markaas."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Dirista tooska ah hadda lama samayn karo – fadlan isku day mar kale dhowr daqiiqo kadib. Qoraalkaagu halkan ayuu ku sugnaanayaa ilaa markaas.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Qoraalka la aqoonsaday wuxuu ku yaal midigta hoostiisa „Qoraalka la aqoonsaday“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Sawir qaadistu ma guulaysan – fadlan mar kale qaad.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Geesaha lama dabaqi karin – fadlan isku day mar kale.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Galka iskaanka „{0}“ waa la gooyay – faylasha cusub ee ku jira mar dambe lama qaadan doono.",
+  "Verbundener Scan-Ordner:": "Galka iskaanka ee ku xiran:",
+  "– neue Scans erscheinen automatisch.": "– iskaannada cusub si toos ah ayay u muuqdaan.",
+  "Ordner trennen": "Gooy galka",
+  "Leer": "Madhan"
 }

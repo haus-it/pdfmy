@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Σύγκριση δύο εκδόσεων PDF δωρεάν: λέξεις που προστέθηκαν και αφαιρέθηκαν ή επικάλυψη σελίδων σε κόκκινο και πράσινο. Χωρίς μεταφόρτωση – και για συμβάσεις.",
 "Zwei Seiten nebeneinander ein/aus":"Δύο σελίδες δίπλα-δίπλα ενεργ./απενεργ.",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Δύο συγχωνευμένα έγγραφα στην επισκόπηση σελίδων, το κουμπί «Προσθήκη» και «Αποθήκευση»",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Δύο ενωμένα έγγραφα με το κουμπί «Προσθήκη»"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Δύο ενωμένα έγγραφα με το κουμπί «Προσθήκη»",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "Στο παράθυρο σάρωσης αναφέρεται ποιος φάκελος είναι συνδεδεμένος. Με <i>„Αποσύνδεση φακέλου“</i> τερματίζετε τη σύνδεση – μετά το PDFMy δεν παίρνει τίποτα από εκεί.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Κάθε παράθυρο κλείνει με το <b>✕</b> πάνω δεξιά ή με ένα πάτημα δίπλα του. Αν έχετε ήδη πληκτρολογήσει κάτι, μένει ανοιχτό και το ✕ αναβοσβήνει για λίγο – έτσι δεν χάνεται τίποτα. Στο κινητό η βοήθεια, τα στοιχεία εκδότη και όλοι οι άλλοι σύνδεσμοι βρίσκονται κάτω, πίσω από το <b>„Μενού ☰“</b>."
+}

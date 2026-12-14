@@ -5440,5 +5440,13 @@
  "Zuschlag": "Příplatek",
  "Zwischenablage-{0}{1}.{2}": "Schránka-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "List nebyl spolehlivě rozpoznán – přetáhněte prosím čtyři rohy na okraje listu",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Přímé odeslání teď není možné – zkuste to prosím znovu za několik minut. Váš text tu do té doby zůstane."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Přímé odeslání teď není možné – zkuste to prosím znovu za několik minut. Váš text tu do té doby zůstane.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Rozpoznaný text je vpravo v části „Rozpoznaný text“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Snímek se nepovedl – vyfoťte prosím znovu.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Rohy se nepodařilo použít – zkuste to prosím znovu.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Složka skenů „{0}“ odpojena – nové soubory z ní se už nepřebírají.",
+  "Verbundener Scan-Ordner:": "Připojená složka skenů:",
+  "– neue Scans erscheinen automatisch.": "– nové skeny se zobrazí automaticky.",
+  "Ordner trennen": "Odpojit složku",
+  "Leer": "Prázdná"
 }

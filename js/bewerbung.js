@@ -78,9 +78,10 @@
       return own && !/^(scan|img|image|dok|dokument|document|unbenannt|untitled)[\s\d]*$/i.test(own) && !/^\d+$/.test(own) ? `${A} ${n}: ${own}` : `${A} ${n}`;
     });
   }
-  // Dateiname für Portale: ASCII, Unterstriche, keine Leer-/Sonderzeichen
+  // Dateiname für Portale: lateinische Namen als ASCII (ä → ae, é → e), Unterstriche, keine Leer-/Sonderzeichen. Namen in anderen
+  // Schriften (Kyrillisch, Griechisch, Arabisch, Georgisch …) bleiben erhalten, statt ganz wegzufallen (nach pdfmy.ge, app-v395).
   const ascii = s => String(s || '').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-    .normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    .normalize('NFKD').replace(/([A-Za-z])[̀-ͯ]+/g, '$1').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '');
   const fileName = (name, firma = '', lang = 'de') => [docT(lang, 'datei'), ascii(name), ascii(firma)].filter(Boolean).join('_').slice(0, 80) + '.pdf';
   // Arbeitgeber: erste Zeile des Anschriftfelds mit Rechtsform oder „Firma/Personalabteilung“; sonst leer (Vorschlag, der Nutzer prüft)
   function employer(text) {

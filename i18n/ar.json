@@ -5392,5 +5392,13 @@
  "Zuschlag": "رسوم إضافية",
  "Zwischenablage-{0}{1}.{2}": "الحافظة-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "لم يتم التعرف على الورقة بشكل مؤكد – يرجى سحب الزوايا الأربع إلى حواف الورقة",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "الإرسال المباشر غير ممكن حاليًا – يرجى المحاولة مرة أخرى بعد بضع دقائق. يبقى نصك هنا حتى ذلك الحين."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "الإرسال المباشر غير ممكن حاليًا – يرجى المحاولة مرة أخرى بعد بضع دقائق. يبقى نصك هنا حتى ذلك الحين.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "النص المُتعرَّف عليه موجود على اليمين تحت „النص المُتعرَّف عليه“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "لم ينجح الالتقاط – يرجى الالتقاط مرة أخرى.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "تعذّر تطبيق الزوايا – يرجى المحاولة مرة أخرى.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "تم فصل مجلد المسح „{0}“ – لن تُستورد الملفات الجديدة فيه بعد الآن.",
+  "Verbundener Scan-Ordner:": "مجلد المسح المتصل:",
+  "– neue Scans erscheinen automatisch.": "– تظهر عمليات المسح الجديدة تلقائيًا.",
+  "Ordner trennen": "فصل المجلد",
+  "Leer": "فارغة"
 }

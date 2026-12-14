@@ -5440,5 +5440,13 @@
  "Seite drehen": "Повернуть страницу",
  "Warte auf das Dokument …": "Ожидание документа …",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Лист распознан ненадёжно – перетащите четыре угла на края листа",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Прямая отправка сейчас невозможна – попробуйте ещё раз через несколько минут. Ваш текст останется здесь."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Прямая отправка сейчас невозможна – попробуйте ещё раз через несколько минут. Ваш текст останется здесь.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Распознанный текст находится справа в разделе «Распознанный текст».",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Снимок не получился – сделайте его ещё раз.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Не удалось применить углы – попробуйте ещё раз.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Папка сканирования «{0}» отключена – новые файлы из неё больше не забираются.",
+  "Verbundener Scan-Ordner:": "Подключённая папка сканирования:",
+  "– neue Scans erscheinen automatisch.": "– новые сканы появляются автоматически.",
+  "Ordner trennen": "Отключить папку",
+  "Leer": "Пустая"
 }

@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"ორი PDF-ვერსიის უფასოდ შედარება: ჩასმული და მოშორებული სიტყვები ან გვერდების გადაფარვა წითლად და მწვანედ. ატვირთვის გარეშე – ხელშეკრულებებისთვისაც.",
 "Zwei Seiten nebeneinander ein/aus":"ორი გვერდი გვერდიგვერდ ჩართვა/გამორთვა",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"ორი გაერთიანებული დოკუმენტი გვერდების მიმოხილვაში, ღილაკები „დამატება“ და „შენახვა“",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"ორი გაერთიანებული დოკუმენტი ღილაკით „დამატება“"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"ორი გაერთიანებული დოკუმენტი ღილაკით „დამატება“",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "სკანირების ფანჯარაში ჩანს, რომელი საქაღალდეა დაკავშირებული. <i>„საქაღალდის გათიშვით“</i> კავშირს წყვეტთ – ამის შემდეგ PDFMy იქიდან აღარაფერს იღებს.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "ყოველ ფანჯარას ხურავთ ზედა მარჯვენა <b>✕</b>-ით ან მის გვერდით შეხებით. თუ უკვე რამე ჩაწერეთ, ის ღიად რჩება და ✕ მოკლედ ციმციმებს – ასე არაფერი იკარგება. ტელეფონზე დახმარება, გამომცემლის მონაცემები და ყველა სხვა ბმული ქვემოთაა, <b>„მენიუ ☰“</b>-ის მიღმა."
+}

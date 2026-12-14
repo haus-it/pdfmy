@@ -710,6 +710,18 @@ dialog::backdrop{background:rgba(15,18,30,.45);backdrop-filter:blur(3px)}
 dialog[open]{animation:dlgIn .16s ease-out}
 @keyframes dlgIn{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
 .dlgtitle{font-size:20px;font-weight:800;margin:0 0 16px;letter-spacing:.1px}
+/* ✕ oben rechts in jedem Fenster (app-v395, nach pdfmy.ge) */
+.dlgxbar{position:sticky;top:0;height:0;z-index:3;margin:0}
+dialog.hasx .dlgtitle{padding-right:40px}
+.dlgx{position:absolute;top:-14px;right:-16px;width:40px;height:40px;min-width:0;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:600 18px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none;touch-action:manipulation}
+.dlgx:hover{background:var(--hover);color:var(--accent)}
+.dlgx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dlgx.blink{animation:dlgxBlink .55s ease-in-out 2}
+@keyframes dlgxBlink{50%{background:var(--accent);color:#fff;transform:scale(1.12)}}
+@media (max-width:760px){.dlgx{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.dlgx.blink{animation:none;background:var(--accent);color:#fff}}
+/* Eingabefelder am Handy mit 16 px: darunter zoomt Safari auf dem iPhone beim Antippen hinein und das Fenster springt (nach pdfmy.ge, app-v395) */
+@media (max-width:760px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px}}
 .dlgrow{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);gap:8px}
 .chips label:not(.cb) span{padding:0 13px;height:32px;display:inline-flex;align-items:center;font-weight:500;background:var(--panel);transition:all .12s}
 .chips label:not(.cb) span:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
@@ -1995,6 +2007,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
 
 <dialog id="scanDlg" aria-labelledby="scanDlgT">
   <h3 class="dlgtitle" id="scanDlgT">Scannen</h3>
+  <p class="hint" id="scanInboxRow" hidden>Verbundener Scan-Ordner: <b id="scanInboxName" translate="no"></b> – neue Scans erscheinen automatisch. <button type="button" class="linkbtn" id="scanInboxOff">Ordner trennen</button></p>
   <div id="scanReady" hidden>
     <div id="scanUpdate" class="scanupdate" hidden><b>pdfmy Scan <span class="scanVerNew"></span></b> ist verfügbar – installiert ist <span id="scanVerOld"></span>. <a id="scanUpdateLink" download>Version <span class="scanVerNew"></span> herunterladen</a>, Datei öffnen, fertig. <button id="scanUpdateNow" type="button" class="primary" hidden>Jetzt aktualisieren</button></div>
     <div id="scanList" class="scanlist" role="radiogroup" aria-label="Scanner"></div>

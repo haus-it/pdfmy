@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"ክልተ ስሪት PDF ብናጻ ኣወዳድሩ: ዝተወሰኹን ዝተኣልዩን ቃላት ወይ ምድርራብ ገጻት ብቐይሕን ቀጠልያን። ብዘይ ምልዓል – ንውዕላት እውን።",
 "Zwei Seiten nebeneinander ein/aus":"ክልተ ገጻት ጎኒ ንጎኒ ክፈት/ዕጸው",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"ክልተ ዝተጠቓለሉ ሰነዳት ኣብ ሓፈሻዊ ምርኣይ ገጻት፡ መጠወቒ „ወስኽ“ ን „ዓቅብ“ ን",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"ክልተ ዝተጠቓለሉ ሰነዳት ምስ መጠወቒ „ወስኽ“"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"ክልተ ዝተጠቓለሉ ሰነዳት ምስ መጠወቒ „ወስኽ“",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "ኣብ መስኮት ስካን ኣየናይ ፎልደር ከም ዝተኣሳሰረ ተጻሒፉ ኣሎ። ብ<i>„ፎልደር ፍለ“</i> ርክብ ተቋርጹ – ድሕሪኡ PDFMy ካብኡ ዋላ ሓንቲ ኣይወስድን።",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "ነፍሲ ወከፍ መስኮት ብ<b>✕</b> ኣብ ላዕሊ የማን ወይ ኣብ ጎኑ ብምጥዋቕ ዕጸዉ። ቅድሚ ሕጂ ገለ እንተጸሓፍኩም ክፉት ይጸንሕ፡ ✕ ድማ ንሓጺር እዋን ይበርቕ – ከምኡ ድማ ዋላ ሓንቲ ኣይጠፍእን። ኣብ ሞባይል ሓገዝ፡ ሕጋዊ ሓበሬታን ካልኦት መላግቦታትን ኣብ ታሕቲ ድሕሪ <b>„ምናሌ ☰“</b> ይርከቡ።"
+}

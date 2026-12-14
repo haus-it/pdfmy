@@ -5440,5 +5440,13 @@
  "Seite drehen": "Περιστροφή σελίδας",
  "Warte auf das Dokument …": "Αναμονή για το έγγραφο …",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Το φύλλο δεν αναγνωρίστηκε με βεβαιότητα – σύρετε τις τέσσερις γωνίες στις άκρες του φύλλου",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Η άμεση αποστολή δεν είναι δυνατή αυτή τη στιγμή – δοκιμάστε ξανά σε λίγα λεπτά. Το κείμενό σας παραμένει εδώ μέχρι τότε."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Η άμεση αποστολή δεν είναι δυνατή αυτή τη στιγμή – δοκιμάστε ξανά σε λίγα λεπτά. Το κείμενό σας παραμένει εδώ μέχρι τότε.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Το αναγνωρισμένο κείμενο βρίσκεται δεξιά, στο „Αναγνωρισμένο κείμενο“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Η λήψη δεν πέτυχε – τραβήξτε ξανά.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Δεν ήταν δυνατή η εφαρμογή των γωνιών – δοκιμάστε ξανά.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Ο φάκελος σάρωσης „{0}“ αποσυνδέθηκε – τα νέα αρχεία του δεν λαμβάνονται πλέον.",
+  "Verbundener Scan-Ordner:": "Συνδεδεμένος φάκελος σάρωσης:",
+  "– neue Scans erscheinen automatisch.": "– οι νέες σαρώσεις εμφανίζονται αυτόματα.",
+  "Ordner trennen": "Αποσύνδεση φακέλου",
+  "Leer": "Κενή"
 }

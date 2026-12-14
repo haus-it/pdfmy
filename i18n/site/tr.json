@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"İki PDF sürümünü ücretsiz karşılaştırın: eklenen ve silinen sözcükler ya da sayfaların kırmızı ve yeşil üst üste bindirmesi. Yükleme olmadan – sözleşmeler için de.",
 "Zwei Seiten nebeneinander ein/aus":"İki sayfa yan yana açık/kapalı",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Sayfa görünümünde birleştirilmiş iki belge, „Ekle“ ve „Kaydet“ düğmeleri",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"“Ekle” düğmesiyle birleştirilmiş iki belge"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"“Ekle” düğmesiyle birleştirilmiş iki belge",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "Tarama penceresinde hangi klasörün bağlı olduğu yazar. <i>„Klasör bağlantısını kes“</i> ile bağlantıyı sonlandırırsınız – ardından PDFMy oradan artık hiçbir şey almaz.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Her pencereyi sağ üstteki <b>✕</b> ile veya yanına dokunarak kapatırsınız. İçine bir şey yazdıysanız açık kalır ve ✕ kısa süre yanıp söner – böylece hiçbir şey kaybolmaz. Telefonda yardım, künye ve diğer tüm bağlantılar altta <b>„Menü ☰“</b> arkasındadır."
+}

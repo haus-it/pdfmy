@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"دوه PDF نسخې وړیا پرتله کړئ: ورزیاتې شوې او لرې شوې کلمې یا د پاڼو یو پر بل ایښودل په سور او شین رنګ. پرته له پورته کولو – د تړونونو لپاره هم.",
 "Zwei Seiten nebeneinander ein/aus":"دوه پاڼې څنګ په څنګ روښانه/بند",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"دوه یو ځای شوي اسناد د پاڼو په کتنه کې، د „ورزیاتول“ او „خوندي کول“ تڼۍ",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"دوه یو ځای شوي اسناد د „ورزیاتول“ تڼۍ سره"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"دوه یو ځای شوي اسناد د „ورزیاتول“ تڼۍ سره",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "د سکن په کړکۍ کې لیکل شوي چې کوم فولډر نښلول شوی. په <i>„فولډر بېل کړئ“</i> سره اړیکه پای ته رسوئ – له هغې وروسته PDFMy له هغه ځایه هېڅ نه اخلي.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "هره کړکۍ د پورته <b>✕</b> یا د هغې څنګ ته په ټکولو تړئ. که مو مخکې څه پکې لیکلي وي، پرانیستې پاتې کېږي او ✕ لږ ځلېږي – داسې هېڅ نه ورکېږي. په ګرځنده کې مرسته، د خپرونکي معلومات او نور ټول لینکونه لاندې د <b>„مېنو ☰“</b> شاته دي."
+}

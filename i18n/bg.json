@@ -5440,5 +5440,13 @@
  "Seite drehen": "Завъртане на страницата",
  "Warte auf das Dokument …": "Изчакване на документа …",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Листът не е разпознат сигурно – моля, преместете четирите ъгъла върху ръбовете на листа",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Директното изпращане в момента не е възможно – опитайте отново след няколко минути. Текстът ви остава тук дотогава."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Директното изпращане в момента не е възможно – опитайте отново след няколко минути. Текстът ви остава тук дотогава.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Разпознатият текст е вдясно под „Разпознат текст“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Снимката не се получи – моля, снимайте отново.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Ъглите не можаха да бъдат приложени – опитайте отново.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Папката за сканиране „{0}“ е изключена – новите файлове в нея вече не се взимат.",
+  "Verbundener Scan-Ordner:": "Свързана папка за сканиране:",
+  "– neue Scans erscheinen automatisch.": "– новите сканирания се появяват автоматично.",
+  "Ordner trennen": "Изключване на папката",
+  "Leer": "Празна"
 }

@@ -5440,5 +5440,13 @@
  "Zuschlag": "Forchostas",
  "Zwischenablage-{0}{1}.{2}": "Gearrthaisce-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Níor aithníodh an leathanach go cinnte – tarraing na ceithre choirnéal go himill an leathanaigh",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Ní féidir seoladh díreach faoi láthair – bain triail eile as i gceann cúpla nóiméad. Fanfaidh do théacs anseo go dtí sin."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Ní féidir seoladh díreach faoi láthair – bain triail eile as i gceann cúpla nóiméad. Fanfaidh do théacs anseo go dtí sin.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Tá an téacs aitheanta ar dheis faoi „Téacs aitheanta“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Níor éirigh leis an ngrianghraf – tóg arís é.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Níorbh fhéidir na coirnéil a chur i bhfeidhm – bain triail eile as.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Dícheanglaíodh an fillteán scanta „{0}“ – ní thógfar comhaid nua ann a thuilleadh.",
+  "Verbundener Scan-Ordner:": "Fillteán scanta ceangailte:",
+  "– neue Scans erscheinen automatisch.": "– taispeántar scananna nua go huathoibríoch.",
+  "Ordner trennen": "Dícheangail an fillteán",
+  "Leer": "Folamh"
 }

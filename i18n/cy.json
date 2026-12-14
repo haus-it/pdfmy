@@ -5440,5 +5440,13 @@
  "Zuschlag": "Gordal",
  "Zwischenablage-{0}{1}.{2}": "Clipfwrdd-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Ni chafodd y ddalen ei hadnabod yn sicr – llusgwch y pedair cornel at ymylon y ddalen",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Nid yw anfon yn uniongyrchol yn bosibl ar hyn o bryd – rhowch gynnig arall arni ymhen ychydig funudau. Mae eich testun yn aros yma tan hynny."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Nid yw anfon yn uniongyrchol yn bosibl ar hyn o bryd – rhowch gynnig arall arni ymhen ychydig funudau. Mae eich testun yn aros yma tan hynny.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Mae'r testun a adnabuwyd ar y dde o dan „Testun a adnabuwyd“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Ni weithiodd y llun – tynnwch ef eto.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Methu â chymhwyso'r corneli – rhowch gynnig arall arni.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Mae'r ffolder sganio „{0}“ wedi'i datgysylltu – ni fydd ffeiliau newydd ynddi'n cael eu cymryd mwyach.",
+  "Verbundener Scan-Ordner:": "Ffolder sganio gysylltiedig:",
+  "– neue Scans erscheinen automatisch.": "– mae sganiau newydd yn ymddangos yn awtomatig.",
+  "Ordner trennen": "Datgysylltu'r ffolder",
+  "Leer": "Gwag"
 }

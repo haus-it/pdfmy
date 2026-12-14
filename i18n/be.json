@@ -5440,5 +5440,13 @@
  "Seite drehen": "Павярнуць старонку",
  "Warte auf das Dokument …": "Чаканне дакумента …",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Аркуш распазнаны ненадзейна – перацягніце чатыры вуглы на краі аркуша",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Прамая адпраўка зараз немагчымая – паспрабуйце яшчэ раз праз некалькі хвілін. Ваш тэкст застанецца тут."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Прамая адпраўка зараз немагчымая – паспрабуйце яшчэ раз праз некалькі хвілін. Ваш тэкст застанецца тут.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Распазнаны тэкст знаходзіцца справа ў раздзеле „Распазнаны тэкст“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Здымак не атрымаўся – калі ласка, зрабіце яго яшчэ раз.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Не ўдалося прымяніць куты – паспрабуйце яшчэ раз.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Тэчка сканавання „{0}“ адлучана – новыя файлы з яе больш не бяруцца.",
+  "Verbundener Scan-Ordner:": "Падлучаная тэчка сканавання:",
+  "– neue Scans erscheinen automatisch.": "– новыя сканы з'яўляюцца аўтаматычна.",
+  "Ordner trennen": "Адлучыць тэчку",
+  "Leer": "Пустая"
 }

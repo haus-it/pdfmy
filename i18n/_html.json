@@ -1855,5 +1855,8 @@
  "alle",
  "nur ungerade Seiten (1, 3, 5 …)",
  "nur gerade Seiten (2, 4, 6 …)",
- "Ohne Kommentare und Textmarker drucken (Text, Unterschriften, Stempel und Schwärzungen bleiben)"
+ "Ohne Kommentare und Textmarker drucken (Text, Unterschriften, Stempel und Schwärzungen bleiben)",
+ "Verbundener Scan-Ordner:",
+ "– neue Scans erscheinen automatisch.",
+ "Ordner trennen"
 ]

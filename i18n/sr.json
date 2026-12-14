@@ -5440,5 +5440,13 @@
  "Zuschlag": "Доплата",
  "Zwischenablage-{0}{1}.{2}": "Међуспремник-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Лист није поуздано препознат – превуците четири угла на ивице листа",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Директно слање тренутно није могуће – покушајте поново за неколико минута. Ваш текст остаје овде до тада."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Директно слање тренутно није могуће – покушајте поново за неколико минута. Ваш текст остаје овде до тада.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Препознати текст налази се десно под „Препознати текст“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Снимање није успело – снимите поново.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Углове није било могуће применити – покушајте поново.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Фасцикла за скенирање „{0}“ је искључена – нове датотеке из ње се више не преузимају.",
+  "Verbundener Scan-Ordner:": "Повезана фасцикла за скенирање:",
+  "– neue Scans erscheinen automatisch.": "– нови скенови се појављују аутоматски.",
+  "Ordner trennen": "Искључи фасциклу",
+  "Leer": "Празна"
 }

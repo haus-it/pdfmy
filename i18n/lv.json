@@ -5440,5 +5440,13 @@
  "Zuschlag": "Piemaksa",
  "Zwischenablage-{0}{1}.{2}": "Starpliktuve-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Lapa netika droši atpazīta – lūdzu, velciet četrus stūrus uz lapas malām",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Tieša nosūtīšana pašlaik nav iespējama – lūdzu, mēģiniet vēlreiz pēc dažām minūtēm. Jūsu teksts līdz tam paliks šeit."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Tieša nosūtīšana pašlaik nav iespējama – lūdzu, mēģiniet vēlreiz pēc dažām minūtēm. Jūsu teksts līdz tam paliks šeit.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Atpazītais teksts atrodas pa labi sadaļā „Atpazītais teksts“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Uzņemšana neizdevās – lūdzu, uzņemiet vēlreiz.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Stūrus neizdevās piemērot – mēģiniet vēlreiz.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Skenēšanas mape „{0}“ atvienota – jaunie faili no tās vairs netiek ņemti.",
+  "Verbundener Scan-Ordner:": "Pievienotā skenēšanas mape:",
+  "– neue Scans erscheinen automatisch.": "– jaunie skenējumi parādās automātiski.",
+  "Ordner trennen": "Atvienot mapi",
+  "Leer": "Tukša"
 }

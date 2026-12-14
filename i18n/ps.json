@@ -5359,5 +5359,13 @@
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "منځنی حالت خوندي نه شو (د وسیلې حافظه ډکه ده؟). عکسونه تر هغو پاتې کېږي چې دا پاڼه خلاصه وي.",
  "Zwischenstand merken:": "منځنی حالت په یاد وساتئ:",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "پاڼه په ډاډ سره ونه پېژندل شوه – مهرباني وکړئ څلور کونجونه د پاڼې څنډو ته کش کړئ",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "مستقیم لېږل اوس ممکن نه دي – مهرباني وکړئ څو دقیقې وروسته بیا هڅه وکړئ. ستاسو متن تر هغه وخته دلته پاتې کېږي."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "مستقیم لېږل اوس ممکن نه دي – مهرباني وکړئ څو دقیقې وروسته بیا هڅه وکړئ. ستاسو متن تر هغه وخته دلته پاتې کېږي.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "پېژندل شوی متن ښي خوا ته د „پېژندل شوی متن“ لاندې دی.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "انځور اخیستل بریالي نه شول – مهرباني وکړئ بیا یې واخلئ.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "کونجونه پلي نه شول – مهرباني وکړئ بیا هڅه وکړئ.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "د سکن فولډر „{0}“ بېل شو – نوې دوتنې به یې نور نه اخیستل کېږي.",
+  "Verbundener Scan-Ordner:": "نښلول شوی سکن فولډر:",
+  "– neue Scans erscheinen automatisch.": "– نوي سکنونه په خپله ښکاري.",
+  "Ordner trennen": "فولډر بېل کړئ",
+  "Leer": "تش"
 }

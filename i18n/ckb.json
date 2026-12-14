@@ -5359,5 +5359,13 @@
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "دۆخی کاتی پاشەکەوت نەکرا (بیرگەی ئامێر پڕە؟). وێنەکان دەمێننەوە تا ئەو کاتەی ئەم پەڕەیە کراوەیە.",
  "Zwischenstand merken:": "لەبیرکردنی دۆخی کاتی:",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "پەڕەکە بە دڵنیاییەوە نەناسرایەوە – تکایە چوار گۆشەکە بۆ لێوارەکانی پەڕەکە ڕابکێشە",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "ناردنی ڕاستەوخۆ ئێستا ناکرێت – تکایە دوای چەند خولەکێک دووبارە هەوڵ بدەوە. دەقەکەت تا ئەو کاتە لێرە دەمێنێتەوە."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "ناردنی ڕاستەوخۆ ئێستا ناکرێت – تکایە دوای چەند خولەکێک دووبارە هەوڵ بدەوە. دەقەکەت تا ئەو کاتە لێرە دەمێنێتەوە.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "دەقی ناسراوە لە لای ڕاست لە ژێر „دەقی ناسراو“ دایە.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "وێنەگرتن سەرکەوتوو نەبوو – تکایە دووبارە وێنە بگرە.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "گۆشەکان جێبەجێ نەکران – تکایە دووبارە هەوڵ بدەوە.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "بوخچەی سکان „{0}“ جیاکرایەوە – پەڕگە نوێیەکانی ئیتر وەرناگیرێن.",
+  "Verbundener Scan-Ordner:": "بوخچەی سکانی پەیوەستکراو:",
+  "– neue Scans erscheinen automatisch.": "– سکانە نوێیەکان خۆکارانە دەردەکەون.",
+  "Ordner trennen": "جیاکردنەوەی بوخچە",
+  "Leer": "بەتاڵ"
 }

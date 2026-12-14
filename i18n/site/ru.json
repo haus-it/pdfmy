@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Бесплатно сравните две версии PDF: вставленные и удалённые слова или наложение страниц красным и зелёным. Без загрузки – подходит и для договоров.",
 "Zwei Seiten nebeneinander ein/aus":"Две страницы рядом вкл./выкл.",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Два объединённых документа в обзоре страниц, кнопки «Добавить» и «Сохранить»",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Два объединённых документа с кнопкой «Добавить»"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Два объединённых документа с кнопкой «Добавить»",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "В окне сканирования указано, какая папка подключена. Кнопкой <i>«Отключить папку»</i> вы прекращаете связь – после этого PDFMy ничего оттуда не берёт.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Любое окно закрывается кнопкой <b>✕</b> вверху справа или касанием рядом с ним. Если вы уже что-то ввели, оно остаётся открытым, а ✕ коротко мигает – так ничего не теряется. На телефоне справка, выходные данные и все остальные ссылки внизу за <b>«Меню ☰»</b>."
+}

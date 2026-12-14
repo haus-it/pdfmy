@@ -5359,5 +5359,13 @@
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "Меѓусостојбата не можеше да се зачува (меморијата на уредот е полна?). Снимките остануваат додека оваа страница е отворена.",
  "Zwischenstand merken:": "Зачувување на меѓусостојба:",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Листот не е сигурно препознаен – повлечете ги четирите агли на рабовите на листот",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Директното испраќање моментално не е можно – обидете се повторно за неколку минути. Вашиот текст останува тука дотогаш."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Директното испраќање моментално не е можно – обидете се повторно за неколку минути. Вашиот текст останува тука дотогаш.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Препознаениот текст е десно под „Препознаен текст“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Снимањето не успеа – снимете повторно.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Аглите не можеа да се применат – обидете се повторно.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Папката за скенирање „{0}“ е исклучена – новите датотеки во неа повеќе не се преземаат.",
+  "Verbundener Scan-Ordner:": "Поврзана папка за скенирање:",
+  "– neue Scans erscheinen automatisch.": "– новите скенирања се појавуваат автоматски.",
+  "Ordner trennen": "Исклучи ја папката",
+  "Leer": "Празна"
 }

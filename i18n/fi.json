@@ -5440,5 +5440,13 @@
  "Zuschlag": "Lisämaksu",
  "Zwischenablage-{0}{1}.{2}": "Leikepöytä-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Arkkia ei tunnistettu varmasti – vedä neljä kulmaa arkin reunoille",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Suora lähetys ei ole juuri nyt mahdollista – yritä uudelleen muutaman minuutin kuluttua. Tekstisi pysyy täällä siihen asti."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Suora lähetys ei ole juuri nyt mahdollista – yritä uudelleen muutaman minuutin kuluttua. Tekstisi pysyy täällä siihen asti.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Tunnistettu teksti on oikealla kohdassa ”Tunnistettu teksti”.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Kuvaus ei onnistunut – ota kuva uudelleen.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Kulmia ei voitu ottaa käyttöön – yritä uudelleen.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Skannauskansio ”{0}” irrotettu – sen uusia tiedostoja ei enää noudeta.",
+  "Verbundener Scan-Ordner:": "Yhdistetty skannauskansio:",
+  "– neue Scans erscheinen automatisch.": "– uudet skannaukset näkyvät automaattisesti.",
+  "Ordner trennen": "Irrota kansio",
+  "Leer": "Tyhjä"
 }

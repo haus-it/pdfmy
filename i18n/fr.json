@@ -5440,5 +5440,13 @@
  "Zuschlag": "Supplément",
  "Zwischenablage-{0}{1}.{2}": "presse-papiers-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Feuille mal détectée – veuillez faire glisser les quatre coins sur les bords de la feuille",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "L’envoi direct n’est pas possible pour le moment – veuillez réessayer dans quelques minutes. Votre texte reste ici en attendant."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "L’envoi direct n’est pas possible pour le moment – veuillez réessayer dans quelques minutes. Votre texte reste ici en attendant.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Le texte reconnu se trouve à droite, sous « Texte reconnu ».",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "La prise de vue a échoué – veuillez déclencher à nouveau.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Impossible d’appliquer les coins – veuillez réessayer.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Dossier de numérisation « {0} » déconnecté – ses nouveaux fichiers ne sont plus repris.",
+  "Verbundener Scan-Ordner:": "Dossier de numérisation connecté :",
+  "– neue Scans erscheinen automatisch.": "– les nouvelles numérisations apparaissent automatiquement.",
+  "Ordner trennen": "Déconnecter le dossier",
+  "Leer": "Vide"
 }

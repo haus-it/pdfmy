@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Laba nooc oo PDF ah si bilaash ah u barbar dhig: erayada la geliyay iyo kuwa la saaray, ama bogagga oo isku dul saaran casaan iyo cagaar. Soo gelin la'aan – sidoo kale heshiisyada.",
 "Zwei Seiten nebeneinander ein/aus":"Laba bog dhinac dhinac shid/dami",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Laba dukumenti oo la isku daray oo ku jira guudmarka bogagga, badhanka „Ku dar“ iyo „Kaydi“",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Laba dukumenti oo la isku daray oo leh badhanka „Ku dar“"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Laba dukumenti oo la isku daray oo leh badhanka „Ku dar“",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "Daaqadda iskaanka waxaa ku qoran galka ku xiran. <i>„Gooy galka“</i> ayaad ku joojinaysaa xiriirka – kadib PDFMy waxba kama qaadanayo halkaas.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Daaqad kasta waxaad ku xiri kartaa <b>✕</b> dusha midig ama adigoo taabanaya dhinaceeda. Haddii aad horey wax ugu qortay, way furnaanaysaa oo ✕ wuu yara ifayaa – sidaas waxba ma lumayaan. Taleefanka, caawimaadda, macluumaadka sharciga iyo xiriiriyeyaasha kale oo dhan waxay ku yaalliin hoosta gadaashiisa <b>„Liiska ☰“</b>."
+}

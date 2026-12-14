@@ -5440,5 +5440,13 @@
  "Zuschlag": "Toeslag",
  "Zwischenablage-{0}{1}.{2}": "Klembord-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Blad niet betrouwbaar herkend – sleep de vier hoeken naar de randen van het blad",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direct verzenden is nu niet mogelijk – probeer het over een paar minuten opnieuw. Uw tekst blijft zolang hier staan."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direct verzenden is nu niet mogelijk – probeer het over een paar minuten opnieuw. Uw tekst blijft zolang hier staan.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "De herkende tekst staat rechts onder ‘Herkende tekst’.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "De opname is niet gelukt – druk opnieuw af.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "De hoeken konden niet worden toegepast – probeer het opnieuw.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Scanmap ‘{0}’ losgekoppeld – nieuwe bestanden daarin worden niet meer opgehaald.",
+  "Verbundener Scan-Ordner:": "Gekoppelde scanmap:",
+  "– neue Scans erscheinen automatisch.": "– nieuwe scans verschijnen automatisch.",
+  "Ordner trennen": "Map loskoppelen",
+  "Leer": "Leeg"
 }

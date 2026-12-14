@@ -110,13 +110,18 @@ async function ftScan() {
       const f = await h.getFile(), e = FT.get(rel);
       if (e && (e.m === f.lastModified || e.m === 0)) { if (e.m === 0) e.m = f.lastModified; continue; }
       $('#jIdx').textContent = `Ablage wird durchsuchbar gemacht … ${++k}`;
-      let t = '';
+      // Seite für Seite mit Aufräumen; scheitert eine Seite, wird die Datei beim nächsten Mal erneut gelesen (m: -1), statt mit halbem
+      // Text für immer als „fertig“ zu gelten; das PDF wird in jedem Fall wieder freigegeben (nach pdfmy.ge, app-v395)
+      let t = '', ok = true, js = null;
       try {
-        const js = await openPdf(new Uint8Array(await f.arrayBuffer()));
-        for (let i = 1; i <= Math.min(js.numPages, 40); i++) t += (await (await js.getPage(i)).getTextContent()).items.map(x => x.str).join(' ') + ' ';
-        js.destroy();
-      } catch {}
-      FT.set(rel, { m: f.lastModified, t: ftClean(t) });
+        js = await openPdf(new Uint8Array(await f.arrayBuffer()));
+        for (let i = 1; i <= Math.min(js.numPages, 40); i++) {
+          let pg = null;
+          try { pg = await js.getPage(i); t += (await pg.getTextContent()).items.map(x => x.str).join(' ') + ' '; }
+          catch { ok = false; } finally { try { pg?.cleanup(); } catch {} }
+        }
+      } catch { ok = false; } finally { try { await js?.destroy(); } catch {} }
+      FT.set(rel, { m: ok ? f.lastModified : -1, t: ftClean(t) });
     }
     const live = new Set(todo.map(x => x[0]));
     for (const key of [...FT.keys()]) if (!live.has(key)) FT.delete(key);
@@ -3335,6 +3340,11 @@ syncMobBar();
 
 /* ---------- Einrichtung beim ersten Start: Name, Ablageordner, Scanner, PDF-Standard ---------- */
 async function renderSetup() {
+  try { await renderSetupInner(); }
+  // Sichtbare Schritte fortlaufend nummerieren – am Handy/Safari fehlen Ablage oder Scanner, sonst stünde dort 1, 3, 4 (nach pdfmy.ge, app-v395)
+  finally { let n = 0; for (const s of document.querySelectorAll('#setupDlg .setstep')) { const num = s.querySelector('.setnum'); if (num && !s.hidden) num.textContent = String(++n); } }
+}
+async function renderSetupInner() {
   $('#setAuthor').value = S.author || '';
   $('#stName').classList.toggle('ok', !!S.author);
   const saved = state.outDir || await idb.get('outDir').catch(() => null);

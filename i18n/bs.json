@@ -5359,5 +5359,13 @@
  "Zuschlag": "Doplata",
  "Zwischenablage-{0}{1}.{2}": "Međuspremnik-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "List nije pouzdano prepoznat – povucite četiri ugla na rubove lista",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direktno slanje trenutno nije moguće – pokušajte ponovo za nekoliko minuta. Vaš tekst ostaje ovdje do tada."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direktno slanje trenutno nije moguće – pokušajte ponovo za nekoliko minuta. Vaš tekst ostaje ovdje do tada.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Prepoznati tekst nalazi se desno pod „Prepoznati tekst“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Snimanje nije uspjelo – molimo snimite ponovo.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Uglovi se nisu mogli primijeniti – pokušajte ponovo.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Folder za skeniranje „{0}“ je odspojen – nove datoteke u njemu se više ne preuzimaju.",
+  "Verbundener Scan-Ordner:": "Povezani folder za skeniranje:",
+  "– neue Scans erscheinen automatisch.": "– novi skenovi se pojavljuju automatski.",
+  "Ordner trennen": "Odspoji folder",
+  "Leer": "Prazna"
 }

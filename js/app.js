@@ -1064,11 +1064,11 @@ function renderThumbs() {
     const d = document.createElement('div');
     d.className = 'thumb' + (i === state.sel ? ' sel' : '') + (state.picked.has(p.id) ? ' picked' : '') + (p.splitAfter ? ' split' : '');
     d.draggable = true; d.title = p.label + ' – ' + I18N.t('Strg/Umschalt+Klick für Mehrfachauswahl');
-    d.tabIndex = 0; d.setAttribute('role', 'group'); d.setAttribute('aria-label', `Seite ${i + 1} von ${state.pages.length}${p.blank ? ', leer' : ''}`);
+    d.tabIndex = 0; d.setAttribute('role', 'group'); d.setAttribute('aria-label', I18N.t(`Seite ${i + 1} von ${state.pages.length}`) + (p.blank ? ', ' + I18N.t('Leer') : ''));   // übersetzt (nach pdfmy.ge, app-v395)
     if (i === state.sel) d.setAttribute('aria-current', 'page');
     d.onkeydown = e => { if (e.target !== d) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickPage(i, e); refresh(); $('#thumbs').children[i]?.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); d.nextElementSibling?.focus(); } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); d.previousElementSibling?.focus(); } };
     const waiting = S.autoOcr && p.kind === 'image' && !p.ocr && !p.failed;
-    const badge = p.blank ? 'leer' : p.native ? 'Text' : p.ocr ? 'OCR ✓' : p.busy ? 'OCR …' : p.failed ? 'OCR ✗' : waiting ? 'OCR wartet' : '';
+    const badge = p.blank ? I18N.t('Leer') : p.native ? 'Text' : p.ocr ? 'OCR ✓' : p.busy ? 'OCR …' : p.failed ? 'OCR ✗' : waiting ? 'OCR wartet' : '';
     const nHits = hitCount(p);
     if (nHits) d.classList.add('hit');
     d.innerHTML = `<img alt="Seite ${i + 1}"><div class="tmeta"><span>${i + 1}</span>${badge ? `<span class="badge">${badge}</span>` : ''}${nHits ? `<span class="hits" title="${nHits} Treffer für „${esc(state.query)}“">${nHits}×</span>` : ''}` +
@@ -1226,7 +1226,7 @@ function renderStage() {
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
   if (src.pending) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); } else ctx.drawImage(src, 0, 0, cv.width, cv.height);
-  cv.setAttribute('aria-label', `Seite ${state.sel + 1} von ${state.pages.length}` + (state.meta.type || state.meta.sender ? `: ${[state.meta.type, state.meta.sender].filter(Boolean).join(' von ')}` : '') + '. Der erkannte Text steht rechts unter „Erkannter Text“.');
+  cv.setAttribute('aria-label', I18N.t(`Seite ${state.sel + 1} von ${state.pages.length}`) + (state.meta.type || state.meta.sender ? `: ${[state.meta.type, state.meta.sender].filter(Boolean).join(' von ')}` : '') + '. ' + I18N.t('Der erkannte Text steht rechts unter „Erkannter Text“.'));
   renderAnns();
   renderFlow(w);
 }
@@ -1256,7 +1256,7 @@ function renderFlow(w) {
     flowTiles = state.pages.map((q, i) => {
       const d = document.createElement('div');
       d.className = 'flowpage'; d.dataset.i = i; d.style.width = w + 'px'; d.style.height = Math.round(w * pageRatio(q)) + 'px';
-      d.setAttribute('role', 'img'); d.setAttribute('aria-label', `Seite ${i + 1} von ${state.pages.length}`);
+      d.setAttribute('role', 'img'); d.setAttribute('aria-label', I18N.t(`Seite ${i + 1} von ${state.pages.length}`));
       d.innerHTML = `<span class="pnum" aria-hidden="true">${i + 1}</span>`;
       d.onclick = () => flowActivate(i, true);
       flowObs.observe(d); flowFar.observe(d);
@@ -1900,6 +1900,56 @@ async function dblEditText(e) {
   getSelection()?.removeAllRanges();   // Doppelklick markiert sonst ein Wort im Browser
   await editLineAt(p, s);
 }
+/* Jedes Fenster lässt sich ohne Tastatur schließen (nach der Lösung von pdfmy.ge, app-v395): ein ✕ oben rechts und ein Tipp neben das
+   Fenster. Beides wirkt wie Esc – über das cancel-Ereignis, damit Fenster mit eigener Abbruch-Logik (Kamera, Rückfragen) richtig reagieren.
+   Ein Tipp daneben schließt nur, wenn noch nichts eingegeben wurde; sonst blinkt das ✕, damit keine Eingabe versehentlich verloren geht.
+   Als „daneben“ zählt nur ein Tipp, der außerhalb des Fensters beginnt und dort endet (Ziehen, Markieren und Wischen schließen nicht). */
+const dlgCancel = d => { if (!d.open) return; const ev = new Event('cancel', { cancelable: true }); if (d.dispatchEvent(ev)) d.close(); };
+const DLG_OWN_X = '#cmdDlg, #camDlg, [data-no-x]';   // Suche und Kamera haben ein eigenes Schließen (Kamera: Vollbild mit Bedienleiste)
+function dlgAddX(d) {
+  if (d.matches(DLG_OWN_X) || d.querySelector(':scope > .dlgxbar, #geDismiss')) return;
+  const bar = document.createElement('div'), b = document.createElement('button'); bar.className = 'dlgxbar'; b.type = 'button'; b.className = 'dlgx';
+  b.setAttribute('aria-label', I18N.t('Schließen')); b.title = I18N.t('Schließen'); b.textContent = '✕';
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); dlgCancel(d); });
+  bar.append(b); d.prepend(bar); d.classList.add('hasx');   // vorn in einer flachen, klebenden Leiste: bleibt beim Scrollen langer Fenster oben
+}
+// Der Browser setzt den ersten Fokus beim Öffnen auf das erste bedienbare Element – das soll weiter das erste Eingabefeld sein, nicht das ✕
+function dlgFocusFix(d) {
+  const x = d.querySelector(':scope > .dlgxbar .dlgx'); if (!x || document.activeElement !== x) return;
+  const next = [...d.querySelectorAll('input:not([type=hidden]),select,textarea,button,[href],[tabindex]:not([tabindex="-1"])')]
+    .find(el => el !== x && !el.disabled && el.offsetParent !== null);
+  (next || x).focus({ preventScroll: true });
+}
+const outside = (d, e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+let dlgPress = null;
+document.addEventListener('pointerdown', e => {
+  const d = e.target; dlgPress = null;
+  if (!e.isPrimary || e.button > 0 || !(d instanceof HTMLDialogElement) || !d.open || d.matches(DLG_OWN_X) || !d.matches(':modal') || !outside(d, e)) return;
+  dlgPress = { d, id: e.pointerId };
+}, true);
+document.addEventListener('pointercancel', () => { dlgPress = null; }, true);
+document.addEventListener('pointerup', e => {
+  const p = dlgPress; dlgPress = null;
+  if (!p || p.id !== e.pointerId || !p.d.open || !outside(p.d, e)) return;
+  const eat = ev => { ev.preventDefault(); ev.stopPropagation(); };
+  document.addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', eat, true), 400);
+  if (p.d.dataset.dirty) { const x = p.d.querySelector(':scope > .dlgxbar .dlgx'); if (x) { x.classList.remove('blink'); void x.offsetWidth; x.classList.add('blink'); } return; }
+  dlgCancel(p.d);
+}, true);
+for (const ev of ['input', 'change']) document.addEventListener(ev, e => { const d = e.target.closest?.('dialog'); if (d?.open && e.isTrusted) d.dataset.dirty = '1'; }, true);
+// Beim Öffnen: ✕ ergänzen (auch für später angelegte Fenster) und „schon etwas eingegeben“ zurücksetzen
+new MutationObserver(ms => { for (const m of ms) { const d = m.target; if (d instanceof HTMLDialogElement && d.open) { delete d.dataset.dirty; dlgAddX(d); dlgFocusFix(d); } } })
+  .observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
+document.querySelectorAll('dialog').forEach(dlgAddX);
+// Fußbereich am Handy (pdfmy.de): „Menü ☰“ klappt alle Links als Fläche auf (nach pdfmy.ge, app-v395). Esc, ein Link oder „Schließen ×“ klappt zu.
+{ const more = document.getElementById('footMore'), foot = more?.closest('footer');
+  if (more && foot) {
+    const set = open => { foot.classList.toggle('expanded', open); more.setAttribute('aria-expanded', String(open)); more.textContent = open ? I18N.t('Schließen') + ' ×' : I18N.t('Menü') + ' ☰'; };
+    set(false); more.addEventListener('click', () => set(!foot.classList.contains('expanded')));
+    foot.addEventListener('keydown', e => { if (e.key === 'Escape' && foot.classList.contains('expanded')) { set(false); more.focus(); } });
+    foot.addEventListener('click', e => { if (e.target.closest('#footLinks a')) set(false); });
+    matchMedia('(max-width:760px)').addEventListener('change', e => { if (!e.matches) set(false); });
+  } }
 // Enter in einem Eingabefeld eines Dialogs löst die Hauptaktion aus (z. B. „Öffnen“ bei einer geschützten PDF), nicht den ersten Knopf
 // im Formular – der ist oft „Abbrechen“ (Meldung pdfmy.ge 14.12.2026). Die Reihenfolge der Knöpfe bleibt, wie man sie kennt.
 document.addEventListener('keydown', e => {
@@ -5463,6 +5513,18 @@ $('#scanAddIp').onclick = async () => {
 };
 $('#scanCancel').onclick = $('#scanClose').onclick = () => $('#scanDlg').close();
 $('#scanPhone').onclick = $('#scanPhoneMac').onclick = () => { $('#scanDlg').close(); $('#camIn').click(); };
+// Verbundenen Scan-Ordner anzeigen und trennen können (nach pdfmy.ge, app-v395): sonst verband er sich bei jedem Start wieder,
+// und man konnte ihn nur durch einen anderen Ordner ersetzen
+function inboxRow() { const on = !!state.inDir; $('#scanInboxRow').hidden = !on; if (on) $('#scanInboxName').textContent = state.inDir.name; }
+$('#scanDlg').addEventListener('toggle', () => { if ($('#scanDlg').open) inboxRow(); });
+async function disconnectInbox() {
+  const name = state.inDir?.name || '';
+  clearInterval(state.poll); state.poll = null; state.inDir = null; state.seen.clear(); state.sizes = {}; state.polling = false;
+  await idb.del('inDir').catch(() => {});
+  setScanReady(!!state.scanHelper); $('#btnInbox').title = '';
+  inboxRow(); status(I18N.t('Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.').replace('{0}', name));
+}
+$('#scanInboxOff').onclick = () => disconnectInbox();
 document.querySelectorAll('#scanDlg [data-connect]').forEach(b => b.onclick = async () => {
   try {
     const dir = await showDirectoryPicker({ id: 'mpdf-in', mode: 'read' });
@@ -6391,7 +6453,7 @@ function renderGrid() {
     c.className = 'card' + (state.picked.has(p.id) ? ' picked' : ''); c.draggable = true; c.tabIndex = 0;
     c.innerHTML = `<img alt="Seite ${i + 1}"><span class="chk">${state.picked.has(p.id) ? '✓' : ''}</span>
       <div class="acts"><button data-r="-90" title="Links drehen">⟲</button><button data-r="90" title="Rechts drehen">⟳</button><button data-d title="Löschen">×</button></div>
-      <div class="no"><span>${i + 1}</span><span>${p.blank && !p.keepBlank ? 'leer' : ''}</span></div>`;
+      <div class="no"><span>${i + 1}</span><span>${p.blank && !p.keepBlank ? I18N.t('Leer') : ''}</span></div>`;
     if (p.thumbL) c.querySelector('img').src = p.thumbL; else lazyImg(c.querySelector('img'), p, true);
     c.onclick = e => {
       const b = e.target.closest('button');

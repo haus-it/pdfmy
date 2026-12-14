@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Krahasoni falas dy versione PDF: fjalë të shtuara dhe të hequra ose mbivendosje e faqeve në të kuqe dhe jeshile. Pa ngarkim – edhe për kontrata.",
 "Zwei Seiten nebeneinander ein/aus":"Dy faqe krah për krah aktiv/joaktiv",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Dy dokumente të bashkuara në përmbledhjen e faqeve, butonat „Shto“ dhe „Ruaj“",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dy dokumente të bashkuara me butonin „Shto“"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dy dokumente të bashkuara me butonin „Shto“",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "Në dritaren e skanimit shkruhet cila dosje është e lidhur. Me <i>„Shkëput dosjen“</i> e mbyllni lidhjen – më pas PDFMy nuk merr më asgjë prej andej.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Çdo dritare e mbyllni me <b>✕</b> lart djathtas ose duke prekur pranë saj. Nëse keni shkruar diçka tashmë, mbetet e hapur dhe ✕ pulson shkurt – kështu nuk humbet asgjë. Në telefon, ndihma, njoftimi ligjor dhe të gjitha lidhjet e tjera janë poshtë pas <b>„Menyja ☰“</b>."
+}

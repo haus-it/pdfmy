@@ -5359,5 +5359,13 @@
  "Zuschlag": "Ek ücret",
  "Zwischenablage-{0}{1}.{2}": "Pano-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Sayfa güvenilir şekilde algılanamadı – lütfen dört köşeyi sayfanın kenarlarına sürükleyin",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Doğrudan gönderim şu anda mümkün değil – lütfen birkaç dakika sonra tekrar deneyin. Metniniz o zamana kadar burada kalır."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Doğrudan gönderim şu anda mümkün değil – lütfen birkaç dakika sonra tekrar deneyin. Metniniz o zamana kadar burada kalır.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Tanınan metin sağda „Tanınan metin“ altında yer alır.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Çekim başarısız oldu – lütfen yeniden çekin.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Köşeler uygulanamadı – lütfen tekrar deneyin.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Tarama klasörü „{0}“ bağlantısı kesildi – oradaki yeni dosyalar artık alınmayacak.",
+  "Verbundener Scan-Ordner:": "Bağlı tarama klasörü:",
+  "– neue Scans erscheinen automatisch.": "– yeni taramalar otomatik olarak görünür.",
+  "Ordner trennen": "Klasör bağlantısını kes",
+  "Leer": "Boş"
 }

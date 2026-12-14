@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Konparatu doan PDF baten bi bertsio: txertatutako eta kendutako hitzak edo orrialdeen gainjartzea gorriz eta berdez. Igoerarik gabe – kontratuetarako ere bai.",
 "Zwei Seiten nebeneinander ein/aus":"Bi orri elkarren ondoan aktibatu/desaktibatu",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Bi dokumentu elkartuta orrialde-ikuspegian, «Gehitu» botoia eta «Gorde»",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Batutako bi dokumentu «Gehitu» botoiarekin"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Batutako bi dokumentu «Gehitu» botoiarekin",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "Eskaneatze-leihoan agertzen da zein karpeta dagoen konektatuta. <i>„Deskonektatu karpeta“</i> sakatuta konexioa amaitzen duzu – ondoren PDFMy-k ez du handik ezer hartzen.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Leiho oro <b>✕</b> botoiarekin itxi dezakezu goian eskuinean, edo ondoan ukituta. Zerbait idatzi baduzu, irekita geratzen da eta ✕ pixka batean keinuka hasten da – horrela ez da ezer galtzen. Mugikorrean, laguntza, lege-oharra eta gainerako estekak behean daude, <b>„Menua ☰“</b> atzean."
+}

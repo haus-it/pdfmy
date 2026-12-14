@@ -5358,5 +5358,13 @@
 "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.":"Ezin izan da tarteko egoera gorde (gailuaren memoria beteta?). Argazkiek hor jarraituko dute orrialde hau irekita dagoen bitartean.",
 "Zwischenstand merken:":"Tarteko egoera gorde:",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Orria ez da ziurtasunez antzeman – arrastatu lau izkinak orriaren ertzetara",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Zuzenean bidaltzea ez da posible une honetan – saiatu berriro minutu batzuk barru. Zure testua hemen geratzen da bitartean."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Zuzenean bidaltzea ez da posible une honetan – saiatu berriro minutu batzuk barru. Zure testua hemen geratzen da bitartean.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Ezagututako testua eskuinean dago, „Ezagututako testua“ atalean.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Argazkiak ez du funtzionatu – atera ezazu berriro.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Ezin izan dira izkinak aplikatu – saiatu berriro.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "„{0}“ eskaneatze-karpeta deskonektatu da – ez dira bertako fitxategi berriak hartuko.",
+  "Verbundener Scan-Ordner:": "Konektatutako eskaneatze-karpeta:",
+  "– neue Scans erscheinen automatisch.": "– eskaneatze berriak automatikoki agertzen dira.",
+  "Ordner trennen": "Deskonektatu karpeta",
+  "Leer": "Hutsik"
 }

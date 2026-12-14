@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Két PDF-változat ingyenes összehasonlítása: beszúrt és törölt szavak vagy az oldalak piros-zöld átfedése. Feltöltés nélkül – szerződésekhez is.",
 "Zwei Seiten nebeneinander ein/aus":"Két oldal egymás mellett be/ki",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Két összefűzött dokumentum az oldalnézetben, a „Hozzáadás” és a „Mentés” gomb",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Két egyesített dokumentum a „Hozzáadás” gombbal"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Két egyesített dokumentum a „Hozzáadás” gombbal",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "A szkennelési ablakban látható, melyik mappa van csatlakoztatva. A <i>„Mappa leválasztása”</i> gombbal megszünteti a kapcsolatot – ezután a PDFMy onnan már semmit sem vesz át.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Minden ablakot bezárhat a jobb felső <b>✕</b> gombbal vagy mellé koppintva. Ha már beírt valamit, nyitva marad, és a ✕ röviden villog – így semmi sem vész el. Telefonon a súgó, az impresszum és minden további hivatkozás lent, a <b>„Menü ☰”</b> mögött található."
+}

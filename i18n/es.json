@@ -5440,5 +5440,13 @@
  "Zuschlag": "Recargo",
  "Zwischenablage-{0}{1}.{2}": "Portapapeles-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "La hoja no se ha detectado con seguridad: arrastre las cuatro esquinas a los bordes de la hoja",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "El envío directo no es posible en este momento – vuelva a intentarlo en unos minutos. Su texto se queda aquí mientras tanto."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "El envío directo no es posible en este momento – vuelva a intentarlo en unos minutos. Su texto se queda aquí mientras tanto.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "El texto reconocido está a la derecha, en «Texto reconocido».",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "La captura no ha funcionado – vuelva a disparar.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "No se pudieron aplicar las esquinas – inténtelo de nuevo.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Carpeta de escaneo «{0}» desconectada – ya no se recogerán archivos nuevos de ella.",
+  "Verbundener Scan-Ordner:": "Carpeta de escaneo conectada:",
+  "– neue Scans erscheinen automatisch.": "– los escaneos nuevos aparecen automáticamente.",
+  "Ordner trennen": "Desconectar carpeta",
+  "Leer": "Vacía"
 }

@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Cuir dhá leagan de PDF i gcomparáid saor in aisce: focail a cuireadh isteach agus a baineadh nó forleagan na leathanach i ndearg agus i nglas. Gan uaslódáil – do chonarthaí freisin.",
 "Zwei Seiten nebeneinander ein/aus":"Dhá leathanach taobh le taobh air/as",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Dhá dhoiciméad cumasctha i bhforbhreathnú na leathanach, an cnaipe “Cuir leis” agus “Sábháil”",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dhá dhoiciméad cumasctha leis an gcnaipe “Cuir leis”"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dhá dhoiciméad cumasctha leis an gcnaipe “Cuir leis”",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "Taispeánann an fhuinneog scanta cén fillteán atá ceangailte. Le <i>„Dícheangail an fillteán“</i> cuireann tú deireadh leis an gceangal – ina dhiaidh sin ní thógann PDFMy faic as.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Dún aon fhuinneog le <b>✕</b> ag an mbarr ar dheis nó trí bhrú lena taobh. Má tá rud éigin clóscríofa agat inti cheana, fanann sí oscailte agus caochann an ✕ tamall – mar sin ní chailltear faic. Ar an bhfón, tá cabhair, an fógra dlíthiúil agus na naisc eile ag an mbun taobh thiar de <b>„Roghchlár ☰“</b>."
+}

@@ -5359,5 +5359,13 @@
  "Zwischenstand konnte nicht gesichert werden (Gerätespeicher voll?). Die Aufnahmen bleiben, solange diese Seite offen ist.": "Rewşa navberê nehate parastin (bîra cîhazê tijî ye?). Wêne dimînin heta ku ev rûpel vekirî be.",
  "Zwischenstand merken:": "Rewşa navberê bîne bîra xwe:",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Pel bi ewlehî nehat naskirin – ji kerema xwe çar goşeyan bikişîne ser keviyên pelê",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Şandina rasterast niha ne gengaz e – ji kerema xwe çend deqîqe şûnde dîsa biceribîne. Nivîsa te heta wê demê li vir dimîne."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Şandina rasterast niha ne gengaz e – ji kerema xwe çend deqîqe şûnde dîsa biceribîne. Nivîsa te heta wê demê li vir dimîne.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Nivîsa naskirî li rastê di bin „Nivîsa naskirî“ de ye.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Wênekişandin bi ser neket – ji kerema xwe dîsa bikişîne.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Goşe nehatin sepandin – ji kerema xwe dîsa biceribîne.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Peldanka skankirinê „{0}“ hate qutkirin – pelên nû yên tê de êdî nayên girtin.",
+  "Verbundener Scan-Ordner:": "Peldanka skankirinê ya girêdayî:",
+  "– neue Scans erscheinen automatisch.": "– skanên nû bixweber xuya dibin.",
+  "Ordner trennen": "Peldankê qut bike",
+  "Leer": "Vala"
 }

@@ -5440,5 +5440,13 @@
  "Seite drehen": "Oldal elforgatása",
  "Warte auf das Dokument …": "Várakozás a dokumentumra …",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "A lapot nem sikerült biztosan felismerni – húzza a négy sarkot a lap széleire",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "A közvetlen küldés most nem lehetséges – próbálja újra néhány perc múlva. A szövege addig itt marad."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "A közvetlen küldés most nem lehetséges – próbálja újra néhány perc múlva. A szövege addig itt marad.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "A felismert szöveg jobbra, a „Felismert szöveg” alatt található.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "A felvétel nem sikerült – kérjük, exponáljon újra.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "A sarkokat nem sikerült alkalmazni – próbálja újra.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "A(z) „{0}” szkennelési mappa leválasztva – az új fájlokat már nem veszi át.",
+  "Verbundener Scan-Ordner:": "Csatlakoztatott szkennelési mappa:",
+  "– neue Scans erscheinen automatisch.": "– az új szkennelések automatikusan megjelennek.",
+  "Ordner trennen": "Mappa leválasztása",
+  "Leer": "Üres"
 }

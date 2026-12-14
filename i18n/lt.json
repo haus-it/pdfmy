@@ -5440,5 +5440,13 @@
  "Zuschlag": "Priemoka",
  "Zwischenablage-{0}{1}.{2}": "Iškarpinė-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Lapas atpažintas nepatikimai – nutempkite keturis kampus ant lapo kraštų",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Tiesioginis siuntimas šiuo metu negalimas – bandykite dar kartą po kelių minučių. Jūsų tekstas iki tol liks čia."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Tiesioginis siuntimas šiuo metu negalimas – bandykite dar kartą po kelių minučių. Jūsų tekstas iki tol liks čia.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Atpažintas tekstas yra dešinėje, skiltyje „Atpažintas tekstas“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Nufotografuoti nepavyko – fotografuokite dar kartą.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Kampų pritaikyti nepavyko – bandykite dar kartą.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Skenavimo aplankas „{0}“ atjungtas – nauji jo failai nebebus paimami.",
+  "Verbundener Scan-Ordner:": "Prijungtas skenavimo aplankas:",
+  "– neue Scans erscheinen automatisch.": "– nauji skenavimai atsiranda automatiškai.",
+  "Ordner trennen": "Atjungti aplanką",
+  "Leer": "Tuščias"
 }

@@ -5440,5 +5440,13 @@
  "Zuschlag": "Tillæg",
  "Zwischenablage-{0}{1}.{2}": "Udklipsholder-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "Arket blev ikke sikkert genkendt – træk de fire hjørner hen på arkets kanter",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direkte afsendelse er ikke mulig lige nu – prøv igen om et par minutter. Din tekst bliver stående her så længe."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "Direkte afsendelse er ikke mulig lige nu – prøv igen om et par minutter. Din tekst bliver stående her så længe.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "Den genkendte tekst står til højre under „Genkendt tekst“.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "Optagelsen lykkedes ikke – udløs venligst igen.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "Hjørnerne kunne ikke anvendes – prøv igen.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "Scanmappen „{0}“ er afbrudt – nye filer i den hentes ikke længere.",
+  "Verbundener Scan-Ordner:": "Tilsluttet scanmappe:",
+  "– neue Scans erscheinen automatisch.": "– nye scanninger vises automatisk.",
+  "Ordner trennen": "Afbryd mappe",
+  "Leer": "Tom"
 }

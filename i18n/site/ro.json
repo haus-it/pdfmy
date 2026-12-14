@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Comparați gratuit două versiuni ale unui PDF: cuvinte inserate și eliminate sau suprapunerea paginilor în roșu și verde. Fără încărcare – și pentru contracte.",
 "Zwei Seiten nebeneinander ein/aus":"Două pagini alăturate activat/dezactivat",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Două documente îmbinate în lista paginilor, butonul „Adăugare” și „Salvare”",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Două documente îmbinate, cu butonul „Adăugare”"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Două documente îmbinate, cu butonul „Adăugare”",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "În fereastra de scanare scrie ce dosar este conectat. Cu <i>„Deconectează dosarul”</i> încheiați conexiunea – după aceea PDFMy nu mai preia nimic de acolo.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Orice fereastră se închide cu <b>✕</b> din dreapta sus sau atingând lângă ea. Dacă ați scris deja ceva în ea, rămâne deschisă și ✕ clipește scurt – astfel nu se pierde nimic. Pe telefon, ajutorul, informațiile legale și toate celelalte linkuri sunt jos, în spatele <b>„Meniu ☰”</b>."
+}

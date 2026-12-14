@@ -2726,4 +2726,7 @@
 "Zwei PDF-Fassungen kostenlos vergleichen: eingefügte und entfernte Wörter oder Überlagerung der Seiten in Rot und Grün. Ohne Upload – auch für Verträge.":"Besplatno usporedite dvije verzije PDF-a: umetnute i uklonjene riječi ili preklapanje stranica u crvenoj i zelenoj boji. Bez prijenosa – i za ugovore.",
 "Zwei Seiten nebeneinander ein/aus":"Dvije stranice jedna uz drugu uklj./isklj.",
 "Zwei zusammengefügte Dokumente in der Seitenübersicht, der Knopf „Hinzufügen“ und „Speichern“":"Dva spojena dokumenta u pregledu stranica, gumb „Dodaj” i „Spremi”",
-"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dva spojena dokumenta s gumbom „Dodaj”"}
+"Zwei zusammengefügte Dokumente mit dem Knopf „Hinzufügen“":"Dva spojena dokumenta s gumbom „Dodaj”",
+  "Im Scan-Fenster steht, welcher Ordner verbunden ist. Mit <i>„Ordner trennen“</i> beenden Sie die Verbindung – danach übernimmt PDFMy dort nichts mehr.": "U prozoru za skeniranje piše koja je mapa povezana. Sa <i>„Odspoji mapu“</i> prekidate vezu – nakon toga PDFMy odande više ništa ne preuzima.",
+  "Jedes Fenster schließen Sie mit <b>✕</b> oben rechts oder durch Tippen daneben. Haben Sie darin schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz – so geht nichts verloren. Am Handy finden Sie Hilfe, Impressum und alle weiteren Links unten hinter <b>„Menü ☰“</b>.": "Svaki prozor zatvarate s <b>✕</b> gore desno ili dodirom pokraj njega. Ako ste već nešto upisali, ostaje otvoren, a ✕ kratko zatreperi – tako se ništa ne gubi. Na mobitelu su pomoć, impresum i sve ostale poveznice dolje iza <b>„Izbornik ☰“</b>."
+}

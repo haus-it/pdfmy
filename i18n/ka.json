@@ -5391,5 +5391,13 @@
  "Zuschlag": "დანამატი",
  "Zwischenablage-{0}{1}.{2}": "ბუფერი-{0}{1}.{2}",
  "Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen": "ფურცელი საიმედოდ ვერ ამოიცნო – გადაიტანეთ ოთხივე კუთხე ფურცლის კიდეებზე",
-  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "პირდაპირ გაგზავნა ახლა ვერ ხერხდება – გთხოვთ, რამდენიმე წუთში კიდევ სცადოთ. თქვენი ტექსტი აქ შენარჩუნდება."
+  "Direkt senden ist gerade nicht möglich – bitte in ein paar Minuten noch einmal versuchen. Ihr Text bleibt so lange hier stehen.": "პირდაპირ გაგზავნა ახლა ვერ ხერხდება – გთხოვთ, რამდენიმე წუთში კიდევ სცადოთ. თქვენი ტექსტი აქ შენარჩუნდება.",
+  "Der erkannte Text steht rechts unter „Erkannter Text“.": "ამოცნობილი ტექსტი მარჯვნივაა, „ამოცნობილი ტექსტის“ ქვეშ.",
+  "Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.": "გადაღება ვერ მოხერხდა – გთხოვთ, კიდევ ერთხელ გადაიღოთ.",
+  "Die Ecken ließen sich nicht übernehmen – bitte noch einmal versuchen.": "კუთხეების გამოყენება ვერ მოხერხდა – გთხოვთ, კიდევ სცადოთ.",
+  "Scan-Ordner „{0}“ getrennt – neue Dateien dort werden nicht mehr übernommen.": "სკანირების საქაღალდე „{0}“ გათიშულია – მასში ახალი ფაილები აღარ აიღება.",
+  "Verbundener Scan-Ordner:": "დაკავშირებული სკანირების საქაღალდე:",
+  "– neue Scans erscheinen automatisch.": "– ახალი სკანები ავტომატურად ჩნდება.",
+  "Ordner trennen": "საქაღალდის გათიშვა",
+  "Leer": "ცარიელი"
 }
