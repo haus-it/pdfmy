@@ -398,3 +398,4 @@ Automatisch geschrieben von tools\deploy.ps1 bei jeder Veröffentlichung.
 | 2026-12-14 11:12 | pdfmy-202612140924-v392 | 1.25.0 | fc7775519fc1537c… | 719/719 Tests bestanden, Probelauf bestanden | 2562 | Administrator | e0eb3434108e605f |
 | 2026-12-14 14:39 | pdfmy-202612141329-v393 | 1.25.0 | fc7775519fc1537c… | 723/723 Tests bestanden, Probelauf bestanden | 204 | Administrator | 91d5132868acbccd |
 | 2026-12-14 15:36 | pdfmy-202612141419-v394 | 1.25.0 | fc7775519fc1537c… | 726/726 Tests bestanden, Probelauf bestanden | 201 | Administrator | 310775131d3068e5 |
+| 2026-12-14 16:26 | pdfmy-202612141513-v395 | 1.25.0 | fc7775519fc1537c… | 735/735 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (außerhalb 8–16 Uhr): Fenster mit X und Tipp daneben, Menue im Fussbereich, Luecken nach pdfmy.ge; Freigabe GF 14.12.2026 | 206 | Administrator | 97bb0257a3079edd |
