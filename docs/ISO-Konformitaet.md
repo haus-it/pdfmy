@@ -22,6 +22,7 @@
 | EN 16931 (CEN) / XRechnung, ZUGFeRD | E-Rechnung | ✅ Lesen (Original wird unverändert archiviert) und Erstellen (ZUGFeRD-PDF, XRechnung 3.0 CII) | Tests `einvoice.test.js`, `einvoice-out.test.js`; KoSIT-Validator (Abschnitt 4) |
 | ISO 19005-3 (PDF/A-3b) | E-Rechnung mit eingebetteter XML (ZUGFeRD/Factur-X) | ✅ erfüllt | veraPDF 3b: PASS (Abschnitt 4) |
 | ISO 15489 / GoBD | Schriftgutverwaltung, Unveränderbarkeit | ✅ teilweise (SHA-256, Originalerhalt, Protokoll); kein WORM-Speicher | Abschnitt 2 (A.8.32), Maßnahme M5 |
+| ISO/IEC 25010:2023 | Produktqualität (Prüfraster für Verbesserungen) | ✅ ab app-v395 verbindlich: jede Änderung und jeder Lückenvergleich wird gegen die neun Merkmale geprüft (GF 14.12.2026) | Abschnitt 3a, Nachträge mit Merkmal |
 | ISO 9241-110 / EN 301 549 (WCAG 2.1 AA) | Bedienbarkeit, Barrierefreiheit Web | ✅ weitgehend erfüllt | axe-core 4.10: 0 Verstöße in 11 Ansichten (Hell, Dunkel, Handy), manuelle Tastaturprüfung; Erklärung zur Barrierefreiheit (pdfmy.de/barrierefreiheit.html) |
 
 **Hinweis zur Verschlüsselung:** Die verwendete Bibliothek bietet AES-256 nur in der veralteten Adobe-Revision 5 an (Passwort nur einmal mit SHA-256 gehasht). PDFMy nutzt deren Dateiverschlüsselung (AESV3, zufälliger 256-Bit-Dateischlüssel), berechnet die Passwort-Einträge U/UE/O/OE aber selbst nach ISO 32000-2 Revision 6 (iterierter Hash 2.B mit SHA-256/384/512, WebCrypto, `js/pdfcrypt.js`). Kennzeichnung als PDF 1.7 mit Adobe-Erweiterungsstufe 8 – lesbar in Acrobat/Reader ab X, pdf.js, Chrome, Edge, Firefox, macOS-Vorschau.
@@ -59,6 +60,24 @@
 Nachtrag 15.11.2026 (Unterlagen für Unternehmen und Behörden – app-v263): Software-Stückliste nach CycloneDX 1.5 (`download/pdfmy-sbom.cdx.json`, erzeugt von `tools/enterprise.js`; ISO 27001 A.5.21 Lieferkette, A.8.8 Schwachstellen). Prüfung am 15.11.2026: alle ausgelieferten Bibliotheken byteweise (SHA-256) gegen das npm-Paket der angegebenen Version verglichen – identisch bis auf `vendor/pdf-lib-crypt.min.js` (dokumentierte Korrektur vom 03.11.2026; Ursprungsfassung = @cantoo/pdf-lib 2.4.2, in der SBOM als „pedigree/unofficial“ gekennzeichnet); Lizenzangaben aus den package.json der Pakete übernommen (node-forge ist doppelt lizenziert: BSD-3-Clause oder GPL-2.0, genutzt unter BSD-3-Clause; Sprachdaten-Pakete MIT, Daten Apache-2.0); SBOM gegen das offizielle CycloneDX-1.5-Schema geprüft (gültig, Gegenprobe mit absichtlichen Fehlern erkannt). Meldeweg für Sicherheitslücken: `/.well-known/security.txt` nach RFC 9116 und Abschnitt „Sicherheitslücken melden“ auf `sicherheit.html` (A.5.24–A.5.26 Umgang mit Sicherheitsvorfällen, A.8.8). Gruppenrichtlinien-Vorlagen ADMX/ADML (de-DE, en-US) für `DisableUpdates` und `DisablePrinter` (A.8.9 Konfiguration), Aufbau mit Microsofts ADMX-Dateien abgeglichen, wohlgeformt. Steckbrief für IT-Sicherheit, Datenschutz und Beschaffung `sicherheit.html`: alle Angaben aus Quellcode bzw. bestehenden Nachweisen; nicht belegbare Aussagen (z. B. Serverstandort) bewusst weggelassen. Tests: `tests/enterprise.test.js`.
 
 Nachtrag 15.11.2026 (Rechtsprüfung – app-v263): Geltende Vorgaben mit Primärquellen in `docs/Rechtliche-Vorgaben.md` (ISO 27001 A.5.31 Rechtliche Anforderungen, A.5.34 Datenschutz). Umgesetzt: § 25 TDDDG – keine Speicherung im Browser für Werbe- oder Hinweiszwecke (DSK OH Digitale Dienste 1.2), Meldeprozess nach Art. 14 VO (EU) 2024/2847 in `docs/Schwachstellenmanagement.md` (A.5.24–A.5.28), vorsorgliche Kennzeichnung KI-erzeugter Inhalte (VO (EU) 2024/1689 Art. 50). Offene Punkte (ENISA-Konto, Supportzeitraum, NIS2-Gruppenzurechnung, Rolle nach KI-Verordnung, Versicherung) als Maßnahme M12 zur Entscheidung durch die Geschäftsführung.
+
+## 3a. ISO/IEC 25010:2023 – Prüfraster „Was lässt sich verbessern?“ (GF 14.12.2026)
+
+Vor jeder Veröffentlichung, bei jeder Fehlermeldung und bei jedem Vergleich mit Mitbewerbern oder Partnerfassungen (z. B. pdfmy.ge) wird geprüft, ob sich das Produkt in einem der neun Merkmale verbessern lässt. Gefundene Verbesserungen werden umgesetzt oder als offener Punkt mit Begründung festgehalten; der Nachtrag nennt das betroffene Merkmal.
+
+| Merkmal | Prüffrage | Typische Nachweise |
+|---|---|---|
+| Funktionale Eignung | Tut die Funktion vollständig und richtig, was der Nutzer erwartet? | Unit-Tests, Probelauf 9/9 |
+| Leistungseffizienz | Läuft es schnell und speicherschonend, auch auf schwachen Handys? | Messreihen im CHANGELOG, Speichergrenzen |
+| Kompatibilität | Funktioniert es in Chrome, Edge, Firefox, Safari, am Handy, mit Scannern und anderen Programmen? | Browser-Prüfung, Geräteliste |
+| Interaktionsfähigkeit (Bedienbarkeit) | Ist es ohne Anleitung bedienbar, kommt man überall wieder heraus, ist es barrierefrei? | Browser-Prüfung PC/Handy, axe-core |
+| Zuverlässigkeit | Verhält es sich bei Fehlern, Abbrüchen und beschädigten Dateien robust, ohne Datenverlust? | Fehlerfall-Tests |
+| Sicherheit | Bleiben Daten auf dem Gerät, sind Rechte minimal, keine neuen Verbindungen? | CSP, Abschnitt 2 |
+| Wartbarkeit | Ist der Code verständlich, getestet und ohne Doppelungen? | Testabdeckung, Kommentare |
+| Flexibilität (Übertragbarkeit) | Läuft es in allen Fassungen (pdfmy.de, eigene Server, Partner, Apps) und Sprachen? | Selbstbetrieb-Paket, i18n-Prüfung |
+| Schutz vor Schaden (Safety) | Kann eine Bedienung versehentlich Arbeit oder Dokumente vernichten? | Rückfragen, Wiederherstellen |
+
+Nachtrag 14.12.2026 (app-v395): Lückenvergleich mit pdfmy.ge nach diesem Raster. Interaktionsfähigkeit: ✕ und Tipp daneben in allen Fenstern, „Menü ☰“ am Handy, 16-px-Eingabefelder, fortlaufende Einrichtungsschritte. Schutz vor Schaden: Fenster mit Eingaben schließen bei Tipp daneben nicht. Leistungseffizienz/Zuverlässigkeit: Kameragröße nach Arbeitsspeicher, Volltextsuche räumt auf und liest beschädigte PDFs neu. Zuverlässigkeit: Doppeltipp und Schließen während der Aufnahme abgefangen. Funktionale Eignung: Scan-Ordner trennen, Lebenslauf-Dateiname in allen Schriften. Interaktionsfähigkeit (Barrierefreiheit): übersetzte Seitenbeschreibungen. Test: tests/v395-fenster-luecken.test.js.
 
 ## 3. ISO 9001:2015 – Qualitätsnachweise
 
