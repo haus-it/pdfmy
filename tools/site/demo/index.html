@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFMy – Vorführung für Beratungsstellen</title>
+<meta name="description" content="Klickbare Vorführung von PDFMy für Beratungsstellen, Jobcenter, AMS und RAV: Scannen, Lebenslauf, Bewerbungsmappe, Fristen und Briefe verstehen – kostenlos, ohne Upload.">
+<link rel="canonical" href="https://pdfmy.de/demo/">
+<link rel="icon" href="../icons/mentor-192.png">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(../vendor/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* VOICE: freundlich und sachlich wie ein gutes Beratungsgespräch – kurze Sätze, keine Fachsprache.
+   IDEA: die Demo verhält sich wie PDFMy selbst auf dem Beratungstisch: Kapitel wie Register einer Bewerbungsmappe.
+   PICTURE: je Kapitel ein Gerät (Laptop oder Handy) mit dem nachgebauten PDFMy-Bildschirm, zum Anklicken.
+   COLOUR and TYPE: PDFMy-Salbei #DDE5DC als Grund, Violett #4B2FBF als Akzent, Tinte #15141F; "Instrument Sans" 800/400.
+   LAYOUT: oben Marke, Land und Register; links Erklärung und Gesprächssatz, rechts der Bildschirm; unter 900px gestapelt. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#DDE5DC,#15141F);--ink:light-dark(#15141F,#ECEAF6);--muted:light-dark(#47485A,#B4B1C8);
+ --card:light-dark(#fff,#1E1C2B);--line:light-dark(#C3CEC2,#3D3A50);--acc:light-dark(#4B2FBF,#A99BFF);
+ --acc-ink:light-dark(#fff,#15141F);--soft:light-dark(#E9E6F8,#2D2850);--hi:light-dark(#FFF1A8,#5A4A00);
+ --ok:light-dark(#11734b,#6ee7b7);--red:light-dark(#c8102e,#f87171);--dev:light-dark(#23212F,#0B0A12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(4vw,14px);max-width:1320px;margin:auto}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1}.logo small{display:block;font:500 11px/1.4 "Instrument Sans",sans-serif;color:var(--muted);letter-spacing:0}
+.land{display:flex;gap:6px;margin-left:auto}
+.land button,.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600}
+.land button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,14px) 8px;max-width:1320px;margin:auto;scrollbar-width:thin}
+.tabs button{flex:none;border:0;background:none;padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px;min-height:40px}
+.tabs button[aria-current=step]{background:var(--card);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.tabs button.done{color:var(--ink)}
+main{max-width:1320px;margin:auto;padding:clamp(20px,3vw,44px) max(4vw,14px) 120px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}
+h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.025em;margin:6px 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:20px;margin:0 0 8px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 18px;max-width:60ch}
+.kap{font-weight:700;color:var(--acc);font-size:14px}
+ol.steps{list-style:none;padding:0;margin:0 0 18px;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 10px 42px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:#d7263d;color:#fff;font:700 14px/28px "Instrument Sans",sans-serif;text-align:center}
+.say{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.say b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.note{font-size:14px;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* Geräte */
+.laptop{background:var(--dev);border-radius:18px 18px 8px 8px;padding:12px 12px 16px;box-shadow:0 30px 60px -30px rgba(20,20,40,.55)}
+.laptop .scr{background:#f3f4f6;border-radius:6px;overflow:hidden;position:relative;color:#15141F;color-scheme:light}
+.laptop::after{content:"";display:block;height:10px;margin:12px -26px -16px;background:linear-gradient(#3b3950,#1c1b27);border-radius:0 0 14px 14px}
+.phone{width:min(330px,100%);margin:auto;background:var(--dev);border-radius:40px;padding:14px;box-shadow:0 30px 60px -30px rgba(20,20,40,.6)}
+.phone .scr{border-radius:28px;overflow:hidden;background:#0d0d12;color:#fff;position:relative;aspect-ratio:9/18}
+.shot{display:block;width:100%;height:auto}
+.crop{width:min(420px,100%);margin:auto;aspect-ratio:460/962;overflow:hidden;border-radius:14px;box-shadow:0 24px 50px -24px rgba(20,20,40,.55);background:#fff}
+.crop img{display:block;width:278.3%;margin:-3.9% 0 0 -89.1%}
+.seg{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+/* App-Nachbau */
+.app{font-size:14px;line-height:1.45;background:#e9eee8;padding:18px;min-height:420px;display:grid;place-items:start center}
+.dlg{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:18px 18px 14px;width:100%;max-width:560px;position:relative}
+.dlg h3{margin:0 0 6px;font-size:18px}
+.dlg p.h{margin:0 0 10px;color:#47485A;font-size:13px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.fl label{display:block;font-size:12px;color:#47485A;margin-bottom:2px}
+.fl input,.fl select,.fake{width:100%;border:1px solid #c9ccd4;border-radius:8px;padding:7px 9px;background:#fff;font-size:14px;min-height:36px;color:#15141F}
+.btn{border:1px solid #c9ccd4;background:#fff;border-radius:8px;padding:7px 12px;min-height:36px;font-weight:600;font-size:14px;color:#15141F}
+.btn.p{background:#4B2FBF;border-color:#4B2FBF;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.t th{background:#eef0ea;text-align:left;font-weight:700}
+.t th,.t td{padding:5px 6px;border-bottom:1px solid #e1e4dc;vertical-align:top}
+.t tr.new td{animation:flash 1.4s}
+@keyframes flash{from{background:#FFF1A8}to{background:transparent}}
+.paper{position:absolute;inset:8px;background:#fff;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:22px 24px;overflow:auto;font-size:12.5px;animation:up .35s ease-out}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.paper h4{font-size:16px;margin:0 0 4px}
+.sig{margin-top:26px;display:flex;gap:30px}.sig span{flex:1;border-top:1px solid #15141F;padding-top:3px;font-size:11px}
+.tag{display:inline-block;background:#E9E6F8;color:#4B2FBF;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+.letter{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;min-height:440px}
+.sheet{background:#fff;margin:14px;padding:18px 20px;font-size:12.5px;box-shadow:0 4px 18px rgba(0,0,0,.12);font-family:Georgia,serif;line-height:1.5}
+.sheet .abs{font-size:10px;color:#666;border-bottom:1px solid #ddd;margin-bottom:6px}
+.side{background:#fff;border-left:1px solid #dde1e7;padding:14px;font-size:13px}
+.side h5{font-size:11px;letter-spacing:.02em;margin:0 0 8px;color:#47485A}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-bottom:10px}.kv dt{color:#47485A}.kv dd{margin:0;font-weight:600}
+mark{background:transparent;color:inherit;transition:background .4s}
+.found mark{background:#FFF1A8;box-shadow:0 0 0 2px #FFF1A8}
+.out{margin-top:10px;background:#f3f1fd;border-radius:10px;padding:10px;font-size:13px;animation:up .3s}
+.res{border:2px solid #4B2FBF;border-radius:10px;padding:10px 12px;margin-top:10px;background:#fbfaff}
+.res strong{font-size:17px}.res ol{margin:6px 0 0;padding-left:20px}
+.res li{animation:up .35s both}.res li:nth-child(2){animation-delay:.25s}.res li:nth-child(3){animation-delay:.5s}
+/* Handy-Scan */
+.cam{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#5a5648,#2a2822 70%)}
+.cam .blatt{position:absolute;left:18%;top:20%;width:62%;height:52%;background:#f7f5ef;transform:rotate(-6deg) skew(-3deg);box-shadow:0 8px 20px rgba(0,0,0,.4);padding:10%}
+.cam .blatt i{display:block;height:5px;background:#bbb;margin:0 0 9px;border-radius:2px}
+.cam .rahmen{position:absolute;left:16%;top:18%;width:66%;height:56%;border:3px solid #34d399;border-radius:6px;transform:rotate(-6deg) skew(-3deg);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{border-color:#a7f3d0}}
+.cam .hint{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:13px}
+.cam .ausl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:66px;height:66px;border-radius:50%;border:5px solid #fff;background:#4B2FBF}
+.scanned{position:absolute;inset:0;background:#f3f4f6;color:#15141F;padding:16px;display:flex;flex-direction:column;gap:10px;animation:up .35s}
+.thumbs{display:flex;gap:8px}.thumbs div{flex:1;aspect-ratio:.71;background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:8px}
+.thumbs i{display:block;height:3px;background:#ccc;margin-bottom:5px}
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.start button{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;min-height:150px;display:flex;flex-direction:column;gap:4px}
+.start button:hover{border-color:var(--acc)}
+.start b{font-size:24px;font-weight:800}.start span{color:var(--muted);font-size:15px}
+.start em{font-style:normal;margin-top:auto;font-weight:700;color:var(--acc)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:5}
+.nav>div{max-width:1320px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px)}
+.nav button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700}
+.nav button:disabled{opacity:.45;cursor:default}.nav .next{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);margin-left:auto}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:360px}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.foot{font-size:13px;color:var(--muted);margin-top:28px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}.start button{min-height:0}.letter{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid #dde1e7}}
+@media(max-width:600px){.land{margin-left:0;width:100%}.land button{flex:1}.f2{grid-template-columns:minmax(0,1fr)}.app{padding:8px}.nav .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <div class="logo">PDFMy<small>Demo für Beratung · pdfmy.de</small></div>
+  <div class="land" role="group" aria-label="Land wählen">
+   <button data-l="DE" aria-pressed="false">Deutschland</button><button data-l="AT" aria-pressed="false">Österreich</button><button data-l="CH" aria-pressed="false">Schweiz</button>
+  </div>
+ </div>
+ <nav class="tabs" id="tabs" aria-label="Kapitel"></nav>
+</header>
+<main id="app"><h1>PDFMy – Demo für Beratung</h1><p class="lead">Die Demo lädt …</p></main>
+<div class="nav"><div>
+ <button id="prev">← <span class="lbl">Zurück</span></button>
+ <div class="prog" aria-hidden="true"><i id="pg"></i></div><span id="pos" class="note"></span>
+ <button id="next" class="next"><span class="lbl">Weiter</span> →</button>
+</div></div>
+<script src="demo.js"></script>
+</body>
+</html>

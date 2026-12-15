@@ -723,7 +723,7 @@ const ENT = require(path.join(ROOT, 'tools', 'enterprise.js'))({ write, zip: req
 fs.appendFileSync(path.join(OUT, '.htaccess'), ENT.htaccess);
 // Steckbrief für IT-Sicherheit, Datenschutz und Beschaffung – nur deutsch (Prüfunterlage wie die Rechtstexte), ohne Sprachwahl
 write('sicherheit.html', page('Sicherheit und Compliance', `
-<p><b>Für IT-Sicherheit, Datenschutzbeauftragte und Beschaffung in Unternehmen und Behörden.</b> Diese Seite fasst zusammen, was für die Freigabe von PDFMy geprüft wird. Verteilung und Richtlinien: <a href="firmen.html">PDFMy in Firmen verteilen</a>. Für Kommunen: Merkblatt <a href="merkblatt/PDFMy-Unterschriften-Behoerden.pdf">Unterschriftsabläufe ohne Cloud</a> (PDF, eine Seite).</p>
+<p><b>Für IT-Sicherheit, Datenschutzbeauftragte und Beschaffung in Unternehmen und Behörden.</b> Diese Seite fasst zusammen, was für die Freigabe von PDFMy geprüft wird. Verteilung und Richtlinien: <a href="firmen.html">PDFMy in Firmen verteilen</a>. Für Kommunen: Merkblatt <a href="merkblatt/PDFMy-Unterschriften-Behoerden.pdf">Unterschriftsabläufe ohne Cloud</a> (PDF, eine Seite). Für Jobcenter, AMS, RAV und Beratungsstellen: <a href="beratung.html">Vorführung, Merkblatt und alle Unterlagen</a>.</p>
 <h2>Auf einen Blick</h2>
 <table class="facts">
 <tr><th scope="row">Verarbeitung der Dokumente</th><td>ausschließlich auf dem Gerät (Browser bzw. pdfmy Scan auf 127.0.0.1) – kein Upload, auch nicht an uns</td></tr>
@@ -1012,6 +1012,10 @@ for (const f of fs.readdirSync(path.join(ROOT, 'i18n', 'site')).filter(f => /^[a
 write('presse.html', page('Presse', fs.readFileSync(path.join(ROOT, 'tools', 'site', 'presse.html'), 'utf8')));
 // Für Unterzeichnende (P3/V2, app-v379): Link aus jeder Anfrage-E-Mail – Ablauf am PC und Handy, echte Anfrage erkennen, Rechtsgültigkeit
 write('unterschreiben.html', page('Sie sollen etwas unterschreiben?', fs.readFileSync(path.join(ROOT, 'tools', 'site', 'unterschreiben.html'), 'utf8')));
+// Für Beratungsstellen und Behörden (waff-Termin 15.12.2026): Vorführung, Merkblatt und IT-Unterlagen unter einer festen Adresse
+write('beratung.html', page('Für Beratungsstellen und Behörden', fs.readFileSync(path.join(ROOT, 'tools', 'site', 'beratung.html'), 'utf8')));
+fs.cpSync(path.join(ROOT, 'tools', 'site', 'demo'), path.join(OUT, 'demo'), { recursive: true });   // Klickbare Vorführung DE/AT/CH (Skript als Datei wegen CSP, Bilder aus hilfe-bilder)
+{ const f = path.join(OUT, 'demo', 'index.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">`)); }
 fs.cpSync(path.join(ROOT, 'tools', 'site', 'presse'), path.join(OUT, 'presse'), { recursive: true });   // Pressetexte (Word) und Bilder
 fs.cpSync(path.join(ROOT, 'tools', 'site', 'hilfe-bilder'), path.join(OUT, 'hilfe-bilder'), { recursive: true });   // Bildschirmfotos der Hilfe (de/en, WebP)
 fs.cpSync(path.join(ROOT, 'tools', 'site', 'merkblatt'), path.join(OUT, 'merkblatt'), { recursive: true });   // Merkblatt für Bewerber in allen Sprachen (PDF + Übersicht) – erzeugt mit node tools/merkblatt/erzeugen.js
@@ -1026,6 +1030,7 @@ const SEO_PAGES = {
   'firmen.html': 'PDFMy in Firmen und Behörden verteilen: stille Installation per Intune oder SCCM, Gruppenrichtlinien mit ADMX-Vorlagen, SBOM – kostenlos, ohne Cloud.',
   'erweiterung.html': 'PDFs direkt in PDFMy öffnen: Browser-Erweiterung und Add-ins für Outlook, Word, Teams, Thunderbird, LibreOffice, ONLYOFFICE und Nextcloud.',
   'unterschreiben.html': 'Sie sollen eine PDF unterschreiben? So geht es kostenlos mit PDFMy am Computer und am Handy – ohne Anmeldung, die Datei bleibt auf Ihrem Gerät.',
+  'beratung.html': 'PDFMy für Jobcenter, AMS, RAV, Beratungsstellen und Behörden: klickbare Vorführung, Merkblatt in 47 Sprachen und Unterlagen für die IT – kostenlos, ohne Upload.',
   'presse.html': 'Pressebereich von PDFMy: Informationen, Bilder und Pressetexte zur kostenlosen PDF-Software aus Paderborn, die ohne Upload im Browser arbeitet.',
   'sicherheit.html': 'Sicherheit und Compliance von PDFMy: lokale Verarbeitung, Netzwerk und Ports, SBOM, NIS2, Cyberresilienz-Verordnung, DSGVO – Angaben für IT und Beschaffung.',
   'impressum.html': '', 'datenschutz.html': '', 'barrierefreiheit.html': '', 'nutzungsbedingungen.html': '',
@@ -1053,6 +1058,7 @@ Licence: PolyForm Noncommercial 1.0.0; use by government institutions and charit
 - [Hilfe und häufige Fragen](https://${site.domain}/hilfe.html)
 - [Scanner einrichten](https://${site.domain}/scanner.html) und [Geräteliste](https://${site.domain}/scanner-geraete.html)
 - [Für Firmen und Behörden](https://${site.domain}/firmen.html) und [Sicherheit und Compliance](https://${site.domain}/sicherheit.html)
+- [Für Beratungsstellen und Behörden](https://${site.domain}/beratung.html) mit [Vorführung](https://${site.domain}/demo/)
 - [Erweiterungen und Add-ins](https://${site.domain}/erweiterung.html)
 - [Presse](https://${site.domain}/presse.html)
 
@@ -1067,7 +1073,7 @@ copy('tools/site/google3c0638e01aa028c9.html', 'google3c0638e01aa028c9.html');
 copy('tools/site/melden.php', 'melden.php');   // Meldungen aus PDFMy direkt an pdfmy.de (app-v329, Entscheidung GF 22.11.2026)
 copy('tools/site/338cffd73ed849d192fa0f2825371a35.txt', '338cffd73ed849d192fa0f2825371a35.txt');   // IndexNow (Bing, Yandex, Seznam …): Schlüsseldatei – öffentlich gewollt, nicht entfernen; tools/deploy.py meldet geänderte Seiten   // Google Search Console: Inhaberschaft (nicht entfernen)
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://${site.domain}/</loc></url>\n  <url><loc>https://${site.domain}/hilfe.html</loc></url>\n  <url><loc>https://${site.domain}/scanner.html</loc></url>\n  <url><loc>https://${site.domain}/scanner-geraete.html</loc></url>\n  <url><loc>https://${site.domain}/erweiterung.html</loc></url>\n  <url><loc>https://${site.domain}/firmen.html</loc></url>\n  <url><loc>https://${site.domain}/werkzeuge.html</loc></url>\n  <url><loc>https://${site.domain}/presse.html</loc></url>\n  <url><loc>https://${site.domain}/merkblatt/</loc></url>\n  <url><loc>https://${site.domain}/unterschreiben.html</loc></url>\n  <url><loc>https://${site.domain}/sicherheit.html</loc></url>\n${tools.map(t => `  <url><loc>https://${site.domain}/${t.slug}.html</loc></url>\n`).join('')}</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://${site.domain}/</loc></url>\n  <url><loc>https://${site.domain}/hilfe.html</loc></url>\n  <url><loc>https://${site.domain}/scanner.html</loc></url>\n  <url><loc>https://${site.domain}/scanner-geraete.html</loc></url>\n  <url><loc>https://${site.domain}/erweiterung.html</loc></url>\n  <url><loc>https://${site.domain}/firmen.html</loc></url>\n  <url><loc>https://${site.domain}/werkzeuge.html</loc></url>\n  <url><loc>https://${site.domain}/presse.html</loc></url>\n  <url><loc>https://${site.domain}/merkblatt/</loc></url>\n  <url><loc>https://${site.domain}/unterschreiben.html</loc></url>\n  <url><loc>https://${site.domain}/sicherheit.html</loc></url>\n  <url><loc>https://${site.domain}/beratung.html</loc></url>\n  <url><loc>https://${site.domain}/demo/</loc></url>\n${tools.map(t => `  <url><loc>https://${site.domain}/${t.slug}.html</loc></url>\n`).join('')}</urlset>\n`);
 
 // ---------------- Interne Edition: pdfmy.de/mentor im Mentor-Group-CI, mit Passwortschutz ----------------
 // Gleicher Programmstand wie pdfmy.de, aber js/config.js der internen Version (Mentor-Theme). Bibliotheken und OCR-Daten

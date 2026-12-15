@@ -2,6 +2,14 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-15
+
+### PDFMy app-v397: Seite für Beratungsstellen und Behörden, Vorführung auf pdfmy.de
+- **Anlass:** Nach dem Gespräch mit dem waff (Wien) mussten Vorführung, Merkblatt und IT-Unterlagen einzeln zusammengesucht werden; die Vorführung lag nur als Datei vor.
+- **Neue Seite** `beratung.html` „Für Beratungsstellen und Behörden“: was PDFMy für Kundinnen und Kunden leistet, Merkblatt in 47 Sprachen, Hilfe, Presse und alle Unterlagen für die IT (Sicherheit, erster Besuch und Webfilter, Verteilung, eigener Server, Datenschutz, Barrierefreiheit) sowie Kontakt für eine Vorstellung.
+- **Vorführung** unter `pdfmy.de/demo/` (DE, AT, CH; direkt mit `#de`, `#at`, `#ch`): ohne Google Fonts und ohne Inline-Skript, damit sie unter der Sicherheitsrichtlinie (CSP) der Website läuft; Bilder aus der Hilfe statt eingebetteter Daten.
+- **Verweise:** Sicherheitsseite, Hilfe, Sitemap und `llms.txt` verweisen auf die neue Seite.
+
 ## 2026-12-14
 
 ### PDFMy app-v396: Erster Besuch ohne Binärdaten (Leitplanke 8), Georgisch wieder auf pdfmy.de ohne Weiterleitung
