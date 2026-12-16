@@ -16,7 +16,7 @@ declare(strict_types=1);
 
 const ADMIN_HASH = '613bac7a76ccfebd403b7ee7e655ed243861c6e16dd7c89019d09ad4ffb42f39';
 const MAX_BODY = 65536, MAX_TEXT = 60000, MAX_JE_STUNDE = 10, AUFBEWAHREN_TAGE = 90;
-/* Korrekturen von Partnern (korrektur.html, GF 16.12.2026): art 'korrektur' mit typ, Partner und Bereich – nur Text, keine Dateien. */
+/* Korrekturen von Partnern (korrektur-entwicklung.html, GF 16.12.2026): art 'korrektur' mit typ, Partner und Bereich – nur Text, keine Dateien. */
 const STATUS = ['neu', 'in Arbeit', 'in Prüfung', 'erledigt', 'kein Fehler', 'beantwortet'];
 
 $DIR = getenv('PDFMY_MELDUNGEN_DIR') ?: __DIR__ . '/meldungen';
@@ -62,8 +62,9 @@ function mailEingang(array $m): void {
   if (empty($m['email'])) return;
   $art = $m['art'] ?? '';
   $text = "Guten Tag,\n\nDanke für Ihre Unterstützung! " . ($art === 'korrektur' ? 'Ihre Korrektur' : ($art === 'idea' ? 'Ihr Verbesserungsvorschlag' : 'Ihr Fehlerbericht')) . " zu PDFMy ist angekommen.\n\n"
-    . "Meldung: {$m['id']}\n\nWir kümmern uns darum – meist noch am selben Tag. Sobald er erledigt ist, bekommen Sie eine kurze Nachricht. "
-    . "Den Stand sehen Sie auch in PDFMy unter „Problem melden“ → „Meine Meldungen“.\n\nViele Grüße\nIhr PDFMy-Team\nMentor GmbH, Am Hoppenhof 30a, 33104 Paderborn · https://pdfmy.de\n\n"
+    . "Meldung: {$m['id']}\n\nWir kümmern uns darum – meist noch am selben Tag. " . ($art === 'korrektur' ? 'Sobald sie' : 'Sobald er') . " erledigt ist, bekommen Sie eine kurze Nachricht. "
+    . ($art === 'korrektur' ? "Den Stand sehen Sie auf der Seite, von der Sie gesendet haben, unter „Ihre gesendeten Meldungen“.\n\n" : "Den Stand sehen Sie auch in PDFMy unter „Problem melden“ → „Meine Meldungen“.\n\n")
+    . "Viele Grüße\nIhr PDFMy-Team\nMentor GmbH, Am Hoppenhof 30a, 33104 Paderborn · https://pdfmy.de\n\n"
     . "(Diese Nachricht wurde automatisch gesendet, weil Sie bei Ihrer Meldung diese Adresse angegeben haben.)\n";
   mailSenden($m['email'], "Danke für Ihre Unterstützung – PDFMy-Meldung {$m['id']}", $text);
 }
@@ -76,13 +77,23 @@ function mailErledigt(array $m): bool {
 }
 
 // Begrenzung je Stunde: Kürzel aus Adresse + täglich wechselndem Zufallswert, nur im Arbeitsordner, nach 24 h gelöscht
-function begrenzen(string $DIR): bool {
+/* Spam-Schutz für Partner-Korrekturen (GF 16.12.2026) – ohne fremde Dienste und ohne CAPTCHA: einmaliges, signiertes
+   Formular-Zeichen (frühestens nach FORMULAR_MIN Sekunden, höchstens 24 h gültig), verstecktes Lockfeld, Grenze für Links,
+   keine doppelten Meldungen binnen 24 h, eigene Grenze je Stunde. Die normale Fehlermeldung aus der App ist davon nicht betroffen. */
+const MAX_LINKS = 20;
+function formularGeheim(string $DIR): string {
+  $f = "$DIR/.rate/formular-geheim"; if (!is_dir("$DIR/.rate")) @mkdir("$DIR/.rate", 0700, true);
+  if (!is_file($f)) file_put_contents($f, bin2hex(random_bytes(32)), LOCK_EX);
+  return (string)file_get_contents($f);
+}
+function formularMin(): int { $v = getenv('PDFMY_FORMULAR_MIN'); return $v === false || $v === '' ? 5 : max(0, (int)$v); }
+function begrenzen(string $DIR, string $topf = 'z'): bool {   // eigener Topf je Meldeweg: App ('z') und Partner-Korrekturen ('k') bremsen sich nicht gegenseitig
   $r = "$DIR/.rate"; if (!is_dir($r)) @mkdir($r, 0700, true);
   $salzDatei = "$r/salz-" . gmdate('Ymd');
   if (!is_file($salzDatei)) { foreach (glob("$r/salz-*") ?: [] as $alt) @unlink($alt); file_put_contents($salzDatei, bin2hex(random_bytes(16))); }
-  foreach (glob("$r/z-*") ?: [] as $z) if (filemtime($z) < time() - 86400) @unlink($z);
+  foreach (array_merge(glob("$r/z-*") ?: [], glob("$r/k-*") ?: [], glob("$r/d-*") ?: [], glob("$r/f-*") ?: []) as $z) if (filemtime($z) < time() - 86400) @unlink($z);
   $kuerzel = hash('sha256', file_get_contents($salzDatei) . ($_SERVER['REMOTE_ADDR'] ?? ''));
-  $f = "$r/z-" . substr($kuerzel, 0, 24) . '-' . gmdate('YmdH');
+  $f = "$r/$topf-" . substr($kuerzel, 0, 24) . '-' . gmdate('YmdH');
   $n = (int)@file_get_contents($f) + 1; file_put_contents($f, (string)$n, LOCK_EX);
   return $n <= MAX_JE_STUNDE;
 }
@@ -133,6 +144,12 @@ if (isset($_GET['admin'])) {
   antwort(400, ['ok' => false]);
 }
 
+/* ---------- Formular-Zeichen für korrektur-entwicklung.html ---------- */
+if ($methode === 'GET' && isset($_GET['formular'])) {
+  $t = (string)time(); $n = bin2hex(random_bytes(8));
+  antwort(200, ['ok' => true, 'formular' => "$t.$n." . hash_hmac('sha256', "formular:$t:$n", formularGeheim($DIR))]);
+}
+
 /* ---------- Stand einer eigenen Meldung abfragen ---------- */
 if ($methode === 'GET') {
   $id = (string)($_GET['id'] ?? ''); $t = (string)($_GET['t'] ?? '');
@@ -149,11 +166,29 @@ if (strlen($roh) > MAX_BODY) antwort(413, ['ok' => false, 'fehler' => 'zu groß'
 $ein = json_decode($roh, true);
 if (!is_array($ein)) antwort(400, ['ok' => false, 'fehler' => 'ungültig']);
 $korrektur = ($ein['art'] ?? '') === 'korrektur';
+// Korrekturen nur mit Bestätigung eines Menschen im Formular (GF 16.12.2026) – kein automatischer Versand
+if ($korrektur && ($ein['bestaetigt'] ?? false) !== true) antwort(400, ['ok' => false, 'fehler' => 'bestaetigung']);
+$doppelt = '';
+if ($korrektur) {
+  if (trim((string)($ein['webseite'] ?? '')) !== '') antwort(400, ['ok' => false, 'fehler' => 'spam']);   // Lockfeld: Menschen sehen es nicht
+  [$fz, $fn, $fs] = array_pad(explode('.', (string)($ein['formular'] ?? ''), 3), 3, '');
+  if (!ctype_digit($fz) || !ctype_xdigit($fn) || !hash_equals(hash_hmac('sha256', "formular:$fz:$fn", formularGeheim($DIR)), $fs)) antwort(400, ['ok' => false, 'fehler' => 'formular']);
+  $alter = time() - (int)$fz;
+  if ($alter < formularMin()) antwort(400, ['ok' => false, 'fehler' => 'zu schnell']);
+  if ($alter > 86400) antwort(400, ['ok' => false, 'fehler' => 'formular abgelaufen']);
+  $benutzt = "$DIR/.rate/f-" . substr($fs, 0, 32);
+  if (is_file($benutzt)) antwort(400, ['ok' => false, 'fehler' => 'formular benutzt']);
+  touch($benutzt);
+  if (preg_match_all('~https?://~i', (string)($ein['text'] ?? '')) > MAX_LINKS) antwort(400, ['ok' => false, 'fehler' => 'spam']);
+  $doppelt = "$DIR/.rate/d-" . substr(hash('sha256', (string)($ein['text'] ?? '')), 0, 32);
+  if (is_file($doppelt) && filemtime($doppelt) > time() - 86400) antwort(409, ['ok' => false, 'fehler' => 'doppelt']);
+}
 $text = sauber((string)($ein['text'] ?? ''), MAX_TEXT);
 if (mb_strlen($text) < 10) antwort(400, ['ok' => false, 'fehler' => 'leer']);
 $email = trim((string)($ein['email'] ?? ''));
 if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 200)) antwort(400, ['ok' => false, 'fehler' => 'email']);
-if (!begrenzen($DIR)) antwort(429, ['ok' => false, 'fehler' => 'zu viele']);
+if (!begrenzen($DIR, $korrektur ? 'k' : 'z')) antwort(429, ['ok' => false, 'fehler' => 'zu viele']);
+if ($doppelt !== '') touch($doppelt);
 $token = bin2hex(random_bytes(16));
 $m = ['id' => neueId($DIR), 'token' => hash('sha256', $token), 'eingang' => gmdate('c'), 'art' => $korrektur ? 'korrektur' : (($ein['art'] ?? '') === 'idea' ? 'idea' : 'bug'),
   'betreff' => sauber((string)($ein['betreff'] ?? ''), 200), 'text' => $text, 'email' => $email, 'app' => sauber((string)($ein['app'] ?? ''), 60),

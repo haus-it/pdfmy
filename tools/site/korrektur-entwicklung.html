@@ -16,6 +16,9 @@
 .nurBug,.nurIdee,.nurText,.nurCode{display:none}
 .kf[data-art="bug"] .nurBug,.kf[data-art="idea"] .nurIdee,.kf[data-art="text"] .nurText,.kf[data-art="code"] .nurCode{display:grid}
 .kdev{border:1px solid var(--line,#bbb);border-radius:8px;padding:10px 14px}
+.klock{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.kf .kbest{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.kf .kbest input{width:auto;margin-top:4px}
 .kdev summary{cursor:pointer;padding:4px 0}
 .kdevin{margin-top:10px}
 .kcode{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg,#f6f6f6);border:1px solid var(--line,#bbb);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre;max-height:320px;margin:0}
@@ -26,27 +29,14 @@
 <p><b>Für Partnerfassungen, Übersetzer und Entwickler</b> (z. B. pdfmy.ge): Fehler, Verbesserungen, Textkorrekturen und Code-Beiträge gehen hier direkt an das PDFMy-Team und werden dort bearbeitet. Je genauer die Angaben, desto schneller die Lösung. Alles wird als reiner Text gesendet – bitte keine persönlichen Daten, Zugangsdaten oder Inhalte echter Dokumente.<br><small>For partner editions, translators and developers: bugs, improvements, text corrections and code contributions go straight to the PDFMy team.</small></p>
 
 <details class="kdev" id="kKi">
-<summary><b>Mit KI-Assistent ausfüllen oder direkt senden</b> <small>(For AI assistants and scripts)</small></summary>
+<summary><b>Mit KI-Assistent ausfüllen</b> <small>(For AI assistants)</small></summary>
 <div class="kf kdevin">
-<p><b>Weg 1 – Vorlage:</b> Vorlage kopieren, vom KI-Assistenten ausfüllen lassen, das Ergebnis unten einfügen und „Übernehmen“ wählen. Das Formular wird damit gefüllt; prüfen und dann „Direkt senden“.</p>
+<p>Vorlage kopieren, vom KI-Assistenten ausfüllen lassen, das Ergebnis unten einfügen und „Übernehmen“ wählen. Das Formular wird damit gefüllt. <b>Senden kann nur ein Mensch:</b> Angaben prüfen, bestätigen und „Direkt senden“ wählen.</p>
 <p><button type="button" id="kVorlageKopieren">Vorlage kopieren</button> <span id="kVorlageOk" class="hinweis" role="status"></span></p>
 <pre class="kcode" id="kVorlage"></pre>
 <label>Ausgefüllte Vorlage einfügen
 <textarea id="kEinfuegen" class="mono" spellcheck="false"></textarea></label>
 <p><button type="button" id="kUebernehmen">Übernehmen</button> <span id="kUebernehmenOk" class="hinweis" role="status"></span></p>
-<p><b>Weg 2 – direkt per Schnittstelle</b> (für Skripte und KI-Werkzeuge mit Internetzugang): <code>POST https://pdfmy.de/melden.php</code> mit <code>Content-Type: application/json</code>. Antwort: <code>{"ok":true,"id":"2026-0042","token":"…"}</code>. Stand abfragen: <code>GET https://pdfmy.de/melden.php?id=&lt;id&gt;&amp;t=&lt;token&gt;</code>. Nur Text, keine Dateien. Grenzen: Text bis 60 000 Zeichen, höchstens 10 Meldungen je Stunde. Längere Patches bitte auf mehrere Meldungen verteilen.</p>
-<pre class="kcode" id="kApiBeispiel">{
-  "art": "korrektur",
-  "typ": "bug",
-  "betreff": "[Fehler] Funktionssuche schließt am Handy nicht",
-  "partner": "pdfmy.ge",
-  "bereich": "Funktionssuche (js/pro.js)",
-  "app": "app-v397",
-  "sprache": "ka",
-  "text": "Schritte zum Nachstellen:\n1. …\n\nWas passiert:\n…\n\nWas sollte passieren:\n…\n\nGerät/Browser: …\nBasis (Git): …\nPrüfung: …",
-  "email": ""
-}</pre>
-<p class="hinweis"><code>typ</code>: <code>bug</code> (Fehler), <code>idea</code> (Verbesserung), <code>text</code> (Übersetzung oder Text), <code>code</code> (Code-Beitrag). Pflicht sind <code>art</code> und <code>text</code> (mindestens 10 Zeichen); alles andere hilft bei der Bearbeitung. Keine Zugangsdaten, persönlichen Daten oder echten Dokumente senden.</p>
 </div>
 </details>
 
@@ -129,6 +119,10 @@
 <label>E-Mail für die Rückmeldung <small>(freiwillig – wir schreiben, wenn es erledigt ist)</small>
 <input type="email" id="kEmail" maxlength="200" autocomplete="email"></label>
 
+<div class="klock" aria-hidden="true"><label>Webseite (bitte leer lassen) <input id="kWebseite" name="webseite" tabindex="-1" autocomplete="off"></label></div>
+
+<label class="kbest"><input type="checkbox" id="kBestaetigt" required> Ich habe die Angaben selbst geprüft und sende sie als Mensch ab – nicht automatisch durch ein Programm oder eine KI.</label>
+
 <p class="hinweis">Gespeichert wird nur, was Sie hier eingeben – ohne IP-Adresse. Erledigte Meldungen löschen wir nach 90 Tagen. <a href="datenschutz.html">Datenschutz</a></p>
 <button type="submit" id="kSenden">Direkt senden</button>
 </form>
@@ -137,4 +131,4 @@
 <h2>Ihre gesendeten Meldungen</h2>
 <p class="hinweis" id="kKeine">Auf diesem Gerät wurde noch nichts gesendet.</p>
 <ul id="kListe"></ul>
-<script src="korrektur.js"></script>
+<script src="korrektur-entwicklung.js"></script>

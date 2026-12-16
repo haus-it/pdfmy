@@ -4,7 +4,13 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-16
 
-### PDFMy app-v398: Meldeweg für Partner und Entwickler (korrektur.html)
+### PDFMy app-v399: Meldeweg heißt jetzt korrektur-entwicklung.html
+- Die Seite für Partner und Entwickler liegt unter `pdfmy.de/korrektur-entwicklung.html`; die Adresse `korrektur.html` aus app-v398 gibt es nicht mehr. Weiterhin nur per Link, nicht in Suchmaschinen, rein textbasiert.
+- **Senden nur durch einen Menschen:** Pflicht-Häkchen „selbst geprüft“; eine KI darf nur die Vorlage ausfüllen. Ohne Bestätigung nimmt der Server nichts an; die Anleitung für automatischen Versand ist entfernt.
+- **Spam-Schutz ohne fremde Dienste und ohne CAPTCHA:** einmaliges, signiertes Formular-Zeichen (frühestens nach 5 s, höchstens 24 h gültig), verstecktes Lockfeld, höchstens 20 Links, keine doppelte Meldung binnen 24 h.
+- **Getrennt von „Problem melden“:** Partner-Korrekturen haben eine eigene Grenze von 10 je Stunde und eine eigene Eingangs-Mail; die normale Fehlermeldung aus der App bleibt unverändert und wird davon nicht gebremst.
+
+### PDFMy app-v398: Meldeweg für Partner und Entwickler (korrektur.html, ab app-v399 korrektur-entwicklung.html)
 - **Neue Seite** `pdfmy.de/korrektur.html` für Partnerfassungen (z. B. pdfmy.ge), Übersetzer und Entwickler: Fehler, Verbesserungen, Textkorrekturen und Code-Beiträge gehen direkt ins Meldesystem von pdfmy.de.
 - **Genaue Angaben je Art:** Schritte zum Nachstellen, Ist und Soll, Nutzen und Vorschlag, bisheriger und richtiger Text; für Entwickler Git-Basis, Dateien und Zeilen, Konsole/Stacktrace, Patch, Testfall und Auswirkungen; Gerät, Version und Sprache. Gesendete Meldungen und ihr Stand stehen unter dem Formular.
 - **Für KI-Assistenten:** Vorlage kopieren, vom Assistenten ausfüllen lassen, einfügen und übernehmen; dazu die Schnittstelle `POST /melden.php` mit JSON-Beispiel (`typ`: bug, idea, text, code).

@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Mentor GmbH, Paderborn (https://mentor-group.de) – PDFMy, https://pdfmy.de
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Korrekturen und Meldungen von Partnern (korrektur.html, GF 16.12.2026) → melden.php mit art 'korrektur'.
+// Korrekturen und Meldungen von Partnern (korrektur-entwicklung.html, GF 16.12.2026) → melden.php mit art 'korrektur'.
+// Senden nur durch einen Menschen (GF 16.12.2026): Pflicht-Häkchen „selbst geprüft“; eine KI darf nur die Vorlage ausfüllen.
 // Gesendete Meldungen (Nummer und Abfrage-Token) merkt sich nur dieser Browser, um den Stand anzuzeigen.
 'use strict';
 {
@@ -51,9 +52,14 @@
   }
   $('#kUebernehmen').addEventListener('click', () => {
     const n = uebernehmen($('#kEinfuegen').value);
-    $('#kUebernehmenOk').textContent = n ? `${n} Felder übernommen – bitte prüfen und dann „Direkt senden“.` : 'Keine Felder erkannt – bitte die Überschriften der Vorlage beibehalten.';
+    $('#kUebernehmenOk').textContent = n ? `${n} Felder übernommen – bitte prüfen, bestätigen und dann „Direkt senden“.` : 'Keine Felder erkannt – bitte die Überschriften der Vorlage beibehalten.';
     if (n) $('#kTitel').focus();
   });
+
+  // Spam-Schutz: einmaliges Formular-Zeichen vom Server (gilt frühestens nach 5 s), Lockfeld „webseite“ bleibt leer
+  let formular = '';
+  const zeichenHolen = () => fetch('melden.php?formular=1', { cache: 'no-store' }).then(r => r.json()).then(d => { formular = d.formular || ''; }).catch(() => { formular = ''; });
+  zeichenHolen();
 
   form.addEventListener('change', e => { if (e.target.name === 'kArt') { form.dataset.art = art(); if (art() === 'code') $('#kDev').open = true; } });
 
@@ -85,6 +91,7 @@
     if (a === 'code' && !wert('#kCodeZweck')) return 'Bitte beschreiben, was der Beitrag ändert und warum.';
     if (a === 'code' && !wert('#kPatch')) return 'Bitte den Patch als Text einfügen.';
     if (bericht().length > MAX_TEXT) return 'Die Meldung ist zu lang (höchstens 60 000 Zeichen) – bitte auf mehrere Meldungen verteilen.';
+    if (!$('#kBestaetigt').checked) return 'Bitte bestätigen, dass Sie die Angaben selbst geprüft haben und als Mensch absenden.';
     const mail = wert('#kEmail'); if (mail && !$('#kEmail').checkValidity()) return 'Die E-Mail-Adresse ist ungültig.';
     return '';
   }
@@ -95,13 +102,13 @@
     btn.disabled = true; zeige('Wird gesendet …');
     try {
       const body = { art: 'korrektur', typ: art(), betreff: `[${ARTEN[art()]}] ${wert('#kTitel')}`, text: bericht(), email: wert('#kEmail'),
-        app: wert('#kVersion'), sprache: wert('#kSprache'), partner: wert('#kPartner'), bereich: wert('#kBereich') };
+        app: wert('#kVersion'), sprache: wert('#kSprache'), partner: wert('#kPartner'), bereich: wert('#kBereich'), bestaetigt: true, formular, webseite: $('#kWebseite').value };
       const r = await fetch('melden.php', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.ok) throw new Error(r.status === 429 ? 'Zu viele Meldungen in kurzer Zeit – bitte in einer Stunde erneut senden.' : r.status === 413 ? 'Die Meldung ist zu lang – bitte auf mehrere Meldungen verteilen.' : 'Senden ist gerade nicht möglich. Bitte später erneut versuchen.');
+      if (!r.ok || !d.ok) { zeichenHolen(); throw new Error(d.fehler === 'zu schnell' ? 'Bitte einen Moment warten und erneut senden.' : d.fehler === 'doppelt' ? 'Diese Meldung ist schon angekommen.' : /^formular/.test(d.fehler || '') ? 'Die Seite war zu lange offen – bitte erneut senden.' : r.status === 429 ? 'Zu viele Meldungen in kurzer Zeit – bitte in einer Stunde erneut senden.' : r.status === 413 ? 'Die Meldung ist zu lang – bitte auf mehrere Meldungen verteilen.' : 'Senden ist gerade nicht möglich. Bitte später erneut versuchen.'); }
       merke({ id: d.id, t: d.token, titel: body.betreff, datum: new Date().toLocaleDateString('de-DE') });
       zeige(`<b>Danke! Ihre Meldung ${esc(d.id)} ist angekommen.</b> Wir bearbeiten sie und melden uns, wenn sie erledigt ist. Den Stand sehen Sie unten.`);
-      form.reset(); form.dataset.art = 'bug'; $('#kDev').open = false; liste();
+      zeichenHolen(); form.reset(); form.dataset.art = 'bug'; $('#kDev').open = false; liste();
     } catch (err) { zeige(esc(err.message || String(err)), true); }
     finally { btn.disabled = false; }
   });
