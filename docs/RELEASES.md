@@ -403,3 +403,4 @@ Automatisch geschrieben von tools\deploy.ps1 bei jeder Veröffentlichung.
 | 2026-12-16 03:04 | pdfmy-202612160147-v397 | 1.25.0 | fc7775519fc1537c… | 742/742 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (außerhalb 8–16 Uhr): Seite fuer Beratungsstellen und Vorfuehrung /demo/; Freigabe GF 16.12.2026 | 208 | Administrator | 68fb0c3106a8c8e8 |
 | 2026-12-16 14:55 | pdfmy-202612161347-v398 | 1.25.0 | fc7775519fc1537c… | 745/745 Tests bestanden, Probelauf bestanden | 64 | Administrator | 2c432f62a2df913e |
 | 2026-12-16 15:20 | pdfmy-202612161412-v399 | 1.25.0 | fc7775519fc1537c… | 745/745 Tests bestanden, Probelauf bestanden | 64 | Administrator | 64e6f24cbc75f990 |
+| 2026-12-16 16:04 | pdfmy-202612161448-v400 | 1.25.0 | fc7775519fc1537c… | 746/746 Tests bestanden, Probelauf bestanden | 62 | Administrator | 55db4136405d33f1 |
