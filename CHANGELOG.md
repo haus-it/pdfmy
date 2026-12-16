@@ -2,6 +2,17 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-16
+
+### PDFMy app-v398: Meldeweg für Partner und Entwickler (korrektur.html)
+- **Neue Seite** `pdfmy.de/korrektur.html` für Partnerfassungen (z. B. pdfmy.ge), Übersetzer und Entwickler: Fehler, Verbesserungen, Textkorrekturen und Code-Beiträge gehen direkt ins Meldesystem von pdfmy.de.
+- **Genaue Angaben je Art:** Schritte zum Nachstellen, Ist und Soll, Nutzen und Vorschlag, bisheriger und richtiger Text; für Entwickler Git-Basis, Dateien und Zeilen, Konsole/Stacktrace, Patch, Testfall und Auswirkungen; Gerät, Version und Sprache. Gesendete Meldungen und ihr Stand stehen unter dem Formular.
+- **Für KI-Assistenten:** Vorlage kopieren, vom Assistenten ausfüllen lassen, einfügen und übernehmen; dazu die Schnittstelle `POST /melden.php` mit JSON-Beispiel (`typ`: bug, idea, text, code).
+- **Rein textbasiert:** kein Datei-Upload (Sicherheit); Patches als Text, bis 60 000 Zeichen.
+- **Nur per Link:** nirgends verlinkt, `noindex`, `X-Robots-Tag`, Sperre in `robots.txt`, nicht in Sitemap und `llms.txt`.
+- **Empfang:** `melden.php` nimmt die Art `korrektur` mit Typ, Partner und Bereich an; mitgeschickte Dateien werden verworfen.
+- **Test:** `tests/korrektur.test.js` (Annahme, keine Dateien, Grenzen, Sperre für Suchmaschinen, keine Links, Vorlage und Beispiel).
+
 ## 2026-12-15
 
 ### PDFMy app-v397: Seite für Beratungsstellen und Behörden, Vorführung auf pdfmy.de

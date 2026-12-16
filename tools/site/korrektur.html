@@ -1,0 +1,140 @@
+<style>
+.kf{display:grid;gap:14px;max-width:760px}
+.kf label{display:grid;gap:4px;font-weight:600}
+.kf label small,.kf .hinweis{font-weight:400;color:var(--muted,#555)}
+.kf input,.kf select,.kf textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line,#bbb);border-radius:8px;background:var(--bg,#fff);color:inherit;width:100%;box-sizing:border-box}
+.kf textarea{min-height:96px;resize:vertical}
+.kf .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kf fieldset{border:1px solid var(--line,#bbb);border-radius:8px;padding:10px 14px}
+.kf fieldset label{display:flex;gap:8px;align-items:center;font-weight:400;padding:4px 0}
+.kf fieldset input{width:auto}
+.kf button{justify-self:start;background:var(--accent,#4B2FBF);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.kf button:disabled{opacity:.5;cursor:default}
+.kerg{border-inline-start:4px solid var(--accent,#4B2FBF);padding:6px 14px;margin:16px 0}
+.kerg.fehler{border-color:#c8102e}
+#kListe{padding-inline-start:20px}
+.nurBug,.nurIdee,.nurText,.nurCode{display:none}
+.kf[data-art="bug"] .nurBug,.kf[data-art="idea"] .nurIdee,.kf[data-art="text"] .nurText,.kf[data-art="code"] .nurCode{display:grid}
+.kdev{border:1px solid var(--line,#bbb);border-radius:8px;padding:10px 14px}
+.kdev summary{cursor:pointer;padding:4px 0}
+.kdevin{margin-top:10px}
+.kcode{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg,#f6f6f6);border:1px solid var(--line,#bbb);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre;max-height:320px;margin:0}
+#kKi{margin-bottom:16px}
+.kdevin button{background:none;color:var(--accent,#4B2FBF);border:2px solid var(--accent,#4B2FBF);padding:8px 16px}
+.kf textarea.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:14px;min-height:120px}
+</style>
+<p><b>Für Partnerfassungen, Übersetzer und Entwickler</b> (z. B. pdfmy.ge): Fehler, Verbesserungen, Textkorrekturen und Code-Beiträge gehen hier direkt an das PDFMy-Team und werden dort bearbeitet. Je genauer die Angaben, desto schneller die Lösung. Alles wird als reiner Text gesendet – bitte keine persönlichen Daten, Zugangsdaten oder Inhalte echter Dokumente.<br><small>For partner editions, translators and developers: bugs, improvements, text corrections and code contributions go straight to the PDFMy team.</small></p>
+
+<details class="kdev" id="kKi">
+<summary><b>Mit KI-Assistent ausfüllen oder direkt senden</b> <small>(For AI assistants and scripts)</small></summary>
+<div class="kf kdevin">
+<p><b>Weg 1 – Vorlage:</b> Vorlage kopieren, vom KI-Assistenten ausfüllen lassen, das Ergebnis unten einfügen und „Übernehmen“ wählen. Das Formular wird damit gefüllt; prüfen und dann „Direkt senden“.</p>
+<p><button type="button" id="kVorlageKopieren">Vorlage kopieren</button> <span id="kVorlageOk" class="hinweis" role="status"></span></p>
+<pre class="kcode" id="kVorlage"></pre>
+<label>Ausgefüllte Vorlage einfügen
+<textarea id="kEinfuegen" class="mono" spellcheck="false"></textarea></label>
+<p><button type="button" id="kUebernehmen">Übernehmen</button> <span id="kUebernehmenOk" class="hinweis" role="status"></span></p>
+<p><b>Weg 2 – direkt per Schnittstelle</b> (für Skripte und KI-Werkzeuge mit Internetzugang): <code>POST https://pdfmy.de/melden.php</code> mit <code>Content-Type: application/json</code>. Antwort: <code>{"ok":true,"id":"2026-0042","token":"…"}</code>. Stand abfragen: <code>GET https://pdfmy.de/melden.php?id=&lt;id&gt;&amp;t=&lt;token&gt;</code>. Nur Text, keine Dateien. Grenzen: Text bis 60 000 Zeichen, höchstens 10 Meldungen je Stunde. Längere Patches bitte auf mehrere Meldungen verteilen.</p>
+<pre class="kcode" id="kApiBeispiel">{
+  "art": "korrektur",
+  "typ": "bug",
+  "betreff": "[Fehler] Funktionssuche schließt am Handy nicht",
+  "partner": "pdfmy.ge",
+  "bereich": "Funktionssuche (js/pro.js)",
+  "app": "app-v397",
+  "sprache": "ka",
+  "text": "Schritte zum Nachstellen:\n1. …\n\nWas passiert:\n…\n\nWas sollte passieren:\n…\n\nGerät/Browser: …\nBasis (Git): …\nPrüfung: …",
+  "email": ""
+}</pre>
+<p class="hinweis"><code>typ</code>: <code>bug</code> (Fehler), <code>idea</code> (Verbesserung), <code>text</code> (Übersetzung oder Text), <code>code</code> (Code-Beitrag). Pflicht sind <code>art</code> und <code>text</code> (mindestens 10 Zeichen); alles andere hilft bei der Bearbeitung. Keine Zugangsdaten, persönlichen Daten oder echten Dokumente senden.</p>
+</div>
+</details>
+
+<form class="kf" id="kForm" data-art="bug" novalidate>
+<div class="zwei">
+<label>Fassung / Partner
+<select id="kPartner"><option value="pdfmy.ge">pdfmy.ge (Georgien)</option><option value="pdfmy.de">pdfmy.de</option><option value="andere">andere Fassung</option><option value="entwicklung">Entwicklung (Quellcode, GitHub)</option></select></label>
+<label>Ihr Name oder Ihre Kennung <small>(z. B. „Davit – Job Assistant“)</small>
+<input id="kName" maxlength="80" autocomplete="name"></label>
+</div>
+
+<fieldset><legend>Art</legend>
+<label><input type="radio" name="kArt" value="bug" checked> Fehler (Bug)</label>
+<label><input type="radio" name="kArt" value="idea"> Verbesserung</label>
+<label><input type="radio" name="kArt" value="text"> Übersetzung oder Text</label>
+<label><input type="radio" name="kArt" value="code"> Code-Beitrag (Patch oder Textvergleich)</label>
+</fieldset>
+
+<label>Kurzer Titel <small>(eine Zeile)</small>
+<input id="kTitel" maxlength="150" required></label>
+
+<div class="zwei">
+<label>Betroffen <small>(Seite, Funktion oder Datei, z. B. „Funktionssuche“, js/letter.js)</small>
+<input id="kBereich" maxlength="200"></label>
+<label>Version <small>(z. B. app-v397 oder Git-Stand)</small>
+<input id="kVersion" maxlength="60"></label>
+</div>
+<div class="zwei">
+<label>Gerät, System und Browser <small>(z. B. iPhone 15, iOS 18, Safari)</small>
+<input id="kGeraet" maxlength="150"></label>
+<label>Sprache der Oberfläche <small>(z. B. ka, de)</small>
+<input id="kSprache" maxlength="10"></label>
+</div>
+
+<label class="nurBug">Schritte zum Nachstellen <small>(nummeriert, so dass wir den Fehler selbst sehen)</small>
+<textarea id="kSchritte" placeholder="1. Seite öffnen&#10;2. …&#10;3. …"></textarea></label>
+<label class="nurBug">Was passiert? <small>(tatsächliches Ergebnis, Fehlermeldung wörtlich)</small>
+<textarea id="kIst"></textarea></label>
+<label class="nurBug">Was sollte passieren? <small>(erwartetes Ergebnis)</small>
+<textarea id="kSoll"></textarea></label>
+
+<label class="nurIdee">Was soll besser werden – und für wen? <small>(Nutzen, Anlass)</small>
+<textarea id="kNutzen"></textarea></label>
+<label class="nurIdee">Vorschlag zur Umsetzung <small>(Ablauf, Texte, ggf. Code)</small>
+<textarea id="kVorschlag"></textarea></label>
+
+<label class="nurText">Wo steht der Text? <small>(Seite, Knopf oder Schlüssel)</small>
+<input id="kTextOrt" maxlength="200"></label>
+<label class="nurText">Bisheriger Text
+<textarea id="kTextAlt"></textarea></label>
+<label class="nurText">Richtiger Text
+<textarea id="kTextNeu"></textarea></label>
+
+<label class="nurCode">Was ändert der Beitrag und warum?
+<textarea id="kCodeZweck"></textarea></label>
+
+<details class="kdev" id="kDev">
+<summary><b>Für Entwicklerinnen und Entwickler</b> <small>(freiwillig – hilft uns, schnell und sicher zu übernehmen)</small></summary>
+<div class="kf kdevin">
+<div class="zwei">
+<label>Git-Stand oder Basis <small>(Commit, Tag oder Version, auf die sich der Beitrag bezieht)</small>
+<input id="kBasis" maxlength="80" spellcheck="false"></label>
+<label>Betroffene Dateien und Zeilen <small>(z. B. js/pro.js:2815, index.html #cmdDlg)</small>
+<input id="kDateienZeilen" maxlength="300" spellcheck="false"></label>
+</div>
+<label>Konsole, Fehlermeldung oder Stacktrace <small>(wörtlich einfügen)</small>
+<textarea id="kKonsole" spellcheck="false" class="mono"></textarea></label>
+<label>Patch oder Textvergleich <small>(unified diff, z. B. aus <code>git diff</code>, als Text einfügen)</small>
+<textarea id="kPatch" spellcheck="false" class="mono"></textarea></label>
+<label>Testfall <small>(automatischer Test oder genaue Prüfschritte mit erwartetem Ergebnis)</small>
+<textarea id="kTest" spellcheck="false" class="mono"></textarea></label>
+<label>Auswirkungen <small>(Sicherheit, Datenschutz, Barrierefreiheit, andere Sprachen oder Partnerfassungen)</small>
+<textarea id="kAuswirkung"></textarea></label>
+</div>
+</details>
+
+<label>Wie prüfen wir, dass es gelöst ist? <small>(Prüfschritt oder Test)</small>
+<textarea id="kPruefung"></textarea></label>
+
+<label>E-Mail für die Rückmeldung <small>(freiwillig – wir schreiben, wenn es erledigt ist)</small>
+<input type="email" id="kEmail" maxlength="200" autocomplete="email"></label>
+
+<p class="hinweis">Gespeichert wird nur, was Sie hier eingeben – ohne IP-Adresse. Erledigte Meldungen löschen wir nach 90 Tagen. <a href="datenschutz.html">Datenschutz</a></p>
+<button type="submit" id="kSenden">Direkt senden</button>
+</form>
+<div id="kErgebnis" class="kerg" hidden role="status"></div>
+
+<h2>Ihre gesendeten Meldungen</h2>
+<p class="hinweis" id="kKeine">Auf diesem Gerät wurde noch nichts gesendet.</p>
+<ul id="kListe"></ul>
+<script src="korrektur.js"></script>

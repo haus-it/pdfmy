@@ -16,6 +16,7 @@ declare(strict_types=1);
 
 const ADMIN_HASH = '613bac7a76ccfebd403b7ee7e655ed243861c6e16dd7c89019d09ad4ffb42f39';
 const MAX_BODY = 65536, MAX_TEXT = 60000, MAX_JE_STUNDE = 10, AUFBEWAHREN_TAGE = 90;
+/* Korrekturen von Partnern (korrektur.html, GF 16.12.2026): art 'korrektur' mit typ, Partner und Bereich – nur Text, keine Dateien. */
 const STATUS = ['neu', 'in Arbeit', 'in Prüfung', 'erledigt', 'kein Fehler', 'beantwortet'];
 
 $DIR = getenv('PDFMY_MELDUNGEN_DIR') ?: __DIR__ . '/meldungen';
@@ -59,8 +60,8 @@ function mailSenden(string $an, string $betreff, string $text): bool {
 }
 function mailEingang(array $m): void {
   if (empty($m['email'])) return;
-  $vorschlag = ($m['art'] ?? '') === 'idea';
-  $text = "Guten Tag,\n\nDanke für Ihre Unterstützung! Ihr " . ($vorschlag ? 'Verbesserungsvorschlag' : 'Fehlerbericht') . " zu PDFMy ist angekommen.\n\n"
+  $art = $m['art'] ?? '';
+  $text = "Guten Tag,\n\nDanke für Ihre Unterstützung! " . ($art === 'korrektur' ? 'Ihre Korrektur' : ($art === 'idea' ? 'Ihr Verbesserungsvorschlag' : 'Ihr Fehlerbericht')) . " zu PDFMy ist angekommen.\n\n"
     . "Meldung: {$m['id']}\n\nWir kümmern uns darum – meist noch am selben Tag. Sobald er erledigt ist, bekommen Sie eine kurze Nachricht. "
     . "Den Stand sehen Sie auch in PDFMy unter „Problem melden“ → „Meine Meldungen“.\n\nViele Grüße\nIhr PDFMy-Team\nMentor GmbH, Am Hoppenhof 30a, 33104 Paderborn · https://pdfmy.de\n\n"
     . "(Diese Nachricht wurde automatisch gesendet, weil Sie bei Ihrer Meldung diese Adresse angegeben haben.)\n";
@@ -147,15 +148,21 @@ $roh = (string)file_get_contents('php://input', false, null, 0, MAX_BODY + 1);
 if (strlen($roh) > MAX_BODY) antwort(413, ['ok' => false, 'fehler' => 'zu groß']);
 $ein = json_decode($roh, true);
 if (!is_array($ein)) antwort(400, ['ok' => false, 'fehler' => 'ungültig']);
+$korrektur = ($ein['art'] ?? '') === 'korrektur';
 $text = sauber((string)($ein['text'] ?? ''), MAX_TEXT);
 if (mb_strlen($text) < 10) antwort(400, ['ok' => false, 'fehler' => 'leer']);
 $email = trim((string)($ein['email'] ?? ''));
 if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 200)) antwort(400, ['ok' => false, 'fehler' => 'email']);
 if (!begrenzen($DIR)) antwort(429, ['ok' => false, 'fehler' => 'zu viele']);
 $token = bin2hex(random_bytes(16));
-$m = ['id' => neueId($DIR), 'token' => hash('sha256', $token), 'eingang' => gmdate('c'), 'art' => ($ein['art'] ?? '') === 'idea' ? 'idea' : 'bug',
+$m = ['id' => neueId($DIR), 'token' => hash('sha256', $token), 'eingang' => gmdate('c'), 'art' => $korrektur ? 'korrektur' : (($ein['art'] ?? '') === 'idea' ? 'idea' : 'bug'),
   'betreff' => sauber((string)($ein['betreff'] ?? ''), 200), 'text' => $text, 'email' => $email, 'app' => sauber((string)($ein['app'] ?? ''), 60),
   'sprache' => sauber((string)($ein['sprache'] ?? ''), 10), 'herkunft' => $herkunft, 'status' => 'neu'];
+if ($korrektur) {
+  $m['typ'] = in_array($ein['typ'] ?? '', ['bug', 'idea', 'text', 'code'], true) ? $ein['typ'] : 'bug';
+  $m['partner'] = sauber((string)($ein['partner'] ?? ''), 60);
+  $m['bereich'] = sauber((string)($ein['bereich'] ?? ''), 200);
+}
 schreiben("$DIR/{$m['id']}.json", $m);
 mailEingang($m);
 antwort(200, ['ok' => true, 'id' => $m['id'], 'token' => $token]);

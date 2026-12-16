@@ -473,6 +473,9 @@ AddDefaultCharset utf-8
   <FilesMatch "\\.(html|webmanifest|js|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  <Files "korrektur.html">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </Files>
   <If "%{REQUEST_URI} =~ m#^/(vendor|icons)/#">
     Header set Cache-Control "public, max-age=2592000"
   </If>
@@ -1015,6 +1018,10 @@ write('unterschreiben.html', page('Sie sollen etwas unterschreiben?', fs.readFil
 // Für Beratungsstellen und Behörden (waff-Termin 15.12.2026): Vorführung, Merkblatt und IT-Unterlagen unter einer festen Adresse
 write('beratung.html', page('Für Beratungsstellen und Behörden', fs.readFileSync(path.join(ROOT, 'tools', 'site', 'beratung.html'), 'utf8')));
 fs.cpSync(path.join(ROOT, 'tools', 'site', 'demo'), path.join(OUT, 'demo'), { recursive: true });   // Klickbare Vorführung DE/AT/CH (Skript als Datei wegen CSP, Bilder aus hilfe-bilder)
+// Korrekturen und Meldungen von Partnern (GF 16.12.2026): nur per Link an Partner, nirgends verlinkt, nicht in Suchmaschinen
+// (noindex hier, X-Robots-Tag in .htaccess, Sperre in robots.txt, nicht in der Sitemap). Sendet an melden.php (art 'korrektur').
+write('korrektur.html', page('Korrektur oder Meldung senden', fs.readFileSync(path.join(ROOT, 'tools', 'site', 'korrektur.html'), 'utf8'), '<meta name="robots" content="noindex, nofollow">', false));
+copy('tools/site/korrektur.js', 'korrektur.js');
 { const f = path.join(OUT, 'demo', 'index.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">`)); }
 fs.cpSync(path.join(ROOT, 'tools', 'site', 'presse'), path.join(OUT, 'presse'), { recursive: true });   // Pressetexte (Word) und Bilder
 fs.cpSync(path.join(ROOT, 'tools', 'site', 'hilfe-bilder'), path.join(OUT, 'hilfe-bilder'), { recursive: true });   // Bildschirmfotos der Hilfe (de/en, WebP)
@@ -1072,7 +1079,7 @@ ${tools.map(t => `- [${t.label}](https://${site.domain}/${t.slug}.html)`).join('
 copy('tools/site/google3c0638e01aa028c9.html', 'google3c0638e01aa028c9.html');
 copy('tools/site/melden.php', 'melden.php');   // Meldungen aus PDFMy direkt an pdfmy.de (app-v329, Entscheidung GF 22.11.2026)
 copy('tools/site/338cffd73ed849d192fa0f2825371a35.txt', '338cffd73ed849d192fa0f2825371a35.txt');   // IndexNow (Bing, Yandex, Seznam …): Schlüsseldatei – öffentlich gewollt, nicht entfernen; tools/deploy.py meldet geänderte Seiten   // Google Search Console: Inhaberschaft (nicht entfernen)
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /korrektur.html\nSitemap: https://${site.domain}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://${site.domain}/</loc></url>\n  <url><loc>https://${site.domain}/hilfe.html</loc></url>\n  <url><loc>https://${site.domain}/scanner.html</loc></url>\n  <url><loc>https://${site.domain}/scanner-geraete.html</loc></url>\n  <url><loc>https://${site.domain}/erweiterung.html</loc></url>\n  <url><loc>https://${site.domain}/firmen.html</loc></url>\n  <url><loc>https://${site.domain}/werkzeuge.html</loc></url>\n  <url><loc>https://${site.domain}/presse.html</loc></url>\n  <url><loc>https://${site.domain}/merkblatt/</loc></url>\n  <url><loc>https://${site.domain}/unterschreiben.html</loc></url>\n  <url><loc>https://${site.domain}/sicherheit.html</loc></url>\n  <url><loc>https://${site.domain}/beratung.html</loc></url>\n  <url><loc>https://${site.domain}/demo/</loc></url>\n${tools.map(t => `  <url><loc>https://${site.domain}/${t.slug}.html</loc></url>\n`).join('')}</urlset>\n`);
 
 // ---------------- Interne Edition: pdfmy.de/mentor im Mentor-Group-CI, mit Passwortschutz ----------------
