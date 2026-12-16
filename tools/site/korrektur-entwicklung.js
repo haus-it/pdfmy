@@ -107,23 +107,49 @@
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) { zeichenHolen(); throw new Error(d.fehler === 'zu schnell' ? 'Bitte einen Moment warten und erneut senden.' : d.fehler === 'doppelt' ? 'Diese Meldung ist schon angekommen.' : /^formular/.test(d.fehler || '') ? 'Die Seite war zu lange offen – bitte erneut senden.' : r.status === 429 ? 'Zu viele Meldungen in kurzer Zeit – bitte in einer Stunde erneut senden.' : r.status === 413 ? 'Die Meldung ist zu lang – bitte auf mehrere Meldungen verteilen.' : 'Senden ist gerade nicht möglich. Bitte später erneut versuchen.'); }
       merke({ id: d.id, t: d.token, titel: body.betreff, datum: new Date().toLocaleDateString('de-DE') });
-      zeige(`<b>Danke! Ihre Meldung ${esc(d.id)} ist angekommen.</b> Wir bearbeiten sie und melden uns, wenn sie erledigt ist. Den Stand sehen Sie unten.`);
+      const link = standLink(d.id, d.token);
+      zeige(`<b>Danke! Ihre Meldung ${esc(d.id)} ist angekommen.</b> Wir bearbeiten sie${body.email ? ' und schreiben Ihnen bei jedem Schritt' : ''}. `
+        + `Ihr persönlicher Stand-Link – bitte aufbewahren, er zeigt den Stand auf jedem Gerät:<span class="klink"><code>${esc(link)}</code> <button type="button" class="kneben" id="kLinkKopieren">Link kopieren</button></span>`);
+      $('#kLinkKopieren').addEventListener('click', async e => { try { await navigator.clipboard.writeText(link); e.target.textContent = 'Kopiert'; } catch { e.target.textContent = 'Bitte markieren und kopieren'; } });
       zeichenHolen(); form.reset(); form.dataset.art = 'bug'; $('#kDev').open = false; liste();
     } catch (err) { zeige(esc(err.message || String(err)), true); }
     finally { btn.disabled = false; }
   });
 
+  // Stand: verständliche Stufen, Datum der letzten Änderung, Version, Antwort; Stand-Link für jedes Gerät
+  const STUFEN = { 'neu': 'eingegangen', 'in Arbeit': 'in Bearbeitung', 'in Prüfung': 'in Prüfung (Test vor der Veröffentlichung)',
+    'erledigt': 'erledigt', 'kein Fehler': 'geprüft – kein Fehler', 'beantwortet': 'beantwortet' };
+  const standLink = (id, t) => `${location.origin}${location.pathname}#stand=${id}.${t}`;
+  const datum = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }); };
   async function liste() {
     const eintraege = liesListe(), ul = $('#kListe');
     $('#kKeine').hidden = eintraege.length > 0;
-    ul.innerHTML = eintraege.map(e => `<li data-id="${esc(e.id)}"><b>${esc(e.id)}</b> – ${esc(e.titel)} (${esc(e.datum)}): <span>…</span></li>`).join('');
+    ul.innerHTML = eintraege.map(e => `<li data-id="${esc(e.id)}"><b>${esc(e.id)}</b> – ${esc(e.titel || 'Meldung')}${e.datum ? ` (gesendet ${esc(e.datum)})` : ''}<br>Stand: <span class="kst">…</span> <small class="kzeit"></small><span class="kant" hidden></span></li>`).join('');
     for (const e of eintraege) {
-      const span = ul.querySelector(`li[data-id="${CSS.escape(e.id)}"] span`);
+      const li = ul.querySelector(`li[data-id="${CSS.escape(e.id)}"]`), st = li.querySelector('.kst');
       try {
-        const d = await fetch(`melden.php?id=${encodeURIComponent(e.id)}&t=${encodeURIComponent(e.t)}`).then(r => r.json());
-        span.textContent = d.ok ? d.status + (d.version ? ` (in ${d.version})` : '') + (d.antwort ? ` – ${d.antwort}` : '') : 'Stand nicht abrufbar';
-      } catch { span.textContent = 'Stand nicht abrufbar'; }
+        const d = await fetch(`melden.php?id=${encodeURIComponent(e.id)}&t=${encodeURIComponent(e.t)}`, { cache: 'no-store' }).then(r => r.json());
+        if (!d.ok) { st.textContent = 'nicht abrufbar'; continue; }
+        st.textContent = (STUFEN[d.status] || d.status) + (d.status === 'erledigt' && d.version ? ` – enthalten in PDFMy ${d.version}` : '');
+        li.querySelector('.kzeit').textContent = d.aktualisiert ? `(zuletzt geändert ${datum(d.aktualisiert)})` : '';
+        if (d.antwort) { const a = li.querySelector('.kant'); a.hidden = false; a.textContent = 'Antwort: ' + d.antwort; }
+      } catch { st.textContent = 'nicht abrufbar'; }
     }
+  }
+  function standUebernehmen(text) {
+    const m = String(text).match(/(\d{4}-\d{4,6})\.([0-9a-f]{32})/);
+    if (!m) return false;
+    if (!liesListe().some(e => e.id === m[1])) merke({ id: m[1], t: m[2], titel: '', datum: '' });
+    return true;
+  }
+  $('#kStandHolen').addEventListener('click', () => {
+    const ok = standUebernehmen($('#kStandLink').value);
+    $('#kStandOk').textContent = ok ? 'Übernommen – der Stand steht unten.' : 'Kein gültiger Stand-Link erkannt.';
+    if (ok) { $('#kStandLink').value = ''; liste(); }
+  });
+  if (/^#stand=/.test(location.hash) && standUebernehmen(location.hash)) {
+    history.replaceState(null, '', location.pathname + '#stand');   // Schlüssel nicht in der Adresszeile stehen lassen
+    $('#stand').scrollIntoView();
   }
   liste();
 }

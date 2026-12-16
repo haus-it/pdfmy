@@ -58,15 +58,29 @@ function mailSenden(string $an, string $betreff, string $text): bool {
   $kopf = "From: PDFMy <noreply@pdfmy.de>\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nAuto-Submitted: auto-generated\r\nX-Auto-Response-Suppress: All";
   return @mail($an, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $text, $kopf, '-fnoreply@pdfmy.de');
 }
-function mailEingang(array $m): void {
+function mailEingang(array $m, string $token = ''): void {
   if (empty($m['email'])) return;
   $art = $m['art'] ?? '';
   $text = "Guten Tag,\n\nDanke für Ihre Unterstützung! " . ($art === 'korrektur' ? 'Ihre Korrektur' : ($art === 'idea' ? 'Ihr Verbesserungsvorschlag' : 'Ihr Fehlerbericht')) . " zu PDFMy ist angekommen.\n\n"
     . "Meldung: {$m['id']}\n\nWir kümmern uns darum – meist noch am selben Tag. " . ($art === 'korrektur' ? 'Sobald sie' : 'Sobald er') . " erledigt ist, bekommen Sie eine kurze Nachricht. "
-    . ($art === 'korrektur' ? "Den Stand sehen Sie auf der Seite, von der Sie gesendet haben, unter „Ihre gesendeten Meldungen“.\n\n" : "Den Stand sehen Sie auch in PDFMy unter „Problem melden“ → „Meine Meldungen“.\n\n")
+    . ($art === 'korrektur' ? "Den Stand sehen Sie jederzeit und auf jedem Gerät hier:\n" . standLink($m['id'], $token) . "\nBei jedem Bearbeitungsschritt schreiben wir Ihnen eine kurze Nachricht.\n\n" : "Den Stand sehen Sie auch in PDFMy unter „Problem melden“ → „Meine Meldungen“.\n\n")
     . "Viele Grüße\nIhr PDFMy-Team\nMentor GmbH, Am Hoppenhof 30a, 33104 Paderborn · https://pdfmy.de\n\n"
     . "(Diese Nachricht wurde automatisch gesendet, weil Sie bei Ihrer Meldung diese Adresse angegeben haben.)\n";
   mailSenden($m['email'], "Danke für Ihre Unterstützung – PDFMy-Meldung {$m['id']}", $text);
+}
+/* Partner-Korrekturen (GF 16.12.2026): der Einreicher erfährt jeden Bearbeitungsschritt – Stand-Link und Mail bei jeder Änderung */
+const STATUS_TEXT = ['neu' => 'eingegangen', 'in Arbeit' => 'in Bearbeitung', 'in Prüfung' => 'in Prüfung (Test vor der Veröffentlichung)',
+  'erledigt' => 'erledigt', 'kein Fehler' => 'geprüft – kein Fehler', 'beantwortet' => 'beantwortet'];
+function standLink(string $id, string $token): string { return "https://pdfmy.de/korrektur-entwicklung.html#stand=$id.$token"; }
+function mailStand(array $m): bool {
+  if (empty($m['email'])) return false;
+  $s = STATUS_TEXT[$m['status']] ?? $m['status'];
+  $text = "Guten Tag,\n\nIhre Meldung {$m['id']}" . (!empty($m['betreff']) ? " „{$m['betreff']}“" : '') . " hat einen neuen Stand: $s"
+    . ($m['status'] === 'erledigt' && !empty($m['version']) ? " – enthalten in PDFMy {$m['version']}" : '') . ".\n\n"
+    . (!empty($m['antwort']) ? "Unsere Antwort:\n{$m['antwort']}\n\n" : '')
+    . "Den vollständigen Stand sehen Sie über den Link aus unserer Eingangsbestätigung.\n\nVielen Dank für Ihre Unterstützung!\nIhr PDFMy-Team\nMentor GmbH, Am Hoppenhof 30a, 33104 Paderborn · https://pdfmy.de\n\n"
+    . "(Diese Nachricht wurde automatisch gesendet, weil Sie bei Ihrer Meldung diese Adresse angegeben haben.)\n";
+  return mailSenden($m['email'], "PDFMy-Meldung {$m['id']}: $s", $text);
 }
 function mailErledigt(array $m): bool {
   if (empty($m['email'])) return false;
@@ -137,7 +151,8 @@ if (isset($_GET['admin'])) {
     if (isset($ein['notiz'])) $m['notiz'] = sauber((string)$ein['notiz'], 4000);
     schreiben("$DIR/$id.json", $m);
     $gemailt = false;
-    if ($vorher !== $s && in_array($s, ['erledigt', 'kein Fehler', 'beantwortet'], true) && !empty($m['email'])) $gemailt = mailErledigt($m);
+    if (($m['art'] ?? '') === 'korrektur') { if ($vorher !== $s && !empty($m['email'])) $gemailt = mailStand($m); }   // Partner: jeder Schritt
+    elseif ($vorher !== $s && in_array($s, ['erledigt', 'kein Fehler', 'beantwortet'], true) && !empty($m['email'])) $gemailt = mailErledigt($m);   // App: unverändert
     antwort(200, ['ok' => true, 'id' => $id, 'mail' => $gemailt]);
   }
   if ($was === 'loeschen') { @unlink("$DIR/$id.json"); antwort(200, ['ok' => true]); }
@@ -199,5 +214,5 @@ if ($korrektur) {
   $m['bereich'] = sauber((string)($ein['bereich'] ?? ''), 200);
 }
 schreiben("$DIR/{$m['id']}.json", $m);
-mailEingang($m);
-antwort(200, ['ok' => true, 'id' => $m['id'], 'token' => $token]);
+mailEingang($m, $token);
+antwort(200, ['ok' => true, 'id' => $m['id'], 'token' => $token] + ($korrektur ? ['stand' => standLink($m['id'], $token)] : []));

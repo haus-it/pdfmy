@@ -13,6 +13,12 @@
 .kerg{border-inline-start:4px solid var(--accent,#4B2FBF);padding:6px 14px;margin:16px 0}
 .kerg.fehler{border-color:#c8102e}
 #kListe{padding-inline-start:20px}
+#kListe li{margin:10px 0}
+#kListe .kst{font-weight:700}
+#kListe .kant{display:block;white-space:pre-wrap;border-inline-start:3px solid var(--line,#bbb);padding-inline-start:10px;margin-top:4px}
+.kneben{background:none;color:var(--accent,#4B2FBF);border:2px solid var(--accent,#4B2FBF);border-radius:8px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.klink{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.klink code{word-break:break-all}
 .nurBug,.nurIdee,.nurText,.nurCode{display:none}
 .kf[data-art="bug"] .nurBug,.kf[data-art="idea"] .nurIdee,.kf[data-art="text"] .nurText,.kf[data-art="code"] .nurCode{display:grid}
 .kdev{border:1px solid var(--line,#bbb);border-radius:8px;padding:10px 14px}
@@ -128,7 +134,14 @@
 </form>
 <div id="kErgebnis" class="kerg" hidden role="status"></div>
 
-<h2>Ihre gesendeten Meldungen</h2>
-<p class="hinweis" id="kKeine">Auf diesem Gerät wurde noch nichts gesendet.</p>
+<h2 id="stand">Stand Ihrer Meldungen</h2>
+<p class="hinweis">Nach dem Senden erhalten Sie einen persönlichen <b>Stand-Link</b>. Er zeigt den Bearbeitungsstand auf jedem Gerät und kann weitergegeben werden (z. B. an Ihren KI-Assistenten). Mit E-Mail-Adresse schreiben wir Ihnen bei jedem Schritt.</p>
+<p class="hinweis"><b>Stufen:</b> eingegangen → in Bearbeitung → in Prüfung (Test vor der Veröffentlichung) → erledigt (mit Version), oder: geprüft – kein Fehler / beantwortet.</p>
+<div class="zwei kf">
+<label>Stand-Link einfügen <small>(von einem anderen Gerät oder aus der E-Mail)</small>
+<input id="kStandLink" spellcheck="false" autocomplete="off"></label>
+</div>
+<p><button type="button" id="kStandHolen" class="kneben">Stand anzeigen</button> <span id="kStandOk" class="hinweis" role="status"></span></p>
+<p class="hinweis" id="kKeine">Auf diesem Gerät ist noch keine Meldung gespeichert.</p>
 <ul id="kListe"></ul>
 <script src="korrektur-entwicklung.js"></script>

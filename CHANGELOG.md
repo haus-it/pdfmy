@@ -4,6 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-16
 
+### PDFMy app-v400: Einreicher erfährt jeden Bearbeitungsschritt (korrektur-entwicklung.html)
+- **Stand-Link:** Nach dem Senden erhält der Einreicher einen persönlichen Link, der den Stand auf jedem Gerät zeigt (auch für seinen KI-Assistenten). Er steht in der Eingangs-Mail und lässt sich auf der Seite einfügen; der Schlüssel wird danach aus der Adresszeile entfernt.
+- **Verständliche Stufen:** eingegangen → in Bearbeitung → in Prüfung → erledigt (mit Version), oder geprüft – kein Fehler / beantwortet; dazu Zeit der letzten Änderung und unsere Antwort.
+- **Mail bei jedem Schritt** für Partner-Korrekturen mit E-Mail-Adresse. Die normale Fehlermeldung aus der App bleibt unverändert (Mail nur beim Abschluss).
+
 ### PDFMy app-v399: Meldeweg heißt jetzt korrektur-entwicklung.html
 - Die Seite für Partner und Entwickler liegt unter `pdfmy.de/korrektur-entwicklung.html`; die Adresse `korrektur.html` aus app-v398 gibt es nicht mehr. Weiterhin nur per Link, nicht in Suchmaschinen, rein textbasiert.
 - **Senden nur durch einen Menschen:** Pflicht-Häkchen „selbst geprüft“; eine KI darf nur die Vorlage ausfüllen. Ohne Bestätigung nimmt der Server nichts an; die Anleitung für automatischen Versand ist entfernt.

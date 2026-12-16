@@ -14,17 +14,17 @@ test('melden.php: Korrektur als reiner Text annehmen, keine Dateien, Grenzen', {
   const key = crypto.randomBytes(16).toString('hex');
   fs.writeFileSync(path.join(web, 'melden.php'), fs.readFileSync(SRC, 'utf8').replace(/const ADMIN_HASH = '[0-9a-f]{64}';/, `const ADMIN_HASH = '${crypto.createHash('sha256').update(key).digest('hex')}';`));
   const port = 19000 + Math.floor(Math.random() * 1000);
-  const srv = cp.spawn(php, ['-S', `127.0.0.1:${port}`, '-t', web], { env: { ...process.env, PDFMY_MELDUNGEN_DIR: ablage, PDFMY_FORMULAR_MIN: '1' }, stdio: 'ignore' });
+  const srv = cp.spawn(php, ['-S', `127.0.0.1:${port}`, '-t', web], { env: { ...process.env, PDFMY_MELDUNGEN_DIR: ablage, PDFMY_FORMULAR_MIN: '4' }, stdio: 'ignore' });
   const url = `http://127.0.0.1:${port}/melden.php`;
   try {
     for (let i = 0; i < 50; i++) { try { await fetch(url); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
     let post = (body, q = '', h = {}) => fetch(url + q, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(body) });
-    // Spam-Schutz: Formular-Zeichen vorab holen und die Mindestzeit (im Test 1 s) abwarten
+    // Spam-Schutz: Formular-Zeichen vorab holen und die Mindestzeit (im Test 4 s) abwarten
     const zeichen = async () => (await (await fetch(url + '?formular=1')).json()).formular;
     const sofort = await zeichen();
     assert.equal((await post({ art: 'korrektur', bestaetigt: true, formular: sofort, text: 'zu schnell gesendet' })).status, 400, 'zu schnell');
     const vorrat = []; for (let i = 0; i < 20; i++) vorrat.push(await zeichen());
-    await new Promise(r => setTimeout(r, 1200));
+    await new Promise(r => setTimeout(r, 4300));
     const post0 = post; post = (body, ...rest) => post0(body.art === 'korrektur' && !('formular' in body) ? { ...body, formular: vorrat.shift() } : body, ...rest);
     const diff = '--- a/js/letter.js\n+++ b/js/letter.js\n@@ -1 +1 @@\n-alt\n+neu\n';
     // 1) Korrektur als reiner Text (Patch im Text)
@@ -33,6 +33,16 @@ test('melden.php: Korrektur als reiner Text annehmen, keine Dateien, Grenzen', {
     const m = JSON.parse(fs.readFileSync(path.join(ablage, a.id + '.json'), 'utf8'));
     assert.deepEqual([m.art, m.typ, m.partner, m.bereich], ['korrektur', 'code', 'pdfmy.ge', 'js/letter.js']);
     assert.ok(m.text.includes('+neu'));
+    // 1a) Einreicher erfährt den Stand: Stand-Link in der Antwort, jeder Schritt abrufbar (Status, Zeit, Antwort, Version)
+    assert.equal(a.stand, `https://pdfmy.de/korrektur-entwicklung.html#stand=${a.id}.${a.token}`);
+    for (const [st, extra] of [['in Arbeit', {}], ['in Prüfung', {}], ['erledigt', { version: 'app-v400', antwort: 'Übernommen, danke!' }]]) {
+      const r = await post({ id: a.id, status: st, ...extra }, '?admin=status', { 'x-melde-key': key });
+      assert.equal(r.status, 200);
+      const sd = await (await fetch(`${url}?id=${a.id}&t=${a.token}`)).json();
+      assert.equal(sd.status, st); assert.ok(sd.aktualisiert);
+    }
+    const fertig = await (await fetch(`${url}?id=${a.id}&t=${a.token}`)).json();
+    assert.deepEqual([fertig.version, fertig.antwort], ['app-v400', 'Übernommen, danke!']);
     // 1b) Ohne Bestätigung durch einen Menschen keine Annahme (auch nicht „bestaetigt“ als Text)
     assert.equal((await post({ art: 'korrektur', text: 'automatisch gesendet' })).status, 400);
     assert.equal((await post({ art: 'korrektur', bestaetigt: 'true', text: 'automatisch gesendet' })).status, 400);
@@ -56,7 +66,7 @@ test('melden.php: Korrektur als reiner Text annehmen, keine Dateien, Grenzen', {
     assert.equal((await post({ art: 'korrektur', bestaetigt: true, text: 'erste Nutzung des Zeichens' })).status, 409, 'doppelte Meldung');
     // 4) Stand mit Token, ohne Text; Größe bleibt begrenzt
     const s = await (await fetch(`${url}?id=${a.id}&t=${a.token}`)).json();
-    assert.equal(s.status, 'neu'); assert.equal(s.text, undefined);
+    assert.equal(s.status, 'erledigt'); assert.equal(s.text, undefined);
     assert.equal((await post({ art: 'korrektur', bestaetigt: true, text: 'x'.repeat(70000) })).status, 413);
     // 5) Getrennt von „Problem melden“ in der App: Korrekturen haben eine eigene Grenze (10 je Stunde),
     //    normale Meldungen bleiben unverändert art bug/idea und werden davon nicht gebremst
@@ -91,7 +101,18 @@ test('korrektur-entwicklung.js: genaue Angaben je Art, rein textbasiert, KI fül
   assert.match(html, /id="kBestaetigt" required/);
   assert.doesNotMatch(html, /melden\.php|kApiBeispiel/, 'keine Anleitung für automatischen Versand');
   assert.match(js, /if \(!\$\('#kBestaetigt'\)\.checked\) return/); assert.match(js, /bestaetigt: true/);
+  // Stand für den Einreicher: Stand-Link nach dem Senden, Link einfügen, verständliche Stufen
+  for (const id of ['kStandLink', 'kStandHolen', 'kListe']) assert.match(html, new RegExp(`id="${id}"`));
+  assert.match(js, /#stand=\$\{id\}\.\$\{t\}/); assert.match(js, /'in Prüfung': 'in Prüfung \(Test vor der Veröffentlichung\)'/);
+  assert.match(js, /history\.replaceState/, 'Schlüssel nicht in der Adresszeile lassen');
   assert.doesNotMatch(html, /type="file"/, 'rein textbasiert, kein Upload'); assert.doesNotMatch(js, /FileReader|anhaenge/);
   assert.doesNotMatch(html, /\son[a-z]+=/, 'keine Inline-Handler (CSP)');
   assert.doesNotMatch(html, /<script>/, 'kein Inline-Skript (CSP)');
+});
+
+test('melden.php: Partner-Korrekturen melden jeden Schritt, App-Meldungen nur den Abschluss (unverändert)', () => {
+  const php = fs.readFileSync(SRC, 'utf8');
+  assert.match(php, /if \(\(\$m\['art'\] \?\? ''\) === 'korrektur'\) \{ if \(\$vorher !== \$s && !empty\(\$m\['email'\]\)\) \$gemailt = mailStand\(\$m\); \}/);
+  assert.match(php, /elseif \(\$vorher !== \$s && in_array\(\$s, \['erledigt', 'kein Fehler', 'beantwortet'\], true\) && !empty\(\$m\['email'\]\)\) \$gemailt = mailErledigt\(\$m\);/);
+  assert.match(php, /Den Stand sehen Sie auch in PDFMy unter „Problem melden“ → „Meine Meldungen“/, 'Text der App-Meldung unverändert');
 });
