@@ -126,7 +126,8 @@ const bash = bashExe();
 // asynchron starten: der Testspiegel läuft im selben Prozess und muss währenddessen antworten können
 const lauf = (exe, args, env) => new Promise(res => {
   const p = cp.spawn(exe, args, { env: { ...process.env, ...env } }); let out = '';
-  const t = setTimeout(() => p.kill(), 120000);
+  // 5 Minuten: auf ausgelasteten Rechnern (Virenschutz prüft jeden Start von curl/openssl/tar) dauerte ein Lauf über 2 Minuten (18.12.2026)
+  const t = setTimeout(() => p.kill(), 300000);
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
   p.on('close', status => { clearTimeout(t); res({ status, out }); });
 });
