@@ -5404,5 +5404,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-ფაილი დაზიანებულია – გახსენით PowerPoint-ში და ხელახლა შეინახეთ.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-ფაილი პაროლით არის დაცული – შეინახეთ PowerPoint-ში პაროლის გარეშე.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "ეს არ არის PowerPoint-ფაილი (.ppt) – ფაილი დაზიანებულია ან სხვა ფორმატისაა.",
- "Objekt": "ობიექტი"
+ "Objekt": "ობიექტი",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "ძველი PowerPoint-ის ფაილები (.ppt) პირდაპირ ბრაუზერში იხსნება",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "გვერდების მობრუნების გაუქმება ახლა Ctrl+Z-ითაც შეიძლება",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "წერილები: ამოიცნობა ვადები წლის გარეშე, თანხები ფრანკებში და სარჩელის შეტანის ვადები",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "სერტიფიკატი მოქმედებს მხოლოდ {0}-დან – მაშინ ხელახლა მოაწერეთ ხელი ან შეამოწმეთ მოწყობილობის საათი.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "გაშავებების შემოწმება ვერ მოხერხდა – ფაილი არ შეინახა, რომ არცერთი გაშავებული ტერმინი არ დარჩეს მეტამონაცემებში, სანიშნეებში ან დანართებში.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "ეს დოკუმენტი სერტიფიცირებულია და ცვლილებებს არ უშვებს – არც დამატებით ხელმოწერას. ახალი ხელმოწერა სერტიფიცირებას გააუქმებდა.",
+  "Drehung rückgängig gemacht.": "მობრუნება გაუქმდა.",
+  "Drehung wiederhergestellt.": "მობრუნება აღდგა.",
+  "Klage": "სარჩელი",
+  "Links drehen": "მარცხნივ მობრუნება",
+  "Rechts drehen": "მარჯვნივ მობრუნება",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "შეცდომის ან სურვილის შეტყობინება პირდაპირ PDFMy-ს – ჟურნალით, თქვენი დოკუმენტების გარეშე"
 }

@@ -5371,5 +5371,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "O ficheiro de PowerPoint está danado: ábrao en PowerPoint e gárdao de novo.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "O ficheiro de PowerPoint está protexido con contrasinal: gárdao en PowerPoint sen contrasinal.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Non é un ficheiro de PowerPoint (.ppt): o ficheiro está danado ou ten outro formato.",
- "Objekt": "Obxecto"
+ "Objekt": "Obxecto",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Os ficheiros antigos de PowerPoint (.ppt) ábrense directamente no navegador",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Agora tamén se pode desfacer o xiro de páxinas con Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Cartas: recoñécense prazos sen ano, importes en francos e prazos para presentar demanda",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "O certificado só é válido a partir do {0}: volva asinar entón ou comprobe a hora do dispositivo.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "A comprobación dos tachados fallou: o ficheiro non se gardou para que ningún termo tachado quede nos metadatos, marcadores ou anexos.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Este documento está certificado e non permite cambios, nin sequera outra sinatura. Unha sinatura nova invalidaría a certificación.",
+  "Drehung rückgängig gemacht.": "Xiro desfeito.",
+  "Drehung wiederhergestellt.": "Xiro restaurado.",
+  "Klage": "Demanda",
+  "Links drehen": "Xirar á esquerda",
+  "Rechts drehen": "Xirar á dereita",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar un erro ou unha suxestión directamente a PDFMy – con rexistro, sen os seus documentos"
 }

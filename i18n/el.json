@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Το αρχείο PowerPoint είναι κατεστραμμένο – ανοίξτε το στο PowerPoint και αποθηκεύστε το ξανά.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Το αρχείο PowerPoint προστατεύεται με κωδικό – αποθηκεύστε το στο PowerPoint χωρίς κωδικό.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Δεν είναι αρχείο PowerPoint (.ppt) – το αρχείο είναι κατεστραμμένο ή έχει άλλη μορφή.",
- "Objekt": "Αντικείμενο"
+ "Objekt": "Αντικείμενο",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Τα παλιά αρχεία PowerPoint (.ppt) ανοίγουν απευθείας στο πρόγραμμα περιήγησης",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Η περιστροφή σελίδων αναιρείται πλέον και με Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Επιστολές: αναγνωρίζονται προθεσμίες χωρίς έτος, ποσά σε φράγκα και προθεσμίες για αγωγή",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Το πιστοποιητικό ισχύει μόνο από {0} – υπογράψτε ξανά τότε ή ελέγξτε το ρολόι της συσκευής.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Ο έλεγχος των μαυρισμάτων απέτυχε – το αρχείο δεν αποθηκεύτηκε, ώστε να μη μείνει κανένας μαυρισμένος όρος σε μεταδεδομένα, σελιδοδείκτες ή συνημμένα.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Αυτό το έγγραφο είναι πιστοποιημένο και δεν επιτρέπει αλλαγές – ούτε άλλη υπογραφή. Μια νέα υπογραφή θα ακύρωνε την πιστοποίηση.",
+  "Drehung rückgängig gemacht.": "Η περιστροφή αναιρέθηκε.",
+  "Drehung wiederhergestellt.": "Η περιστροφή επαναφέρθηκε.",
+  "Klage": "Αγωγή",
+  "Links drehen": "Περιστροφή αριστερά",
+  "Rechts drehen": "Περιστροφή δεξιά",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Αναφέρετε σφάλμα ή πρόταση απευθείας στο PDFMy – με αρχείο καταγραφής, χωρίς τα έγγραφά σας"
 }

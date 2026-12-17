@@ -16,8 +16,10 @@
   const MASK = '[geschwärzt]';
   const lib = L => L || (typeof PDFLib !== 'undefined' ? PDFLib : null);
 
-  /* Kennwörter wie in js/app.js (redTok): ab 4 Zeichen oder mit Ziffer – Füllwörter wie „der“, „und“ zählen nicht */
-  const keep = t => t.length >= 4 || (t.length >= 2 && /\d/.test(t));
+  /* Kennwörter wie in js/app.js (redTok): ab 2 Zeichen, ohne Füllwörter wie „der“, „und“ */
+  // Kurze Namen („Kim“, „Ott“, „Ali“) zählen mit; nur häufige Füllwörter nicht (S42, app-v402)
+  const STOP = new Set('der die das den dem des ein eine und oder mit von vom zum zur für auf aus bei bis ist im in an am als wie so zu es er sie wir ihr ich du the and or of to in on at by for an a is it as be we he'.split(' '));
+  const keep = t => t.length >= 2 && !STOP.has(t);
   const tokens = v => String(v == null ? '' : v).normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(keep);
   // Menge der geschwärzten Kennwörter: aus einer Menge (redactedTokens) oder einer Liste von Wörtern/Begriffen
   function termSet(red) {

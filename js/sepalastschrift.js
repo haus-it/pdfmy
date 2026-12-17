@@ -205,7 +205,7 @@
     else { R = await doc.embedFont(L.StandardFonts.Helvetica); B = await doc.embedFont(L.StandardFonts.HelveticaBold); }
     const ink = L.rgb(0.1, 0.1, 0.12), grey = L.rgb(0.42, 0.45, 0.5), line = L.rgb(0.75, 0.77, 0.8);
     const verein = g.name || 'Verein', absender = [verein, String(g.anschrift || '').replace(/\s*\n\s*/g, ' · ')].filter(Boolean).join(' · ');
-    const ortZeile = String(g.anschrift || '').split(/\n|,/).pop().replace(/^\s*\d{5}\s*/, '').trim(), heute = tag0(opts.heute || new Date());
+    const ortZeile = String(g.anschrift || '').split(/\n|,/).pop().replace(/^\s*(?:(?:D|A|CH|FL)-)?\d{4,5}\s+/, '').trim(), heute = tag0(opts.heute || new Date());
     doc.setTitle(`Vorabankündigung SEPA-Lastschrift ${deDatum(f)} – ${verein}`); doc.setLanguage('de-DE'); doc.setProducer('PDFMy (pdfmy.de)'); doc.setSubject('Ankündigung der SEPA-Basislastschrift');
     for (const p of [...posten].sort((a, b) => a.klar.localeCompare(b.klar, 'de'))) {
       const page = doc.addPage(A4); let y = A4[1] - mm(45) + 6;

@@ -58,8 +58,9 @@
       if (annots instanceof PL.PDFArray) for (let i = 0; i < annots.size(); i++) {
         const a = annots.lookup(i); if (!(a instanceof PL.PDFDict)) continue;
         const sub = String(get(a, 'Subtype')), F = Number(String(get(a, 'F') ?? 0));
-        if (sub === '/Popup' || sub === '/Link') continue;
-        if (!(F & 4) || (F & 1) || (F & 2) || (F & 32)) annBad++;   // Drucken muss gesetzt sein, nicht versteckt/unsichtbar
+        if (sub === '/Popup') continue;
+        if (!(F & 4) || (F & 1) || (F & 2) || (F & 32)) annBad++;   // Drucken muss gesetzt sein, nicht versteckt/unsichtbar – auch bei Links (S45, app-v402)
+        if (sub === '/Link') continue;   // Links brauchen kein Erscheinungsbild
         // Felder der Größe null (unsichtbare Signatur) brauchen kein Erscheinungsbild (ISO 19005-2, 6.3.3)
         const ap = get(a, 'AP'), r = get(a, 'Rect'), n = r instanceof PL.PDFArray && r.size() === 4 ? [0, 1, 2, 3].map(i => Number(String(r.lookup(i)))) : null;
         const zero = n && n[0] === n[2] && n[1] === n[3];

@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Bemutató megtekintése →",
  "Vorstellung und Kontakt": "Bemutatkozás és kapcsolat",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Időpont foglalása bemutatóra</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Bizonyítványok és igazolások szkennelése a telefon kamerájával"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Bizonyítványok és igazolások szkennelése a telefon kamerájával",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Több adat:</b> a PDFMy átveszi az összes e-mail-címet és a cím országát, a csupa nagybetűs neveket a szokásos módon írja, a nemzetközi számokból pedig elhagyja a „(0)”-t.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>További határidők:</b> a PDFMy felismeri az évszám nélküli fizetési határidőket („30.11-ig”), a frankban megadott összegeket és a fellebbezési határozatban szereplő keresetindítási határidőt is – számításkor a megfelelő határidőfajtával.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Más bankok:</b> az angol nyelvű tranzakcióexportokat (pl. N26, Revolut) és a tabulátorral tagolt fájlokat is beolvassa."
 }

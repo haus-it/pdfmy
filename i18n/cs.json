@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Soubor PowerPointu je poškozený – otevřete ho v PowerPointu a znovu uložte.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Soubor PowerPointu je chráněný heslem – uložte ho v PowerPointu bez hesla.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nejde o soubor PowerPointu (.ppt) – soubor je poškozený nebo má jiný formát.",
- "Objekt": "Objekt"
+ "Objekt": "Objekt",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Staré soubory PowerPoint (.ppt) se otevírají přímo v prohlížeči",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Otočení stránek lze nyní vrátit také pomocí Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Dopisy: rozpoznávají se lhůty bez roku, částky ve francích a lhůty k podání žaloby",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Certifikát platí až od {0} – podepište prosím znovu poté nebo zkontrolujte čas zařízení.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Kontrola začernění selhala – soubor nebyl uložen, aby v metadatech, záložkách ani přílohách nezůstal žádný začerněný výraz.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Tento dokument je certifikovaný a nepovoluje žádné změny – ani další podpis. Nový podpis by certifikaci zneplatnil.",
+  "Drehung rückgängig gemacht.": "Otočení vráceno.",
+  "Drehung wiederhergestellt.": "Otočení obnoveno.",
+  "Klage": "Žaloba",
+  "Links drehen": "Otočit doleva",
+  "Rechts drehen": "Otočit doprava",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Nahlásit chybu nebo přání přímo PDFMy – s protokolem, bez vašich dokumentů"
 }

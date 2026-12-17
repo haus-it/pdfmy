@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Datoteka PowerPoint je poškodovana – odprite jo v PowerPointu in jo znova shranite.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Datoteka PowerPoint je zaščitena z geslom – shranite jo v PowerPointu brez gesla.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "To ni datoteka PowerPoint (.ppt) – datoteka je poškodovana ali v drugi obliki.",
- "Objekt": "Predmet"
+ "Objekt": "Predmet",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Stare datoteke PowerPoint (.ppt) se odprejo neposredno v brskalniku",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Vrtenje strani je zdaj mogoče razveljaviti tudi s Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Pisma: prepoznajo se roki brez letnice, zneski v frankih in roki za tožbo",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Potrdilo velja šele od {0} – takrat znova podpišite ali preverite uro naprave.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Preverjanje počrnitev ni uspelo – datoteka ni bila shranjena, da v metapodatkih, zaznamkih ali prilogah ne bi ostal noben počrnjen izraz.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Ta dokument je overjen in ne dovoljuje sprememb – niti dodatnega podpisa. Nov podpis bi razveljavil overitev.",
+  "Drehung rückgängig gemacht.": "Vrtenje razveljavljeno.",
+  "Drehung wiederhergestellt.": "Vrtenje obnovljeno.",
+  "Klage": "Tožba",
+  "Links drehen": "Zavrti levo",
+  "Rechts drehen": "Zavrti desno",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Prijavite napako ali željo neposredno PDFMy – z dnevnikom, brez vaših dokumentov"
 }

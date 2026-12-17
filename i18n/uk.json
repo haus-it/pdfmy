@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Файл PowerPoint пошкоджено – відкрийте його в PowerPoint і збережіть знову.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Файл PowerPoint захищено паролем – збережіть його в PowerPoint без пароля.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Це не файл PowerPoint (.ppt) – файл пошкоджено або він має інший формат.",
- "Objekt": "Об’єкт"
+ "Objekt": "Об’єкт",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Старі файли PowerPoint (.ppt) відкриваються просто в браузері",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Поворот сторінок тепер також можна скасувати за допомогою Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Листи: розпізнаються строки без року, суми у франках і строки подання позову",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Сертифікат дійсний лише з {0} – підпишіть тоді знову або перевірте годинник пристрою.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Перевірка затемнень не вдалася – файл не збережено, щоб жоден затемнений термін не залишився в метаданих, закладках чи вкладеннях.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Цей документ сертифіковано, і він не дозволяє жодних змін – навіть ще одного підпису. Новий підпис зробив би сертифікацію недійсною.",
+  "Drehung rückgängig gemacht.": "Поворот скасовано.",
+  "Drehung wiederhergestellt.": "Поворот відновлено.",
+  "Klage": "Позов",
+  "Links drehen": "Повернути ліворуч",
+  "Rechts drehen": "Повернути праворуч",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Повідомити про помилку або побажання безпосередньо в PDFMy – з журналом, без ваших документів"
 }

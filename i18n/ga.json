@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Tá an comhad PowerPoint damáistithe – oscail in PowerPoint é agus sábháil arís é.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Tá an comhad PowerPoint cosanta le pasfhocal – sábháil in PowerPoint é gan pasfhocal.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ní comhad PowerPoint (.ppt) é – tá an comhad damáistithe nó i bhformáid eile.",
- "Objekt": "Réad"
+ "Objekt": "Réad",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Osclaítear seanchomhaid PowerPoint (.ppt) go díreach sa bhrabhsálaí",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Is féidir rothlú leathanach a chealú anois le Ctrl+Z freisin",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Litreacha: aithnítear spriocdhátaí gan bhliain, suimeanna i bhfranc agus spriocdhátaí le haghaidh caingne dlí",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Níl an deimhniú bailí go dtí {0} – sínigh arís an uair sin nó seiceáil clog an ghléis.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Theip ar sheiceáil na ndubhuithe – níor sábháladh an comhad, ionas nach bhfanfaidh aon téarma dubhaithe i meiteashonraí, i leabharmharcanna ná i gceangaltáin.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Tá an doiciméad seo deimhnithe agus ní cheadaíonn sé aon athrú – ní fiú síniú eile. Chuirfeadh síniú nua an deimhniú ó bhail.",
+  "Drehung rückgängig gemacht.": "Rothlú cealaithe.",
+  "Drehung wiederhergestellt.": "Rothlú athchóirithe.",
+  "Klage": "Caingean dlí",
+  "Links drehen": "Rothlaigh ar chlé",
+  "Rechts drehen": "Rothlaigh ar dheis",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Tuairiscigh earráid nó moladh go díreach do PDFMy – le loga, gan do dhoiciméid"
 }

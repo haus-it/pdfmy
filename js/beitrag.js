@@ -56,9 +56,11 @@
     const used = new Set();
     const res = mitglieder.map(m => ({ ...m, zahlungen: [], bezahlt: 0, sicher: false }));
     // 1) Referenz im Verwendungszweck (eindeutig)
-    for (const m of res) {
+    // längste Referenz zuerst und mit Grenze dahinter: „B2026-1“ nimmt nicht die Zahlung von „B2026-12“ (B30, app-v402)
+    for (const m of [...res].sort((a, b) => key(b.ref).length - key(a.ref).length)) {
       const rk = key(m.ref);
-      for (const t of ein) if (!used.has(t.i) && rk.length >= 4 && t.p.includes(rk)) { used.add(t.i); m.zahlungen.push(t); m.sicher = true; }
+      const hit = p => { let i = p.indexOf(rk); while (i >= 0) { if (!/\d/.test(p[i + rk.length] || '') || !/\d$/.test(rk)) return true; i = p.indexOf(rk, i + 1); } return false; };
+      for (const t of ein) if (!used.has(t.i) && rk.length >= 4 && hit(t.p)) { used.add(t.i); m.zahlungen.push(t); m.sicher = true; }
     }
     // 2) Name (alle Teile) – nur wenn genau ein Mitglied mit diesem Namen passt
     const teile = m => norm(m.name).split(/[^a-z0-9]+/).filter(w => w.length >= 3);
@@ -97,7 +99,7 @@
     const ink = L.rgb(0.1, 0.1, 0.12), grey = L.rgb(0.42, 0.45, 0.5), line = L.rgb(0.75, 0.77, 0.8), verein = v.verein || 'Verein';
     const erinnerung = !!opts.erinnerung, titel = erinnerung ? 'Zahlungserinnerung' : 'Beitragsrechnung', heute = opts.heute || new Date();
     const absender = [verein, String(v.anschrift || '').replace(/\s*\n\s*/g, ' · ')].filter(Boolean).join(' · ');
-    const ortZeile = String(v.anschrift || '').split(/\n|,/).pop().replace(/^\s*\d{5}\s*/, '').trim();
+    const ortZeile = String(v.anschrift || '').split(/\n|,/).pop().replace(/^\s*(?:(?:D|A|CH|FL)-)?\d{4,5}\s+/, '').trim();
     doc.setTitle(`${titel} – ${v.zweck || 'Mitgliedsbeitrag'} – ${verein}`); doc.setLanguage('de-DE'); doc.setProducer('PDFMy (pdfmy.de)'); doc.setSubject(titel);
     for (const m of [...mitglieder].sort((a, b) => a.name.localeCompare(b.name, 'de'))) {
       const betrag = erinnerung && m.offen != null ? m.offen : m.betrag, zweck = zweckVon(m, v.zweck);

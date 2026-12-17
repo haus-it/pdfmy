@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Faylka PowerPoint wuu xumaaday – fadlan ku fur PowerPoint oo mar kale kaydi.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Faylka PowerPoint waxaa lagu ilaaliyay furaha sirta – fadlan ku kaydi PowerPoint furaha sirta la'aan.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ma aha fayl PowerPoint (.ppt) – faylku wuu xumaaday ama qaab kale ayuu leeyahay.",
- "Objekt": "Shay"
+ "Objekt": "Shay",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Faylasha duugga ah ee PowerPoint (.ppt) si toos ah ayay uga furmaan browser-ka",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Wareejinta bogagga hadda waxaa sidoo kale lagu celin karaa Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Waraaqaha: waxaa la aqoonsadaa wakhtiyada aan sannad lahayn, lacagaha faran ah iyo wakhtiyada dacwad-oogista",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Shahaadadu waxay ansax tahay oo keliya laga bilaabo {0} – markaas mar kale saxiix ama hubi saacadda qalabka.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Hubinta madoobaynta way fashilantay – faylka lama kaydin, si aysan erey la madoobeeyay ugu harin xogta sharaxaadda, calaamadaha ama lifaaqyada.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Dukumentigan waa la xaqiijiyay mana oggola wax isbeddel ah – xitaa saxiix kale. Saxiix cusub ayaa burin lahaa xaqiijinta.",
+  "Drehung rückgängig gemacht.": "Wareejinta waa la celiyay.",
+  "Drehung wiederhergestellt.": "Wareejinta dib ayaa loo soo celiyay.",
+  "Klage": "Dacwad",
+  "Links drehen": "U wareeji bidix",
+  "Rechts drehen": "U wareeji midig",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Si toos ah ugu soo sheeg PDFMy cillad ama codsi – diiwaanka la socda, dukumentiyadaada la'aantood"
 }

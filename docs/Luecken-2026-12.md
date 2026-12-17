@@ -156,3 +156,137 @@ E2 und K3 sind derselbe Fehler (beide ✅); als Ersatz zählt U1.
 | U23 | Aktionsknöpfe im Inhaltsverzeichnis zu blass | ✅ v388 |
 | U24 | Betrachter: „Dokument schließen“ und „Einpassen“ | ✅ v388 |
 | U25 | Manifest ohne id und screenshots | ◐ id (v388) |
+
+---
+
+# Zweite Runde – die nächsten 100 Lücken (Auftrag GF 17.12.2026)
+
+Gefunden am 17.12.2026 von vier Prüfdurchgängen (je Bereich 25, je Lücke mit Beleg Datei:Zeile), abgeglichen mit der ersten Runde,
+CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. Status wie oben; Tests in `tests/luecken-v402.test.js`.
+
+## Erste Runde, noch offen
+
+| Nr. | Lücke | Status |
+|---|---|---|
+| E1 | Drehen rückgängig machen | ✅ v402 |
+| B6 | CHF und Schweizer Zahlenformat im Brief und in der Belegliste | ✅ v402 |
+
+## B – Büro, Rechnung, Verein, Bewerbung (zweite Runde)
+
+| Nr. | Lücke | Status |
+|---|---|---|
+| B26 | Beträge ohne Tausenderpunkt („1234,56 €“ wurde 234,56) | ✅ v402 |
+| B27 | Abgekürzte Monatsnamen („12. Dez. 2026“) | ✅ v402 |
+| B28 | Fristen ohne Jahr („bis zum 30.11.“) | ✅ v402 |
+| B29 | Klagefrist im Widerspruchsbescheid | ✅ v402 |
+| B30 | Beitragsabgleich: „B2026-1“ nimmt Zahlung von „B2026-12“ | ✅ v402 |
+| B31 | Kontoauszug als Tabulator-CSV liefert 0 Umsätze | ✅ v402 |
+| B32 | Englische Bank-Exporte (N26, Revolut, Wise, PayPal) | ✅ v402 |
+| B33 | CAMT-Sammelbuchungen in Einzelbuchungen aufteilen | ⏳ |
+| B34 | Sammelbestätigung: Anlage bricht nach ~40 Zuwendungen ab | ⏳ |
+| B35 | E-Rechnung: BR-CO-26 falsch bewertet | ⏳ |
+| B36 | E-Rechnung erstellen: Steuersätze AT/CH in der Auswahl | ⏳ |
+| B37 | ZUGFeRD-PDF: Einzelpreis auf 2 Stellen gerundet | ⏳ |
+| B38 | Doppelte Rechnungsnummern, Nummernfolge bei eigenem Format | ⏳ |
+| B39 | ZUGFeRD 1.0 erkennen | ⏳ |
+| B40 | E-Rechnungs-XML: &#x…; und ISO-8859-1 | ⏳ |
+| B41 | Vereinslisten auch als .ods/.xls | ⏳ |
+| B42 | Vereinsbriefe je Mitglied als PDF und E-Mail-Entwurf | ⏳ |
+| B43 | Zuwendungsbestätigung für Sachzuwendungen | ⏳ |
+| B44 | Bewerbungsliste: Windows-1252 und Komma-CSV | ✅ v402 |
+| B45 | Bewerbungsliste: Schutz vor Formeln in der CSV | ✅ v402 |
+| B46 | Nachweis Eigenbemühungen: Ansprechpartner und Fundstelle | ⏳ |
+| B47 | XLSX mit Datumssystem 1904 (Mac) | ✅ v402 |
+| B48 | Kalenderdateien nach Bytes falten (RFC 5545) | ✅ v402 |
+| B49 | Vereinsbriefe: 4-stellige PLZ in der Ortszeile | ✅ v402 |
+| B50 | SEPA: einmalige Lastschrift (OOFF) | ⏳ |
+
+## S – Signatur, Sicherheit, Datenschutz (zweite Runde)
+
+| Nr. | Lücke | Status |
+|---|---|---|
+| S26 | Signieren mit noch nicht gültigem Zertifikat | ✅ v402 |
+| S27 | .p12 mit mehreren Schlüsseln: falsches Paar | ⏳ |
+| S28 | Signieren: Schlüsselverwendung nicht geprüft | ⏳ |
+| S29 | Prüfung: Schlüsselverwendung des Unterzeichners | ⏳ |
+| S30 | Prüfung: SignerInfo mit SubjectKeyIdentifier | ⏳ |
+| S31 | Prüfung: signing-certificate-v2 abgleichen | ⏳ |
+| S32 | Selbst erstelltes Zertifikat zeigt grün statt „Identität nicht bestätigt“ | ⏳ |
+| S33 | Ungültiger Zeitstempel lässt die Leiste grün | ✅ v402 |
+| S34 | Zeit ohne Zeitstempel als unbestätigt kennzeichnen | ⏳ |
+| S35 | Mitunterzeichnen trotz Zertifizierung (DocMDP P=1) | ✅ v402 |
+| S36 | LTV: OCSP-Antwort „gesperrt“ wird eingebettet | ⏳ |
+| S37 | Mit Kennwort geöffnete PDF wird unverschlüsselt gespeichert | ⏳ |
+| S38 | Versteckte Daten entfernen + PDF/A: Autor bleibt in XMP | ✅ v402 |
+| S39 | Versteckte Daten entfernen löscht Fälschungsschutz-Vermerk | ✅ v402 |
+| S40 | Urkunden: Bilder/Stempel/Formen ohne Fälschungsvermerk | ⏳ |
+| S41 | Schwärzen: Nachprüfung scheitert still | ✅ v402 |
+| S42 | Schwärzen: kurze Wörter bleiben in Metadaten | ✅ v402 |
+| S43 | Schwärzen: Begriff bleibt im Dateinamen | ✅ v402 |
+| S44 | Schwärzen: Seitenbezeichnungen, Sprungziele, Link-Adressen | ⏳ |
+| S45 | PDF/A-Prüfung: Links ohne Druck-Kennzeichen | ✅ v402 |
+| S46 | Service Worker speichert melden.php-Antworten (mit Token) | ✅ v402 |
+| S47 | Service Worker: ignoreSearch liefert fremde Antworten | ✅ v402 |
+| S48 | melden.php: Eingangsmail an beliebige Adressen | ✅ v402 |
+| S49 | melden.php: App-Meldungen ohne Herkunftsprüfung (CSRF) | ✅ v402 |
+| S50 | melden.php: 90-Tage-Löschung nur beim Abruf | ✅ v402 |
+
+## K – Scannen, Import, Export (zweite Runde)
+
+| Nr. | Lücke | Status |
+|---|---|---|
+| K26 | PDF-Seiten mit /Rotate 90: keine Wortpositionen für Word/Excel | ⏳ |
+| K27 | PDF→Word: harter Umbruch je Seite, Absätze geteilt | ⏳ |
+| K28 | PDF→Word: Seitenformat nur von Seite 1 | ⏳ |
+| K29 | PDF→Word: Zeilen- und Absatzabstand fest | ⏳ |
+| K30 | PDF→Word: nur fünf Schriftfamilien | ⏳ |
+| K31 | PDF→Word: Farbe, Unterstreichung, Hoch-/Tiefstellung | ⏳ |
+| K32 | Silbentrennung bei é/ñ/ø und weichem Trennzeichen | ✅ v402 |
+| K33 | PDF→Word: Links | ⏳ |
+| K34 | PDF→Word: Bilder aus Scanseiten, Grenze 20 Bilder | ⏳ |
+| K35 | Excel-Export: Zahlen in mehr Schreibweisen | ✅ v402 |
+| K36 | Excel-Export: Prozent und ganze Zahlen | ✅ v402 |
+| K37 | Visitenkarte: mehrere Nummern und E-Mails | ✅ v402 |
+| K38 | Visitenkarte: Land in der Anschrift | ✅ v402 |
+| K39 | Visitenkarte: Namen in Großbuchstaben | ✅ v402 |
+| K40 | Visitenkarte: Telefonnummern international (+49, ohne (0)) | ✅ v402 |
+| K41 | Visitenkarten: mehrere als Sammel-vCard und Outlook/Google-CSV | ⏳ |
+| K42 | Visitenkarte: vCard/MeCard aus QR-Code | ⏳ |
+| K43 | E-Mail-Import: Kopfzeilen in rohem UTF-8 | ⏳ |
+| K44 | E-Mail-Import: Datum (.msg), An/Cc | ⏳ |
+| K45 | E-Mail als Seite: Abbruch nach 600 Zeilen | ⏳ |
+| K46 | E-Mail-Anhänge (pptx, rtf, txt, eml, zip) still verworfen | ⏳ |
+| K47 | Automatisch drehen auch bei gescannten PDFs | ⏳ |
+| K48 | Excel-Import: Uhrzeiten, 1904, Zeitzone | ✅ v402 |
+| K49 | PDF→TIFF: mehrseitig und komprimiert | ⏳ |
+| K50 | Verkleinern ohne Text zu rastern | ⏳ |
+
+## U – Bedienung, Integration, Website (zweite Runde)
+
+| Nr. | Lücke | Status |
+|---|---|---|
+| U26 | Outlook-Add-in: Skriptfehler, wenn Outlook keinen Anhang weitergibt | ⏳ |
+| U27 | Outlook-Add-in und Übergabe: .doc/.xls/.ppt/.msg u. a. fehlen, .ppt als „PDF“ behandelt | ⏳ |
+| U28 | Office-Dialog wartet ohne Zeitgrenze auf PDFMy | ⏳ |
+| U29 | Offline: einbetten.html fehlt im Offline-Vorrat | ⏳ |
+| U30 | „In PDFMy öffnen“ in Word/Excel/PowerPoint zeigt Fehler nicht an | ⏳ |
+| U31 | Outlook-Aufgabenbereich: Knöpfe ohne Dateinamen für Screenreader | ⏳ |
+| U32 | pdfmy Scan: Outlook-Anhang über Pfad statt Kennwort-Weg (Meldung 2026-0027) | ⏳ |
+| U33 | pdfmy Scan: Notweg /attachment nur für PDF und Bilder | ⏳ |
+| U34 | Nicht lesbare übergebene Datei: Ursache nur in der Statuszeile | ⏳ |
+| U35 | Chrome „Local Network Access“: falsche Meldung „pdfmy Scan läuft nicht“ | ⏳ |
+| U36 | pdfmy Scan: Bilder/Office öffnen im Browser-Tab statt im App-Fenster | ⏳ |
+| U37 | Manifest: file_handlers/share_target ohne .ppt, .epub, .txt u. a. | ⏳ |
+| U38 | Rechtsklick „In PDFMy öffnen“ ohne .doc/.xls/.ppt/.epub | ⏳ |
+| U39 | pdfmy Scan nur Deutsch bzw. 10 Sprachen | ⏳ |
+| U40 | Browser-Erweiterung nur in 29 Sprachen | ⏳ |
+| U41 | Browser-Erweiterung: lokale PDFs (file://) | ⏳ |
+| U42 | Rechts-nach-links: Ausrichtung vieler Teile | ⏳ |
+| U43 | Seitenleiste wird bei jeder OCR-Änderung neu gebaut, Fokus springt | ⏳ |
+| U44 | Mini-Knöpfe ✂ und × ohne zugänglichen Namen | ✅ v402 |
+| U45 | Hinweise verschwinden auch bei Maus/Fokus darauf (WCAG 2.2.1) | ⏳ |
+| U46 | Auswahl „Unterschrift“: aria-expanded, schließt nicht beim Wegtabben | ⏳ |
+| U47 | Hilfe-Suche: Fokus geht nach Treffer verloren | ⏳ |
+| U48 | Hilfe: Ein-Tasten-Kürzel „/“ nicht abschaltbar (WCAG 2.1.4) | ⏳ |
+| U49 | „Was ist neu“ zeigt noch v388 | ✅ v402 |
+| U50 | Knopf „Fehler melden“ verspricht noch E-Mail | ✅ v402 |

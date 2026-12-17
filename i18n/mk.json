@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-датотеката е оштетена – отворете ја во PowerPoint и зачувајте ја повторно.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-датотеката е заштитена со лозинка – зачувајте ја во PowerPoint без лозинка.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Не е PowerPoint-датотека (.ppt) – датотеката е оштетена или е во друг формат.",
- "Objekt": "Објект"
+ "Objekt": "Објект",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Старите датотеки на PowerPoint (.ppt) се отвораат директно во прелистувачот",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Ротирањето страници сега може да се врати и со Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Писма: се препознаваат рокови без година, износи во франци и рокови за тужба",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Сертификатот важи дури од {0} – потпишете повторно тогаш или проверете го часовникот на уредот.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Проверката на затемнувањата не успеа – датотеката не е зачувана, за да не остане затемнет поим во метаподатоците, обележувачите или прилозите.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Овој документ е сертифициран и не дозволува промени – ниту дополнителен потпис. Нов потпис би ја поништил сертификацијата.",
+  "Drehung rückgängig gemacht.": "Ротацијата е вратена.",
+  "Drehung wiederhergestellt.": "Ротацијата е повторно применета.",
+  "Klage": "Тужба",
+  "Links drehen": "Ротирај налево",
+  "Rechts drehen": "Ротирај надесно",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Пријавете грешка или предлог директно до PDFMy – со дневник, без вашите документи"
 }

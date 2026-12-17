@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-filen er skadet – åpne den i PowerPoint og lagre den på nytt.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-filen er passordbeskyttet – lagre den i PowerPoint uten passord.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ikke en PowerPoint-fil (.ppt) – filen er skadet eller har et annet format.",
- "Objekt": "Objekt"
+ "Objekt": "Objekt",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Gamle PowerPoint-filer (.ppt) åpnes direkte i nettleseren",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Rotering av sider kan nå også angres med Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Brev: frister uten årstall, beløp i franc og frister for søksmål gjenkjennes",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Sertifikatet gjelder først fra {0} – signer på nytt da, eller kontroller klokken på enheten.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Kontrollen av sladdingene mislyktes – filen ble ikke lagret, slik at ingen sladdet term blir værende i metadata, bokmerker eller vedlegg.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Dette dokumentet er sertifisert og tillater ingen endringer – heller ikke en ny signatur. En ny signatur ville gjøre sertifiseringen ugyldig.",
+  "Drehung rückgängig gemacht.": "Rotering angret.",
+  "Drehung wiederhergestellt.": "Rotering gjenopprettet.",
+  "Klage": "Søksmål",
+  "Links drehen": "Roter mot venstre",
+  "Rechts drehen": "Roter mot høyre",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Meld en feil eller et ønske direkte til PDFMy – med logg, uten dokumentene dine"
 }

@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "O ficheiro do PowerPoint está danificado – abra-o no PowerPoint e guarde-o novamente.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "O ficheiro do PowerPoint está protegido por palavra-passe – guarde-o no PowerPoint sem palavra-passe.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Não é um ficheiro do PowerPoint (.ppt) – o ficheiro está danificado ou tem outro formato.",
- "Objekt": "Objeto"
+ "Objekt": "Objeto",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Os arquivos antigos do PowerPoint (.ppt) abrem diretamente no navegador",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Agora também é possível desfazer a rotação de páginas com Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Cartas: são reconhecidos prazos sem ano, valores em francos e prazos para ação judicial",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "O certificado só é válido a partir de {0} – assine novamente nessa data ou verifique o relógio do dispositivo.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "A verificação das ocultações falhou – o arquivo não foi salvo, para que nenhum termo ocultado permaneça nos metadados, marcadores ou anexos.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Este documento está certificado e não permite alterações – nem mesmo outra assinatura. Uma nova assinatura invalidaria a certificação.",
+  "Drehung rückgängig gemacht.": "Rotação desfeita.",
+  "Drehung wiederhergestellt.": "Rotação restaurada.",
+  "Klage": "Ação judicial",
+  "Links drehen": "Girar para a esquerda",
+  "Rechts drehen": "Girar para a direita",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar um erro ou sugestão diretamente ao PDFMy – com registo, sem os seus documentos"
 }

@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "فایل PowerPoint آسیب دیده است – لطفاً آن را در PowerPoint باز کرده و دوباره ذخیره کنید.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "فایل PowerPoint با گذرواژه محافظت شده است – لطفاً آن را در PowerPoint بدون گذرواژه ذخیره کنید.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "فایل PowerPoint (.ppt) نیست – فایل آسیب دیده یا قالب دیگری دارد.",
- "Objekt": "شیء"
+ "Objekt": "شیء",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "فایل‌های قدیمی PowerPoint (.ppt) مستقیماً در مرورگر باز می‌شوند",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "چرخاندن صفحه‌ها اکنون با Ctrl+Z نیز قابل بازگشت است",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "نامه‌ها: مهلت‌های بدون سال، مبالغ به فرانک و مهلت‌های طرح دعوا شناسایی می‌شوند",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "گواهی فقط از {0} معتبر است – لطفاً در آن زمان دوباره امضا کنید یا ساعت دستگاه را بررسی کنید.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "بررسی سیاه‌کردن‌ها ناموفق بود – فایل ذخیره نشد تا هیچ عبارت سیاه‌شده‌ای در فراداده، نشانک‌ها یا پیوست‌ها باقی نماند.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "این سند تأییدشده است و هیچ تغییری را اجازه نمی‌دهد – حتی امضای دیگر. امضای جدید تأیید را باطل می‌کند.",
+  "Drehung rückgängig gemacht.": "چرخش لغو شد.",
+  "Drehung wiederhergestellt.": "چرخش بازگردانده شد.",
+  "Klage": "دعوا",
+  "Links drehen": "چرخش به چپ",
+  "Rechts drehen": "چرخش به راست",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "گزارش خطا یا پیشنهاد مستقیماً به PDFMy – با گزارش رویداد، بدون اسناد شما"
 }

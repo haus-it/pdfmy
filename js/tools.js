@@ -443,11 +443,26 @@
     return out.sort((a, b) => a.y - b.y || a.x - b.x);
   }
   // Deutsche Zahl/Beträge als Zahl: „1.501,34“, „-12,5“, „1.520,24 EUR“ → 1501.34 (Datumsangaben, Nummern bleiben Text)
-  function deNumber(s) {
-    const m = String(s).trim().match(/^(-?)(\d{1,3}(?:\.\d{3})+|\d+),(\d{1,2})(?:\s?(?:EUR|€|%))?$/) || String(s).trim().match(/^(-?)(\d{1,3}(?:\.\d{3})+)(?:\s?(?:EUR|€))?$/);
-    if (!m) return null;
-    return +((m[1] || '') + m[2].replace(/\./g, '') + (m[3] ? '.' + m[3] : ''));
+  // Erweitert (K35/K36, app-v402): Minus auch als „−“ oder nachgestellt („12,50-“), Schweizer „1'234.50“, englisch „1,234.56“
+  // (nur mit Tausender- UND Dezimaltrennzeichen, „12.5“ bleibt Text – könnte ein Datum sein), ganze Zahlen ohne führende Null, Prozent.
+  // numCell liefert Wert und Excel-Stil: 1 = #,##0.00 (Beträge), 2 = 0 (ganze Zahlen), 3 = 0.00 % (Prozent als Anteil)
+  function numCell(raw) {
+    let t = String(raw).trim().replace(/\u2212/g, '-'), neg = false;
+    if (/^\d.*\d-$/.test(t)) { neg = true; t = t.slice(0, -1); }
+    const pct = /\s?%$/.test(t); t = t.replace(/\s?(?:EUR|€|CHF|%)$/, '').replace(/^(?:EUR|€|CHF)\s?/, '');
+    if (t.startsWith('-')) { neg = !neg; t = t.slice(1); }
+    let v = null, int = false, m;
+    if ((m = t.match(/^(\d{1,3}(?:\.\d{3})+|\d+),(\d{1,2})$/))) v = +(m[1].replace(/\./g, '') + '.' + m[2]);
+    else if ((m = t.match(/^\d{1,3}(?:\.\d{3})+$/))) v = +t.replace(/\./g, '');
+    else if ((m = t.match(/^(\d{1,3}(?:['’]\d{3})+|\d+)\.(\d{2})$/)) && /['’]/.test(t)) v = +(m[1].replace(/['’]/g, '') + '.' + m[2]);
+    else if ((m = t.match(/^(\d{1,3}(?:,\d{3})+)\.(\d{1,2})$/))) v = +(m[1].replace(/,/g, '') + '.' + m[2]);
+    else if (/^(?:0|[1-9]\d{0,11})$/.test(t)) { v = +t; int = true; }
+    if (v == null || !isFinite(v)) return null;
+    if (neg) v = -v;
+    if (pct) return { n: +(v / 100).toFixed(10), s: 3 };
+    return { n: v, s: int ? 2 : 1 };
   }
+  const deNumber = s => { const c = numCell(s); return c && c.s !== 3 ? c.n : c ? c.n * 100 : null; };
   /* Minimale Excel-Datei (.xlsx): sheets = [{ name, rows: [[text|zahl, …]] }] – Beträge als Zahlen mit 2 Nachkommastellen */
   function xlsx(sheets) {
     const enc = s => new TextEncoder().encode(s), esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
@@ -455,8 +470,8 @@
     const sheetXml = rows => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>` +
       rows.map((r, ri) => `<row r="${ri + 1}">` + r.map((v, ci) => {
         if (v === '' || v == null) return '';
-        const ref = colName(ci) + (ri + 1), n = typeof v === 'number' ? v : deNumber(v);
-        return n != null ? `<c r="${ref}" s="1"><v>${n}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+        const ref = colName(ci) + (ri + 1), c = typeof v === 'number' ? { n: v, s: Number.isInteger(v) ? 2 : 1 } : numCell(v);
+        return c ? `<c r="${ref}" s="${c.s}"><v>${c.n}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
       }).join('') + '</row>').join('') + '</sheetData></worksheet>';
     const names = sheets.map((s, i) => (String(s.name || 'Seite ' + (i + 1)).replace(/[\\/?*[\]:]/g, ' ').slice(0, 31)) || 'Seite ' + (i + 1));
     const files = [
@@ -464,7 +479,7 @@
       { name: '_rels/.rels', data: enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`) },
       { name: 'xl/workbook.xml', data: enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${esc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`) },
       { name: 'xl/_rels/workbook.xml.rels', data: enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`) },
-      { name: 'xl/styles.xml', data: enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf xfId="0"/><xf numFmtId="4" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`) },
+      { name: 'xl/styles.xml', data: enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf xfId="0"/><xf numFmtId="4" xfId="0" applyNumberFormat="1"/><xf numFmtId="1" xfId="0" applyNumberFormat="1"/><xf numFmtId="10" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`) },
       ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: enc(sheetXml(s.rows)) })),
     ];
     return zip(files);
@@ -519,7 +534,7 @@
         while (k < lines.length) {
           const prev = lines[k - 1], nx = lines[k];
           if (nx.cells.length >= 2 || nx.y - prev.bottom > Math.max(prev.h, nx.h) * 0.9 || /^(?:[•●▪◦‣\-–*]|\d{1,3}[.)])\s/.test(nx.text) || nx.h / body >= 1.3) break;
-          text = /[A-Za-zÄÖÜäöüß]-$/.test(text) && /^[a-zäöüß]/.test(nx.text) ? text.slice(0, -1) + nx.text : text + ' ' + nx.text;
+          text = /\p{L}[-\u00AD\u2010]$/u.test(text) && /^\p{Ll}/u.test(nx.text) ? text.slice(0, -1) + nx.text : text + ' ' + nx.text;
           k++;
         }
         blocks.push({ type: 'p', text }); i = k;
@@ -571,6 +586,6 @@
     for (let i = 0; i < n; i++) for (const g of groups) if (i < g.length) out.push(g[i]);
     return out;
   }
-  const api = { interleave, crc32, zip, parseRange, formatBytes, docx, diffWords, pixelDiff, fillStamp, bates, tableRows, tableGrid, mergeTables, tableSheets, csv, imageBoxes, deNumber, xlsx, docBlocks, toMarkdown, toHtml };
+  const api = { numCell, interleave, crc32, zip, parseRange, formatBytes, docx, diffWords, pixelDiff, fillStamp, bates, tableRows, tableGrid, mergeTables, tableSheets, csv, imageBoxes, deNumber, xlsx, docBlocks, toMarkdown, toHtml };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Tools = api;
 })(typeof self !== 'undefined' ? self : this);

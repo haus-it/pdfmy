@@ -5405,5 +5405,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "ملف PowerPoint تالف – يُرجى فتحه في PowerPoint وحفظه من جديد.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "ملف PowerPoint محمي بكلمة مرور – يُرجى حفظه في PowerPoint بدون كلمة مرور.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "ليس ملف PowerPoint (.ppt) – الملف تالف أو بتنسيق آخر.",
- "Objekt": "كائن"
+ "Objekt": "كائن",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "تُفتح ملفات PowerPoint القديمة (.ppt) مباشرة في المتصفح",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "يمكن الآن أيضًا التراجع عن تدوير الصفحات باستخدام Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "الرسائل: يتم التعرف على المواعيد بدون سنة والمبالغ بالفرنك السويسري ومواعيد رفع الدعوى",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "الشهادة صالحة فقط اعتبارًا من {0} – يُرجى التوقيع مرة أخرى حينها أو التحقق من ساعة الجهاز.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "فشل التحقق من التنقيح – لم يتم حفظ الملف حتى لا يبقى أي مصطلح منقّح في البيانات الوصفية أو الإشارات المرجعية أو المرفقات.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "هذا المستند مُصدَّق ولا يسمح بأي تغييرات – ولا حتى بتوقيع إضافي. أي توقيع جديد سيُبطل التصديق.",
+  "Drehung rückgängig gemacht.": "تم التراجع عن التدوير.",
+  "Drehung wiederhergestellt.": "تمت استعادة التدوير.",
+  "Klage": "دعوى قضائية",
+  "Links drehen": "تدوير لليسار",
+  "Rechts drehen": "تدوير لليمين",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "أبلغ عن خطأ أو اقتراح مباشرة إلى PDFMy – مع السجل، ودون مستنداتك"
 }

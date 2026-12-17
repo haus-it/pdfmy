@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-filen är skadad – öppna den i PowerPoint och spara den igen.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-filen är lösenordsskyddad – spara den i PowerPoint utan lösenord.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Inte en PowerPoint-fil (.ppt) – filen är skadad eller har ett annat format.",
- "Objekt": "Objekt"
+ "Objekt": "Objekt",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Gamla PowerPoint-filer (.ppt) öppnas direkt i webbläsaren",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Rotering av sidor kan nu också ångras med Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Brev: frister utan årtal, belopp i franc och frister för att väcka talan känns igen",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Certifikatet gäller först från {0} – signera igen då eller kontrollera enhetens klocka.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Kontrollen av maskeringarna misslyckades – filen sparades inte, så att ingen maskerad term finns kvar i metadata, bokmärken eller bilagor.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Detta dokument är certifierat och tillåter inga ändringar – inte ens ytterligare en signatur. En ny signatur skulle göra certifieringen ogiltig.",
+  "Drehung rückgängig gemacht.": "Rotering ångrad.",
+  "Drehung wiederhergestellt.": "Rotering återställd.",
+  "Klage": "Talan",
+  "Links drehen": "Rotera åt vänster",
+  "Rechts drehen": "Rotera åt höger",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Rapportera ett fel eller önskemål direkt till PDFMy – med logg, utan dina dokument"
 }

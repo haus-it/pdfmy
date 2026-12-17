@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Fișierul PowerPoint este deteriorat – deschideți-l în PowerPoint și salvați-l din nou.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Fișierul PowerPoint este protejat cu parolă – salvați-l în PowerPoint fără parolă.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nu este un fișier PowerPoint (.ppt) – fișierul este deteriorat sau are alt format.",
- "Objekt": "Obiect"
+ "Objekt": "Obiect",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Fișierele PowerPoint vechi (.ppt) se deschid direct în browser",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Rotirea paginilor poate fi acum anulată și cu Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Scrisori: sunt recunoscute termene fără an, sume în franci și termene pentru acțiunea în instanță",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Certificatul este valabil abia de la {0} – semnați din nou atunci sau verificați ceasul dispozitivului.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Verificarea înnegririlor a eșuat – fișierul nu a fost salvat, pentru ca niciun termen înnegrit să nu rămână în metadate, marcaje sau atașamente.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Acest document este certificat și nu permite modificări – nici măcar o altă semnătură. O semnătură nouă ar invalida certificarea.",
+  "Drehung rückgängig gemacht.": "Rotire anulată.",
+  "Drehung wiederhergestellt.": "Rotire restabilită.",
+  "Klage": "Acțiune în instanță",
+  "Links drehen": "Rotire la stânga",
+  "Rechts drehen": "Rotire la dreapta",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Raportați o eroare sau o sugestie direct către PDFMy – cu jurnal, fără documentele dvs."
 }

@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Файл PowerPoint пашкоджаны – адкрыйце яго ў PowerPoint і захавайце нанова.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Файл PowerPoint абаронены паролем – захавайце яго ў PowerPoint без пароля.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Гэта не файл PowerPoint (.ppt) – файл пашкоджаны або мае іншы фармат.",
- "Objekt": "Аб'ект"
+ "Objekt": "Аб'ект",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Старыя файлы PowerPoint (.ppt) адкрываюцца проста ў браўзеры",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Паварот старонак таксама можна адмяніць праз Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Лісты: распазнаюцца тэрміны без года, сумы ў франках і тэрміны падачы іску",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Сертыфікат дзейнічае толькі з {0} – падпішыце тады зноў або праверце час на прыладзе.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Праверка зацямненняў не ўдалася – файл не захаваны, каб ніводны зацемнены тэрмін не застаўся ў метаданых, закладках або далучэннях.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Гэты дакумент сертыфікаваны і не дазваляе змен – нават яшчэ аднаго подпісу. Новы подпіс зрабіў бы сертыфікацыю несапраўднай.",
+  "Drehung rückgängig gemacht.": "Паварот адменены.",
+  "Drehung wiederhergestellt.": "Паварот адноўлены.",
+  "Klage": "Іск",
+  "Links drehen": "Павярнуць улева",
+  "Rechts drehen": "Павярнуць управа",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Паведаміць пра памылку або пажаданне непасрэдна ў PDFMy – з журналам, без вашых дакументаў"
 }

@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "D’PowerPoint-Datei ass beschiedegt – w.e.g. an PowerPoint opmaachen an nei späicheren.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "D’PowerPoint-Datei ass mat engem Passwuert geschützt – w.e.g. an PowerPoint ouni Passwuert späicheren.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Keng PowerPoint-Datei (.ppt) – d’Datei ass beschiedegt oder huet en anere Format.",
- "Objekt": "Objet"
+ "Objekt": "Objet",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Al PowerPoint-Fichieren (.ppt) ginn direkt am Browser op",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "D'Dréie vu Säite léisst sech elo och mat Ctrl+Z réckgängeg maachen",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Bréiwer: Friste ouni Joreszuel, Beträg a Frang a Frister fir eng Klo ginn erkannt",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "De Zertifikat gëllt eréischt ab dem {0} – ënnerschreift dann nach eng Kéier oder kuckt d'Auer vum Apparat no.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "D'Nopréiwung vun de Schwäerzungen ass feelgeschloen – de Fichier gouf net gespäichert, fir datt kee geschwäerzte Begrëff a Metadaten, Lieszeechen oder Unhäng bleift.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Dëst Dokument ass zertifizéiert an erlaabt keng Ännerungen – och keng weider Ënnerschrëft. Eng nei Ënnerschrëft géif d'Zertifizéierung ongëlteg maachen.",
+  "Drehung rückgängig gemacht.": "Dréiung réckgängeg gemaach.",
+  "Drehung wiederhergestellt.": "Dréiung erëmhiergestallt.",
+  "Klage": "Klo",
+  "Links drehen": "Lénks dréien",
+  "Rechts drehen": "Riets dréien",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Feeler oder Wonsch direkt un PDFMy mellen – mat Protokoll, ouni Är Dokumenter"
 }

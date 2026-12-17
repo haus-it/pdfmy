@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Ikusi erakustaldia →",
  "Vorstellung und Kontakt": "Aurkezpena eta harremanetarako",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefonoa <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Erreserbatu aurkezpen-hitzordu bat</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Ziurtagiriak eta egiaztagiriak mugikorreko kamerarekin eskaneatu"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Ziurtagiriak eta egiaztagiriak mugikorreko kamerarekin eskaneatu",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Hainbat datu:</b> PDFMy-k helbide elektroniko guztiak eta helbidearen herrialdea hartzen ditu, letra larriz idatzitako izenak ohiko moduan idazten ditu eta nazioarteko zenbakietako «(0)» kentzen du.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Epe gehiago:</b> PDFMy-k urterik gabeko ordainketa-epeak («30.11. arte»), frankotan emandako zenbatekoak eta gora jotzeko ebazpen bateko demanda-epea ere ezagutzen ditu – kalkulatzean epe mota egokiarekin.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Beste banku batzuk:</b> ingelesezko mugimendu-esportazioak (adib. N26, Revolut) eta tabulazioz bereizitako fitxategiak ere irakurtzen dira."
 }

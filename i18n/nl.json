@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Het PowerPoint-bestand is beschadigd – open het in PowerPoint en sla het opnieuw op.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Het PowerPoint-bestand is met een wachtwoord beveiligd – sla het in PowerPoint op zonder wachtwoord.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Geen PowerPoint-bestand (.ppt) – het bestand is beschadigd of heeft een andere indeling.",
- "Objekt": "Object"
+ "Objekt": "Object",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Oude PowerPoint-bestanden (.ppt) openen direct in de browser",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Pagina's draaien kan nu ook ongedaan worden gemaakt met Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Brieven: termijnen zonder jaartal, bedragen in franken en termijnen voor beroep bij de rechter worden herkend",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Het certificaat is pas geldig vanaf {0} – onderteken dan opnieuw of controleer de klok van het apparaat.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "De controle van de zwartmakingen is mislukt – het bestand is niet opgeslagen, zodat er geen zwartgemaakte term in metadata, bladwijzers of bijlagen achterblijft.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Dit document is gecertificeerd en staat geen wijzigingen toe – ook geen extra handtekening. Een nieuwe handtekening zou de certificering ongeldig maken.",
+  "Drehung rückgängig gemacht.": "Draaien ongedaan gemaakt.",
+  "Drehung wiederhergestellt.": "Draaien hersteld.",
+  "Klage": "Beroep bij de rechter",
+  "Links drehen": "Linksom draaien",
+  "Rechts drehen": "Rechtsom draaien",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Een fout of wens rechtstreeks aan PDFMy melden – met logboek, zonder uw documenten"
 }

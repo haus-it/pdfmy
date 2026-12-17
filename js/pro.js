@@ -4034,7 +4034,8 @@ function openFrist() {
   const st = Fristen.staat($('#frLand').value), MAP = { DE: ['widerspruch', 'einspruchao'], AT: ['at_bescheid', 'at_abgaben'], CH: ['ch_verfuegung', 'ch_steuer'] }[st];
   // app-v388: Wochen-/Tagesfristen aus dem Brief („binnen vier Wochen“, „innert 30 Tagen“) als eigene Frist übernehmen
   const ar = String(m.appealRule || '').split(':');
-  const wunsch = ar.length >= 3 ? 'eigen' : m.appealRule ? MAP[m.appealRule === 'widerspruch' ? 0 : 1] : LS.get('frArt', 'berufung');
+  const KLAGE = { klagesg: 'sggklage', klagefg: 'klagefg', klagevg: 'klagevg' };   // Klagefrist aus dem Widerspruchsbescheid (B29, app-v402)
+  const wunsch = ar.length >= 3 ? 'eigen' : KLAGE[m.appealRule] && st === 'DE' ? KLAGE[m.appealRule] : m.appealRule ? MAP[m.appealRule === 'widerspruch' ? 0 : 1] : LS.get('frArt', 'berufung');
   if ([...$('#frArt').options].some(o => o.value === wunsch)) $('#frArt').value = wunsch;
   if (wunsch === 'eigen' && ar.length >= 3) { $('#frN').value = ar[1]; if ([...$('#frUnit').options].some(o => o.value === ar[2])) $('#frUnit').value = ar[2]; }
   $('#frWeg').value = 'post';
@@ -5130,7 +5131,7 @@ function levelLine(r) {
   if (lv === 'ades') return '<li><span class="m">i</span> Fortgeschrittene elektronische Signatur – keine qualifizierte Signatur nach eIDAS; ersetzt nicht die gesetzliche Schriftform (§ 126a BGB).</li>';
   return '';
 }
-const sigOk = r => r.intact && r.valid && r.certValidAtTime !== false;
+const sigOk = r => r.intact && r.valid && r.certValidAtTime !== false && !(r.ts && r.ts.ok === false);   // ungültiger Zeitstempel ist nicht grün (S33, app-v402)
 // Nachträge, die laut Zertifizierung bzw. Feldsperre nicht gedeckt sind (app-v388)
 const sigChgWarn = r => !!r.changes?.some(c => c.warn);
 const fmtWhen = d => d instanceof Date && !isNaN(d) ? I18N.fmtDateTime(d) : '';

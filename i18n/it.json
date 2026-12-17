@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Il file PowerPoint è danneggiato: aprilo in PowerPoint e salvalo di nuovo.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Il file PowerPoint è protetto da password: salvalo in PowerPoint senza password.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Non è un file PowerPoint (.ppt): il file è danneggiato o in un altro formato.",
- "Objekt": "Oggetto"
+ "Objekt": "Oggetto",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "I vecchi file PowerPoint (.ppt) si aprono direttamente nel browser",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Ora anche la rotazione delle pagine si può annullare con Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Lettere: vengono riconosciute scadenze senza anno, importi in franchi e termini per il ricorso in giudizio",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Il certificato è valido solo dal {0}: firmi di nuovo allora o controlli l'orologio del dispositivo.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "La verifica degli oscuramenti non è riuscita: il file non è stato salvato, affinché nessun termine oscurato rimanga nei metadati, nei segnalibri o negli allegati.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Questo documento è certificato e non consente modifiche, nemmeno un'altra firma. Una nuova firma invaliderebbe la certificazione.",
+  "Drehung rückgängig gemacht.": "Rotazione annullata.",
+  "Drehung wiederhergestellt.": "Rotazione ripristinata.",
+  "Klage": "Ricorso in giudizio",
+  "Links drehen": "Ruota a sinistra",
+  "Rechts drehen": "Ruota a destra",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Segnala un errore o un suggerimento direttamente a PDFMy – con registro, senza i tuoi documenti"
 }

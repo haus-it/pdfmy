@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPointi fail on kahjustatud – avage see PowerPointis ja salvestage uuesti.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPointi fail on parooliga kaitstud – salvestage see PowerPointis ilma paroolita.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "See pole PowerPointi fail (.ppt) – fail on kahjustatud või teises vormingus.",
- "Objekt": "Objekt"
+ "Objekt": "Objekt",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Vanad PowerPointi failid (.ppt) avanevad otse brauseris",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Lehtede pööramise saab nüüd tagasi võtta ka klahvidega Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Kirjad: tuvastatakse aastata tähtajad, summad frankides ja hagi esitamise tähtajad",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Sertifikaat kehtib alles alates {0} – allkirjastage siis uuesti või kontrollige seadme kella.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Mustamiste kontroll ebaõnnestus – faili ei salvestatud, et ükski mustatud termin ei jääks metaandmetesse, järjehoidjatesse ega manustesse.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "See dokument on sertifitseeritud ega luba muudatusi – ka mitte uut allkirja. Uus allkiri muudaks sertifitseerimise kehtetuks.",
+  "Drehung rückgängig gemacht.": "Pööramine võeti tagasi.",
+  "Drehung wiederhergestellt.": "Pööramine taastati.",
+  "Klage": "Hagi",
+  "Links drehen": "Pööra vasakule",
+  "Rechts drehen": "Pööra paremale",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Teata veast või soovist otse PDFMy-le – logiga, ilma teie dokumentideta"
 }

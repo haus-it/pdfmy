@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Zobrazit ukázku →",
  "Vorstellung und Kontakt": "Představení a kontakt",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Rezervovat termín představení</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Skenování vysvědčení a dokladů fotoaparátem telefonu"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Skenování vysvědčení a dokladů fotoaparátem telefonu",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Více údajů:</b> PDFMy převezme všechny e-mailové adresy i zemi z adresy, jména psaná velkými písmeny zapíše obvyklým způsobem a u mezinárodních čísel vynechá „(0)“.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Další lhůty:</b> PDFMy rozpozná i lhůty splatnosti bez roku („do 30. 11.“), částky ve francích a lhůtu k podání žaloby v rozhodnutí o odvolání – s odpovídajícím druhem lhůty při výpočtu.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Jiné banky:</b> načtou se i anglické exporty pohybů (např. N26, Revolut) a soubory oddělené tabulátorem."
 }

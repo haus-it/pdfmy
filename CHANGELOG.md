@@ -2,6 +2,21 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-18
+
+### PDFMy app-v402: 39 weitere Lücken geschlossen (zweite Runde, docs/Luecken-2026-12.md)
+- **Seiten:** Drehen lässt sich mit Strg+Z zurücknehmen und mit Strg+Y wiederherstellen (E1). Die Mini-Knöpfe ✂, ×, ⟲ und ⟳ haben zugängliche Namen für Screenreader (U44).
+- **Briefe verstehen:** Beträge in Franken („1'234.50 CHF“, B6), Euro-Beträge ohne Tausenderpunkt vor „€“ (B26), Monate in Kurzform („Dez.“, „Sept“, „Jänner“, B27), Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“, auch über den Jahreswechsel, B28) und die Klagefrist im Widerspruchsbescheid mit passender Fristart Sozial-, Finanz- oder Verwaltungsgericht (B29).
+- **Verein und Bank:** Beitragsabgleich verwechselt „B2026-1“ nicht mehr mit „B2026-12“ (B30); Kontoauszüge als Tabulator-CSV (B31) und englische Exporte von N26, Revolut, Wise (B32). Ortszeile der Vereinsbriefe ohne vierstellige PLZ aus Österreich und der Schweiz (B49).
+- **Bewerbungen:** Liste als CSV mit Formelschutz gegen eingeschleuste Excel-Formeln (B45); Einlesen auch mit Komma oder Tabulator und in Windows-1252 aus Excel (B44).
+- **Kalender:** .ics-Zeilen werden nach Bytes gefaltet (RFC 5545) – Umlaute brechen Termine in Outlook nicht mehr (B48).
+- **Excel und Office:** Uhrzeiten, Datum mit Uhrzeit, Datumssystem 1904 (Mac) und kein Tag Versatz in Zeitzonen westlich von UTC (B47/K48); Zahlen beim Export nach Excel als echte Zahlen mit Format, auch Prozent, Minus am Ende, Schweizer Apostroph (K35/K36); Silbentrennung beim Umfließen auch mit weichem Trennstrich und in anderen Sprachen (K32).
+- **Visitenkarten:** alle E-Mail-Adressen, Land der Anschrift, Namen in Großbuchstaben und Doppelnamen, „+49 (0)“ international richtig (K37–K40).
+- **Signieren und Prüfen:** keine Signatur mit einem noch nicht gültigen Zertifikat (S26); ungültiger Zeitstempel lässt die Prüfanzeige nicht grün (S33); zertifizierte Dokumente ohne Änderungsrecht werden nicht mitunterzeichnet (S35).
+- **Schwärzen:** Titel, Thema und Stichwörter werden beim Schwärzen geleert, nur der Vermerk bleibt (S38/S39); schlägt die Nachprüfung fehl, wird nicht gespeichert (S41); Füllwörter lösen keine Fehlalarme mehr aus (S42); der Dateiname verrät keinen geschwärzten Begriff (S43). PDF/A-Prüfung und -Ausgabe setzen das Druck-Merkmal aller Anmerkungen (S45).
+- **Meldungen und Offline:** Der Service Worker speichert keine Server-Antworten mit „no-store“ und keine PHP-Seiten (S46/S47); melden.php begrenzt Bestätigungsmails je Adresse, nimmt nur JSON und lehnt fremde Herkunft ab, räumt täglich auf (S48–S50). „Problem melden“ verspricht keine E-Mail mehr (U50); „Neu in PDFMy“ zeigt die aktuellen Neuerungen (U49).
+- Übersetzungen der neuen Texte und drei neuer Hilfe-Absätze in allen 47 Fremdsprachen. Geprüft: tests/luecken-v402.test.js und tests/luecken-v402-pro.test.js.
+
 ## 2026-12-17
 
 ### PDFMy app-v401: Alte PowerPoint-Dateien (.ppt, .pps, .pot) direkt im Browser

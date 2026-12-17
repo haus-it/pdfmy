@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Plik PowerPoint jest uszkodzony – otwórz go w programie PowerPoint i zapisz ponownie.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Plik PowerPoint jest chroniony hasłem – zapisz go w programie PowerPoint bez hasła.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "To nie jest plik PowerPoint (.ppt) – plik jest uszkodzony lub ma inny format.",
- "Objekt": "Obiekt"
+ "Objekt": "Obiekt",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Stare pliki PowerPoint (.ppt) otwierają się bezpośrednio w przeglądarce",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Obracanie stron można teraz cofnąć także skrótem Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Pisma: rozpoznawane są terminy bez roku, kwoty we frankach i terminy na wniesienie skargi do sądu",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Certyfikat jest ważny dopiero od {0} – podpisz wtedy ponownie lub sprawdź zegar urządzenia.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Sprawdzenie zaczernień nie powiodło się – plik nie został zapisany, aby żaden zaczerniony termin nie pozostał w metadanych, zakładkach ani załącznikach.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Ten dokument jest certyfikowany i nie pozwala na żadne zmiany – nawet na kolejny podpis. Nowy podpis unieważniłby certyfikację.",
+  "Drehung rückgängig gemacht.": "Cofnięto obrót.",
+  "Drehung wiederhergestellt.": "Przywrócono obrót.",
+  "Klage": "Skarga do sądu",
+  "Links drehen": "Obróć w lewo",
+  "Rechts drehen": "Obróć w prawo",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Zgłoś błąd lub sugestię bezpośrednio do PDFMy – z dziennikiem, bez Twoich dokumentów"
 }

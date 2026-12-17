@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint failas sugadintas – atidarykite jį PowerPoint ir įrašykite iš naujo.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint failas apsaugotas slaptažodžiu – įrašykite jį PowerPoint be slaptažodžio.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Tai ne PowerPoint failas (.ppt) – failas sugadintas arba kito formato.",
- "Objekt": "Objektas"
+ "Objekt": "Objektas",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Seni PowerPoint failai (.ppt) atidaromi tiesiai naršyklėje",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Puslapių pasukimą dabar galima atšaukti ir klavišais Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Laiškai: atpažįstami terminai be metų, sumos frankais ir ieškinio pateikimo terminai",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Sertifikatas galioja tik nuo {0} – tada pasirašykite dar kartą arba patikrinkite įrenginio laikrodį.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Užtamsinimų patikra nepavyko – failas neįrašytas, kad joks užtamsintas terminas neliktų metaduomenyse, žymėse ar prieduose.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Šis dokumentas sertifikuotas ir neleidžia jokių pakeitimų – net papildomo parašo. Naujas parašas panaikintų sertifikavimą.",
+  "Drehung rückgängig gemacht.": "Pasukimas atšauktas.",
+  "Drehung wiederhergestellt.": "Pasukimas atkurtas.",
+  "Klage": "Ieškinys",
+  "Links drehen": "Pasukti į kairę",
+  "Rechts drehen": "Pasukti į dešinę",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Pranešti apie klaidą ar pageidavimą tiesiogiai PDFMy – su žurnalu, be jūsų dokumentų"
 }

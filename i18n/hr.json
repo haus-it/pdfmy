@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint datoteka je oštećena – otvorite je u PowerPointu i ponovno spremite.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint datoteka zaštićena je lozinkom – spremite je u PowerPointu bez lozinke.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nije PowerPoint datoteka (.ppt) – datoteka je oštećena ili ima drugi format.",
- "Objekt": "Objekt"
+ "Objekt": "Objekt",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Stare PowerPoint datoteke (.ppt) otvaraju se izravno u pregledniku",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Zakretanje stranica sada se može poništiti i tipkama Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Pisma: prepoznaju se rokovi bez godine, iznosi u francima i rokovi za tužbu",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Certifikat vrijedi tek od {0} – tada ponovno potpišite ili provjerite sat uređaja.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Provjera zacrnjenja nije uspjela – datoteka nije spremljena kako nijedan zacrnjeni pojam ne bi ostao u metapodacima, oznakama ili privicima.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Ovaj je dokument certificiran i ne dopušta izmjene – ni dodatni potpis. Novi potpis poništio bi certifikaciju.",
+  "Drehung rückgängig gemacht.": "Zakretanje poništeno.",
+  "Drehung wiederhergestellt.": "Zakretanje vraćeno.",
+  "Klage": "Tužba",
+  "Links drehen": "Zakreni ulijevo",
+  "Rechts drehen": "Zakreni udesno",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Prijavite pogrešku ili prijedlog izravno PDFMy-ju – sa zapisnikom, bez vaših dokumenata"
 }

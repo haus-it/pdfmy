@@ -88,7 +88,7 @@
       // Kurze Zeilen untereinander (Anschrift, Briefkopf): Zeilenumbruch behalten
       const short = x => x.x1 < left + (right - left) * 0.6;
       if (short(prev) && short(l)) cur.text += '\n' + l.text;
-      else if (/[a-zäöüß]-$/.test(cur.text) && /^[a-zäöüß]/.test(l.text)) cur.text = cur.text.slice(0, -1) + l.text;
+      else if (/\p{Ll}[-\u00AD\u2010]$/u.test(cur.text) && /^\p{Ll}/u.test(l.text)) cur.text = cur.text.slice(0, -1) + l.text;   // auch é, ñ, ø, weiches Trennzeichen (K32, app-v402)
       else cur.text += ' ' + l.text;
       cur.lines++;
     }
@@ -100,7 +100,7 @@
 
   // Ohne Positionen (nur Text): Leerzeilen trennen Absätze
   function fromText(text) {
-    return String(text || '').split(/\n\s*\n/).map(p => p.replace(/([a-zäöüß])-\n([a-zäöüß])/g, '$1$2').replace(/\s*\n\s*/g, ' ').trim())
+    return String(text || '').split(/\n\s*\n/).map(p => p.replace(/\u00AD(?=\p{L})/gu, '').replace(/(\p{Ll})[-\u00AD\u2010]\n(\p{Ll})/gu, '$1$2').replace(/\s*\n\s*/g, ' ').trim())
       .filter(Boolean).map(t => ({ type: BULLET.test(t) ? 'li' : 'p', text: t }));
   }
 
@@ -115,7 +115,7 @@
      Block zusammengezogen hat. Teil-Text aus den Wörtern; am Zeilenende getrennte Wörter („Verbin- dung“) werden zusammengefügt. */
   function part(b, from, to) {
     const ws = (b.ws || []).slice(from, to);
-    return { ...b, ws, text: ws.map(w => w.t).join(' ').replace(/([a-zäöüß])- ([a-zäöüß])/g, '$1$2') };
+    return { ...b, ws, text: ws.map(w => w.t).join(' ').replace(/\u00AD(?=\p{L})/gu, '').replace(/(\p{Ll})[-\u00AD\u2010] (\p{Ll})/gu, '$1$2') };
   }
   // Mögliche Teilstellen eines Blocks: Zeilenwechsel (zurück nach links bzw. tiefer) und große Lücken in der Zeile (Spalten)
   function cuts(b) {

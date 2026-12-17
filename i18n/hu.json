@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "A PowerPoint-fájl sérült – nyissa meg a PowerPointban, és mentse újra.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "A PowerPoint-fájl jelszóval védett – mentse a PowerPointban jelszó nélkül.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nem PowerPoint-fájl (.ppt) – a fájl sérült vagy más formátumú.",
- "Objekt": "Objektum"
+ "Objekt": "Objektum",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "A régi PowerPoint-fájlok (.ppt) közvetlenül a böngészőben nyílnak meg",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Az oldalak elforgatása mostantól Ctrl+Z-vel is visszavonható",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Levelek: felismeri az évszám nélküli határidőket, a frankban megadott összegeket és a keresetindítási határidőket",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "A tanúsítvány csak {0} napjától érvényes – akkor írja alá újra, vagy ellenőrizze az eszköz óráját.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "A kitakarások ellenőrzése nem sikerült – a fájl nem lett mentve, hogy egyetlen kitakart kifejezés se maradjon a metaadatokban, könyvjelzőkben vagy mellékletekben.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Ez a dokumentum hitelesített, és semmilyen módosítást nem enged – további aláírást sem. Egy új aláírás érvénytelenítené a hitelesítést.",
+  "Drehung rückgängig gemacht.": "Elforgatás visszavonva.",
+  "Drehung wiederhergestellt.": "Elforgatás visszaállítva.",
+  "Klage": "Kereset",
+  "Links drehen": "Forgatás balra",
+  "Rechts drehen": "Forgatás jobbra",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Hiba vagy javaslat bejelentése közvetlenül a PDFMy-nak – naplóval, a dokumentumai nélkül"
 }

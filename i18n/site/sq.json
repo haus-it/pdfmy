@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Shikoni demonstrimin →",
  "Vorstellung und Kontakt": "Prezantim dhe kontakt",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefoni <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Rezervoni një takim prezantimi</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Skanimi i dëftesave dhe dëshmive me kamerën e telefonit"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Skanimi i dëftesave dhe dëshmive me kamerën e telefonit",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Disa të dhëna:</b> PDFMy merr të gjitha adresat e email-it dhe shtetin e adresës, i shkruan emrat me shkronja të mëdha në mënyrën e zakonshme dhe e heq „(0)” te numrat ndërkombëtarë.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Afate të tjera:</b> PDFMy njeh edhe afatet e pagesës pa vit („deri më 30.11.”), shumat në franga dhe afatin e padisë në një vendim mbi kundërshtimin – me llojin e duhur të afatit gjatë llogaritjes.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Banka të tjera:</b> lexohen edhe eksportet e transaksioneve në anglisht (p.sh. N26, Revolut) dhe skedarët e ndarë me tabulator."
 }

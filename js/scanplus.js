@@ -96,24 +96,31 @@
   const STREET = /(str(\.|asse|aße)|weg|platz|allee|gasse|ring|damm|ufer|chaussee|markt|hof)\b.*\d|\d+\s?[a-z]?$/i;
   function parseCard(text) {
     const lines = String(text || '').split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
-    const c = { prefix: '', first: '', last: '', org: '', title: '', tel: [], email: '', url: '', street: '', zip: '', city: '' };
+    const c = { prefix: '', first: '', last: '', org: '', title: '', tel: [], email: '', emails: [], url: '', street: '', zip: '', city: '', country: '' };
+    const LAND = { D: 'Deutschland', DE: 'Deutschland', A: 'Österreich', AT: 'Österreich', CH: 'Schweiz' };
     const used = new Set();
     lines.forEach((l, i) => {
-      const em = l.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/); if (em && !c.email) { c.email = em[0].toLowerCase(); used.add(i); }
+      // alle E-Mail-Adressen der Zeile (K37, app-v402); die erste bleibt die Haupt-Adresse
+      const ems = l.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) || [], em = ems[0];
+      for (const a of ems) { const x = a.toLowerCase(); if (!c.emails.includes(x)) c.emails.push(x); used.add(i); }
+      if (em && !c.email) c.email = em.toLowerCase();
+      // Land als eigene Zeile (K38)
+      if (!used.has(i) && /^(Deutschland|Germany|Österreich|Austria|Schweiz|Switzerland|Suisse|Svizzera|Liechtenstein)$/i.test(l)) { c.country = l; used.add(i); return; }
       const u = l.match(/\b((https?:\/\/)?www\.[\w.-]+\.[a-z]{2,}(\/\S*)?|https?:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?)/i); if (u && !c.url && !(em && u[0].includes('@'))) { c.url = u[0].replace(/[.,;]$/, ''); used.add(i); }
       // Telefon: Kennung (Tel., Mobil, Fax …) oder eine Ziffernfolge mit mindestens 7 Ziffern; mehrere Nummern in einer Zeile möglich
       const parts = l.split(/(?=\b(?:Tel|Telefon|Phone|Fon|Mobil|Mobile|Handy|Mob|Cell|Fax|Telefax|T|M|F)\b\.?\s*[:.]?\s*[+(0-9])/i);
       for (const p of parts) {
         const m = p.match(/(\+?\(?\d[\d\s()/.-]{5,}\d)/); if (!m) continue;
-        const digits = m[1].replace(/\D/g, ''); if (digits.length < 7 || digits.length > 15 || /\b\d{5}\s+[A-ZÄÖÜ]/.test(p) && !/tel|fon|mob|fax|handy|phone|cell/i.test(p)) continue;
+        const digits = m[1].replace(/^(\+\d{1,3})\s*\(0\)/, '$1').replace(/\D/g, ''); if (digits.length < 7 || digits.length > 15 || /\b\d{5}\s+[A-ZÄÖÜ]/.test(p) && !/tel|fon|mob|fax|handy|phone|cell/i.test(p)) continue;
         if (em && p.includes('@')) continue;
         const type = /fax/i.test(p) || /^\s*F\b/.test(p) ? 'FAX' : /mobil|mobile|handy|mob\b|cell|^\s*M\b/i.test(p) || /^(\+49\s?1[5-7]|01[5-7])/.test(m[1].replace(/[\s()/-]/g, '')) ? 'CELL' : 'WORK';
-        const nr = m[1].replace(/\s+/g, ' ').trim();
+        // „+49 (0) 5251 …“ → „+49 5251 …“: die (0) ist international falsch (K40, app-v402)
+        const nr = m[1].replace(/^(\+\d{1,3})\s*\(0\)\s*/, '$1 ').replace(/\s+/g, ' ').trim();
         if (!c.tel.some(t => t.nr.replace(/\D/g, '') === digits)) c.tel.push({ type, nr });
         used.add(i);
       }
       const z = l.match(/\b(?:(D|A|CH|DE|AT)-\s?)?(\d{4,5})\s+([A-ZÄÖÜ][\wäöüßÄÖÜ .()/-]+)$/);
-      if (z && !c.zip && !used.has(i)) { c.zip = z[2]; c.city = z[3].trim(); used.add(i);
+      if (z && !c.zip && !used.has(i)) { c.zip = z[2]; c.city = z[3].trim(); used.add(i); if (z[1] && !c.country) c.country = LAND[z[1].toUpperCase()] || '';
         const prev = lines[i - 1];
         if (prev && !used.has(i - 1) && STREET.test(prev) && !/@|www\./i.test(prev)) { c.street = prev; used.add(i - 1); }
         else { const st = l.slice(0, z.index).replace(/[,·|]\s*$/, '').trim(); if (st && STREET.test(st)) c.street = st; }
@@ -124,11 +131,13 @@
     // Name: 2–4 Wörter mit großem Anfangsbuchstaben, ohne Ziffern, nicht Firma/Funktion; „Dr.“, „Prof.“ werden Namenszusatz
     for (const [i, l] of lines.entries()) {
       if (used.has(i) || /\d|@|www\./.test(l)) continue;
-      const pre = (l.match(/^((?:Prof\.|Dr\.(?:\s?(?:med|jur|rer\.\s?nat|phil|ing)\.)?|Dipl\.-\w+\.?)\s?)+/) || [''])[0];
-      const w = l.slice(pre.length).trim().split(' ').filter(Boolean);
-      if (w.length < 2 || w.length > 4 || !w.every(x => /^[A-ZÄÖÜ][a-zäöüßéèáàç'-]+\.?$|^(von|van|de|der|zu|di|da|le|la)$/.test(x))) continue;
+      const pre = (l.match(/^((?:Prof\.|Dr\.(?:\s?(?:med|jur|rer\.\s?nat|phil|ing)\.)?|Dipl\.-\w+\.?)\s?)+/i) || [''])[0];
+      // Namen in Großbuchstaben („MAX MUSTERMANN“) wie üblich schreiben (K39, app-v402)
+      const cap = x => x === x.toUpperCase() && /\p{Lu}{2}/u.test(x) ? x.toLowerCase().replace(/(^|[-'])(\p{L})/gu, (a, b, ch) => b + ch.toUpperCase()) : x;
+      const w = l.slice(pre.length).trim().split(' ').filter(Boolean).map(x => /^(VON|VAN|DE|DER|ZU|DI|DA|LE|LA)$/.test(x) ? x.toLowerCase() : cap(x));
+      if (w.length < 2 || w.length > 4 || !w.every(x => /^[A-ZÄÖÜ][a-zäöüßéèáàç'-]+(?:-[A-ZÄÖÜ][a-zäöüßéèáàç']+)*\.?$|^(von|van|de|der|zu|di|da|le|la)$/.test(x))) continue;
       const lastIdx = w.length - 1, pIdx = w.findIndex((x, k) => k > 0 && /^(von|van|de|der|zu|di|da|le|la)$/.test(x));
-      c.prefix = pre.trim(); c.first = w.slice(0, pIdx > 0 ? pIdx : lastIdx).join(' '); c.last = w.slice(pIdx > 0 ? pIdx : lastIdx).join(' ');
+      c.prefix = pre.trim().replace(/\b(PROF|DR|DIPL)\./g, x => x[0] + x.slice(1).toLowerCase()); c.first = w.slice(0, pIdx > 0 ? pIdx : lastIdx).join(' '); c.last = w.slice(pIdx > 0 ? pIdx : lastIdx).join(' ');
       used.add(i); break;
     }
     if (!c.org) { const dom = (c.email.split('@')[1] || '').split('.')[0]; const l = lines.find((x, i) => !used.has(i) && dom && x.toLowerCase().replace(/[^a-z0-9]/g, '').includes(dom.replace(/[^a-z0-9]/g, ''))); if (l) c.org = l; }
@@ -142,9 +151,9 @@
     if (c.org) L.push(`ORG:${e(c.org)}`);
     if (c.title) L.push(`TITLE:${e(c.title)}`);
     for (const t of c.tel || []) L.push(`TEL;TYPE=${t.type === 'CELL' ? 'CELL' : t.type === 'FAX' ? 'WORK,FAX' : 'WORK,VOICE'}:${t.nr}`);
-    if (c.email) L.push(`EMAIL;TYPE=INTERNET,WORK:${c.email}`);
+    for (const a of c.emails && c.emails.length ? c.emails : c.email ? [c.email] : []) L.push(`EMAIL;TYPE=INTERNET,WORK${a === c.email ? ',PREF' : ''}:${a}`);
     if (c.url) L.push(`URL:${/^https?:/i.test(c.url) ? c.url : 'https://' + c.url}`);
-    if (c.street || c.city || c.zip) L.push(`ADR;TYPE=WORK:;;${e(c.street)};${e(c.city)};;${e(c.zip)};`);
+    if (c.street || c.city || c.zip) L.push(`ADR;TYPE=WORK:;;${e(c.street)};${e(c.city)};;${e(c.zip)};${e(c.country)}`);
     L.push('END:VCARD');
     return L.join('\r\n') + '\r\n';
   }

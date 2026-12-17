@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-skráin er skemmd – opnaðu hana í PowerPoint og vistaðu aftur.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-skráin er varin með lykilorði – vistaðu hana í PowerPoint án lykilorðs.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ekki PowerPoint-skrá (.ppt) – skráin er skemmd eða á öðru sniði.",
- "Objekt": "Hlutur"
+ "Objekt": "Hlutur",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Gamlar PowerPoint-skrár (.ppt) opnast beint í vafranum",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Nú er líka hægt að afturkalla snúning síðna með Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Bréf: frestir án ártals, upphæðir í frönkum og málshöfðunarfrestir eru greindir",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Skilríkið gildir ekki fyrr en frá {0} – undirritaðu aftur þá eða athugaðu klukku tækisins.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Athugun á yfirstrikunum mistókst – skráin var ekki vistuð svo að ekkert yfirstrikað orð verði eftir í lýsigögnum, bókamerkjum eða viðhengjum.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Þetta skjal er vottað og leyfir engar breytingar – ekki einu sinni aðra undirskrift. Ný undirskrift myndi ógilda vottunina.",
+  "Drehung rückgängig gemacht.": "Snúningur afturkallaður.",
+  "Drehung wiederhergestellt.": "Snúningur endurheimtur.",
+  "Klage": "Málshöfðun",
+  "Links drehen": "Snúa til vinstri",
+  "Rechts drehen": "Snúa til hægri",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Tilkynna villu eða ósk beint til PDFMy – með atvikaskrá, án skjalanna þinna"
 }

@@ -2766,5 +2766,8 @@
  "Vorführung ansehen →": "Katso esittely →",
  "Vorstellung und Kontakt": "Esittely ja yhteystiedot",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Puhelin <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Varaa aika esittelyyn</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Todistusten ja asiakirjojen skannaus puhelimen kameralla"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Todistusten ja asiakirjojen skannaus puhelimen kameralla",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Useita tietoja:</b> PDFMy ottaa mukaan kaikki sähköpostiosoitteet ja osoitteen maan, kirjoittaa isoin kirjaimin kirjoitetut nimet tavalliseen tapaan ja jättää kansainvälisistä numeroista ”(0)” pois.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Lisää määräaikoja:</b> PDFMy tunnistaa myös maksuajat ilman vuotta (”viimeistään 30.11.”), summat frangeina ja oikaisupäätöksen kanteen nostamisen määräajan – laskettaessa sopivalla määräaikatyypillä.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Muut pankit:</b> myös englanninkieliset tapahtumaviennit (esim. N26, Revolut) ja sarkaimella erotetut tiedostot luetaan."
 }

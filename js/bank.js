@@ -80,12 +80,14 @@
   /* CSV aus dem Online-Banking (Sparkasse, Volksbank, Deutsche Bank, Commerzbank, DKB …): Spalten über die Kopfzeile finden */
   function parseCsv(text) {
     const lines = String(text).replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
-    const hi = lines.findIndex(l => /buchung|datum|valuta/i.test(l) && /betrag|umsatz|soll|haben/i.test(l)); if (hi < 0) return [];
-    const sep = (lines[hi].match(/;/g) || []).length >= (lines[hi].match(/,/g) || []).length ? ';' : lines[hi].includes('\t') ? '\t' : ',';
+    // auch englische Exporte (N26, Revolut, Wise, PayPal: „Date“, „Amount (EUR)“) – B32, app-v402
+    const hi = lines.findIndex(l => /buchung|datum|valuta|\bdate\b/i.test(l) && /betrag|umsatz|soll|haben|\bamount\b/i.test(l)); if (hi < 0) return [];
+    // Tabulator zuerst: ohne Semikolon und Komma wurde sonst „;“ gewählt und nichts gelesen (B31, app-v402)
+    const cnt = c => lines[hi].split(c).length - 1, sep = cnt('\t') > Math.max(cnt(';'), cnt(',')) ? '\t' : cnt(';') >= cnt(',') ? ';' : ',';
     const split = l => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === sep && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(s => s.trim()); };
     const head = split(lines[hi]).map(h => h.toLowerCase()), col = (...res) => { for (const re of res) { const i = head.findIndex(h => re.test(h)); if (i >= 0) return i; } return -1; };
-    const cDate = col(/^(buchungstag|buchungsdatum|buchung|datum)/), cAmt = col(/^betrag/, /^umsatz(?!typ|art)/)   /* DKB: „Umsatztyp“ steht vor „Betrag (€)“ */, cSoll = col(/soll|lastschrift|belastung/), cHaben = col(/haben|gutschrift/);
-    const cPurp = col(/verwendungszweck/, /beschreibung/, /buchungstext|vorgang/), cName = col(/beg(ue|ü)nstigter|zahlungspflichtig|zahlungsempf|empf(ae|ä)nger|auftraggeber/, /name|gegenpartei/),
+    const cDate = col(/^(buchungstag|buchungsdatum|buchung|datum)/, /^(booking date|completed date|date|started date)/), cAmt = col(/^betrag/, /^umsatz(?!typ|art)/, /^amount/, /^(net|brutto|gross)/)   /* DKB: „Umsatztyp“ steht vor „Betrag (€)“ */, cSoll = col(/soll|lastschrift|belastung/), cHaben = col(/haben|gutschrift/);
+    const cPurp = col(/verwendungszweck/, /beschreibung/, /buchungstext|vorgang/, /payment reference|^reference|description|betreff/), cName = col(/beg(ue|ü)nstigter|zahlungspflichtig|zahlungsempf|empf(ae|ä)nger|auftraggeber/, /name|gegenpartei|payee|counterparty|partner/),
       /* DKB u. a.: getrennte Spalten für Zahlungspflichtige und Empfänger – je nach Richtung die Gegenpartei nehmen */
       cPayer = col(/zahlungspflichtig|auftraggeber/), cPayee = col(/zahlungsempf|beg(ue|ü)nstigter|empf(ae|ä)nger/), cIban = col(/iban/, /kontonummer/),
       /* Rücklastschrift (app-v388): Buchungstext (z. B. „RUECKLASTSCHRIFT“), Mandatsreferenz und Ende-zu-Ende-Referenz (Sparkasse u. a.) */

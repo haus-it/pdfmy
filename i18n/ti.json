@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "ፋይል PowerPoint ተበላሽዩ ኣሎ – በጃኹም ኣብ PowerPoint ከፊትኩም ደጊምኩም ዓቅቡዎ።",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "ፋይል PowerPoint ብመሕለፊ ቃል ዝተሓለወ እዩ – በጃኹም ኣብ PowerPoint ብዘይ መሕለፊ ቃል ዓቅቡዎ።",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "ፋይል PowerPoint (.ppt) ኣይኮነን – እቲ ፋይል ተበላሽዩ ወይ ካልእ ቅርጺ ኣለዎ።",
- "Objekt": "ነገር"
+ "Objekt": "ነገር",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "ኣረጊት ናይ PowerPoint ፋይላት (.ppt) ብቐጥታ ኣብ ብራውዘር ይኽፈቱ",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "ምዝዋር ገጻት ሕጂ ብ Ctrl+Z እውን ክምለስ ይኽእል",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "ደብዳቤታት: ዓመት ዘይብሎም ግዜ ገደባት፣ ብፍራንክ ዝተገልጹ መጠናትን ናይ ክሲ ግዜ ገደባትን ይፍለጡ",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "እቲ ሰርቲፊኬት ካብ {0} ጀሚሩ ጥራይ እዩ ዝሰርሕ – በጃኹም ሽዑ እንደገና ፈርሙ ወይ ሰዓት መሳርሒ ኣረጋግጹ።",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "ምርግጋጽ ዝተጸለሙ ኣይተዓወተን – እቲ ፋይል ኣይተዓቀበን፣ ዝኾነ ዝተጸልመ ቃል ኣብ ሜታዳታ፣ ምልክታት ወይ ተተሓሒዝቲ ከይተርፍ።",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "እዚ ሰነድ ዝተረጋገጸ እዩ፣ ዝኾነ ለውጢ ኣይፈቅድን – ተወሳኺ ፊርማ እውን። ሓድሽ ፊርማ ነቲ ምርግጋጽ ዋጋ ኣልቦ ምገበሮ።",
+  "Drehung rückgängig gemacht.": "ምዝዋር ተመሊሱ።",
+  "Drehung wiederhergestellt.": "ምዝዋር ተመሊሱ ተተግቢሩ።",
+  "Klage": "ክሲ",
+  "Links drehen": "ናብ ጸጋም ኣዙር",
+  "Rechts drehen": "ናብ የማን ኣዙር",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "ጌጋ ወይ ድሌት ብቐጥታ ናብ PDFMy ሓብሩ – ምስ መዝገብ፣ ብዘይ ሰነዳትኩም"
 }

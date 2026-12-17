@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "El fitxer de PowerPoint està malmès; obriu-lo al PowerPoint i deseu-lo de nou.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "El fitxer de PowerPoint està protegit amb contrasenya; deseu-lo al PowerPoint sense contrasenya.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "No és un fitxer de PowerPoint (.ppt): el fitxer està malmès o té un altre format.",
- "Objekt": "Objecte"
+ "Objekt": "Objecte",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Els fitxers antics de PowerPoint (.ppt) s'obren directament al navegador",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Ara també es pot desfer el gir de pàgines amb Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Cartes: es reconeixen terminis sense any, imports en francs i terminis per presentar demanda",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "El certificat només és vàlid a partir del {0} – torneu a signar llavors o comproveu el rellotge del dispositiu.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "La comprovació dels ennegriments ha fallat – el fitxer no s'ha desat perquè cap terme ennegrit quedi a les metadades, els marcadors o els adjunts.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Aquest document està certificat i no permet cap canvi – ni tan sols una altra signatura. Una signatura nova invalidaria la certificació.",
+  "Drehung rückgängig gemacht.": "S'ha desfet el gir.",
+  "Drehung wiederhergestellt.": "S'ha restaurat el gir.",
+  "Klage": "Demanda",
+  "Links drehen": "Gira a l'esquerra",
+  "Rechts drehen": "Gira a la dreta",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Informeu d'un error o suggeriment directament a PDFMy – amb registre, sense els vostres documents"
 }

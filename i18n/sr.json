@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint датотека је оштећена – отворите је у PowerPoint-у и поново сачувајте.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint датотека је заштићена лозинком – сачувајте је у PowerPoint-у без лозинке.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Није PowerPoint датотека (.ppt) – датотека је оштећена или је у другом формату.",
- "Objekt": "Објекат"
+ "Objekt": "Објекат",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Старе PowerPoint датотеке (.ppt) отварају се директно у прегледачу",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Ротирање страница сада се може поништити и тастерима Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Писма: препознају се рокови без године, износи у францима и рокови за тужбу",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Сертификат важи тек од {0} – тада поново потпишите или проверите сат уређаја.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Провера зацрњења није успела – датотека није сачувана, како ниједан зацрњени појам не би остао у метаподацима, обележивачима или прилозима.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Овај документ је сертификован и не дозвољава измене – ни додатни потпис. Нови потпис би поништио сертификацију.",
+  "Drehung rückgängig gemacht.": "Ротација поништена.",
+  "Drehung wiederhergestellt.": "Ротација враћена.",
+  "Klage": "Тужба",
+  "Links drehen": "Ротирај улево",
+  "Rechts drehen": "Ротирај удесно",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Пријавите грешку или предлог директно PDFMy-ју – са записником, без ваших докумената"
 }

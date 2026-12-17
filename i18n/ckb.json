@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "فایلی PowerPoint تێکچووە – تکایە لە PowerPoint بیکەرەوە و دووبارە پاشەکەوتی بکە.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "فایلی PowerPoint بە وشەی نهێنی پارێزراوە – تکایە لە PowerPoint بەبێ وشەی نهێنی پاشەکەوتی بکە.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "فایلی PowerPoint (.ppt) نییە – فایلەکە تێکچووە یان فۆرماتێکی ترە.",
- "Objekt": "تەن"
+ "Objekt": "تەن",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "فایلە کۆنەکانی PowerPoint (.ppt) ڕاستەوخۆ لە وێبگەڕدا دەکرێنەوە",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "سووڕاندنی پەڕەکانیش ئێستا بە Ctrl+Z دەگەڕێتەوە",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "نامەکان: وادە بێ ساڵ، بڕی پارە بە فرانک و وادەی سکاڵا دەناسرێنەوە",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "بڕوانامەکە تەنها لە {0}ەوە کارایە – تکایە ئەو کاتە دووبارە واژۆ بکە یان کاتژمێری ئامێرەکە بپشکنە.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "پشکنینی ڕەشکردنەوەکان سەرکەوتوو نەبوو – فایلەکە پاشەکەوت نەکرا بۆ ئەوەی هیچ وشەیەکی ڕەشکراو لە مێتاداتا، نیشانەکان یان هاوپێچەکاندا نەمێنێت.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "ئەم بەڵگەنامەیە پەسەندکراوە و ڕێگە بە هیچ گۆڕانکارییەک نادات – تەنانەت واژۆیەکی تریش. واژۆیەکی نوێ پەسەندکردنەکە پووچەڵ دەکاتەوە.",
+  "Drehung rückgängig gemacht.": "سووڕاندن گەڕایەوە.",
+  "Drehung wiederhergestellt.": "سووڕاندن دووبارە کرایەوە.",
+  "Klage": "سکاڵا",
+  "Links drehen": "سووڕاندن بۆ چەپ",
+  "Rechts drehen": "سووڕاندن بۆ ڕاست",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "هەڵە یان پێشنیار ڕاستەوخۆ بۆ PDFMy ڕابگەیەنە – لەگەڵ تۆمار، بێ بەڵگەنامەکانت"
 }

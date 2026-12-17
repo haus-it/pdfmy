@@ -107,11 +107,15 @@
       .sort((a, b) => belegDate(a).localeCompare(belegDate(b)) || String(a.sender || '').localeCompare(String(b.sender || ''), 'de'));
   }
   // "1.520,24 EUR" → { value: "1520,24", cur: "EUR" } (Excel rechnet mit dem Komma-Wert)
+  // Schweizer Schreibweise "CHF 1'234.50" / "1’234.– Fr." → { value: "1234,50", cur: "CHF" } (Lücke B6, app-v402)
   function splitAmount(a) {
-    const m = String(a || '').match(/(-?\d{1,3}(?:\.\d{3})*|-?\d+),(\d{2})/);
-    if (!m) return { value: '', cur: '' };
-    const cur = /USD|\$/.test(a) ? 'USD' : /CHF/.test(a) ? 'CHF' : /GBP|£/.test(a) ? 'GBP' : 'EUR';
-    return { value: m[1].replace(/\./g, '') + ',' + m[2], cur };
+    a = String(a || '');
+    const cur = /USD|\$/.test(a) ? 'USD' : /CHF|\bS?Fr\.|Franken/.test(a) ? 'CHF' : /GBP|£/.test(a) ? 'GBP' : 'EUR';
+    const m = a.match(/(-?\d{1,3}(?:\.\d{3})*|-?\d+),(\d{2})/);
+    if (m) return { value: m[1].replace(/\./g, '') + ',' + m[2], cur };
+    const ch = cur === 'CHF' && a.match(/(-?\d+(?:['’]\d{3})*)\.(\d{2}|[–-]{1,2})(?!\d)/);
+    if (ch) return { value: ch[1].replace(/['’]/g, '') + ',' + (/\d/.test(ch[2]) ? ch[2] : '00'), cur };
+    return { value: '', cur: '' };
   }
   const de = iso => iso ? iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4) : '';
   // Belegliste (CSV, Excel-tauglich): eine Zeile je Beleg, Datei = Name im ZIP

@@ -123,19 +123,23 @@
       { type: 'p', text: f('Erstellt am {0} mit PDFMy (pdfmy.de) – die Angaben stammen vom Antragsteller.', h), small: true },
     ];
   }
-  const q = v => { const s = String(v ?? ''); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  // Schutz vor Formeln (CSV-Injektion) wie im Posteingangsbuch: „=“, „+“, „@“, „-“ (außer Zahlen) bekommen ein ' davor (B45, app-v402)
+  const safe = s => /^[=+@\t\r]|^-(?![\d.,]+$)/.test(s) ? "'" + s : s;
+  const q = v => { const s = safe(String(v ?? '')); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const toCsv = liste => '﻿' + [COLS.map(c => c[1]).join(';'), ...liste.map(e => COLS.map(([k]) => q(k === 'datum' ? de(e[k]) : e[k])).join(';'))].join('\r\n') + '\r\n';
   function parseCsv(text) {
     const s = String(text || '').replace(/^﻿/, ''), rows = []; let row = [], cell = '', inQ = false;
+    // Trenner aus der Kopfzeile: Excel speichert je nach Einstellung mit „;“, „,“ oder Tabulator (B44, app-v402)
+    const h0 = s.split(/\r?\n/)[0] || '', n = c => h0.split(c).length - 1, SEP = n('\t') > Math.max(n(';'), n(',')) ? '\t' : n(',') > n(';') ? ',' : ';';
     for (let i = 0; i < s.length; i++) {
       const ch = s[i];
       if (inQ) { if (ch === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else inQ = false; } else cell += ch; continue; }
-      if (ch === '"') inQ = true; else if (ch === ';') { row.push(cell); cell = ''; } else if (ch === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; } else cell += ch;
+      if (ch === '"') inQ = true; else if (ch === SEP) { row.push(cell); cell = ''; } else if (ch === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; } else cell += ch;
     }
     if (cell || row.length) { row.push(cell); rows.push(row); }
     const head = rows.shift() || [], idx = COLS.map(([, h]) => head.indexOf(h));
     return rows.filter(r => r.some(c => c.trim())).map(r => {
-      const e = {}; COLS.forEach(([k], j) => { e[k] = idx[j] >= 0 ? r[idx[j]] || '' : ''; });
+      const e = {}; COLS.forEach(([k], j) => { e[k] = (idx[j] >= 0 ? r[idx[j]] || '' : '').replace(/^'(?=[=+@\t\r-])/, ''); });   // Formelschutz zurücknehmen
       const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(e.datum.trim()); if (m) e.datum = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
       return e;
     });

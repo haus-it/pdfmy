@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Gweld yr arddangosiad →",
  "Vorstellung und Kontakt": "Cyflwyniad a chyswllt",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Ffôn <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Trefnu apwyntiad ar gyfer cyflwyniad</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Sganio tystysgrifau a dogfennau gyda chamera'r ffôn"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Sganio tystysgrifau a dogfennau gyda chamera'r ffôn",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Sawl manylyn:</b> mae PDFMy yn cymryd pob cyfeiriad e-bost a gwlad y cyfeiriad, yn ysgrifennu enwau mewn priflythrennau yn y ffordd arferol ac yn hepgor y “(0)” mewn rhifau rhyngwladol.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Rhagor o derfynau amser:</b> mae PDFMy hefyd yn adnabod terfynau talu heb flwyddyn (“erbyn 30.11.”), symiau mewn ffranciau a'r terfyn amser ar gyfer achos cyfreithiol mewn penderfyniad gwrthwynebiad – gyda'r math cywir o derfyn wrth gyfrifo.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Banciau eraill:</b> darllenir allforion trafodion Saesneg (e.e. N26, Revolut) a ffeiliau wedi'u gwahanu gan dab hefyd."
 }

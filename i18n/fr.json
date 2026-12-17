@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Le fichier PowerPoint est endommagé – ouvrez-le dans PowerPoint et enregistrez-le à nouveau.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Le fichier PowerPoint est protégé par mot de passe – enregistrez-le dans PowerPoint sans mot de passe.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ce n’est pas un fichier PowerPoint (.ppt) – le fichier est endommagé ou dans un autre format.",
- "Objekt": "Objet"
+ "Objekt": "Objet",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Les anciens fichiers PowerPoint (.ppt) s'ouvrent directement dans le navigateur",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "La rotation des pages peut désormais aussi être annulée avec Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Courriers : les délais sans année, les montants en francs et les délais de recours en justice sont reconnus",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Le certificat n'est valable qu'à partir du {0} – veuillez signer de nouveau à ce moment-là ou vérifier l'horloge de l'appareil.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "La vérification des caviardages a échoué – le fichier n'a pas été enregistré afin qu'aucun terme caviardé ne reste dans les métadonnées, les signets ou les pièces jointes.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Ce document est certifié et n'autorise aucune modification – pas même une autre signature. Une nouvelle signature invaliderait la certification.",
+  "Drehung rückgängig gemacht.": "Rotation annulée.",
+  "Drehung wiederhergestellt.": "Rotation rétablie.",
+  "Klage": "Recours en justice",
+  "Links drehen": "Faire pivoter à gauche",
+  "Rechts drehen": "Faire pivoter à droite",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Signaler un problème ou une suggestion directement à PDFMy – avec journal, sans vos documents"
 }

@@ -6,8 +6,10 @@
   'use strict';
   const pad = n => String(n).padStart(2, '0');
 
-  const MONTHS = { januar: 1, februar: 2, 'märz': 3, maerz: 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
-  const DATE_RE = /(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4}|\d{2})(?!\d)|(\d{1,2})\.\s?(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember)\s+(\d{4})|(\d{4})-(\d{2})-(\d{2})/gi;
+  // auch Kurzformen („12. Dez. 2026“, „5. Sept. 2027“) – B27, app-v402
+  const MONTHS = { januar: 1, februar: 2, 'märz': 3, maerz: 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12,
+    jan: 1, feb: 2, 'mär': 3, mrz: 3, apr: 4, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, okt: 10, nov: 11, dez: 12, 'jänner': 1, jaenner: 1, 'jän': 1 };
+  const DATE_RE = /(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4}|\d{2})(?!\d)|(\d{1,2})\.\s?(januar|jänner|jaenner|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember|jän|jan|feb|mär|mrz|apr|jun|jul|aug|sept|sep|okt|nov|dez)\.?\s+(\d{4})|(\d{4})-(\d{2})-(\d{2})/gi;
 
   function parseDates(line) {
     const out = [];
@@ -55,7 +57,13 @@
   const ORG_RE = /\b(GmbH|AG|KG|OHG|e\.\s?V\.|mbH|SE|UG|Ltd\.?|Inc\.?|Bank|Sparkasse|Versicherung|Finanzamt|Stadtwerke|Krankenkasse|AOK|Agentur|Amt|Stadt|Gemeinde|Kanzlei|Rechtsanw\w+|Notar\w*|Verwaltung|Landratsamt|Bundes\w+|\w*[Gg]ericht|Amtsgericht|Landgericht|Staatsanwaltschaft|Polizei\w*|Jobcenter|Agentur für Arbeit|Familienkasse|Rentenversicherung|Berufsgenossenschaft|Kreis\w*|Bezirks\w*|Bezirkshauptmannschaft|Magistrat|Betreibungsamt|Ausgleichskasse|Steueramt|Gemeindeverwaltung|Einwohnerkontrolle|Sozialversicherungsanstalt|Österreichische Gesundheitskasse|ÖGK|SVA|AMS|Arbeitsmarktservice|RAV|SUVA|Kanton\w*)\b/;
   const WEEKDAY = /^(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mo|di|mi|do|fr|sa|so)\b/i;
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const AMOUNT_RE = /(?:€|EUR)\s*(-?\d{1,3}(?:\.\d{3})*,\d{2})|(-?\d{1,3}(?:\.\d{3})*,\d{2})\s*(?:€|EUR|Euro)/gi;
+  // auch ohne Tausenderpunkt („1234,56 €“, „EUR 12345,00“) – vorher wurde daraus 234,56 (B26, app-v402)
+  const AMOUNT_RE = /(?:€|EUR)\s*(-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})(?!\d)|(?:^|[^\d.,])(-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})\s*(?:€|EUR|Euro)/gi;
+  // Schweizer Franken: "CHF 1'234.50", "Fr. 1’234.–", "1'234.50 CHF" (Lücke B6, app-v402)
+  const CHF_RE = /(?:CHF|SFr\.?|\bFr\.)\s*(-?\d+(?:['’]\d{3})*\.(?:\d{2}|[–-]{1,2}))(?!\d)|\b(-?\d+(?:['’]\d{3})*\.(?:\d{2}|[–-]{1,2}))\s*(?:CHF|Fr\.|Franken)/g;
+  const chfValue = s => parseFloat(s.replace(/['’]/g, '').replace(/[–-]+$/, '00'));
+  const amountsIn = t => [...[...t.matchAll(AMOUNT_RE)].map(m => ({ i: m.index, s: m[1] || m[2], cur: 'EUR', v: parseFloat((m[1] || m[2]).replace(/\./g, '').replace(',', '.')) })),
+    ...[...t.matchAll(CHF_RE)].map(m => ({ i: m.index, s: (m[1] || m[2]).replace(/[–-]+$/, '00'), cur: 'CHF', v: chfValue(m[1] || m[2]) }))].sort((x, y) => x.i - y.i);
 
   function ibanValid(iban) {
     const s = iban.replace(/\s+/g, '').toUpperCase();
@@ -71,19 +79,16 @@
     // Betrag: Gesamt/Endbetrag vor allgemeinem "Betrag"
     for (const re of [/gesamtbetrag|rechnungsbetrag|zu zahlen|zahlbetrag|endbetrag|offener betrag|forderung|nachzahlung|erstattung/i, /betrag|summe|gesamt/i]) {
       for (const l of lines) if (re.test(l)) {
-        const ms = [...l.matchAll(AMOUNT_RE)];
-        if (ms.length) { const m = ms[ms.length - 1]; r.amount = (m[1] || m[2]) + ' EUR'; break; }
+        const ms = amountsIn(l);
+        if (ms.length) { const m = ms[ms.length - 1]; r.amount = m.s + ' ' + m.cur; break; }
       }
       if (r.amount) break;
     }
     // Kein Signalwort? Dann der höchste Euro-Betrag im Brief (meist die Forderung)
     if (!r.amount) {
       let best = null;
-      for (const m of all.matchAll(AMOUNT_RE)) {
-        const s = m[1] || m[2], v = parseFloat(s.replace(/\./g, '').replace(',', '.'));
-        if (!best || v > best.v) best = { s, v };
-      }
-      if (best) r.amount = best.s + ' EUR';
+      for (const m of amountsIn(all)) if (!best || m.v > best.v) best = m;
+      if (best) r.amount = best.s + ' ' + best.cur;
     }
     for (const m of all.matchAll(/\b([A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){2,7}(?:\s?[A-Z0-9]{1,4})?)\b/g)) {
       if (ibanValid(m[1])) { r.iban = m[1].replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim(); break; }
@@ -127,6 +132,16 @@
     for (const re of [/zahlbar|fällig|frist|spätestens|einspruch/i, /bis zum|bis \d/i]) {
       const l = allLines.find(x => re.test(x) && !/zeitraum|vom \d/i.test(x) && parseDates(x).length);
       if (l) { r.deadline = parseDates(l).pop(); break; }
+    }
+    // Frist ohne Jahr („bitte bis zum 30.11. überweisen“): Jahr des Briefdatums, liegt der Tag davor, das Folgejahr (B28, app-v402)
+    if (!r.deadline && r.date) {
+      const l = allLines.find(x => /zahlbar|fällig|frist|spätestens|bis zum|bis spätestens|überweisen bis/i.test(x) && !/zeitraum|vom \d/i.test(x));
+      const m = l && l.match(/(?:bis(?: zum| spätestens)?|spätestens(?: am| zum| bis)?|fällig am|zahlbar bis|frist(?:ablauf)?:?)\s+(\d{1,2})\.\s?(\d{1,2})\.(?!\s?\d)/i);
+      if (m && +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31) {
+        let y = +r.date.slice(0, 4); const iso = yy => `${yy}-${pad(+m[2])}-${pad(+m[1])}`;
+        if (iso(y) < r.date) y++;
+        r.deadline = iso(y);
+      }
     }
     // Zahlungsziel ohne Datum: „zahlbar innerhalb von 14 Tagen“, „binnen 30 Tagen netto“ → ab Briefdatum (app-v388)
     if (!r.deadline && r.date) {
@@ -227,7 +242,7 @@
       kd && 'Die Kündigung muss bis zu diesem Tag beim Vertragspartner eingegangen sein.', m.amount && 'Betrag: ' + m.amount, m.iban && 'IBAN: ' + m.iban, m.invoiceNo && 'Rechnungs-Nr.: ' + m.invoiceNo,
       m.customerNo && 'Kunden-/Vertrags-Nr.: ' + m.customerNo, m.reference && 'Zeichen: ' + m.reference, fileName && 'Dokument: ' + fileName]
       .filter(Boolean).join('\n');
-    const fold = l => { const out = []; while (l.length > 74) { out.push(l.slice(0, 74)); l = ' ' + l.slice(74); } out.push(l); return out.join('\r\n'); };
+    const fold = l => { const out = []; let cur = '', n = 0; for (const ch of l) { const c = ch.codePointAt(0), b = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; if (n + b > 75) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };   // nach UTF-8-Bytes, max. 75 Oktette (RFC 5545 3.1) – B48, app-v402
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${appName}//DE`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
       `UID:${stamp}-${d}-${Math.random().toString(36).slice(2, 10)}@${appId}`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`, `SUMMARY:${esc(summary)}`, `DESCRIPTION:${esc(desc)}`,
@@ -278,8 +293,9 @@
   // Steht im Text eine Rechtsbehelfsbelehrung mit Monatsfrist? 'einspruch' | 'widerspruch' | ''
   function appealRule(text) {
     const t = String(text || '').replace(/\s+/g, ' ');
-    const m = t.match(/\b(einspruch|widerspruch)\b[^.]{0,200}?(innerhalb|binnen) (eines|von einem) monats?\b|\b(innerhalb|binnen) (eines|von einem) monats? nach (der )?bekanntgabe[^.]{0,200}?\b(einspruch|widerspruch)|frist für die einlegung des (einspruchs|widerspruchs) beträgt (einen|1) monat/i);
+    const m = t.match(/\b(einspruch|widerspruch|klage)\b[^.]{0,200}?(innerhalb|binnen) (eines|von einem) monats?\b|\b(innerhalb|binnen) (eines|von einem) monats? nach (der )?bekanntgabe[^.]{0,200}?\b(einspruch|widerspruch|klage)|frist für die einlegung des (einspruchs|widerspruchs) beträgt (einen|1) monat/i);
     if (!m) return appealTerm(text);
+    if (/\bklage\b/i.test(m[0])) return /sozialgericht/i.test(t) ? 'klagesg' : /finanzgericht/i.test(t) ? 'klagefg' : 'klagevg';   // Klagefrist im Widerspruchsbescheid (§ 87 SGG, § 74 VwGO) – B29, app-v402
     return /widerspruch/i.test(m[0]) && !/einspruch/i.test(m[0]) ? 'widerspruch' : 'einspruch';
   }
 
@@ -317,7 +333,7 @@
     return iso(nextWorkday(new Date(Date.UTC(y, m - 1, d + (p[2] === 'wochen' ? 7 * n : n))), p[3]));
   }
   // Anzeigename des Rechtsbehelfs: 'widerspruch' → „Widerspruch“, 'einsprache:30:tage:CH' → „Einsprache“
-  const appealLabel = rule => { const a = String(rule || '').split(':')[0]; return a ? a[0].toUpperCase() + a.slice(1) : 'Einspruch'; };
+  const appealLabel = rule => { const a = String(rule || '').split(':')[0]; if (/^klage/.test(a)) return 'Klage'; return a ? a[0].toUpperCase() + a.slice(1) : 'Einspruch'; };
 
   /* Vertragsakte (Wettbewerbsanalyse Empfehlung 9): Laufzeit, Kündigungsfrist und Verlängerung aus Vertrag, Versicherungsschein,
      Vertragsbestätigung erkennen und berechnen, bis wann die Kündigung beim Vertragspartner eingegangen sein muss.

@@ -362,7 +362,7 @@
   function ics(events, at = new Date()) {
     const esc = s => String(s || '').replace(/\\/g, '\\\\').replace(/[;,]/g, c => '\\' + c).replace(/\n/g, '\\n');
     const stamp = at.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'), dd = d => d.replace(/-/g, '');
-    const fold = l => { const out = []; while (l.length > 74) { out.push(l.slice(0, 74)); l = ' ' + l.slice(74); } out.push(l); return out.join('\r\n'); };
+    const fold = l => { const out = []; let cur = '', n = 0; for (const ch of l) { const c = ch.codePointAt(0), b = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; if (n + b > 75) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };   // nach UTF-8-Bytes, max. 75 Oktette (RFC 5545 3.1) – B48, app-v402
     const plus1 = d => new Date(Date.parse(d + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10);
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PDFMy//Unterschriften//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       ...events.flatMap(e => ['BEGIN:VEVENT', `UID:${e.uid}@pdfmy.de`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dd(e.date)}`, `DTEND;VALUE=DATE:${dd(plus1(e.date))}`,

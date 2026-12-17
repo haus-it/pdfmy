@@ -2766,5 +2766,8 @@
  "Vorführung ansehen →": "Žiūrėti demonstraciją →",
  "Vorstellung und Kontakt": "Pristatymas ir kontaktai",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefonas <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Užsisakyti pristatymo laiką</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Pažymėjimų ir įrodymų nuskaitymas telefono kamera"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Pažymėjimų ir įrodymų nuskaitymas telefono kamera",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Keli duomenys:</b> PDFMy perima visus el. pašto adresus ir adreso šalį, didžiosiomis raidėmis parašytus vardus rašo įprastai ir tarptautiniuose numeriuose praleidžia „(0)“.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Daugiau terminų:</b> PDFMy atpažįsta ir mokėjimo terminus be metų („iki 30.11.“), sumas frankais bei ieškinio pateikimo terminą sprendime dėl skundo – skaičiuojant su tinkama termino rūšimi.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Kiti bankai:</b> nuskaitomi ir angliški operacijų eksportai (pvz., N26, Revolut) bei tabuliacija atskirti failai."
 }

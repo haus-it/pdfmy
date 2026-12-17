@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-tiedosto on vioittunut – avaa se PowerPointissa ja tallenna uudelleen.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-tiedosto on suojattu salasanalla – tallenna se PowerPointissa ilman salasanaa.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ei PowerPoint-tiedosto (.ppt) – tiedosto on vioittunut tai eri muodossa.",
- "Objekt": "Objekti"
+ "Objekt": "Objekti",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Vanhat PowerPoint-tiedostot (.ppt) avautuvat suoraan selaimessa",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Sivujen kääntämisen voi nyt kumota myös näppäimillä Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Kirjeet: tunnistetaan määräajat ilman vuotta, summat frangeina ja kanteen nostamisen määräajat",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Varmenne on voimassa vasta {0} alkaen – allekirjoita silloin uudelleen tai tarkista laitteen kello.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Mustausten tarkistus epäonnistui – tiedostoa ei tallennettu, jotta mustattua termiä ei jäisi metatietoihin, kirjanmerkkeihin tai liitteisiin.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Tämä asiakirja on sertifioitu eikä salli muutoksia – ei edes uutta allekirjoitusta. Uusi allekirjoitus mitätöisi sertifioinnin.",
+  "Drehung rückgängig gemacht.": "Kääntö kumottu.",
+  "Drehung wiederhergestellt.": "Kääntö palautettu.",
+  "Klage": "Kanne",
+  "Links drehen": "Käännä vasemmalle",
+  "Rechts drehen": "Käännä oikealle",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Ilmoita virheestä tai toiveesta suoraan PDFMy:lle – lokin kanssa, ilman asiakirjojasi"
 }

@@ -135,7 +135,7 @@
         for (const z of [m.name, m.strasse, m.plzOrt].filter(Boolean)) { c.page.drawText(z, { x: 20 / 25.4 * 72 + 6, y: c.y, size: 10.5, font: R, color: c.ink }); c.y -= 14; }
         c.y = A4[1] - 97 / 25.4 * 72;
       } else c.gap(24);
-      c.rechts(`${String(v.anschrift || '').split(/\n|,/).pop().replace(/^\s*\d{5}\s*/, '').trim() || ''}${v.anschrift ? ', ' : ''}${datum(tag0(v.heute || new Date()))}`.replace(/^, /, ''), { size: 10 });
+      c.rechts(`${String(v.anschrift || '').split(/\n|,/).pop().replace(/^\s*(?:(?:D|A|CH|FL)-)?\d{4,5}\s+/, '').trim() || ''}${v.anschrift ? ', ' : ''}${datum(tag0(v.heute || new Date()))}`.replace(/^, /, ''), { size: 10 });
       c.gap(22);
       c.text(`Einladung zur ${art}n Mitgliederversammlung`, { size: 14, bold: true }); c.gap(8);
       c.text(m ? `Guten Tag ${m.name},` : 'Liebe Mitglieder,', { lead: 1.3 }); c.gap(4);

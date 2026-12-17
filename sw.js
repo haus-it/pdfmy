@@ -6,7 +6,7 @@
    Updates laden nur geänderte Dateien (Update-Strategie, KONZEPT.md): Der Offline-Speicher bleibt über Versionen bestehen; beim
    Installieren wird jede gespeicherte Datei mit ihrer Prüfsumme in pruefsummen.json verglichen und nur bei Abweichung neu geladen.
    Bei 100.000 Nutzern spart das je Veröffentlichung Terabytes (vorher: alle ~18 MB je Gerät bei jeder neuen VERSION). */
-const VERSION = 'app-v401';
+const VERSION = 'app-v402';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'js/app.js', 'js/config.js', 'js/i18n.js', 'js/bea.js', 'js/letter.js', 'js/fristen.js', 'js/formdaten.js', 'js/kommentare.js', 'js/schwaerzen.js', 'js/qrstempel.js', 'js/qr.js', 'js/patchcode.js', 'js/formdetect.js', 'js/formcalc.js', 'js/formprofile.js', 'js/reflow.js', 'js/pdfbild.js', 'js/fragen.js', 'js/zuwendung.js', 'js/vereinsvorlagen.js', 'js/kassenbericht.js', 'js/sepalastschrift.js', 'js/versammlung.js', 'js/beitrag.js', 'js/bewerbung.js', 'js/land.js', 'js/qrrechnung.js','js/preflight.js', 'js/hotfolder.js', 'js/a11ycheck.js', 'js/bank.js', 'js/pdfsign.js', 'js/pdfcrypt.js', 'js/sigreq.js', 'js/sigqr.js', 'js/pdfinc.js', 'js/layout.js', 'js/textpdf.js', 'js/glyphless.js', 'js/office.js', 'js/pdfacheck.js', 'js/pptx.js', 'js/slides.js', 'js/pdfverify.js', 'js/docdetect.js', 'js/imaging.js', 'js/compactw.js', 'js/scanw.js', 'js/camera.js', 'js/camw.js', 'js/scanplus.js', 'js/ansicht.js', 'js/tools.js', 'js/journal.js', 'js/einvoice.js', 'js/einvoice-out.js', 'js/email.js', 'js/pro.js', 'js/laden.js',
   'icons/mentor-192.png', 'icons/mentor-512.png', 'icons/mentor-group.png', 'icons/app-192.png', 'icons/badge-96.png'];
 const VENDOR = ['vendor/pdf-lib.min.js', 'vendor/fontkit.umd.min.js', 'vendor/pdfjs/loader.js', 'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/pdfjs/wasm/openjpeg.wasm', 'vendor/pdfjs/wasm/jbig2.wasm', 'vendor/pdfjs/wasm/qcms_bg.wasm',
@@ -166,6 +166,9 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.includes('/download/')) return;   // Downloads direkt vom Server, nicht im Offline-Speicher ablegen
+  // Dynamische Antworten (melden.php: Stand mit Zugangs-Token, Formular-Zeichen) nie abfangen und nie speichern – sonst lieferte der
+  // Rückfall nach 4 s wegen ignoreSearch die Antwort einer anderen Meldung (S46/S47, app-v402)
+  if (/\.php$/i.test(url.pathname)) return;
   if (url.pathname.includes('/vendor/')) {
     // am HTTP-Cache vorbei (Bibliotheken haben 30 Tage max-age ohne Versionsnamen – sonst käme nach einem Update evtl. die alte Fassung)
     e.respondWith(fromStore(e.request).then(hit => hit || fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
@@ -204,7 +207,7 @@ function fresh(req, url, nav) {
   return new Promise(resolve => {
     let done = false; const fin = res => { if (!done) { done = true; resolve(res); } };
     (nav ? fetch(req) : fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' })).then(res => {
-      if (res.ok && !NOCACHE.test(url.pathname)) { const copy = res.clone(); caches.open(STORE).then(c => c.put(req, copy)); }
+      if (res.ok && !NOCACHE.test(url.pathname) && !/no-store/i.test(res.headers.get('cache-control') || '')) { const copy = res.clone(); caches.open(STORE).then(c => c.put(req, copy)); }   // no-store achten (S46)
       fin(res);
     // Offline nur aus dem eigenen Speicher (nicht aus dem Zwischenspeicher einer halb geladenen neuen Fassung); index.html nur für
     // Seitenaufrufe – ein fehlendes Skript als HTML auszuliefern erzeugte verwirrende Folgefehler

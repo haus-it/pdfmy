@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Tanıtımı izleyin →",
  "Vorstellung und Kontakt": "Tanıtım ve iletişim",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Tanıtım için randevu alın</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Diploma ve belgeleri telefon kamerasıyla tarama"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Diploma ve belgeleri telefon kamerasıyla tarama",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Birden çok bilgi:</b> PDFMy tüm e-posta adreslerini ve adresteki ülkeyi alır, büyük harfle yazılmış adları olağan biçimde yazar ve uluslararası numaralardaki „(0)” kısmını çıkarır.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Diğer süreler:</b> PDFMy yılı olmayan ödeme sürelerini („30.11.’e kadar”), frank cinsinden tutarları ve itiraz kararındaki dava açma süresini de tanır – hesaplarken uygun süre türüyle.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Diğer bankalar:</b> İngilizce hesap hareketi dışa aktarımları (ör. N26, Revolut) ve sekmeyle ayrılmış dosyalar da okunur."
 }

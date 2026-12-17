@@ -5371,5 +5371,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint fitxategia hondatuta dago; ireki PowerPoint-en eta gorde berriro.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint fitxategia pasahitzez babestuta dago; gorde PowerPoint-en pasahitzik gabe.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ez da PowerPoint fitxategia (.ppt); fitxategia hondatuta dago edo beste formatu batean dago.",
- "Objekt": "Objektua"
+ "Objekt": "Objektua",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "PowerPoint fitxategi zaharrak (.ppt) zuzenean irekitzen dira nabigatzailean",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Orrien biraketa ere desegin daiteke orain Ctrl+Z erabiliz",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Gutunak: urterik gabeko epeak, frankotan emandako zenbatekoak eta demanda aurkezteko epeak ezagutzen dira",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Ziurtagiria {0}(e)tik aurrera bakarrik da baliozkoa – sinatu berriro orduan edo egiaztatu gailuaren ordua.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Belzketen egiaztapenak huts egin du – fitxategia ez da gorde, belztutako terminorik gera ez dadin metadatuetan, laster-marketan edo eranskinetan.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Dokumentu hau ziurtatuta dago eta ez du aldaketarik onartzen – ezta beste sinadurarik ere. Sinadura berri batek ziurtapena baliogabetuko luke.",
+  "Drehung rückgängig gemacht.": "Biraketa desegin da.",
+  "Drehung wiederhergestellt.": "Biraketa berrezarri da.",
+  "Klage": "Demanda",
+  "Links drehen": "Biratu ezkerrera",
+  "Rechts drehen": "Biratu eskuinera",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Jakinarazi akats edo nahi bat zuzenean PDFMy-ri – erregistroarekin, zure dokumenturik gabe"
 }

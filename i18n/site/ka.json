@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "დემონსტრაციის ნახვა →",
  "Vorstellung und Kontakt": "წარდგენა და კონტაქტი",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>ტელეფონი <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">დაჯავშნეთ შეხვედრა წარდგენისთვის</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "სერტიფიკატებისა და დოკუმენტების სკანირება ტელეფონის კამერით"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "სერტიფიკატებისა და დოკუმენტების სკანირება ტელეფონის კამერით",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>რამდენიმე მონაცემი:</b> PDFMy იღებს ყველა ელფოსტის მისამართს და მისამართის ქვეყანას, დიდი ასოებით დაწერილ სახელებს ჩვეულებრივად წერს და საერთაშორისო ნომრებში „(0)“-ს აშორებს.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>სხვა ვადები:</b> PDFMy ასევე ამოიცნობს გადახდის ვადებს წლის გარეშე („30.11.-მდე“), თანხებს ფრანკებში და სარჩელის ვადას საჩივრის გადაწყვეტილებაში – გამოთვლისას შესაბამისი ვადის სახით.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>სხვა ბანკები:</b> იკითხება ინგლისურენოვანი ოპერაციების ექსპორტიც (მაგ. N26, Revolut) და ტაბულაციით გამოყოფილი ფაილებიც."
 }

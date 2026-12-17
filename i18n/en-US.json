@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "The PowerPoint file is damaged – please open it in PowerPoint and save it again.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "The PowerPoint file is password-protected – please save it in PowerPoint without a password.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Not a PowerPoint file (.ppt) – the file is damaged or in a different format.",
- "Objekt": "Object"
+ "Objekt": "Object",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Old PowerPoint files (.ppt) open directly in the browser",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Rotating pages can now also be undone with Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Letters: deadlines without a year, amounts in Swiss francs and deadlines for filing suit are recognized",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "The certificate is only valid from {0} – please sign again then or check the device's clock.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Checking the redactions failed – the file was not saved, so that no redacted term remains in metadata, bookmarks or attachments.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "This document is certified and allows no changes – not even another signature. A new signature would invalidate the certification.",
+  "Drehung rückgängig gemacht.": "Rotation undone.",
+  "Drehung wiederhergestellt.": "Rotation restored.",
+  "Klage": "Lawsuit",
+  "Links drehen": "Rotate left",
+  "Rechts drehen": "Rotate right",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Report a problem or suggestion directly to PDFMy – with log, without your documents"
 }

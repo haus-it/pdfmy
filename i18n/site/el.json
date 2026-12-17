@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Δείτε την επίδειξη →",
  "Vorstellung und Kontakt": "Παρουσίαση και επικοινωνία",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Τηλέφωνο <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Κλείστε ραντεβού για παρουσίαση</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Σάρωση πιστοποιητικών και δικαιολογητικών με την κάμερα του κινητού"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Σάρωση πιστοποιητικών και δικαιολογητικών με την κάμερα του κινητού",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Περισσότερα στοιχεία:</b> Το PDFMy παίρνει όλες τις διευθύνσεις email και τη χώρα της διεύθυνσης, γράφει τα ονόματα με κεφαλαία με τον συνήθη τρόπο και παραλείπει το «(0)» στους διεθνείς αριθμούς.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Περισσότερες προθεσμίες:</b> Το PDFMy αναγνωρίζει επίσης προθεσμίες πληρωμής χωρίς έτος («έως 30.11.»), ποσά σε φράγκα και την προθεσμία αγωγής σε απόφαση επί ένστασης – με το κατάλληλο είδος προθεσμίας στον υπολογισμό.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Άλλες τράπεζες:</b> διαβάζονται και αγγλικές εξαγωγές κινήσεων (π.χ. N26, Revolut) και αρχεία με διαχωριστικό tab."
 }

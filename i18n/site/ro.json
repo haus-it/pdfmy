@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Vezi demonstrația →",
  "Vorstellung und Kontakt": "Prezentare și contact",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Programați o prezentare</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Scanarea diplomelor și dovezilor cu camera telefonului"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Scanarea diplomelor și dovezilor cu camera telefonului",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Mai multe date:</b> PDFMy preia toate adresele de e-mail și țara din adresă, scrie numele cu majuscule în mod obișnuit și omite „(0)” din numerele internaționale.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Alte termene:</b> PDFMy recunoaște și termene de plată fără an („până la 30.11.”), sume în franci și termenul de acțiune în instanță dintr-o decizie de contestație – cu tipul de termen potrivit la calcul.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Alte bănci:</b> sunt citite și exporturile de tranzacții în engleză (de ex. N26, Revolut) și fișierele separate prin tabulatori."
 }

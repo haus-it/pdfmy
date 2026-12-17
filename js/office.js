@@ -431,7 +431,7 @@
 
   // ---------- Excel ----------
   const colIdx = ref => { let n = 0; for (const ch of ref.replace(/\d+$/, '')) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
-  const DATE_FMT = new Set([14, 15, 16, 17, 22, 27, 30, 36, 50, 57]);
+  const DATE_FMT = new Set([14, 15, 16, 17, 22, 27, 30, 36, 50, 57]), TIME_FMT = new Set([18, 19, 20, 21, 45, 46, 47]);
   async function xlsx(bytes, { locale = 'de-DE' } = {}) {
     const z = readZip(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
     const wb = await z.text('xl/workbook.xml'); if (!wb) throw new Error('Keine Excel-Datei (xl/workbook.xml fehlt).');
@@ -447,11 +447,18 @@
         const dec = (/0[.,](0+)/.exec(code.split(';')[0]) || [, ''])[1].length;
         // Tausenderpunkt nur, wenn das Format ihn verlangt (#,##0 …) – wie Excel; „0.00“ und Standard zeigen 1222 statt 1.222 (Messung 24.11.2026)
         numStyle.push(code ? { dec, pct: /%/.test(code), cur: /€|EUR/.test(code), grp: /[#0],[#0]/.test(code.split(';')[0].replace(/"[^"]*"/g, '')) } : null);
-        dateStyle.push(DATE_FMT.has(id) || (custom.has(id) && /(^|[^"\\])[dmy]{1,4}/i.test(custom.get(id).replace(/\[[^\]]*\]/g, '')) && !/^[#0.,%]+$/.test(custom.get(id)))); }
+        // Datum, Uhrzeit oder beides (K48/B47, app-v402): „hh:mm“ ist eine Uhrzeit – das „mm“ darin war vorher als Monat gelesen
+        const bare = (custom.get(id) || '').replace(/"[^"]*"|\\.|\[[^\]]*\]/g, ''), hasT = TIME_FMT.has(id) || id === 22 || /[hs]/i.test(bare);
+        const hasD = (DATE_FMT.has(id) && !TIME_FMT.has(id)) || /[dy]/i.test(bare) || (/m/i.test(bare) && !/[hs]/i.test(bare) && !/^[#0.,%]+$/.test(custom.get(id) || ''));
+        dateStyle.push(hasD || hasT ? (hasD && hasT ? 'dt' : hasD ? 'd' : /s/i.test(bare) || [19, 21, 46, 47].includes(id) ? 'ts' : 't') : false); }
     }
     const rels = new Map(); const rx = await z.text('xl/_rels/workbook.xml.rels');
     if (rx) for (const r of all(parseXml(rx), 'Relationship')) rels.set(r.attrs.Id, r.attrs.Target);
-    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 10, useGrouping: false }), df = new Intl.DateTimeFormat(locale);   // Standardformat: ohne Tausenderpunkt (wie Excel/Calc)
+    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 10, useGrouping: false });   // Standardformat: ohne Tausenderpunkt (wie Excel/Calc)
+    // Excel-Datum ist ohne Zeitzone: in UTC formatieren, sonst westlich von UTC einen Tag zu früh; Mac-Dateien zählen ab 1904 (K48/B47)
+    const fmt = { d: new Intl.DateTimeFormat(locale, { timeZone: 'UTC' }), t: new Intl.DateTimeFormat(locale, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' }),
+      ts: new Intl.DateTimeFormat(locale, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', second: '2-digit' }) };
+    const d1904 = /<(?:\w+:)?workbookPr\b[^>]*\bdate1904="(?:1|true)"/.test(wb) ? 1462 : 0;
     const blocks = [], sheets = all(parseXml(wb), 'sheet').filter(s => s.attrs.state !== 'hidden');
     for (const s of sheets) {
       const target = rels.get(s.attrs['r:id']); if (!target) continue;
@@ -468,7 +475,11 @@
           else if (t === 'str' || t === 'e') val = raw;
           else if (raw !== '') {
             const num = +raw, si = +c.attrs.s || 0, ns = numStyle[si];
-            if (dateStyle[si] && num > 0 && num < 2958466) val = df.format(new Date(Math.round((num - 25569) * 864e5)));
+            const ds = dateStyle[si];
+            if (ds && num >= 0 && num < 2958466 && (num > 0 || ds !== 'd')) {
+              const dt = new Date(Math.round((num + d1904 - 25569) * 864e5));
+              val = ds === 'd' ? fmt.d.format(dt) : ds === 'dt' ? fmt.d.format(dt) + ' ' + fmt.t.format(dt) : fmt[ds].format(new Date(Math.round((num % 1) * 864e5)));
+            }
             else if (ns && !Number.isNaN(num)) val = new Intl.NumberFormat(locale, { minimumFractionDigits: ns.dec, maximumFractionDigits: ns.dec, style: ns.pct ? 'percent' : 'decimal', useGrouping: ns.grp || ns.cur }).format(num) + (ns.cur ? ' €' : '');   // wie in Excel angezeigt
             else val = nf.format(num);
           }
@@ -1631,7 +1642,7 @@
       }
     }
     const DATE_IDS = new Set([14, 15, 16, 17, 22, 27, 30, 36, 45, 46, 47, 50, 57]), BUILTIN = { 1: '0', 2: '0.00', 3: '#,##0', 4: '#,##0.00', 9: '0%', 10: '0.00%', 7: '#,##0.00 €', 8: '#,##0.00 €' };
-    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 10, useGrouping: false }), df = new Intl.DateTimeFormat(locale);   // Standardformat: ohne Tausenderpunkt (wie Excel/Calc)
+    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 10, useGrouping: false }), df = new Intl.DateTimeFormat(locale, { timeZone: 'UTC' });   // Standardformat: ohne Tausenderpunkt (wie Excel/Calc)
     const fmtNum = (num, xf) => {
       const id = xfFmt[xf] ?? 0, code = fmts.get(id) || BUILTIN[id] || '';
       const isDate = DATE_IDS.has(id) || (fmts.has(id) && /(^|[^"\\])[dmyj]{1,4}/i.test(code.replace(/\[[^\]]*\]|"[^"]*"/g, '')) && !/^[#0.,%\s€]+$/.test(code));

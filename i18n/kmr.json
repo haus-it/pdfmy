@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Pela PowerPoint xera bûye – ji kerema xwe wê di PowerPoint de veke û dîsa tomar bike.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Pela PowerPoint bi şîfreyê parastî ye – ji kerema xwe wê di PowerPoint de bê şîfre tomar bike.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ne pelek PowerPoint (.ppt) e – pel xera bûye an di formatek din de ye.",
- "Objekt": "Ob'je"
+ "Objekt": "Ob'je",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Pelên kevn ên PowerPoint (.ppt) rasterast di gerokê de vedibin",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Zivirandina rûpelan niha bi Ctrl+Z jî tê vegerandin",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Name: demên bê sal, mîqdarên bi frankan û demên dozvekirinê têne naskirin",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Sertîfîka tenê ji {0} ve derbasdar e – wê demê dîsa îmze bike an saeta cîhazê kontrol bike.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Kontrola reşkirinan bi ser neket – pel nehat tomarkirin, da ku tu peyveke reşkirî di metadata, nîşankirin an pêvekan de nemîne.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Ev belge pejirandî ye û destûrê nade tu guhertinan – ne jî ji bo îmzeyeke din. Îmzeyeke nû dê pejirandinê betal bike.",
+  "Drehung rückgängig gemacht.": "Zivirandin hat vegerandin.",
+  "Drehung wiederhergestellt.": "Zivirandin hat vegerandin.",
+  "Klage": "Doz",
+  "Links drehen": "Ber bi çepê ve bizivirîne",
+  "Rechts drehen": "Ber bi rastê ve bizivirîne",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Çewtî an daxwazekê rasterast ji PDFMy re ragihîne – bi qeydê, bê belgeyên te"
 }

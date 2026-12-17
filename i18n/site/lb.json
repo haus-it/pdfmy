@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Virféierung kucken →",
  "Vorstellung und Kontakt": "Presentatioun a Kontakt",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Rendez-vous fir eng Presentatioun reservéieren</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Zeugnisser an Nowäiser mat der Handykamera scannen"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Zeugnisser an Nowäiser mat der Handykamera scannen",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Méi Donnéeën:</b> PDFMy iwwerhëlt all E-Mail-Adressen an d'Land vun der Adress, schreift Nimm a Groussbuschtawen op déi üblech Manéier a léisst bei internationalen Nummeren d'„(0)“ ewech.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Weider Friste:</b> PDFMy erkennt och Bezuelfriste ouni Joreszuel („bis den 30.11.“), Beträg a Frang an d'Frist fir eng Klo an engem Widdersproochsbescheed – mat der passender Fristaart beim Berechnen.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Aner Banken:</b> Och englesch Ëmsaz-Exporter (z. B. N26, Revolut) a Fichiere mat Tabulator als Trenner gi gelies."
 }

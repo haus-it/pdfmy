@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint fails ir bojāts – atveriet to programmā PowerPoint un saglabājiet vēlreiz.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint fails ir aizsargāts ar paroli – saglabājiet to programmā PowerPoint bez paroles.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Tas nav PowerPoint fails (.ppt) – fails ir bojāts vai citā formātā.",
- "Objekt": "Objekts"
+ "Objekt": "Objekts",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Vecie PowerPoint faili (.ppt) atveras tieši pārlūkā",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Lapu pagriešanu tagad var atsaukt arī ar Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Vēstules: tiek atpazīti termiņi bez gada, summas frankos un prasības celšanas termiņi",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Sertifikāts ir derīgs tikai no {0} – tad parakstiet vēlreiz vai pārbaudiet ierīces pulksteni.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Aizklājumu pārbaude neizdevās – fails netika saglabāts, lai neviens aizklāts termins nepaliktu metadatos, grāmatzīmēs vai pielikumos.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Šis dokuments ir sertificēts un neatļauj nekādas izmaiņas – pat vēl vienu parakstu. Jauns paraksts padarītu sertifikāciju nederīgu.",
+  "Drehung rückgängig gemacht.": "Pagriešana atsaukta.",
+  "Drehung wiederhergestellt.": "Pagriešana atjaunota.",
+  "Klage": "Prasība tiesā",
+  "Links drehen": "Pagriezt pa kreisi",
+  "Rechts drehen": "Pagriezt pa labi",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Ziņot par kļūdu vai vēlmi tieši PDFMy – ar žurnālu, bez jūsu dokumentiem"
 }

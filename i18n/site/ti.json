@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "መርኣያ ርአ →",
  "Vorstellung und Kontakt": "መላለዪን ርክብን",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>ተሌፎን <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">ንመላለዪ ቆጸራ ሓዙ</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "ምስክር ወረቐታትን መረጋገጽታትን ብካሜራ ሞባይል ስካን ምግባር"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "ምስክር ወረቐታትን መረጋገጽታትን ብካሜራ ሞባይል ስካን ምግባር",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>ብዙሕ ሓበሬታ:</b> PDFMy ኩሉ ኢመይል ኣድራሻታትን ሃገር ኣድራሻን ይወስድ፣ ብዓበይቲ ፊደላት ዝተጻሕፉ ኣስማት ብልሙድ መገዲ ይጽሕፍ፣ ኣብ ኣህጉራዊ ቁጽርታት ድማ „(0)“ የውጽእ።",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>ተወሰኽቲ ግዜ ገደባት:</b> PDFMy ዓመት ዘይብሎም ናይ ክፍሊት ግዜ ገደባት („ክሳብ 30.11.“)፣ ብፍራንክ ዝተገልጹ መጠናትን ኣብ ውሳነ ተቓውሞ ዘሎ ናይ ክሲ ግዜ ገደብን እውን ይፈልጥ – ኣብ ምቕማር ምስ ዝሰማማዕ ዓይነት ግዜ ገደብ።",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>ካልኦት ባንክታት:</b> ብእንግሊዝኛ ዝወጹ ናይ ምንቅስቓስ መዝገባት (ንኣብነት N26፣ Revolut) ከምኡውን ብ tab ዝተፈላለዩ ፋይላት እውን ይንበቡ።"
 }

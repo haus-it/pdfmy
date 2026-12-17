@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Mae’r ffeil PowerPoint wedi’i difrodi – agorwch hi yn PowerPoint a’i chadw eto.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Mae’r ffeil PowerPoint wedi’i diogelu â chyfrinair – cadwch hi yn PowerPoint heb gyfrinair.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nid ffeil PowerPoint (.ppt) yw hon – mae’r ffeil wedi’i difrodi neu mewn fformat arall.",
- "Objekt": "Gwrthrych"
+ "Objekt": "Gwrthrych",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Mae hen ffeiliau PowerPoint (.ppt) yn agor yn uniongyrchol yn y porwr",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Gellir dadwneud cylchdroi tudalennau gyda Ctrl+Z hefyd",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Llythyrau: caiff terfynau amser heb flwyddyn, symiau mewn ffranciau a therfynau amser ar gyfer achos cyfreithiol eu hadnabod",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Mae'r dystysgrif yn ddilys o {0} yn unig – llofnodwch eto bryd hynny neu gwiriwch gloc y ddyfais.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Methodd gwirio'r golygiadau – ni chadwyd y ffeil, fel na fydd unrhyw derm wedi'i guddio'n aros mewn metadata, nodau tudalen nac atodiadau.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Mae'r ddogfen hon wedi'i hardystio ac nid yw'n caniatáu newidiadau – dim hyd yn oed llofnod arall. Byddai llofnod newydd yn annilysu'r ardystiad.",
+  "Drehung rückgängig gemacht.": "Dadwnaed y cylchdroi.",
+  "Drehung wiederhergestellt.": "Adferwyd y cylchdroi.",
+  "Klage": "Achos cyfreithiol",
+  "Links drehen": "Cylchdroi i'r chwith",
+  "Rechts drehen": "Cylchdroi i'r dde",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Rhoi gwybod am wall neu awgrym yn uniongyrchol i PDFMy – gyda log, heb eich dogfennau"
 }

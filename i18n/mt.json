@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Il-fajl PowerPoint huwa bil-ħsara – jekk jogħġbok iftħu f’PowerPoint u erġa’ ssejvjah.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Il-fajl PowerPoint huwa protett b’password – jekk jogħġbok issejvjah f’PowerPoint mingħajr password.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Mhuwiex fajl PowerPoint (.ppt) – il-fajl huwa bil-ħsara jew f’format ieħor.",
- "Objekt": "Oġġett"
+ "Objekt": "Oġġett",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Fajls qodma tal-PowerPoint (.ppt) jinfetħu direttament fil-browser",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Id-dawran tal-paġni issa jista' jitħassar ukoll b'Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Ittri: jiġu rikonoxxuti skadenzi mingħajr sena, ammonti fi franki u skadenzi għal kawża",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Iċ-ċertifikat huwa validu biss mill-{0} – erġa' iffirma dakinhar jew iċċekkja l-arloġġ tal-apparat.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Il-verifika tal-oskurar falliet – il-fajl ma ġiex issejvjat, biex l-ebda terminu oskurat ma jibqa' fil-metadata, fil-bookmarks jew fl-annessi.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Dan id-dokument huwa ċċertifikat u ma jippermetti l-ebda bidla – lanqas firma oħra. Firma ġdida tinvalida ċ-ċertifikazzjoni.",
+  "Drehung rückgängig gemacht.": "Id-dawran tħassar.",
+  "Drehung wiederhergestellt.": "Id-dawran ġie rrestawrat.",
+  "Klage": "Kawża",
+  "Links drehen": "Dawwar lejn ix-xellug",
+  "Rechts drehen": "Dawwar lejn il-lemin",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Irrapporta żball jew suġġeriment direttament lil PDFMy – bil-log, mingħajr id-dokumenti tiegħek"
 }

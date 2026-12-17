@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Ver a demostración →",
  "Vorstellung und Kontakt": "Presentación e contacto",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Teléfono <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Reservar unha cita de presentación</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Escanear certificados e xustificantes coa cámara do móbil"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Escanear certificados e xustificantes coa cámara do móbil",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Varios datos:</b> PDFMy recolle todos os enderezos de correo e o país do enderezo, escribe os nomes en maiúsculas da forma habitual e omite o «(0)» nos números internacionais.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Máis prazos:</b> PDFMy tamén recoñece prazos de pagamento sen ano («ata o 30.11.»), importes en francos e o prazo para presentar demanda nunha resolución de recurso, co tipo de prazo axeitado ao calculalo.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Outros bancos:</b> tamén se len exportacións de movementos en inglés (p. ex. N26, Revolut) e ficheiros separados por tabulacións."
 }

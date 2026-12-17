@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Daawo bandhigga →",
  "Vorstellung und Kontakt": "Soo bandhigid iyo xiriir",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Taleefan <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Ballan u qabso soo bandhigid</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Ku sawir shahaadooyinka iyo caddaymaha kamaradda taleefanka"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Ku sawir shahaadooyinka iyo caddaymaha kamaradda taleefanka",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Xog badan:</b> PDFMy wuxuu qaataa dhammaan ciwaannada iimaylka iyo dalka ciwaanka, magacyada xarfo waaweyn ku qoran si caadi ah ayuu u qoraa, wuxuuna ka saaraa “(0)” lambarrada caalamiga ah.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Wakhtiyo kale:</b> PDFMy wuxuu kaloo aqoonsadaa wakhtiyada lacag-bixinta ee aan sannad lahayn (“ilaa 30.11.”), lacagaha faran ah iyo wakhtiga dacwadda ee go'aanka diidmada – iyadoo leh nooca wakhtiga ku habboon marka la xisaabinayo.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Bangiyo kale:</b> waxaa sidoo kale la akhriyaa dhoofinta macaamillada Ingiriisiga (tusaale N26, Revolut) iyo faylasha lagu kala saaray tab."
 }

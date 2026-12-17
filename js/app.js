@@ -1074,7 +1074,7 @@ function renderThumbs() {
     const nHits = hitCount(p);
     if (nHits) d.classList.add('hit');
     d.innerHTML = `<img alt="Seite ${i + 1}"><div class="tmeta"><span>${i + 1}</span>${badge ? `<span class="badge">${badge}</span>` : ''}${nHits ? `<span class="hits" title="${nHits} Treffer für „${esc(state.query)}“">${nHits}×</span>` : ''}` +
-      `<span><button class="tcut" title="${I18N.t('Hier endet ein Brief (für „Stapel trennen“)')}">✂</button><button class="tdel" title="${I18N.t('Seite löschen')}">×</button></span></div>`;
+      `<span><button class="tcut" title="${I18N.t('Hier endet ein Brief (für „Stapel trennen“)')}" aria-label="${I18N.t('Hier endet ein Brief (für „Stapel trennen“)')}"><span aria-hidden="true">✂</span></button><button class="tdel" title="${I18N.t('Seite löschen')}" aria-label="${I18N.t('Seite löschen')}"><span aria-hidden="true">×</span></button></span></div>`;   // U44, app-v402
     if (p.thumb) d.querySelector('img').src = p.thumb; else lazyImg(d.querySelector('img'), p);
     d.onclick = e => { if (e.target.closest('button')) return; pickPage(i, e); state.annSel = null; state.crop = null; refresh(); };
     d.querySelector('.tdel').onclick = () => deletePages([p.id]);
@@ -1176,6 +1176,7 @@ function pickInsert(how) {
 async function rotateTargets(dir) {
   const list = targets(); if (!list.length) return;
   for (const p of list) await rotatePage(p, dir);
+  pushRotUndo(list, dir);
   refresh();
 }
 
@@ -1608,6 +1609,11 @@ function pushUndo(p, full) {
 function pushPagesUndo() {
   state.undo.push({ pages: [...state.pages], sel: state.sel }); if (state.undo.length > 60) state.undo.shift(); state.redo = [];
 }
+// Drehen rückgängig machen: Drehungen um ±90° sind verlustfrei umkehrbar, gemerkt werden nur Seiten und Richtung (Lücke E1, app-v402)
+function pushRotUndo(list, dir) {
+  if (state.undoBatch || !list.length || Math.abs(dir) !== 90) return;
+  state.undo.push({ rot: list.map(p => p.id), dir }); if (state.undo.length > 60) state.undo.shift(); state.redo = [];
+}
 // Mehrseitige Aktion als EIN Rückgängig-Schritt: undoGroup(async () => { … pushUndo(p) … })
 async function undoGroup(fn) {
   const outer = state.undoBatch; state.undoBatch = outer || [];
@@ -1627,6 +1633,17 @@ function restoreSnap(from, to, empty) {
     const ids = new Set(state.pages.map(x => x.id)); state.picked = new Set([...state.picked].filter(id => ids.has(id)));
     state.annSel = null; state.editing = null; state.crop = null; state.dirty = true; refresh(); analyze();
     return status(I18N.t(from === state.undo ? 'Seitenänderung rückgängig gemacht.' : 'Seitenänderung wiederhergestellt.'));
+  }
+  if (u.rot) {
+    const ps = u.rot.map(id => state.pages.find(x => x.id === id)).filter(Boolean);
+    if (!ps.length) return restoreSnap(from, to, empty);
+    to.push({ rot: ps.map(p => p.id), dir: -u.dir });
+    (async () => {
+      for (const p of ps) { await rotatePage(p, -u.dir); p.thumbL = null; }
+      state.sel = state.pages.indexOf(ps[0]); state.annSel = null; state.editing = null; refresh();
+      status(I18N.t(from === state.undo ? 'Drehung rückgängig gemacht.' : 'Drehung wiederhergestellt.'));
+    })();
+    return;
   }
   const items = (u.g || [u]).filter(s => state.pages.some(x => x.id === s.id));
   if (!items.length) return restoreSnap(from, to, empty);
@@ -2760,8 +2777,8 @@ const pageText = p => {
   const ws = p.ocr?.words || hlWordsRaw(p);   // Textebene wird bei Bedarf nachgeladen – bis dahin lieber nichts als Verdecktes zeigen
   return ws ? textLines(unredacted(p, ws)).map(l => l.map(w => w.t).join(' ')).join('\n') : '';
 };
-// Kennwörter eines Textes: ab 4 Zeichen oder mit Ziffer (Füllwörter wie „der“, „und“ zählen nicht)
-const redTok = v => String(v).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(t => t.length >= 4 || (t.length >= 2 && /\d/.test(t)));
+// Kennwörter eines Textes: ab 2 Zeichen, ohne häufige Füllwörter – kurze Namen wie „Kim“ zählen (S42, app-v402)
+const redTok = (STOP => v => String(v).normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(t => t.length >= 2 && !STOP.has(t)))(new Set('der die das den dem des ein eine und oder mit von vom zum zur für auf aus bei bis ist im in an am als wie so zu es er sie wir ihr ich du the and or of to in on at by for an a is it as be we he'.split(' ')));
 // Wörter unter Schwärzungen (für Dokumenteigenschaften und Dateiname): Briefdaten, die dort stehen, werden nicht mitgespeichert
 function redactedTokens(pages) {
   const set = new Set();
@@ -2888,6 +2905,7 @@ function ownName() {
   const p = state.pages.find(q => q.kind === 'pdf') || state.pages[0], d = p && state.docs[p.docIdx];
   const raw = p?.archiveName || (p?.kind === 'pdf' ? d?.name : p?.srcName);
   const stem = String(raw || '').replace(/\.[a-z0-9]{2,5}$/i, '').trim();
+  if (stem && leaks(stem, redactedTokens(state.pages))) return '';   // Originalname enthält einen geschwärzten Begriff (S43, app-v402)
   return stem && !GENERIC_NAME.test(stem) ? stem + '.pdf' : '';
 }
 function targetPath(meta) {
@@ -4274,16 +4292,17 @@ async function buildPdfInner(pages, meta, { pdfa = false, bea = false, onPage, s
   out.setTitle(title); out.setLanguage(lang);
   if (author && !clean) out.setAuthor(author);   // bereinigt: keine Personen- und Inhaltsangaben in den Dokumenteigenschaften
   if (subject && !clean) out.setSubject(subject);
-  out.setKeywords(clean ? [] : [keywords.join('; ')]);   // „;“ – Windows zeigt die Stichwörter so als einzelne Markierungen
+  const VERMERK = 'nachträglich geändert (PDFMy)', kw = clean ? keywords.filter(k => k === VERMERK) : keywords;   // Fälschungsschutz-Vermerk bleibt auch bereinigt (S39)
+  out.setKeywords(kw.length ? [kw.join('; ')] : []);   // „;“ – Windows zeigt die Stichwörter so als einzelne Markierungen
   out.setCreator(APP.name); out.setProducer(APP.name + ' (pdf-lib)');
   out.setCreationDate(now); out.setModificationDate(now);
   if (!pdfa && !clean) await window.reqInfo?.(out, pages, now);   // Unterschriftsanfrage reist in der PDF mit (js/pro.js, js/sigreq.js); nicht bei PDF/A-2b (keine solche Anlage erlaubt)
   if (T) T.finish();
   await retargetLinks(linked, placed);
-  if (pdfa) await makePdfA(out, { title, author, subject, keywords: keywords.join('; '), now, ua: !!T, lang });
+  if (pdfa) await makePdfA(out, { title, author: clean ? '' : author, subject: clean ? '' : subject, keywords: kw.join('; '), now, ua: !!T, lang });   // XMP wie Info (S38)
   // Geschwärzte Begriffe auch aus Metadaten, Lesezeichen, Anhängen, Formularwerten und Kommentaren entfernen (app-v388)
   const redT = window.Schwaerzen && redactedTokens(pages);
-  if (redT?.size) { try { const r = await Schwaerzen.scrubPdf(out, redT, { pdfa, prune: false }); const msg = Schwaerzen.summary(r); if (msg) toast(msg, r.remaining?.length ? 15000 : 9000); } catch (e) { console.warn('Schwärzen-Prüfung', e); } }
+  if (redT?.size) { try { const r = await Schwaerzen.scrubPdf(out, redT, { pdfa, prune: false }); const msg = Schwaerzen.summary(r); if (msg) toast(msg, r.remaining?.length ? 15000 : 9000); } catch (e) { console.warn('Schwärzen-Prüfung', e); throw new Error(I18N.t('Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.')); } }   // nicht still weiter speichern (S41)
   pruneOrphans(out);
   return out.save();
 }
@@ -4428,6 +4447,15 @@ function addOutline(out, items) {
 /* PDF/A-2b: sRGB-Output-Intent, XMP-Metadaten, Dokument-ID; Inhalte sind gerastert, Schrift eingebettet */
 async function makePdfA(out, m) {
   const ctx = out.context;
+  // ISO 19005-2, 6.3.2: jede Anmerkung außer Popup druckbar und nicht versteckt – übernommene Links aus der Quelle oft ohne F (S45, app-v402)
+  for (const pg of out.getPages()) {
+    const an = pg.node.lookup(PDFName.of('Annots'));
+    if (an instanceof PDFLib.PDFArray) for (let i = 0; i < an.size(); i++) {
+      const a = an.lookup(i); if (!(a instanceof PDFLib.PDFDict) || String(a.get(PDFName.of('Subtype'))) === '/Popup') continue;
+      const f = Number(String(a.get(PDFName.of('F')) ?? 0)) || 0, g = (f | 4) & ~(1 | 2 | 32);
+      if (g !== f) a.set(PDFName.of('F'), PDFLib.PDFNumber.of(g));
+    }
+  }
   const icc = ctx.register(ctx.flateStream(new Uint8Array(await asset('icc', 'vendor/sRGB.icc')), { N: 3 }));
   const intent = ctx.obj({ Type: 'OutputIntent', S: 'GTS_PDFA1', OutputConditionIdentifier: PDFString.of('sRGB IEC61966-2.1'),
     Info: PDFString.of('sRGB IEC61966-2.1'), RegistryName: PDFString.of('http://www.color.org'), DestOutputProfile: icc });
@@ -6295,7 +6323,10 @@ $('#bwgCsv').onclick = async () => {
 $('#bwgCsvIn').onclick = () => $('#bwgIn').click();
 $('#bwgIn').onchange = async ev => {
   const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
-  const neu = Bewerbung.parseCsv(await f.text()).filter(e => e.arbeitgeber || e.stelle);
+  // Excel speichert CSV oft in Windows-1252 („ANSI“): erst streng UTF-8, sonst windows-1252 (B44, app-v402)
+  const roh = new Uint8Array(await f.arrayBuffer());
+  let txt; try { txt = new TextDecoder('utf-8', { fatal: true }).decode(roh); } catch { txt = new TextDecoder('windows-1252').decode(roh); }
+  const neu = Bewerbung.parseCsv(txt).filter(e => e.arbeitgeber || e.stelle);
   const l = bwgList(), key = e => [e.datum, e.arbeitgeber, e.stelle].join('|'), have = new Set(l.map(key));
   const add = neu.filter(e => !have.has(key(e))); l.push(...add); l.sort((a, b) => String(b.datum).localeCompare(String(a.datum))); LS.set(BWG_KEY, l);
   bwgRender(); $('#bwgMsg').textContent = I18N.t(`${add.length} Bewerbung(en) übernommen.`);
@@ -6462,12 +6493,12 @@ function renderGrid() {
     const c = document.createElement('div');
     c.className = 'card' + (state.picked.has(p.id) ? ' picked' : ''); c.draggable = true; c.tabIndex = 0;
     c.innerHTML = `<img alt="Seite ${i + 1}"><span class="chk">${state.picked.has(p.id) ? '✓' : ''}</span>
-      <div class="acts"><button data-r="-90" title="Links drehen">⟲</button><button data-r="90" title="Rechts drehen">⟳</button><button data-d title="Löschen">×</button></div>
+      <div class="acts"><button data-r="-90" title="${I18N.t('Links drehen')}" aria-label="${I18N.t('Links drehen')}"><span aria-hidden="true">⟲</span></button><button data-r="90" title="${I18N.t('Rechts drehen')}" aria-label="${I18N.t('Rechts drehen')}"><span aria-hidden="true">⟳</span></button><button data-d title="${I18N.t('Löschen')}" aria-label="${I18N.t('Löschen')}"><span aria-hidden="true">×</span></button></div>
       <div class="no"><span>${i + 1}</span><span>${p.blank && !p.keepBlank ? I18N.t('Leer') : ''}</span></div>`;
     if (p.thumbL) c.querySelector('img').src = p.thumbL; else lazyImg(c.querySelector('img'), p, true);
     c.onclick = e => {
       const b = e.target.closest('button');
-      if (b?.dataset.r) { rotatePage(p, +b.dataset.r).then(() => { p.thumbL = null; refresh(); }); return; }
+      if (b?.dataset.r) { rotatePage(p, +b.dataset.r).then(() => { pushRotUndo([p], +b.dataset.r); p.thumbL = null; refresh(); }); return; }
       if (b?.hasAttribute('data-d')) { deletePages([p.id]); return; }
       if (e.target.classList.contains('chk')) e = { ctrlKey: true };
       pickPage(i, e); refresh();
@@ -7016,7 +7047,7 @@ async function versionLabel(report) {   // report: für Fehlerberichte immer deu
   } catch { return ''; }
 }
 // Neuerungen für den Hinweis nach einem Update – bei jeder Auslieferung mit Neuem für Nutzer die id ändern (höchstens 3 kurze Punkte)
-const NEWS = { id: '2026-12-v388', items: ['Strg+V fügt Bildschirmausschnitte als Seite ein', 'Seitenaktionen lassen sich mit Strg+Z zurücknehmen', 'Word-Export mit Bildern, Excel und CSV mit Tabellen über mehrere Seiten', 'Signaturprüfung mit Zeitstempel, Änderungsliste und Prüfbericht'] };
+const NEWS = { id: '2026-12-v402', items: ['Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser', 'Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen', 'Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt'] };
 function toast(msg, ms = 6000) {
   const t = $('#toast'); t.textContent = msg; t.hidden = false; requestAnimationFrame(() => t.classList.add('show'));
   clearTimeout(t._h); t._h = setTimeout(() => { t.classList.remove('show'); setTimeout(() => { t.hidden = true; }, 250); }, ms);

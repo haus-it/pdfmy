@@ -5372,5 +5372,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "د PowerPoint فایل خراب دی – مهرباني وکړئ په PowerPoint کې یې پرانیزئ او بیا یې خوندي کړئ.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "د PowerPoint فایل په پټنوم ساتل شوی – مهرباني وکړئ په PowerPoint کې یې پرته له پټنوم خوندي کړئ.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "د PowerPoint فایل (.ppt) نه دی – فایل خراب دی یا بله بڼه لري.",
- "Objekt": "څیز"
+ "Objekt": "څیز",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "زاړه PowerPoint فایلونه (.ppt) مستقیم په براوزر کې خلاصیږي",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "د پاڼو څرخول اوس د Ctrl+Z سره هم بیرته اخیستل کیدی شي",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "لیکونه: بې کاله مودې، په فرانک کې مقدارونه او د دعوې د وړاندې کولو مودې پېژندل کیږي",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "سند یوازې له {0} څخه اعتبار لري – مهرباني وکړئ بیا هغه وخت لاسلیک وکړئ یا د وسیلې ساعت وګورئ.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "د تورولو کتنه ناکامه شوه – فایل خوندي نه شو، څو هیڅ تور شوی اصطلاح په میټاډاټا، نښو یا ضمیمو کې پاتې نشي.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "دا سند تصدیق شوی دی او هیڅ بدلون ته اجازه نه ورکوي – حتی بل لاسلیک ته هم نه. نوی لاسلیک به تصدیق باطل کړي.",
+  "Drehung rückgängig gemacht.": "څرخول بیرته واخیستل شو.",
+  "Drehung wiederhergestellt.": "څرخول بیرته راوستل شو.",
+  "Klage": "دعوه",
+  "Links drehen": "کیڼ لور ته څرخول",
+  "Rechts drehen": "ښي لور ته څرخول",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "تېروتنه یا وړاندیز مستقیم PDFMy ته راپور کړئ – له لاګ سره، ستاسو له اسنادو پرته"
 }

@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-filen er beskadiget – åbn den i PowerPoint, og gem den igen.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-filen er beskyttet med adgangskode – gem den i PowerPoint uden adgangskode.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ikke en PowerPoint-fil (.ppt) – filen er beskadiget eller har et andet format.",
- "Objekt": "Objekt"
+ "Objekt": "Objekt",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Gamle PowerPoint-filer (.ppt) åbnes direkte i browseren",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Rotation af sider kan nu også fortrydes med Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Breve: frister uden årstal, beløb i franc og frister for søgsmål genkendes",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Certifikatet gælder først fra {0} – underskriv igen til den tid, eller kontrollér enhedens ur.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Kontrollen af overstregningerne mislykkedes – filen blev ikke gemt, så intet overstreget udtryk bliver i metadata, bogmærker eller vedhæftede filer.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Dette dokument er certificeret og tillader ingen ændringer – heller ikke en yderligere underskrift. En ny underskrift ville gøre certificeringen ugyldig.",
+  "Drehung rückgängig gemacht.": "Rotation fortrudt.",
+  "Drehung wiederhergestellt.": "Rotation gendannet.",
+  "Klage": "Søgsmål",
+  "Links drehen": "Rotér til venstre",
+  "Rechts drehen": "Rotér til højre",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Meld en fejl eller et ønske direkte til PDFMy – med log, uden dine dokumenter"
 }

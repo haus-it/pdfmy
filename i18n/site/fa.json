@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "مشاهده نمایش →",
  "Vorstellung und Kontakt": "معرفی و تماس",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>تلفن <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">رزرو وقت برای معرفی</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "اسکن مدارک و گواهی‌ها با دوربین گوشی"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "اسکن مدارک و گواهی‌ها با دوربین گوشی",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>چند مورد:</b> PDFMy همهٔ نشانی‌های ایمیل و کشور نشانی را برمی‌دارد، نام‌های با حروف بزرگ را به شکل معمول می‌نویسد و «(0)» را در شماره‌های بین‌المللی حذف می‌کند.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>مهلت‌های بیشتر:</b> PDFMy مهلت‌های پرداخت بدون سال («تا 30.11.»)، مبالغ به فرانک و مهلت طرح دعوا در رأی اعتراض را نیز تشخیص می‌دهد – با نوع مهلت مناسب هنگام محاسبه.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>بانک‌های دیگر:</b> خروجی‌های انگلیسی تراکنش‌ها (مثلاً N26، Revolut) و فایل‌های جداشده با Tab نیز خوانده می‌شوند."
 }

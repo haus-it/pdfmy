@@ -118,11 +118,28 @@ function neueId(string $DIR): string {
   ftruncate($f, 0); rewind($f); fwrite($f, json_encode($z)); fflush($f); flock($f, LOCK_UN); fclose($f);
   return sprintf('%s-%04d', $jahr, $n);
 }
+// Erledigte Meldungen: Text und Adresse nach AUFBEWAHREN_TAGE löschen; offene spätestens nach der vierfachen Frist (S50, app-v402)
 function aufraeumen(string $DIR): void {
   foreach (glob("$DIR/*.json") ?: [] as $f) {
-    $m = lesen($f); if (!$m || !in_array($m['status'], ['erledigt', 'kein Fehler', 'beantwortet'], true)) continue;
-    if (strtotime($m['aktualisiert'] ?? $m['eingang']) < time() - AUFBEWAHREN_TAGE * 86400 && (isset($m['text']) || isset($m['email']))) { unset($m['text'], $m['email'], $m['betreff']); schreiben($f, $m); }
+    $m = lesen($f); if (!$m || !(isset($m['text']) || isset($m['email']))) continue;
+    $fertig = in_array($m['status'], ['erledigt', 'kein Fehler', 'beantwortet'], true);
+    $alt = strtotime($m['aktualisiert'] ?? $m['eingang']) < time() - ($fertig ? 1 : 4) * AUFBEWAHREN_TAGE * 86400;
+    if ($alt) { unset($m['text'], $m['email'], $m['betreff']); schreiben($f, $m); }
   }
+}
+// Aufräumen läuft auch ohne Abruf durch den Betreiber – höchstens einmal am Tag (S50)
+function aufraeumenTaeglich(string $DIR): void {
+  $marke = "$DIR/.rate/aufraeumen"; if (!is_dir("$DIR/.rate")) @mkdir("$DIR/.rate", 0700, true);
+  if (is_file($marke) && filemtime($marke) > time() - 86400) return;
+  touch($marke); aufraeumen($DIR);
+}
+// Eingangsbestätigungen je Empfängeradresse begrenzen (gehasht, 3 am Tag) – kein Mail-Bombing gegen Dritte über das Formular (S48)
+function mailErlaubt(string $DIR, string $an): bool {
+  if (!is_dir("$DIR/.rate")) @mkdir("$DIR/.rate", 0700, true);
+  $f = "$DIR/.rate/m-" . substr(hash('sha256', strtolower(trim($an)) . gmdate('Y-m-d')), 0, 32);
+  $n = is_file($f) ? (int)file_get_contents($f) : 0;
+  if ($n >= 3) return false;
+  file_put_contents($f, (string)($n + 1), LOCK_EX); return true;
 }
 
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -176,6 +193,15 @@ if ($methode === 'GET') {
 
 /* ---------- Neue Meldung ---------- */
 if ($methode !== 'POST') antwort(405, ['ok' => false]);
+// Nur JSON und nur von pdfmy.de selbst oder einem freigegebenen Partner: fremde Seiten können keine Meldung im Namen des Besuchers
+// auslösen (CSRF; ein Formular mit text/plain bräuchte keine Vorabfrage) – S49, app-v402
+if (stripos((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json') !== 0) antwort(415, ['ok' => false, 'fehler' => 'nur JSON']);
+if ($herkunft === '') {
+  $oh = (string)parse_url($origin, PHP_URL_HOST); $op = parse_url($origin, PHP_URL_PORT);
+  $fremd = $origin !== '' && strtolower($oh . ($op ? ":$op" : '')) !== strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+  if ($fremd || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') antwort(403, ['ok' => false, 'fehler' => 'herkunft']);
+}
+aufraeumenTaeglich($DIR);
 $roh = (string)file_get_contents('php://input', false, null, 0, MAX_BODY + 1);
 if (strlen($roh) > MAX_BODY) antwort(413, ['ok' => false, 'fehler' => 'zu groß']);
 $ein = json_decode($roh, true);
@@ -214,5 +240,5 @@ if ($korrektur) {
   $m['bereich'] = sauber((string)($ein['bereich'] ?? ''), 200);
 }
 schreiben("$DIR/{$m['id']}.json", $m);
-mailEingang($m, $token);
+if ($email !== '' && mailErlaubt($DIR, $email)) mailEingang($m, $token);
 antwort(200, ['ok' => true, 'id' => $m['id'], 'token' => $token] + ($korrektur ? ['stand' => standLink($m['id'], $token)] : []));

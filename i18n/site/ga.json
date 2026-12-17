@@ -2759,5 +2759,8 @@
  "Vorführung ansehen →": "Féach ar an taispeántas →",
  "Vorstellung und Kontakt": "Cur i láthair agus teagmháil",
  "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Telefon <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Termin für eine Vorstellung buchen</a>": "Wolfgang-Udo Mertens · Mentor GmbH · Am Hoppenhof 30a · 33104 Paderborn<br>Teileafón <a href=\"tel:+4952512020811\">+49 5251 20208-11</a> · <a href=\"https://calendly.com/wumertens/erstgesprach-1\">Cuir coinne in áirithe le haghaidh cur i láthair</a>",
- "Zeugnisse und Nachweise mit der Handykamera scannen": "Teastais agus cruthúnais a scanadh le ceamara an fhóin"
+ "Zeugnisse und Nachweise mit der Handykamera scannen": "Teastais agus cruthúnais a scanadh le ceamara an fhóin",
+  "<b>Mehrere Angaben:</b> PDFMy übernimmt alle E-Mail-Adressen und das Land der Anschrift, schreibt Namen in Großbuchstaben wie üblich und lässt bei internationalen Nummern die „(0)“ weg.": "<b>Roinnt sonraí:</b> glacann PDFMy gach seoladh ríomhphoist agus tír an tseolta, scríobhann sé ainmneacha i gceannlitreacha ar an ngnáthbhealach agus fágann sé an “(0)” as uimhreacha idirnáisiúnta.",
+  "<b>Weitere Fristen:</b> PDFMy erkennt auch Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“), Beträge in Franken und die Klagefrist in einem Widerspruchsbescheid – mit passender Fristart beim Berechnen.": "<b>Tuilleadh spriocdhátaí:</b> aithníonn PDFMy freisin spriocdhátaí íocaíochta gan bhliain (“faoi 30.11.”), suimeanna i bhfranc agus an spriocdháta le haghaidh caingne dlí i gcinneadh agóide – leis an gcineál ceart spriocdháta agus é á ríomh.",
+  "<b>Andere Banken:</b> Auch englische Umsatz-Exporte (z. B. N26, Revolut) und Dateien mit Tabulator als Trenner werden gelesen.": "<b>Bainc eile:</b> léitear easpórtálacha idirbheart i mBéarla (m.sh. N26, Revolut) agus comhaid scartha le táib freisin."
 }

@@ -142,11 +142,18 @@
     libs(!signer.cms || !!o.tsa);
     o.sigHex = o.tsa ? SIG_HEX_TS : SIG_HEX;   // Platz je Vorgang (nicht global: zwei Signaturen gleichzeitig dürfen sich nicht stören)
     const now = new Date();
+    // Noch nicht gültig: die Signatur wäre überall ungültig (S26, app-v402)
+    if (signer.notBefore && now < signer.notBefore) throw new Error(`Das Zertifikat gilt erst ab ${typeof I18N !== 'undefined' && I18N.fmtDate ? I18N.fmtDate(signer.notBefore) : signer.notBefore.toLocaleDateString('de-DE')} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.`);
     if (now > signer.notAfter) throw new Error(`Das Zertifikat ist am ${typeof I18N !== 'undefined' && I18N.fmtDate ? I18N.fmtDate(signer.notAfter) : signer.notAfter.toLocaleDateString('de-DE')} abgelaufen.`);
     // Schon signiert (andere Person): neue Signatur ANHÄNGEN (inkrementelles Update) – die vorhandenen Bytes bleiben unverändert,
     // damit frühere Signaturen gültig bleiben. Sonst wie bisher: Datei neu schreiben.
     // o.append: immer anhängen (z. B. Abschluss einer Unterschriftsanfrage – die empfangenen Fassungen müssen Byte für Byte erhalten bleiben)
     const already = o.append || bin(pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes)).includes('/ByteRange');
+    // Zertifiziert mit DocMDP /P 1 („keine Änderungen erlaubt“): jede weitere Signatur bräche die Zertifizierung (S35, app-v402)
+    if (already && !o.allowDocMdp) {
+      const t = bin(pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes));
+      if (/\/TransformMethod\s*\/DocMDP\b[\s\S]{0,400}?\/P\s+1\b|\/P\s+1\b[^>]{0,200}\/TransformMethod\s*\/DocMDP\b/.test(t)) throw new Error('Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.');
+    }
     const out = already ? await appendSigField(pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes), signer, o, now) : await newSigField(pdfBytes, signer, o, now);
     return finishSig(out, signer, o);
   }

@@ -5453,5 +5453,17 @@
  "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Файлът на PowerPoint е повреден – отворете го в PowerPoint и го запишете отново.",
  "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Файлът на PowerPoint е защитен с парола – запишете го в PowerPoint без парола.",
  "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Не е файл на PowerPoint (.ppt) – файлът е повреден или в друг формат.",
- "Objekt": "Обект"
+ "Objekt": "Обект",
+  "Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser": "Старите файлове на PowerPoint (.ppt) се отварят направо в браузъра",
+  "Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen": "Завъртането на страници вече също може да се отмени с Ctrl+Z",
+  "Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt": "Писма: разпознават се срокове без година, суми във франкове и срокове за завеждане на иск",
+  "Das Zertifikat gilt erst ab {0} – bitte dann erneut signieren oder die Uhrzeit des Geräts prüfen.": "Сертификатът е валиден едва от {0} – моля, подпишете отново тогава или проверете часовника на устройството.",
+  "Die Nachprüfung der Schwärzungen ist fehlgeschlagen – die Datei wurde nicht gespeichert, damit kein geschwärzter Begriff in Metadaten, Lesezeichen oder Anhängen bleibt.": "Проверката на заличаванията не успя – файлът не беше запазен, за да не остане заличен термин в метаданните, отметките или прикачените файлове.",
+  "Dieses Dokument ist zertifiziert und erlaubt keine Änderungen – auch keine weitere Signatur. Eine neue Signatur würde die Zertifizierung ungültig machen.": "Този документ е сертифициран и не позволява промени – дори допълнителен подпис. Нов подпис би обезсилил сертифицирането.",
+  "Drehung rückgängig gemacht.": "Завъртането е отменено.",
+  "Drehung wiederhergestellt.": "Завъртането е възстановено.",
+  "Klage": "Иск",
+  "Links drehen": "Завъртане наляво",
+  "Rechts drehen": "Завъртане надясно",
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Докладвайте грешка или предложение директно на PDFMy – с протокол, без вашите документи"
 }
