@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Cartella di scansione collegata:",
   "– neue Scans erscheinen automatisch.": "– le nuove scansioni appaiono automaticamente.",
   "Ordner trennen": "Scollega cartella",
-  "Leer": "Vuota"
+  "Leer": "Vuota",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Tutte le diapositive della presentazione sono nascoste.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Il file PowerPoint è danneggiato: aprilo in PowerPoint e salvalo di nuovo.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Il file PowerPoint è protetto da password: salvalo in PowerPoint senza password.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Non è un file PowerPoint (.ppt): il file è danneggiato o in un altro formato.",
+ "Objekt": "Oggetto"
 }

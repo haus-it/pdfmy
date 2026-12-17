@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Csatlakoztatott szkennelési mappa:",
   "– neue Scans erscheinen automatisch.": "– az új szkennelések automatikusan megjelennek.",
   "Ordner trennen": "Mappa leválasztása",
-  "Leer": "Üres"
+  "Leer": "Üres",
+ "Alle Folien der Präsentation sind ausgeblendet.": "A bemutató összes diája rejtett.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "A PowerPoint-fájl sérült – nyissa meg a PowerPointban, és mentse újra.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "A PowerPoint-fájl jelszóval védett – mentse a PowerPointban jelszó nélkül.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nem PowerPoint-fájl (.ppt) – a fájl sérült vagy más formátumú.",
+ "Objekt": "Objektum"
 }

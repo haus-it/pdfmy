@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "بوخچەی سکانی پەیوەستکراو:",
   "– neue Scans erscheinen automatisch.": "– سکانە نوێیەکان خۆکارانە دەردەکەون.",
   "Ordner trennen": "جیاکردنەوەی بوخچە",
-  "Leer": "بەتاڵ"
+  "Leer": "بەتاڵ",
+ "Alle Folien der Präsentation sind ausgeblendet.": "هەموو سلایدەکانی پێشکەشکردنەکە شاراونەتەوە.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "فایلی PowerPoint تێکچووە – تکایە لە PowerPoint بیکەرەوە و دووبارە پاشەکەوتی بکە.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "فایلی PowerPoint بە وشەی نهێنی پارێزراوە – تکایە لە PowerPoint بەبێ وشەی نهێنی پاشەکەوتی بکە.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "فایلی PowerPoint (.ppt) نییە – فایلەکە تێکچووە یان فۆرماتێکی ترە.",
+ "Objekt": "تەن"
 }

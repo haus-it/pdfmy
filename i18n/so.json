@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "Galka iskaanka ee ku xiran:",
   "– neue Scans erscheinen automatisch.": "– iskaannada cusub si toos ah ayay u muuqdaan.",
   "Ordner trennen": "Gooy galka",
-  "Leer": "Madhan"
+  "Leer": "Madhan",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Dhammaan bogagga bandhigga waa qarsoon yihiin.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Faylka PowerPoint wuu xumaaday – fadlan ku fur PowerPoint oo mar kale kaydi.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Faylka PowerPoint waxaa lagu ilaaliyay furaha sirta – fadlan ku kaydi PowerPoint furaha sirta la'aan.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ma aha fayl PowerPoint (.ppt) – faylku wuu xumaaday ama qaab kale ayuu leeyahay.",
+ "Objekt": "Shay"
 }

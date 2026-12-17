@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "Povezana mapa za skeniranje:",
   "– neue Scans erscheinen automatisch.": "– novi skeni se prikažejo samodejno.",
   "Ordner trennen": "Odklopi mapo",
-  "Leer": "Prazna"
+  "Leer": "Prazna",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Vsi diapozitivi predstavitve so skriti.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Datoteka PowerPoint je poškodovana – odprite jo v PowerPointu in jo znova shranite.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Datoteka PowerPoint je zaščitena z geslom – shranite jo v PowerPointu brez gesla.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "To ni datoteka PowerPoint (.ppt) – datoteka je poškodovana ali v drugi obliki.",
+ "Objekt": "Predmet"
 }

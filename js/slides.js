@@ -651,7 +651,7 @@
     const c = Email.readCfb(u8, 'Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.');
     const stream = name => { const e = c.dirs.find(d => d.type === 2 && d.name.toLowerCase() === name.toLowerCase()); return e ? c.stream(e) : null; };
     const doc = stream('PowerPoint Document');
-    if (!doc) throw new Error('Keine PowerPoint-Datei (.ppt): Hauptteil „PowerPoint Document“ fehlt.');
+    if (!doc) throw new Error('Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.');
     if (stream('EncryptedSummary')) throw new Error('Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.');
     const pics = stream('Pictures') || new Uint8Array(0);
     const dv = new DataView(doc.buffer, doc.byteOffset, doc.byteLength);
@@ -683,7 +683,7 @@
     const top = []; for (let o = 0; o + 8 <= doc.length && top.length < 100000;) { const r = rec(o); if (!r || r.d + r.len > doc.length) break; top.push(r); o = r.d + r.len; }
     const byRef = (ref, type) => { const r = persist.has(ref) ? rec(persist.get(ref)) : null; return r && r.type === type ? r : null; };
     const D = byRef(docRef, 1000) || top.find(r => r.type === 1000);
-    if (!D) throw new Error('Keine PowerPoint-Datei (.ppt): Dokument fehlt.');
+    if (!D) throw new Error('Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.');
     const da = first(D, 1001);
     const W = da ? Math.max(72, s32(da.d) / 8) : 720, H = da ? Math.max(72, s32(da.d + 4) / 8) : 540;
     const fonts = []; for (const f of deep(first(D, 0x03F2), 0x0FB7)) fonts[f.inst] = chars({ d: f.d, len: Math.min(64, f.len) }).replace(/\0[\s\S]*$/, '');

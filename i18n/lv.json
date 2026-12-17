@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Pievienotā skenēšanas mape:",
   "– neue Scans erscheinen automatisch.": "– jaunie skenējumi parādās automātiski.",
   "Ordner trennen": "Atvienot mapi",
-  "Leer": "Tukša"
+  "Leer": "Tukša",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Visi prezentācijas slaidi ir paslēpti.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint fails ir bojāts – atveriet to programmā PowerPoint un saglabājiet vēlreiz.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint fails ir aizsargāts ar paroli – saglabājiet to programmā PowerPoint bez paroles.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Tas nav PowerPoint fails (.ppt) – fails ir bojāts vai citā formātā.",
+ "Objekt": "Objekts"
 }

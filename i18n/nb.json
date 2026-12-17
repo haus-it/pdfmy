@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Tilkoblet skannemappe:",
   "– neue Scans erscheinen automatisch.": "– nye skanninger vises automatisk.",
   "Ordner trennen": "Koble fra mappe",
-  "Leer": "Tom"
+  "Leer": "Tom",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Alle lysbildene i presentasjonen er skjult.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-filen er skadet – åpne den i PowerPoint og lagre den på nytt.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-filen er passordbeskyttet – lagre den i PowerPoint uten passord.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ikke en PowerPoint-fil (.ppt) – filen er skadet eller har et annet format.",
+ "Objekt": "Objekt"
 }

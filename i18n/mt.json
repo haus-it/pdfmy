@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "Folder tal-iskenjar konness:",
   "– neue Scans erscheinen automatisch.": "– l-iskens il-ġodda jidhru awtomatikament.",
   "Ordner trennen": "Skonnettja l-folder",
-  "Leer": "Vojta"
+  "Leer": "Vojta",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Is-slajds kollha tal-preżentazzjoni huma moħbija.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Il-fajl PowerPoint huwa bil-ħsara – jekk jogħġbok iftħu f’PowerPoint u erġa’ ssejvjah.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Il-fajl PowerPoint huwa protett b’password – jekk jogħġbok issejvjah f’PowerPoint mingħajr password.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Mhuwiex fajl PowerPoint (.ppt) – il-fajl huwa bil-ħsara jew f’format ieħor.",
+ "Objekt": "Oġġett"
 }

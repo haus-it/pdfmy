@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Connected scan folder:",
   "– neue Scans erscheinen automatisch.": "– new scans appear automatically.",
   "Ordner trennen": "Disconnect folder",
-  "Leer": "Blank"
+  "Leer": "Blank",
+ "Alle Folien der Präsentation sind ausgeblendet.": "All slides in the presentation are hidden.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "The PowerPoint file is damaged – please open it in PowerPoint and save it again.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "The PowerPoint file is password-protected – please save it in PowerPoint without a password.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Not a PowerPoint file (.ppt) – the file is damaged or in a different format.",
+ "Objekt": "Object"
 }

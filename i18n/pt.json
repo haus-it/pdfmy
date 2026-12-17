@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Pasta de digitalização ligada:",
   "– neue Scans erscheinen automatisch.": "– as novas digitalizações aparecem automaticamente.",
   "Ordner trennen": "Desligar pasta",
-  "Leer": "Em branco"
+  "Leer": "Em branco",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Todos os diapositivos da apresentação estão ocultos.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "O ficheiro do PowerPoint está danificado – abra-o no PowerPoint e guarde-o novamente.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "O ficheiro do PowerPoint está protegido por palavra-passe – guarde-o no PowerPoint sem palavra-passe.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Não é um ficheiro do PowerPoint (.ppt) – o ficheiro está danificado ou tem outro formato.",
+ "Objekt": "Objeto"
 }

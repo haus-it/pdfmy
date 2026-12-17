@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Dossier de numérisation connecté :",
   "– neue Scans erscheinen automatisch.": "– les nouvelles numérisations apparaissent automatiquement.",
   "Ordner trennen": "Déconnecter le dossier",
-  "Leer": "Vide"
+  "Leer": "Vide",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Toutes les diapositives de la présentation sont masquées.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Le fichier PowerPoint est endommagé – ouvrez-le dans PowerPoint et enregistrez-le à nouveau.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Le fichier PowerPoint est protégé par mot de passe – enregistrez-le dans PowerPoint sans mot de passe.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ce n’est pas un fichier PowerPoint (.ppt) – le fichier est endommagé ou dans un autre format.",
+ "Objekt": "Objet"
 }

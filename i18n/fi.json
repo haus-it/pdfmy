@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Yhdistetty skannauskansio:",
   "– neue Scans erscheinen automatisch.": "– uudet skannaukset näkyvät automaattisesti.",
   "Ordner trennen": "Irrota kansio",
-  "Leer": "Tyhjä"
+  "Leer": "Tyhjä",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Kaikki esityksen diat on piilotettu.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-tiedosto on vioittunut – avaa se PowerPointissa ja tallenna uudelleen.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-tiedosto on suojattu salasanalla – tallenna se PowerPointissa ilman salasanaa.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ei PowerPoint-tiedosto (.ppt) – tiedosto on vioittunut tai eri muodossa.",
+ "Objekt": "Objekti"
 }

@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Gekoppelde scanmap:",
   "– neue Scans erscheinen automatisch.": "– nieuwe scans verschijnen automatisch.",
   "Ordner trennen": "Map loskoppelen",
-  "Leer": "Leeg"
+  "Leer": "Leeg",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Alle dia’s van de presentatie zijn verborgen.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Het PowerPoint-bestand is beschadigd – open het in PowerPoint en sla het opnieuw op.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Het PowerPoint-bestand is met een wachtwoord beveiligd – sla het in PowerPoint op zonder wachtwoord.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Geen PowerPoint-bestand (.ppt) – het bestand is beschadigd of heeft een andere indeling.",
+ "Objekt": "Object"
 }

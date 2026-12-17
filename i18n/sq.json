@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Dosja e lidhur e skanimit:",
   "– neue Scans erscheinen automatisch.": "– skanimet e reja shfaqen automatikisht.",
   "Ordner trennen": "Shkëput dosjen",
-  "Leer": "Bosh"
+  "Leer": "Bosh",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Të gjitha sllajdet e prezantimit janë të fshehura.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Skedari PowerPoint është i dëmtuar – hapeni në PowerPoint dhe ruajeni përsëri.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Skedari PowerPoint është i mbrojtur me fjalëkalim – ruajeni në PowerPoint pa fjalëkalim.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nuk është skedar PowerPoint (.ppt) – skedari është i dëmtuar ose në një format tjetër.",
+ "Objekt": "Objekt"
 }

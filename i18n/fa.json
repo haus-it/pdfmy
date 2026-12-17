@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "پوشهٔ اسکن متصل:",
   "– neue Scans erscheinen automatisch.": "– اسکن‌های جدید خودکار نمایش داده می‌شوند.",
   "Ordner trennen": "قطع اتصال پوشه",
-  "Leer": "خالی"
+  "Leer": "خالی",
+ "Alle Folien der Präsentation sind ausgeblendet.": "همهٔ اسلایدهای ارائه پنهان هستند.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "فایل PowerPoint آسیب دیده است – لطفاً آن را در PowerPoint باز کرده و دوباره ذخیره کنید.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "فایل PowerPoint با گذرواژه محافظت شده است – لطفاً آن را در PowerPoint بدون گذرواژه ذخیره کنید.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "فایل PowerPoint (.ppt) نیست – فایل آسیب دیده یا قالب دیگری دارد.",
+ "Objekt": "شیء"
 }

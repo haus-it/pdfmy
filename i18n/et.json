@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Ühendatud skannikaust:",
   "– neue Scans erscheinen automatisch.": "– uued skannid ilmuvad automaatselt.",
   "Ordner trennen": "Ühenda kaust lahti",
-  "Leer": "Tühi"
+  "Leer": "Tühi",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Kõik esitluse slaidid on peidetud.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPointi fail on kahjustatud – avage see PowerPointis ja salvestage uuesti.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPointi fail on parooliga kaitstud – salvestage see PowerPointis ilma paroolita.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "See pole PowerPointi fail (.ppt) – fail on kahjustatud või teises vormingus.",
+ "Objekt": "Objekt"
 }

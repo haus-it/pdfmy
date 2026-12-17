@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Ffolder sganio gysylltiedig:",
   "– neue Scans erscheinen automatisch.": "– mae sganiau newydd yn ymddangos yn awtomatig.",
   "Ordner trennen": "Datgysylltu'r ffolder",
-  "Leer": "Gwag"
+  "Leer": "Gwag",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Mae pob sleid yn y cyflwyniad wedi’i chuddio.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Mae’r ffeil PowerPoint wedi’i difrodi – agorwch hi yn PowerPoint a’i chadw eto.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Mae’r ffeil PowerPoint wedi’i diogelu â chyfrinair – cadwch hi yn PowerPoint heb gyfrinair.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nid ffeil PowerPoint (.ppt) yw hon – mae’r ffeil wedi’i difrodi neu mewn fformat arall.",
+ "Objekt": "Gwrthrych"
 }

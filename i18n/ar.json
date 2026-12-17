@@ -5400,5 +5400,10 @@
   "Verbundener Scan-Ordner:": "مجلد المسح المتصل:",
   "– neue Scans erscheinen automatisch.": "– تظهر عمليات المسح الجديدة تلقائيًا.",
   "Ordner trennen": "فصل المجلد",
-  "Leer": "فارغة"
+  "Leer": "فارغة",
+ "Alle Folien der Präsentation sind ausgeblendet.": "جميع شرائح العرض التقديمي مخفية.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "ملف PowerPoint تالف – يُرجى فتحه في PowerPoint وحفظه من جديد.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "ملف PowerPoint محمي بكلمة مرور – يُرجى حفظه في PowerPoint بدون كلمة مرور.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "ليس ملف PowerPoint (.ppt) – الملف تالف أو بتنسيق آخر.",
+ "Objekt": "كائن"
 }

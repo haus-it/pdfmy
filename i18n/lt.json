@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Prijungtas skenavimo aplankas:",
   "– neue Scans erscheinen automatisch.": "– nauji skenavimai atsiranda automatiškai.",
   "Ordner trennen": "Atjungti aplanką",
-  "Leer": "Tuščias"
+  "Leer": "Tuščias",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Visos pateikties skaidrės paslėptos.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint failas sugadintas – atidarykite jį PowerPoint ir įrašykite iš naujo.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint failas apsaugotas slaptažodžiu – įrašykite jį PowerPoint be slaptažodžio.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Tai ne PowerPoint failas (.ppt) – failas sugadintas arba kito formato.",
+ "Objekt": "Objektas"
 }

@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Pripojený priečinok skenov:",
   "– neue Scans erscheinen automatisch.": "– nové skeny sa zobrazia automaticky.",
   "Ordner trennen": "Odpojiť priečinok",
-  "Leer": "Prázdna"
+  "Leer": "Prázdna",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Všetky snímky prezentácie sú skryté.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Súbor PowerPointu je poškodený – otvorte ho v PowerPointe a znova uložte.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Súbor PowerPointu je chránený heslom – uložte ho v PowerPointe bez hesla.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nejde o súbor PowerPointu (.ppt) – súbor je poškodený alebo má iný formát.",
+ "Objekt": "Objekt"
 }

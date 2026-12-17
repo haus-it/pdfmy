@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "Bağlı tarama klasörü:",
   "– neue Scans erscheinen automatisch.": "– yeni taramalar otomatik olarak görünür.",
   "Ordner trennen": "Klasör bağlantısını kes",
-  "Leer": "Boş"
+  "Leer": "Boş",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Sunudaki tüm slaytlar gizli.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint dosyası bozuk – lütfen PowerPoint’te açıp yeniden kaydedin.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint dosyası parola korumalı – lütfen PowerPoint’te parolasız kaydedin.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "PowerPoint dosyası (.ppt) değil – dosya bozuk veya farklı bir biçimde.",
+ "Objekt": "Nesne"
 }

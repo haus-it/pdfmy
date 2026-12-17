@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "Verbonnen Scan-Dossier:",
   "– neue Scans erscheinen automatisch.": "– nei Scans erschéngen automatesch.",
   "Ordner trennen": "Dossier trennen",
-  "Leer": "Eidel"
+  "Leer": "Eidel",
+ "Alle Folien der Präsentation sind ausgeblendet.": "All Folie vun der Presentatioun si verstoppt.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "D’PowerPoint-Datei ass beschiedegt – w.e.g. an PowerPoint opmaachen an nei späicheren.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "D’PowerPoint-Datei ass mat engem Passwuert geschützt – w.e.g. an PowerPoint ouni Passwuert späicheren.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Keng PowerPoint-Datei (.ppt) – d’Datei ass beschiedegt oder huet en anere Format.",
+ "Objekt": "Objet"
 }

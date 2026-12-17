@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Połączony folder skanów:",
   "– neue Scans erscheinen automatisch.": "– nowe skany pojawiają się automatycznie.",
   "Ordner trennen": "Odłącz folder",
-  "Leer": "Pusta"
+  "Leer": "Pusta",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Wszystkie slajdy prezentacji są ukryte.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Plik PowerPoint jest uszkodzony – otwórz go w programie PowerPoint i zapisz ponownie.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Plik PowerPoint jest chroniony hasłem – zapisz go w programie PowerPoint bez hasła.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "To nie jest plik PowerPoint (.ppt) – plik jest uszkodzony lub ma inny format.",
+ "Objekt": "Obiekt"
 }

@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Fillteán scanta ceangailte:",
   "– neue Scans erscheinen automatisch.": "– taispeántar scananna nua go huathoibríoch.",
   "Ordner trennen": "Dícheangail an fillteán",
-  "Leer": "Folamh"
+  "Leer": "Folamh",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Tá gach sleamhnán sa láithreoireacht i bhfolach.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Tá an comhad PowerPoint damáistithe – oscail in PowerPoint é agus sábháil arís é.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Tá an comhad PowerPoint cosanta le pasfhocal – sábháil in PowerPoint é gan pasfhocal.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ní comhad PowerPoint (.ppt) é – tá an comhad damáistithe nó i bhformáid eile.",
+ "Objekt": "Réad"
 }

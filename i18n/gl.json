@@ -5366,5 +5366,10 @@
   "Verbundener Scan-Ordner:": "Cartafol de escaneo conectado:",
   "– neue Scans erscheinen automatisch.": "– os escaneos novos aparecen automaticamente.",
   "Ordner trennen": "Desconectar cartafol",
-  "Leer": "Baleira"
+  "Leer": "Baleira",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Todas as diapositivas da presentación están agochadas.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "O ficheiro de PowerPoint está danado: ábrao en PowerPoint e gárdao de novo.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "O ficheiro de PowerPoint está protexido con contrasinal: gárdao en PowerPoint sen contrasinal.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Non é un ficheiro de PowerPoint (.ppt): o ficheiro está danado ou ten outro formato.",
+ "Objekt": "Obxecto"
 }

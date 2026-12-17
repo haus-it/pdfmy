@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "ዝተኣሳሰረ ፎልደር ስካን:",
   "– neue Scans erscheinen automatisch.": "– ሓደሽቲ ስካናት ብኣውቶማቲክ ይርኣዩ።",
   "Ordner trennen": "ፎልደር ፍለ",
-  "Leer": "ባዶ"
+  "Leer": "ባዶ",
+ "Alle Folien der Präsentation sind ausgeblendet.": "ኩሎም ስላይዳት ናይቲ ኣቀራርባ ተሓቢኦም ኣለዉ።",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "ፋይል PowerPoint ተበላሽዩ ኣሎ – በጃኹም ኣብ PowerPoint ከፊትኩም ደጊምኩም ዓቅቡዎ።",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "ፋይል PowerPoint ብመሕለፊ ቃል ዝተሓለወ እዩ – በጃኹም ኣብ PowerPoint ብዘይ መሕለፊ ቃል ዓቅቡዎ።",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "ፋይል PowerPoint (.ppt) ኣይኮነን – እቲ ፋይል ተበላሽዩ ወይ ካልእ ቅርጺ ኣለዎ።",
+ "Objekt": "ነገር"
 }

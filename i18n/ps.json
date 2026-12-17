@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "نښلول شوی سکن فولډر:",
   "– neue Scans erscheinen automatisch.": "– نوي سکنونه په خپله ښکاري.",
   "Ordner trennen": "فولډر بېل کړئ",
-  "Leer": "تش"
+  "Leer": "تش",
+ "Alle Folien der Präsentation sind ausgeblendet.": "د وړاندې کولو ټول سلایډونه پټ دي.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "د PowerPoint فایل خراب دی – مهرباني وکړئ په PowerPoint کې یې پرانیزئ او بیا یې خوندي کړئ.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "د PowerPoint فایل په پټنوم ساتل شوی – مهرباني وکړئ په PowerPoint کې یې پرته له پټنوم خوندي کړئ.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "د PowerPoint فایل (.ppt) نه دی – فایل خراب دی یا بله بڼه لري.",
+ "Objekt": "څیز"
 }

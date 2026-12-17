@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Carpeta d’escaneig connectada:",
   "– neue Scans erscheinen automatisch.": "– els escanejos nous apareixen automàticament.",
   "Ordner trennen": "Desconnecta la carpeta",
-  "Leer": "Buida"
+  "Leer": "Buida",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Totes les diapositives de la presentació estan amagades.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "El fitxer de PowerPoint està malmès; obriu-lo al PowerPoint i deseu-lo de nou.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "El fitxer de PowerPoint està protegit amb contrasenya; deseu-lo al PowerPoint sense contrasenya.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "No és un fitxer de PowerPoint (.ppt): el fitxer està malmès o té un altre format.",
+ "Objekt": "Objecte"
 }

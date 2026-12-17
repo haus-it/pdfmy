@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Dosar de scanare conectat:",
   "– neue Scans erscheinen automatisch.": "– scanările noi apar automat.",
   "Ordner trennen": "Deconectează dosarul",
-  "Leer": "Goală"
+  "Leer": "Goală",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Toate diapozitivele prezentării sunt ascunse.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Fișierul PowerPoint este deteriorat – deschideți-l în PowerPoint și salvați-l din nou.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Fișierul PowerPoint este protejat cu parolă – salvați-l în PowerPoint fără parolă.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Nu este un fișier PowerPoint (.ppt) – fișierul este deteriorat sau are alt format.",
+ "Objekt": "Obiect"
 }

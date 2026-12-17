@@ -5399,5 +5399,10 @@
   "Verbundener Scan-Ordner:": "დაკავშირებული სკანირების საქაღალდე:",
   "– neue Scans erscheinen automatisch.": "– ახალი სკანები ავტომატურად ჩნდება.",
   "Ordner trennen": "საქაღალდის გათიშვა",
-  "Leer": "ცარიელი"
+  "Leer": "ცარიელი",
+ "Alle Folien der Präsentation sind ausgeblendet.": "პრეზენტაციის ყველა სლაიდი დამალულია.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-ფაილი დაზიანებულია – გახსენით PowerPoint-ში და ხელახლა შეინახეთ.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-ფაილი პაროლით არის დაცული – შეინახეთ PowerPoint-ში პაროლის გარეშე.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "ეს არ არის PowerPoint-ფაილი (.ppt) – ფაილი დაზიანებულია ან სხვა ფორმატისაა.",
+ "Objekt": "ობიექტი"
 }

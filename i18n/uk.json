@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Під'єднана тека сканування:",
   "– neue Scans erscheinen automatisch.": "– нові скани з'являються автоматично.",
   "Ordner trennen": "Від'єднати теку",
-  "Leer": "Порожня"
+  "Leer": "Порожня",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Усі слайди презентації приховано.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Файл PowerPoint пошкоджено – відкрийте його в PowerPoint і збережіть знову.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Файл PowerPoint захищено паролем – збережіть його в PowerPoint без пароля.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Це не файл PowerPoint (.ppt) – файл пошкоджено або він має інший формат.",
+ "Objekt": "Об’єкт"
 }

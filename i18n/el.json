@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Συνδεδεμένος φάκελος σάρωσης:",
   "– neue Scans erscheinen automatisch.": "– οι νέες σαρώσεις εμφανίζονται αυτόματα.",
   "Ordner trennen": "Αποσύνδεση φακέλου",
-  "Leer": "Κενή"
+  "Leer": "Κενή",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Όλες οι διαφάνειες της παρουσίασης είναι κρυφές.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Το αρχείο PowerPoint είναι κατεστραμμένο – ανοίξτε το στο PowerPoint και αποθηκεύστε το ξανά.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Το αρχείο PowerPoint προστατεύεται με κωδικό – αποθηκεύστε το στο PowerPoint χωρίς κωδικό.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Δεν είναι αρχείο PowerPoint (.ppt) – το αρχείο είναι κατεστραμμένο ή έχει άλλη μορφή.",
+ "Objekt": "Αντικείμενο"
 }

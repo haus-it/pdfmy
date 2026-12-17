@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "Peldanka skankirinê ya girêdayî:",
   "– neue Scans erscheinen automatisch.": "– skanên nû bixweber xuya dibin.",
   "Ordner trennen": "Peldankê qut bike",
-  "Leer": "Vala"
+  "Leer": "Vala",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Hemû slaytên pêşkêşiyê veşartî ne.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "Pela PowerPoint xera bûye – ji kerema xwe wê di PowerPoint de veke û dîsa tomar bike.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "Pela PowerPoint bi şîfreyê parastî ye – ji kerema xwe wê di PowerPoint de bê şîfre tomar bike.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ne pelek PowerPoint (.ppt) e – pel xera bûye an di formatek din de ye.",
+ "Objekt": "Ob'je"
 }

@@ -5366,5 +5366,10 @@
   "Verbundener Scan-Ordner:": "Konektatutako eskaneatze-karpeta:",
   "– neue Scans erscheinen automatisch.": "– eskaneatze berriak automatikoki agertzen dira.",
   "Ordner trennen": "Deskonektatu karpeta",
-  "Leer": "Hutsik"
+  "Leer": "Hutsik",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Aurkezpeneko diapositiba guztiak ezkutatuta daude.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint fitxategia hondatuta dago; ireki PowerPoint-en eta gorde berriro.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint fitxategia pasahitzez babestuta dago; gorde PowerPoint-en pasahitzik gabe.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ez da PowerPoint fitxategia (.ppt); fitxategia hondatuta dago edo beste formatu batean dago.",
+ "Objekt": "Objektua"
 }

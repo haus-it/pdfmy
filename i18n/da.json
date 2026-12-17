@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Tilsluttet scanmappe:",
   "– neue Scans erscheinen automatisch.": "– nye scanninger vises automatisk.",
   "Ordner trennen": "Afbryd mappe",
-  "Leer": "Tom"
+  "Leer": "Tom",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Alle dias i præsentationen er skjult.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-filen er beskadiget – åbn den i PowerPoint, og gem den igen.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-filen er beskyttet med adgangskode – gem den i PowerPoint uden adgangskode.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ikke en PowerPoint-fil (.ppt) – filen er beskadiget eller har et andet format.",
+ "Objekt": "Objekt"
 }

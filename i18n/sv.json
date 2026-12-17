@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Ansluten skanningsmapp:",
   "– neue Scans erscheinen automatisch.": "– nya skanningar visas automatiskt.",
   "Ordner trennen": "Koppla från mappen",
-  "Leer": "Tom"
+  "Leer": "Tom",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Alla bilder i presentationen är dolda.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-filen är skadad – öppna den i PowerPoint och spara den igen.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-filen är lösenordsskyddad – spara den i PowerPoint utan lösenord.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Inte en PowerPoint-fil (.ppt) – filen är skadad eller har ett annat format.",
+ "Objekt": "Objekt"
 }

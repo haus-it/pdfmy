@@ -5367,5 +5367,10 @@
   "Verbundener Scan-Ordner:": "Поврзана папка за скенирање:",
   "– neue Scans erscheinen automatisch.": "– новите скенирања се појавуваат автоматски.",
   "Ordner trennen": "Исклучи ја папката",
-  "Leer": "Празна"
+  "Leer": "Празна",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Сите слајдови од презентацијата се скриени.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-датотеката е оштетена – отворете ја во PowerPoint и зачувајте ја повторно.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-датотеката е заштитена со лозинка – зачувајте ја во PowerPoint без лозинка.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Не е PowerPoint-датотека (.ppt) – датотеката е оштетена или е во друг формат.",
+ "Objekt": "Објект"
 }

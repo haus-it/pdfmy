@@ -5448,5 +5448,10 @@
   "Verbundener Scan-Ordner:": "Tengd skönnunarmappa:",
   "– neue Scans erscheinen automatisch.": "– nýjar skannanir birtast sjálfkrafa.",
   "Ordner trennen": "Aftengja möppu",
-  "Leer": "Auð"
+  "Leer": "Auð",
+ "Alle Folien der Präsentation sind ausgeblendet.": "Allar skyggnur kynningarinnar eru faldar.",
+ "Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.": "PowerPoint-skráin er skemmd – opnaðu hana í PowerPoint og vistaðu aftur.",
+ "Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.": "PowerPoint-skráin er varin með lykilorði – vistaðu hana í PowerPoint án lykilorðs.",
+ "Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.": "Ekki PowerPoint-skrá (.ppt) – skráin er skemmd eða á öðru sniði.",
+ "Objekt": "Hlutur"
 }
