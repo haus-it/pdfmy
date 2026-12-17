@@ -7,7 +7,7 @@
    Schriften mit gleicher Laufweite wie Calibri, Arial, Times, Cambria, Courier (vendor/fonts/metric), fehlende Zeichen aus DejaVu.
    Diagramme (Säulen, Balken, Linie, Fläche, Kreis/Ring, Punkt, Netz, Kombination mit zweiter Achse) aus den gespeicherten Werten. Nicht nachgebildet: Blase, Kurs, Oberfläche (Platzhalter mit Titel), SmartArt ohne gespeicherte Zeichnung, Effekte (Schatten, Spiegelung),
    Animationen, EMF/WMF-Grafiken. Ausgeblendete Folien werden wie beim PDF-Export von PowerPoint weggelassen.
-   Slides.pptx(bytes) / Slides.odp(bytes) → { w, h, slides: [{ bg, items }], skipped }
+   Slides.pptx(bytes) / Slides.odp(bytes) / Slides.ppt(bytes, PowerPoint 97–2003, seit app-v401) → { w, h, slides: [{ bg, items }], skipped }
    Slides.render(PDFLib, model, { fontkit, font(fam, bold, italic) → bytes, image?(bytes, ext) → { png } | null, title, locale }) → { bytes, missing } */
 (function (root) {
   'use strict';
@@ -635,6 +635,296 @@
   }
 
   // ======================================================================
+  // PowerPoint 97–2003 (.ppt, .pps, .pot; MS-PPT) aus der OLE-Verbunddatei (js/email.js readCfb), seit app-v401
+  // Folien über die Persist-Verzeichnisse (neuester Stand gewinnt, auch nach „Schnellspeichern“), je Folie die OfficeArt-Formen:
+  // Lage (ClientAnchor, in Gruppen ChildAnchor), Text aus der Form oder aus der Gliederung (OutlineTextRefAtom), Absatz- und
+  // Zeichenformat (StyleTextPropAtom: Ausrichtung, Einzug, Aufzählung, Abstände, Größe, fett/kursiv, Farbe, Schrift), Füllung,
+  // Linie, Drehung, Bilder (JPEG, PNG, DIB) aus „Pictures“, Hintergrund, Formen des Masters (ohne Platzhalter), Farbschema,
+  // ausgeblendete Folien. Nicht nachgebildet: EMF/WMF-Grafiken und OLE-Objekte ohne Bildvorschau (Platzhalter), WordArt-Effekte.
+  // ======================================================================
+  function ppt(bytes) {
+    try { return pptRead(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)); }
+    catch (e) { if (e instanceof RangeError) throw new Error('Die PowerPoint-Datei ist beschädigt – bitte in PowerPoint öffnen und neu speichern.'); throw e; }
+  }
+  function pptRead(u8) {
+    const Email = root.Email || (typeof require === 'function' ? require('./email.js') : null);
+    const c = Email.readCfb(u8, 'Keine PowerPoint-Datei (.ppt) – die Datei ist beschädigt oder hat ein anderes Format.');
+    const stream = name => { const e = c.dirs.find(d => d.type === 2 && d.name.toLowerCase() === name.toLowerCase()); return e ? c.stream(e) : null; };
+    const doc = stream('PowerPoint Document');
+    if (!doc) throw new Error('Keine PowerPoint-Datei (.ppt): Hauptteil „PowerPoint Document“ fehlt.');
+    if (stream('EncryptedSummary')) throw new Error('Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.');
+    const pics = stream('Pictures') || new Uint8Array(0);
+    const dv = new DataView(doc.buffer, doc.byteOffset, doc.byteLength);
+    const u16 = o => dv.getUint16(o, true), s16 = o => dv.getInt16(o, true), u32 = o => dv.getUint32(o, true), s32 = o => dv.getInt32(o, true);
+    const rec = o => { if (o < 0 || o + 8 > doc.length) return null; const vi = u16(o); return { ver: vi & 15, inst: vi >> 4, type: u16(o + 2), len: u32(o + 4), d: o + 8 }; };
+    const kidsOf = r => { const out = []; if (!r || r.ver !== 15) return out; const end = Math.min(r.d + r.len, doc.length); for (let o = r.d; o + 8 <= end;) { const k = rec(o); if (!k || k.d + k.len > end) break; out.push(k); o = k.d + k.len; } return out; };
+    const first = (r, type) => kidsOf(r).find(k => k.type === type);
+    const deep = (r, type, out = [], depth = 0) => { if (depth > 12) return out; for (const k of kidsOf(r)) { if (k.type === type) out.push(k); else if (k.ver === 15) deep(k, type, out, depth + 1); } return out; };
+    const chars = r => { let s = ''; for (let o = r.d, end = Math.min(r.d + r.len, doc.length); o + 1 < end; o += 2) s += String.fromCharCode(u16(o)); return s; };
+    const bytesTxt = r => { let s = ''; for (let o = r.d, end = Math.min(r.d + r.len, doc.length); o < end; o++) s += String.fromCharCode(doc[o]); return s; };
+
+    // Persist-Verzeichnis: „Current User“ → letzte Bearbeitung → frühere Bearbeitungen; die neueste Angabe je Kennung gilt
+    const cu = stream('Current User'), persist = new Map(); let docRef = 0;
+    if (cu && cu.length >= 20) {
+      const cv = new DataView(cu.buffer, cu.byteOffset, cu.byteLength);
+      if (cv.getUint32(12, true) === 0xF3D1C4DF) throw new Error('Die PowerPoint-Datei ist kennwortgeschützt – bitte in PowerPoint ohne Kennwort speichern.');
+      const seen = new Set();
+      for (let edit = cv.getUint32(16, true); edit > 0 && !seen.has(edit) && seen.size < 1000;) {
+        seen.add(edit); const ue = rec(edit); if (!ue || ue.type !== 0x0FF5 || ue.len < 20) break;
+        if (!docRef) docRef = u32(ue.d + 16);
+        const pd = rec(u32(ue.d + 12));
+        if (pd && pd.type === 0x1772) for (let o = pd.d, end = Math.min(pd.d + pd.len, doc.length); o + 4 <= end;) {
+          const v = u32(o), id = v & 0xFFFFF, n = v >>> 20; o += 4;
+          for (let i = 0; i < n && o + 4 <= end; i++, o += 4) if (!persist.has(id + i)) persist.set(id + i, u32(o));
+        }
+        edit = u32(ue.d + 8);
+      }
+    }
+    const top = []; for (let o = 0; o + 8 <= doc.length && top.length < 100000;) { const r = rec(o); if (!r || r.d + r.len > doc.length) break; top.push(r); o = r.d + r.len; }
+    const byRef = (ref, type) => { const r = persist.has(ref) ? rec(persist.get(ref)) : null; return r && r.type === type ? r : null; };
+    const D = byRef(docRef, 1000) || top.find(r => r.type === 1000);
+    if (!D) throw new Error('Keine PowerPoint-Datei (.ppt): Dokument fehlt.');
+    const da = first(D, 1001);
+    const W = da ? Math.max(72, s32(da.d) / 8) : 720, H = da ? Math.max(72, s32(da.d + 4) / 8) : 540;
+    const fonts = []; for (const f of deep(first(D, 0x03F2), 0x0FB7)) fonts[f.inst] = chars({ d: f.d, len: Math.min(64, f.len) }).replace(/\0[\s\S]*$/, '');
+
+    // Bilderablage (BStore → „Pictures“)
+    const blips = [];
+    for (const fbse of deep(first(D, 0x040B), 0xF007)) {
+      let img = null;
+      try {
+        const off = u32(fbse.d + 28), src = fbse.len > 36 + doc[fbse.d + 33] ? null : pics;   // eingebettet oder in „Pictures“
+        const buf = src || doc, at = src ? off : fbse.d + 36 + doc[fbse.d + 33];
+        const bv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+        if (at + 8 <= buf.length) {
+          const inst = bv.getUint16(at, true) >> 4, type = bv.getUint16(at + 2, true), len = bv.getUint32(at + 4, true);
+          const skip = 16 * (inst & 1 ? 2 : 1) + 1, data = buf.subarray(Math.min(buf.length, at + 8 + skip), Math.min(buf.length, at + 8 + len));
+          if (type === 0xF01D || type === 0xF02A) img = { data: data.slice(), ext: 'jpeg' };
+          else if (type === 0xF01E) img = { data: data.slice(), ext: 'png' };
+          else if (type === 0xF029) img = { data: data.slice(), ext: 'tiff' };
+          else if (type === 0xF01F && data.length > 40) {   // DIB → BMP (Dateikopf davor)
+            const dd = new DataView(data.buffer, data.byteOffset, data.byteLength), hs = dd.getUint32(0, true), bits = dd.getUint16(14, true), comp = dd.getUint32(16, true), used = dd.getUint32(32, true);
+            const pal = (used || (bits <= 8 ? 1 << bits : 0)) * 4 + (comp === 3 && hs === 40 ? 12 : 0), bmp = new Uint8Array(14 + data.length), bv2 = new DataView(bmp.buffer);
+            bmp[0] = 0x42; bmp[1] = 0x4D; bv2.setUint32(2, bmp.length, true); bv2.setUint32(10, 14 + hs + pal, true); bmp.set(data, 14);
+            img = { data: bmp, ext: 'bmp' };
+          }
+        }
+      } catch { img = null; }
+      blips.push(img);
+    }
+
+    // Folien- und Masterlisten mit den Texten der Gliederung
+    const lists = kidsOf(D).filter(k => k.type === 0x0FF0), entries = inst => {
+      const out = []; let cur = null, tx = null;
+      for (const k of kidsOf(lists.find(l => l.inst === inst))) {
+        if (k.type === 1011) { cur = { ref: u32(k.d), id: u32(k.d + 12), texts: [] }; out.push(cur); tx = null; }
+        else if (!cur) continue;
+        else if (k.type === 3999) { tx = { type: u32(k.d), t: '' }; cur.texts.push(tx); }
+        else if (k.type === 4000 && tx) tx.t = chars(k);
+        else if (k.type === 4008 && tx) tx.t = bytesTxt(k);
+        else if (k.type === 4001 && tx) tx.style = k;
+      }
+      return out;
+    };
+    let slideList = entries(0);
+    if (!slideList.length) slideList = top.filter(r => r.type === 1006).map(r => ({ rec: r, texts: [] }));   // ohne Verzeichnis: in Dateireihenfolge
+    const masterById = new Map(entries(1).map(e => [e.id, e]));
+
+    // Farben: Farbschema (Hintergrund, Text, Schatten, Titeltext, Füllung, Akzent …)
+    const rgb4 = o => ({ r: doc[o] / 255, g: doc[o + 1] / 255, b: doc[o + 2] / 255, a: 1 });
+    const DEF_SCHEME = ['FFFFFF', '000000', '808080', '000000', 'BBE0E3', '333399', '009999', '99CC00'].map(hex);
+    const schemeOf = r => { const s = kidsOf(r).find(k => k.type === 0x07F0 && k.inst === 1 && k.len >= 32); return s ? Array.from({ length: 8 }, (_, i) => rgb4(s.d + i * 4)) : null; };
+    const colorRef = (v, scheme, def) => {   // OfficeArtCOLORREF
+      if (v == null) return def; const fl = v >>> 24;
+      if (fl & 0x08) return scheme[v & 0xFF] || def;
+      if (fl & 0x10) return def;   // Systemfarbe: Vorgabe
+      return { r: (v & 255) / 255, g: (v >> 8 & 255) / 255, b: (v >> 16 & 255) / 255, a: 1 };
+    };
+    const fopt = hk => {   // Eigenschaften einer Form (primär und tertiär)
+      const p = new Map();
+      for (const f of hk.filter(k => k.type === 0xF00B || k.type === 0xF122)) for (let i = 0, o = f.d; i < f.inst && o + 6 <= f.d + f.len; i++, o += 6) p.set(u16(o) & 0x3FFF, u32(o + 2));
+      return p;
+    };
+    const flag = (p, pid, bit, useBit) => { const v = p.get(pid); if (v == null || !(v & useBit)) return undefined; return !!(v & bit); };
+
+    // Absatz- und Zeichenformat (StyleTextPropAtom)
+    const styleOf = (r, n) => {
+      const pfs = [], cfs = [];
+      if (!r) return { pfs, cfs };
+      try {
+        let o = r.d; const end = r.d + r.len;
+        for (let sum = 0; sum < n + 1 && o + 10 <= end;) {
+          const pf = { cnt: u32(o), lvl: u16(o + 4) }, m = u32(o + 6); o += 10;
+          if (m & 0xF) { pf.flags = u16(o); pf.flagMask = m & 0xF; o += 2; }
+          if (m & 0x80) { pf.char = u16(o); o += 2; }
+          if (m & 0x10) { pf.bfont = u16(o); o += 2; }
+          if (m & 0x40) { pf.bsize = s16(o); o += 2; }
+          if (m & 0x20) o += 4;
+          if (m & 0x800) { pf.align = u16(o); o += 2; }
+          if (m & 0x1000) { pf.lnSpc = s16(o); o += 2; }
+          if (m & 0x2000) { pf.bef = s16(o); o += 2; }
+          if (m & 0x4000) { pf.aft = s16(o); o += 2; }
+          if (m & 0x100) { pf.marL = s16(o); o += 2; }
+          if (m & 0x400) { pf.ind = s16(o); o += 2; }
+          if (m & 0x8000) o += 2;
+          if (m & 0x100000) { o += 2 + 4 * u16(o); }
+          if (m & 0x10000) o += 2;
+          if (m & 0xE0000) o += 2;
+          if (m & 0x200000) o += 2;
+          if (o > end || !pf.cnt) throw new RangeError();
+          pfs.push(pf); sum += pf.cnt;
+        }
+        for (let sum = 0; sum < n + 1 && o + 8 <= end;) {
+          const cf = { cnt: u32(o) }, m = u32(o + 4); o += 8;
+          if (m & 0xFFFF) { const s = u16(o); o += 2; if (m & 1) cf.bold = !!(s & 1); if (m & 2) cf.italic = !!(s & 2); if (m & 4) cf.u = !!(s & 4); }
+          if (m & 0x10000) { cf.font = u16(o); o += 2; }
+          if (m & 0x200000) o += 2;
+          if (m & 0x400000) o += 2;
+          if (m & 0x800000) o += 2;
+          if (m & 0x20000) { cf.size = u16(o); o += 2; }
+          if (m & 0x40000) { cf.color = u32(o); o += 4; }
+          if (m & 0x80000) { cf.pos = s16(o); o += 2; }
+          if (o > end || !cf.cnt) throw new RangeError();
+          cfs.push(cf); sum += cf.cnt;
+        }
+      } catch { return { pfs: [], cfs: [] }; }
+      return { pfs, cfs };
+    };
+    const runAt = (runs, i) => { let n = 0; for (const r of runs) { if (i < n + r.cnt) return [r, n + r.cnt]; n += r.cnt; } return [null, Infinity]; };
+    // Vorgaben je Textart (0 Titel, 1 Text, 2 Notizen, 4 andere, 5 zentrierter Text, 6 zentrierter Titel, 7 halber, 8 viertel Text)
+    const SIZES = { 0: [44], 6: [44], 1: [32, 28, 24, 20, 20], 5: [32, 28, 24, 20, 20], 7: [28, 24, 20, 18, 18], 8: [24, 20, 18, 16, 16], 2: [12] };
+    const textModel = (tx, p, scheme, isPh) => {
+      const T = String(tx?.t || '').replace(/\r$/, '');
+      if (!T.replace(/[\s\r\x0b]/g, '')) return null;
+      const type = tx.type, title = type === 0 || type === 6, body = [1, 7, 8].includes(type);
+      const { pfs, cfs } = styleOf(tx.style, T.length);
+      const defColor = scheme[title ? 3 : 1] || DEF_SCHEME[1];
+      const paras = []; let i = 0;
+      for (const line of T.split('\r')) {
+        const [pf] = runAt(pfs, i), lvl = Math.min(4, pf?.lvl || 0), sizes = SIZES[type] || [18], defSize = sizes[Math.min(lvl, sizes.length - 1)];
+        const runs = [];
+        for (let j = 0; j < line.length;) {
+          const [cf, cfEnd] = runAt(cfs, i + j), end = Math.max(j + 1, Math.min(line.length, cfEnd - i));
+          const st = { size: cf?.size || defSize, bold: !!cf?.bold, italic: !!cf?.italic, color: cf?.color != null ? ((cf.color >>> 24) === 0xFE ? { r: (cf.color & 255) / 255, g: (cf.color >> 8 & 255) / 255, b: (cf.color >> 16 & 255) / 255, a: 1 } : scheme[cf.color >>> 24] || defColor) : defColor, face: fonts[cf?.font ?? 0] || 'Arial', base: cf?.pos ? cf.pos / 100 : 0 };
+          line.slice(j, end).split('\x0b').forEach((t, k) => { if (k) runs.push({ ...st, t: '\n', br: true }); if (t) runs.push({ ...st, t: t.replace(/[\u0000-\u0008\u000e-\u001f]/g, '') }); });
+          j = end;
+        }
+        const hasBul = pf?.flagMask & 1 ? !!(pf.flags & 1) : body;
+        const ind = pf?.ind != null ? pf.ind / 8 : null, mar = pf?.marL != null ? pf.marL / 8 : null;
+        const marL = mar ?? (lvl * 36 + (hasBul ? 27 : 0)), indent = ind != null && mar != null ? ind - mar : hasBul ? -27 : 0;
+        const bfont = pf?.bfont != null ? fonts[pf.bfont] : undefined, bchar = pf?.char ? String.fromCharCode(pf.char) : '•';
+        const sp = v => v == null ? null : v >= 0 ? { pct: v / 100 } : { pts: -v / 8 };
+        paras.push({
+          runs, lvl, algn: ['l', 'ctr', 'r', 'just'][pf?.align ?? (title || type === 5 ? 1 : 0)] || 'l', marL, indent,
+          bullet: hasBul && runs.length ? { char: bchar, font: bfont, scale: pf?.bsize > 0 ? pf.bsize / 100 : 1 } : null,
+          lnSpc: pf?.lnSpc != null ? (pf.lnSpc >= 0 ? { pct: pf.lnSpc / 100 } : { pts: -pf.lnSpc / 8 }) : null,
+          spcBef: sp(pf?.bef), spcAft: sp(pf?.aft) || { pts: 0 }, empty: defSize,
+        });
+        i += line.length + 1;
+      }
+      const anchor = p.get(0x0087), emu = (pid, d) => p.has(pid) ? p.get(pid) / 12700 : d;
+      return { paras, anchor: anchor == null ? (title ? 'ctr' : 't') : ['t', 'ctr', 'b', 't', 'ctr', 'b'][anchor] || 't', wrap: p.get(0x0085) !== 2, ins: [emu(0x0081, 7.2), emu(0x0082, 3.6), emu(0x0083, 7.2), emu(0x0084, 3.6)], scale: 1, red: 0 };
+    };
+
+    const SPT = { 1: 'rect', 2: 'roundRect', 3: 'ellipse', 4: 'diamond', 5: 'triangle', 6: 'rtTriangle', 7: 'parallelogram', 8: 'trapezoid', 9: 'hexagon', 10: 'octagon', 11: 'plus', 12: 'star5', 13: 'rightArrow', 15: 'homePlate', 55: 'chevron', 56: 'pentagon', 66: 'leftArrow', 67: 'downArrow', 68: 'upArrow', 109: 'flowChartProcess', 110: 'flowChartDecision', 120: 'flowChartConnector', 202: 'rect', 75: 'rect' };
+    const skipped = { charts: 0, images: 0, hidden: 0, smartart: 0 };
+    const anchorOf = hk => {
+      const a = hk.find(k => k.type === 0xF010), ch = hk.find(k => k.type === 0xF00F);
+      if (a && a.len >= 16) return [s32(a.d + 4), s32(a.d), s32(a.d + 8), s32(a.d + 12)];
+      if (a && a.len >= 8) return [s16(a.d + 2), s16(a.d), s16(a.d + 4), s16(a.d + 6)];
+      if (ch && ch.len >= 16) return [s32(ch.d), s32(ch.d + 4), s32(ch.d + 8), s32(ch.d + 12)];
+      return null;
+    };
+    const fillOf = (p, scheme, def) => {
+      const filled = flag(p, 0x01BF, 0x10, 0x100000) ?? def;
+      if (!filled) return null;
+      const ft = p.get(0x0180) || 0;
+      if ((ft === 2 || ft === 3) && p.get(0x0186)) { const im = blips[p.get(0x0186) - 1]; if (im) return { image: { ...im, crop: [0, 0, 0, 0] } }; }
+      return { color: colorRef(p.get(0x0181), scheme, { r: 1, g: 1, b: 1, a: 1 }) };
+    };
+    const lineOf = (p, scheme, def) => {
+      const on = flag(p, 0x01FF, 0x08, 0x80000) ?? def;
+      return on ? { color: colorRef(p.get(0x01C0), scheme, { r: 0, g: 0, b: 0, a: 1 }), w: p.has(0x01CB) ? Math.max(0.25, p.get(0x01CB) / 12700) : 0.75 } : null;
+    };
+    const ctx = { scheme: DEF_SCHEME, texts: [], bg: undefined, master: false };
+    const shape = (sp, map, items) => {
+      const hk = kidsOf(sp), fsp = hk.find(k => k.type === 0xF00A); if (!fsp) return;
+      const fl = u32(fsp.d + 4), spt = fsp.inst, p = fopt(hk);
+      if (fl & 0x8) return;   // gelöscht
+      if (fl & 0x400) { ctx.bg = fillOf(p, ctx.scheme, true); return; }   // Hintergrundform
+      const anc = anchorOf(hk); if (!anc) return;
+      const ph = hk.some(k => k.type === 0xF011 && kidsOf(k).some(x => x.type === 0x0BC3));
+      if (ctx.master && ph) return;   // Platzhalter des Masters nicht zeichnen
+      let [l, t, r, b] = map(...anc);
+      let rot = p.has(0x0004) ? s32Of(p.get(0x0004)) / 65536 : 0;
+      if (rot) { const n = ((rot % 360) + 360) % 360; if ((n >= 45 && n < 135) || (n >= 225 && n < 315)) { const cx = (l + r) / 2, cy = (t + b) / 2, hw = (b - t) / 2, hh = (r - l) / 2; l = cx - hw; r = cx + hw; t = cy - hh; b = cy + hh; } }
+      const box = { x: l / 8, y: t / 8, w: Math.max(0, (r - l) / 8), h: Math.max(0, (b - t) / 8), rot, flipH: !!(fl & 0x40), flipV: !!(fl & 0x80) };
+      // Text: in der Form oder als Verweis in die Gliederung
+      const tb = hk.find(k => k.type === 0xF00D); let tx = null;
+      if (tb) {
+        const tk = kidsOf(tb), ref = tk.find(k => k.type === 0x0F9E);
+        if (ref) tx = ctx.texts[u32(ref.d)] || null;
+        else {
+          const h = tk.find(k => k.type === 3999), cs = tk.find(k => k.type === 4000), bs = tk.find(k => k.type === 4008);
+          if (cs || bs) tx = { type: h ? u32(h.d) : 4, t: cs ? chars(cs) : bytesTxt(bs), style: tk.find(k => k.type === 4001) };
+        }
+      }
+      const text = tx ? textModel(tx, p, ctx.scheme, ph) : null;
+      const pib = p.get(0x0104), noFrame = ph || spt === 202 || spt === 75 || spt === 0;
+      if (pib || spt === 75) {
+        const im = pib ? blips[pib - 1] : null;
+        if (im) { const cr = id => p.has(id) ? s32Of(p.get(id)) / 65536 : 0; items.push({ kind: 'image', ...box, image: { ...im, crop: [cr(0x0102), cr(0x0100), cr(0x0103), cr(0x0101)] }, line: lineOf(p, ctx.scheme, false) }); }
+        else if (fl & 0x10) { skipped.charts++; items.push({ kind: 'placeholder', ...box, label: 'Objekt' }); }
+        else if (pib) skipped.images++;
+        if (text) items.push({ kind: 'shape', ...box, path: null, fill: null, line: null, text });
+        return;
+      }
+      if (fl & 0x10) { skipped.charts++; items.push({ kind: 'placeholder', ...box, label: 'Objekt' }); return; }
+      if (spt === 20 || spt === 32) { const line = lineOf(p, ctx.scheme, true); if (line) items.push({ kind: 'line', ...box, line }); return; }
+      const fill = fillOf(p, ctx.scheme, !noFrame), line = lineOf(p, ctx.scheme, !noFrame);
+      if (!fill && !line && !text) return;
+      items.push({ kind: 'shape', ...box, path: shapePath(SPT[spt] || 'rect', box.w, box.h), fill: fill?.color ? fill : null, line, text });
+    };
+    const s32Of = v => v | 0;
+    const group = (spgr, map, items, depth = 0) => {
+      if (depth > 16) return;
+      let head = true;
+      for (const k of kidsOf(spgr)) {
+        if (k.type === 0xF004) { if (head) { head = false; if (kidsOf(k).some(x => x.type === 0xF009)) continue; } shape(k, map, items); }
+        else if (k.type === 0xF003) {
+          const hc = kidsOf(kidsOf(k).find(x => x.type === 0xF004)), g = hc.find(x => x.type === 0xF009), anc = anchorOf(hc);
+          if (!g || !anc) { group(k, map, items, depth + 1); continue; }
+          const sx = s32(g.d), sy = s32(g.d + 4), fx = (anc[2] - anc[0]) / ((s32(g.d + 8) - sx) || 1), fy = (anc[3] - anc[1]) / ((s32(g.d + 12) - sy) || 1);
+          group(k, (l, t, r, b) => map(anc[0] + (l - sx) * fx, anc[1] + (t - sy) * fy, anc[0] + (r - sx) * fx, anc[1] + (b - sy) * fy), items, depth + 1);
+        }
+      }
+    };
+    const id = (l, t, r, b) => [l, t, r, b];
+    const drawing = (r, items) => {
+      const dg = first(first(r, 0x040C), 0xF002); if (!dg) return;
+      for (const k of kidsOf(dg)) { if (k.type === 0xF003) group(k, id, items); else if (k.type === 0xF004) shape(k, id, items); }
+    };
+
+    const slides = [];
+    for (const e of slideList) {
+      const sr = e.rec || byRef(e.ref, 1006); if (!sr) continue;
+      const sa = first(sr, 1007), info = first(sr, 0x03F9);
+      if (info && info.len >= 12 && (doc[info.d + 10] & 4)) { skipped.hidden++; continue; }
+      const sflags = sa ? u16(sa.d + 20) : 7, mEntry = sa ? masterById.get(u32(sa.d + 12)) : null, mr = mEntry ? byRef(mEntry.ref, 1016) || byRef(mEntry.ref, 1006) : null;
+      const scheme = (sflags & 2 ? null : schemeOf(sr)) || (mr && schemeOf(mr)) || DEF_SCHEME;
+      const items = []; ctx.scheme = scheme;
+      let bg;
+      if (mr && (sflags & 1 || sflags & 4)) { ctx.master = true; ctx.texts = []; ctx.bg = undefined; const mi = []; drawing(mr, mi); if (sflags & 4) bg = ctx.bg; if (sflags & 1) items.push(...mi); }
+      ctx.master = false; ctx.texts = e.texts; ctx.bg = undefined;
+      drawing(sr, items);
+      if (!(sflags & 4) && ctx.bg !== undefined) bg = ctx.bg;
+      slides.push({ bg: bg?.color ? { color: bg.color } : bg?.image ? { image: bg.image } : { color: scheme[0] || DEF_SCHEME[0] }, items });
+    }
+    if (!slides.length) throw new Error(skipped.hidden ? 'Alle Folien der Präsentation sind ausgeblendet.' : 'Die Präsentation enthält keine Folien.');
+    return { w: W, h: H, slides, skipped };
+  }
+
+  // ======================================================================
   // PDF zeichnen (pdf-lib)
   // ======================================================================
   async function render(L, model, { fontkit, font, image, title, locale } = {}) {
@@ -1018,6 +1308,6 @@
     else page.drawLine({ start: { x: left, y: H - vy(zero(0)) }, end: { x: right, y: H - vy(zero(0)) }, thickness: 0.75, color: L.rgb(0.6, 0.6, 0.6) });
   }
 
-  const api = { pptx, odp, render, family, shapePath, autoNum, chartOf, drawChart, odpChart };
+  const api = { pptx, odp, ppt, render, family, shapePath, autoNum, chartOf, drawChart, odpChart };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Slides = api;
 })(typeof self !== 'undefined' ? self : this);

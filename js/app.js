@@ -278,7 +278,7 @@ async function importFilesRun(files, fromCamera) {
       else if (/\.o?xps$/.test(n)) await importXps(f);
       else if (/\.(pptx|ppsx|potx|pptm|ppsm|odp)$/.test(n)) await importSlides(f);
       else if (/\.(doc|dot|xls|xlt)$/.test(n)) await importOld(f);
-      else if (/\.ppt$/.test(n)) { status(`${f.name}: Alte PowerPoint-Dateien (.ppt) wandelt PDFMy mit LibreOffice um – LibreOffice und pdfmy Scan installieren, oder in PowerPoint als .pptx speichern.`); failed.push(f.name); continue; }
+      else if (/\.(ppt|pps|pot)$/.test(n)) await importSlides(f);   // PowerPoint 97–2003 direkt im Browser (app-v401)
       else if (/\.xml$/.test(n) || /xml/.test(f.type)) await importXml(f);
       else if (/\.(eml|msg)$/.test(n) || f.type === 'message/rfc822' || f.type === 'application/vnd.ms-outlook') await importMail(f);
       else { status(`Format nicht unterstützt: ${f.name} (bitte PDF, Bild, Word, Excel, PowerPoint, Text, RTF, XPS, Photoshop, Markdown, CSV, Webseite (HTML, MHTML), ZIP, Comic-Archiv CBZ oder E-Rechnung als XML)`); failed.push(f.name); continue; }
@@ -477,7 +477,7 @@ async function tiffCanvases(file) {
 /* Originalgetreu: Ist pdfmy Scan (ab 1.22.0 / Mac und Linux 1.12.0) mit einem installierten LibreOffice da, wandelt es Word, Excel und
    PowerPoint so um, wie LibreOffice sie druckt – mit Schriften, Tabellen, Diagrammen und Folienlayout. Die Datei bleibt auf dem Rechner.
    Klappt das nicht, übernimmt die eigene Umwandlung im Browser. */
-const OFFICE_FAITHFUL = /\.(docx|docm|dotx|doc|odt|rtf|xlsx|xlsm|xls|ods|pptx|pptm|ppsx|potx|ppt|odp)$/;
+const OFFICE_FAITHFUL = /\.(docx|docm|dotx|doc|odt|rtf|xlsx|xlsm|xls|ods|pptx|pptm|ppsx|potx|ppt|pps|pot|odp)$/;
 async function officeViaHelper(f) {
   if (!state.scanConvert || f.size > 200e6) return false;
   try {
@@ -605,13 +605,15 @@ async function importXps(file) {
   await importPdf(new File([await doc.save()], file.name.replace(/\.[^.]+$/, '') + '.pdf', { type: 'application/pdf' }));
   status(`${file.name} umgewandelt. Aus XPS übernimmt PDFMy Text, Bilder, Linien und Flächen vereinfacht. Für ein exaktes Abbild über den Drucker „PDFMy“ drucken.`);
 }
-/* PowerPoint (.pptx, .ppsx, .potx) und Impress (.odp) → PDF mit fester Lage wie im Original (js/slides.js): Schriften mit gleicher
+/* PowerPoint (.pptx, .ppsx, .potx, seit app-v401 auch .ppt/.pps/.pot) und Impress (.odp) → PDF mit fester Lage wie im Original (js/slides.js): Schriften mit gleicher
    Laufweite wie Calibri/Arial/Times (TEXT_FONTS), Bilder in GIF/BMP/WebP/SVG über den Browser in PNG. Danach wie eine PDF. */
 async function importSlides(file) {
   await window.lateReady();   // Office/Folien/Archive: spätes Bündel
   status(`${file.name} wird in PDF umgewandelt …`);
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const model = /\.odp$/i.test(file.name) ? await Slides.odp(bytes) : await Slides.pptx(bytes);
+  // Inhalt statt Endung: OLE-Verbunddatei = PowerPoint 97–2003, ZIP = .pptx/.odp (auch umbenannte Dateien)
+  const cfb = bytes[0] === 0xD0 && bytes[1] === 0xCF && bytes[2] === 0x11 && bytes[3] === 0xE0;
+  const model = cfb ? Slides.ppt(bytes) : /\.odp$/i.test(file.name) ? await Slides.odp(bytes) : await Slides.pptx(bytes);
   const font = async (fam, bold, italic) => { const fp = 'vendor/' + TEXT_FONTS[fam][(bold ? 1 : 0) + (italic && fam !== 'mono' ? 2 : 0)]; return new Uint8Array(await asset('font:' + fp, fp)); };
   const MIME_IMG = { gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp', svg: 'image/svg+xml', tif: 'image/tiff', tiff: 'image/tiff' };
   const image = async (data, ext) => {   // Bildformate, die pdf-lib nicht kennt: im Browser dekodieren, als PNG einbetten (EMF/WMF bleiben außen vor)

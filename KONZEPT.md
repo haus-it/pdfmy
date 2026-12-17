@@ -1013,3 +1013,24 @@ Grund für die Spalte rechts: Dort stehen die Seitenangaben komprimiert am Datei
 **Umsetzung:** Werte aus dem im Diagramm gespeicherten Zwischenstand (wie bei PowerPoint, js/slides.js chartOf), Farben aus theme1.xml mit Helligkeitsstufen, Größe aus wp:extent. Der Folien-Zeichner wurde eigenständig (Slides.drawChart) und zeichnet nun auch in js/textpdf.js. Leitplanken gewahrt: lokal, ohne Upload, keine neue Bibliothek.
 
 **Ehrliche Grenze:** Blasen-, Kurs- und Oberflächendiagramme erscheinen als Hinweis „[Diagramm: Titel]“ (Punkt, Netz und Kombinationen mit zweiter Achse seit app-v355 gezeichnet). Seit app-v354 auch .odt-Diagramme gezeichnet; .doc-Diagramme (OLE, Werte in eingebetteter BIFF-Arbeitsmappe) nur als Hinweis „[Diagramm]“.
+
+### PowerPoint 97–2003 direkt im Browser (17.12.2026, app-v401)
+
+**Anlass:** GF 17.12.2026 „Lücken prüfen und schließen“. Wettbewerbsvergleich Rang 9 (alte Office-Formate): .doc und .xls liest PDFMy seit app-v291/v349 selbst, .ppt ging nur mit LibreOffice über pdfmy Scan – sonst kam ein Hinweis. Acrobat, PDF24, iLovePDF und Smallpdf wandeln .ppt um (mit Upload bzw. Installation).
+
+**Umsetzung:** `Slides.ppt` in js/slides.js liest die OLE-Verbunddatei (js/email.js readCfb) nach MS-PPT: Persist-Verzeichnisse (neuester Stand gewinnt), Folienliste mit Gliederungstexten, OfficeArt-Formen mit Lage, Gruppen, Text, Absatz-/Zeichenformat, Füllung, Linie, Bildern aus „Pictures“, Farbschema, Hintergrund und Formen des Masters. Gezeichnet wird mit dem vorhandenen Folien-Zeichner (wie .pptx/.odp).
+
+| Leitplanke | Prüfung |
+|---|---|
+| 1 Alles bleibt auf dem Rechner | passt: eigener Leser im Browser, kein Upload |
+| 2 Kein Server | passt |
+| 3 Ohne Tracking | passt |
+| 4 Einfach | verbessert: Datei öffnen statt Hinweis „LibreOffice installieren“ |
+| 5 Prüfbar | tests/ppt.test.js mit echter PowerPoint-97-Datei (LibreOffice), Sichtvergleich mit dem PDF von LibreOffice |
+| 6 Wenig aktive Inhalte | passt: Makros, OLE-Objekte und Skripte werden nie ausgeführt |
+| 8 Behördennetze | passt: kein Vorladen, der Leser steckt im vorhandenen Folien-Modul |
+
+**ISO 25010:** Funktionale Eignung (Vollständigkeit der Formate) und Benutzbarkeit (kein Umweg über eine Installation) verbessert; Zuverlässigkeit: beschädigte und kennwortgeschützte Dateien ergeben eine verständliche Meldung statt eines Absturzes; Wartbarkeit: ein Zeichner für alle Folienformate.
+
+**Ehrliche Grenze:** Eingebettete Diagramme ohne Bildvorschau und EMF/WMF-Grafiken erscheinen als Platzhalter; Schriftgrößen, die nur im Master stehen, werden mit den PowerPoint-Vorgaben angenähert. Eine Datei, die PowerPoint selbst gespeichert hat (Texte in der Gliederung), lag zum Test nicht vor – der Weg ist nach MS-PPT gebaut, aber nur mit LibreOffice-Dateien geprüft.
+

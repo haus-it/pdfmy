@@ -2,6 +2,15 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-17
+
+### PDFMy app-v401: Alte PowerPoint-Dateien (.ppt, .pps, .pot) direkt im Browser
+- **Öffnen ohne LibreOffice:** Präsentationen aus PowerPoint 97–2003 werden jetzt wie .pptx und .odp direkt in PDF umgewandelt – eine Folie je Seite in Originalgröße, der Text bleibt echter Text (durchsuchbar, kopierbar). Bisher kam nur der Hinweis, LibreOffice zu installieren oder die Datei als .pptx zu speichern. Ist LibreOffice mit pdfmy Scan vorhanden, wird es wie bisher bevorzugt.
+- **Was übernommen wird:** Lage aller Formen (auch in Gruppen), Text aus der Form oder aus der Gliederung, Ausrichtung, Einzug, Aufzählung mit Ebenen, Zeilen- und Absatzabstand, Schriftgröße, fett/kursiv, Farben (auch aus dem Farbschema), Schrift, Füllung und Rahmen, Drehung, Bilder (JPEG, PNG, BMP) mit Zuschnitt, Hintergrund, Formen des Masters; ausgeblendete Folien werden weggelassen. Auch nach „Schnellspeichern“ gilt der neueste Stand der Datei.
+- **Grenzen:** Eingebettete Diagramme und Objekte ohne Bildvorschau sowie EMF/WMF-Grafiken erscheinen als Platzhalter; Kennwortgeschützte und beschädigte Dateien melden das verständlich.
+- **Auch** in der Ordnerüberwachung, beim Hineinziehen und in der Dateiauswahl; Inhalt statt Endung (eine umbenannte .pptx mit Endung .ppt öffnet richtig). Hilfe in allen 48 Sprachen ergänzt.
+- Geprüft: tests/ppt.test.js mit einer von LibreOffice gespeicherten PowerPoint-97-Datei (Titel, Aufzählung mit zwei Ebenen, Fett/Farbe, Füllung, Bild, Umlaute/€/Chinesisch), Darstellung neben dem PDF von LibreOffice verglichen. Nicht geprüft: Dateien, die PowerPoint selbst gespeichert hat (Text in der Gliederung) – hier ist kein Muster vorhanden.
+
 ## 2026-12-16
 
 ### PDFMy app-v400: Einreicher erfährt jeden Bearbeitungsschritt (korrektur-entwicklung.html)

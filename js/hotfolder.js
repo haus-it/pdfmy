@@ -7,7 +7,7 @@
    Dokument, an dem man gerade arbeitet, nie in die Quere kommt – solange dieses Fenster offen ist (Edge/Chrome: Ordnerzugriff). */
 (() => {
   // dieselben Formate wie „Öffnen“ (app-v388; vorher fehlten u. a. .doc, .pptx, E-Mails, E-Rechnungs-XML und ZIP)
-  const SUPPORTED = /\.(pdf|jpe?g|png|webp|bmp|gif|tiff?|heic|heif|psd|docx|docm|dotx|xlsx|xlsm|xltx|odt|ott|ods|ots|epub|doc|xls|pptx|ppsx|potx|odp|rtf|xps|oxps|html?|mht|mhtml|eml|msg|xml|zip|txt|md|csv)$/i;
+  const SUPPORTED = /\.(pdf|jpe?g|png|webp|bmp|gif|tiff?|heic|heif|psd|docx|docm|dotx|xlsx|xlsm|xltx|odt|ott|ods|ots|epub|doc|xls|pptx|ppsx|potx|ppt|pps|pot|odp|rtf|xps|oxps|html?|mht|mhtml|eml|msg|xml|zip|txt|md|csv)$/i;
   const DONE = '_erledigt', FAIL = '_fehler', TICK = 5000;
   /* Unterordner (app-v388, Lücke K11): Dateien in Unterordnern des Eingangsordners werden mit verarbeitet – bis MAX_DEPTH Ebenen tief.
      Ausgenommen: „_erledigt“ und „_fehler“, versteckte Ordner (. ~ $) und ein Ziel-/Ablageordner, der im Eingangsordner liegt (sonst würde
