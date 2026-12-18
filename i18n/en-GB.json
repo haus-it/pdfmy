@@ -5465,5 +5465,19 @@
   "Klage": "Legal action",
   "Links drehen": "Rotate left",
   "Rechts drehen": "Rotate right",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Report a problem or suggestion directly to PDFMy – with log, without your documents"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Report a problem or suggestion directly to PDFMy – with log, without your documents",
+  "Prüfprotokoll zur Rücksendung": "Audit trail for return",
+  "Erstmals in PDFMy geöffnet": "First opened in PDFMy",
+  "Zurückgesendet am": "Returned on",
+  "Prüfprotokoll wird erstellt …": "Creating audit trail …",
+  "Unterschrieben zurück: {0}": "Signed and returned: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "please find attached the signed document and the audit trail.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "The signature can be checked in any PDF program, free of charge also on pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Returned – with audit trail.",
+  "Nicht gesendet.": "Not sent.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Please attach the two files from the Downloads folder.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "The two files are in the Downloads folder – attach them in the email window and send.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "The original file may not be overwritten here (browser protection or read-only) – please choose a location.",
+  "Zurücksenden": "Send back",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Send the signed document back to the sender with an audit trail – including when it was opened and a checksum"
 }

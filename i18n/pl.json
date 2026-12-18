@@ -5465,5 +5465,19 @@
   "Klage": "Skarga do sądu",
   "Links drehen": "Obróć w lewo",
   "Rechts drehen": "Obróć w prawo",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Zgłoś błąd lub sugestię bezpośrednio do PDFMy – z dziennikiem, bez Twoich dokumentów"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Zgłoś błąd lub sugestię bezpośrednio do PDFMy – z dziennikiem, bez Twoich dokumentów",
+  "Prüfprotokoll zur Rücksendung": "Protokół weryfikacji do odesłania",
+  "Erstmals in PDFMy geöffnet": "Po raz pierwszy otwarto w PDFMy",
+  "Zurückgesendet am": "Odesłano",
+  "Prüfprotokoll wird erstellt …": "Tworzenie protokołu weryfikacji …",
+  "Unterschrieben zurück: {0}": "Podpisano i odesłano: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "w załączeniu podpisany dokument i protokół weryfikacji.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Podpis można sprawdzić w każdym programie PDF, bezpłatnie także na pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Odesłano – z protokołem weryfikacji.",
+  "Nicht gesendet.": "Nie wysłano.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Proszę dołączyć oba pliki z folderu Pobrane.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Oba pliki są w folderze Pobrane – dołącz je w oknie wiadomości i wyślij.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Tutaj nie można nadpisać oryginalnego pliku (ochrona przeglądarki lub tylko do odczytu) – wybierz lokalizację.",
+  "Zurücksenden": "Odeślij",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Odeślij podpisany dokument nadawcy z protokołem weryfikacji – z czasem otwarcia i sumą kontrolną"
 }

@@ -5465,5 +5465,19 @@
   "Klage": "Beroep bij de rechter",
   "Links drehen": "Linksom draaien",
   "Rechts drehen": "Rechtsom draaien",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Een fout of wens rechtstreeks aan PDFMy melden – met logboek, zonder uw documenten"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Een fout of wens rechtstreeks aan PDFMy melden – met logboek, zonder uw documenten",
+  "Prüfprotokoll zur Rücksendung": "Controleprotocol voor terugzending",
+  "Erstmals in PDFMy geöffnet": "Voor het eerst geopend in PDFMy",
+  "Zurückgesendet am": "Teruggestuurd op",
+  "Prüfprotokoll wird erstellt …": "Controleprotocol wordt gemaakt …",
+  "Unterschrieben zurück: {0}": "Ondertekend terug: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "bijgaand het ondertekende document en het controleprotocol.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "De handtekening is in elk pdf-programma te controleren, gratis ook op pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Teruggestuurd – met controleprotocol.",
+  "Nicht gesendet.": "Niet verzonden.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Voeg de twee bestanden uit de map Downloads toe.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "De twee bestanden staan in de map Downloads – voeg ze toe in het e-mailvenster en verstuur.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Het originele bestand mag hier niet worden overschreven (bescherming van de browser of alleen-lezen) – kies een locatie.",
+  "Zurücksenden": "Terugsturen",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ondertekend document met controleprotocol terugsturen naar de afzender – met tijdstip van openen en controlesom"
 }

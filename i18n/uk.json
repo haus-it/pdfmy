@@ -5465,5 +5465,19 @@
   "Klage": "Позов",
   "Links drehen": "Повернути ліворуч",
   "Rechts drehen": "Повернути праворуч",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Повідомити про помилку або побажання безпосередньо в PDFMy – з журналом, без ваших документів"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Повідомити про помилку або побажання безпосередньо в PDFMy – з журналом, без ваших документів",
+  "Prüfprotokoll zur Rücksendung": "Протокол перевірки для повернення",
+  "Erstmals in PDFMy geöffnet": "Уперше відкрито в PDFMy",
+  "Zurückgesendet am": "Повернено",
+  "Prüfprotokoll wird erstellt …": "Створюється протокол перевірки …",
+  "Unterschrieben zurück: {0}": "Підписано й повернено: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "у додатку підписаний документ і протокол перевірки.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Підпис можна перевірити в будь-якій програмі для PDF, безкоштовно також на pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Повернено – з протоколом перевірки.",
+  "Nicht gesendet.": "Не надіслано.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Додайте, будь ласка, обидва файли з папки «Завантаження».)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Обидва файли в папці «Завантаження» – додайте їх у вікні листа й надішліть.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Тут не можна перезаписати оригінальний файл (захист браузера або лише для читання) – виберіть місце.",
+  "Zurücksenden": "Повернути",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Повернути підписаний документ відправникові з протоколом перевірки – з часом відкриття та контрольною сумою"
 }

@@ -4882,10 +4882,16 @@ async function doExport(o) {
       if (perm !== 'granted') perm = await od.handle.requestPermission({ mode: 'readwrite' });
       if (perm !== 'granted') { status('Nicht gespeichert – ohne Ihre Erlaubnis kann PDFMy die Originaldatei nicht überschreiben.'); return; }
       const w = await od.handle.createWritable(); await w.write(data); await w.close();
-    } catch (err) { console.error(err); status(`Die Originaldatei konnte nicht überschrieben werden: ${err.message} – bitte „Speichern unter …“ verwenden.`); return; }
-    state.dirty = false; refresh();
-    status(`Gespeichert in die Originaldatei: ${od.name} (${Tools.formatBytes(data.length)})` + (o.sign ? ` · digital signiert (${state.signer?.name || ''})` : ''));
-    return;
+      state.dirty = false; refresh();
+      status(`Gespeichert in die Originaldatei: ${od.name} (${Tools.formatBytes(data.length)})` + (o.sign ? ` · digital signiert (${state.signer?.name || ''})` : ''));
+      return;
+    } catch (err) {
+      // Der Browser verbietet das Überschreiben (Datei aus Download- oder Systemordner, schreibgeschützt): statt der englischen
+      // Fehlermeldung mit derselben, schon signierten Fassung gleich „Speichern unter“ (Meldung 18.12.2026)
+      console.error(err);
+      status(I18N.t('Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.'));
+      o = { ...o, saveAs: true, orig: false };
+    }
   }
   if (state.outDir && !o.saveAs && mime === 'application/pdf' && !await confirmNotDuplicate(meta)) { status('Nicht gespeichert (Dublette).'); return; }
   const where = await deliver(data, name, mime, mime === 'application/pdf' && !o.password ? meta : null, o.saveAs);

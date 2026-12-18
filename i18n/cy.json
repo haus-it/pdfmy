@@ -5465,5 +5465,19 @@
   "Klage": "Achos cyfreithiol",
   "Links drehen": "Cylchdroi i'r chwith",
   "Rechts drehen": "Cylchdroi i'r dde",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Rhoi gwybod am wall neu awgrym yn uniongyrchol i PDFMy – gyda log, heb eich dogfennau"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Rhoi gwybod am wall neu awgrym yn uniongyrchol i PDFMy – gyda log, heb eich dogfennau",
+  "Prüfprotokoll zur Rücksendung": "Cofnod gwirio ar gyfer dychwelyd",
+  "Erstmals in PDFMy geöffnet": "Agorwyd gyntaf yn PDFMy",
+  "Zurückgesendet am": "Dychwelwyd ar",
+  "Prüfprotokoll wird erstellt …": "Wrthi'n creu'r cofnod gwirio …",
+  "Unterschrieben zurück: {0}": "Wedi'i lofnodi a'i ddychwelyd: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "amgaeaf y ddogfen wedi'i llofnodi a'r cofnod gwirio.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Gellir gwirio'r llofnod mewn unrhyw raglen PDF, am ddim hefyd ar pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Wedi'i ddychwelyd – gyda chofnod gwirio.",
+  "Nicht gesendet.": "Heb ei anfon.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Atodwch y ddwy ffeil o'r ffolder Llwythi i Lawr.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Mae'r ddwy ffeil yn y ffolder Llwythi i Lawr – atodwch nhw yn ffenestr yr e-bost ac anfonwch.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ni ellir trosysgrifo'r ffeil wreiddiol yma (diogelwch y porwr neu darllen yn unig) – dewiswch leoliad.",
+  "Zurücksenden": "Anfon yn ôl",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Anfon y ddogfen wedi'i llofnodi yn ôl at yr anfonwr gyda chofnod gwirio – gydag amser agor a siec-swm"
 }

@@ -5384,5 +5384,19 @@
   "Klage": "Doz",
   "Links drehen": "Ber bi çepê ve bizivirîne",
   "Rechts drehen": "Ber bi rastê ve bizivirîne",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Çewtî an daxwazekê rasterast ji PDFMy re ragihîne – bi qeydê, bê belgeyên te"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Çewtî an daxwazekê rasterast ji PDFMy re ragihîne – bi qeydê, bê belgeyên te",
+  "Prüfprotokoll zur Rücksendung": "Protokola kontrolê ji bo vegerandinê",
+  "Erstmals in PDFMy geöffnet": "Cara yekem di PDFMy de hat vekirin",
+  "Zurückgesendet am": "Hat vegerandin di",
+  "Prüfprotokoll wird erstellt …": "Protokola kontrolê tê çêkirin …",
+  "Unterschrieben zurück: {0}": "Hat îmzekirin û vegerandin: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "belgeya îmzekirî û protokola kontrolê pêvekirî ne.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Îmze di her bernameya PDF de tê kontrolkirin, belaş jî li ser pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Hat vegerandin – bi protokola kontrolê.",
+  "Nicht gesendet.": "Nehat şandin.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Ji kerema xwe her du pelan ji peldanka daxistinan pêve bike.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Her du pel di peldanka daxistinan de ne – di pencereya e-nameyê de pêve bike û bişîne.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Pelê resen li vir nayê ser nivîsandin (parastina gerokê an tenê-xwendin) – ji kerema xwe cihekî hilbijêre.",
+  "Zurücksenden": "Vegerîne",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Belgeya îmzekirî bi protokola kontrolê ji şîner re vegerîne – bi dema vekirinê û kontrol-hevokê"
 }

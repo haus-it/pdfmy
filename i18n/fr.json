@@ -5465,5 +5465,19 @@
   "Klage": "Recours en justice",
   "Links drehen": "Faire pivoter à gauche",
   "Rechts drehen": "Faire pivoter à droite",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Signaler un problème ou une suggestion directement à PDFMy – avec journal, sans vos documents"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Signaler un problème ou une suggestion directement à PDFMy – avec journal, sans vos documents",
+  "Prüfprotokoll zur Rücksendung": "Procès-verbal de contrôle pour le renvoi",
+  "Erstmals in PDFMy geöffnet": "Ouvert pour la première fois dans PDFMy",
+  "Zurückgesendet am": "Renvoyé le",
+  "Prüfprotokoll wird erstellt …": "Création du procès-verbal de contrôle …",
+  "Unterschrieben zurück: {0}": "Signé et renvoyé : {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "veuillez trouver ci-joint le document signé et le procès-verbal de contrôle.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "La signature peut être vérifiée dans tout logiciel PDF, gratuitement aussi sur pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Renvoyé – avec procès-verbal de contrôle.",
+  "Nicht gesendet.": "Non envoyé.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Veuillez joindre les deux fichiers du dossier Téléchargements.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Les deux fichiers se trouvent dans le dossier Téléchargements – joignez-les dans la fenêtre de l'e-mail et envoyez.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Le fichier d'origine ne peut pas être écrasé ici (protection du navigateur ou lecture seule) – veuillez choisir un emplacement.",
+  "Zurücksenden": "Renvoyer",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Renvoyer le document signé à l'expéditeur avec un procès-verbal de contrôle – avec l'heure d'ouverture et une somme de contrôle"
 }

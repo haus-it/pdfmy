@@ -5384,5 +5384,19 @@
   "Klage": "Klo",
   "Links drehen": "Lénks dréien",
   "Rechts drehen": "Riets dréien",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Feeler oder Wonsch direkt un PDFMy mellen – mat Protokoll, ouni Är Dokumenter"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Feeler oder Wonsch direkt un PDFMy mellen – mat Protokoll, ouni Är Dokumenter",
+  "Prüfprotokoll zur Rücksendung": "Préifprotokoll fir d'Réckschécken",
+  "Erstmals in PDFMy geöffnet": "Fir d'éischt a PDFMy opgemaach",
+  "Zurückgesendet am": "Zréckgeschéckt den",
+  "Prüfprotokoll wird erstellt …": "Préifprotokoll gëtt erstallt …",
+  "Unterschrieben zurück: {0}": "Ënnerschriwwen zréck: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "an der Unlag dat ënnerschriwwent Dokument an de Préifprotokoll.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "D'Ënnerschrëft léisst sech an all PDF-Programm préiwen, gratis och op pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Zréckgeschéckt – mat Préifprotokoll.",
+  "Nicht gesendet.": "Net geschéckt.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(W.e.g. déi zwee Fichieren aus dem Download-Dossier uhänken.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Déi zwee Fichiere leien am Download-Dossier – an der Mail uhänken a schécken.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "D'Originaldatei däerf hei net iwwerschriwwe ginn (Schutz vum Browser oder nëmme liesbar) – w.e.g. eng Plaz wielen.",
+  "Zurücksenden": "Zréckschécken",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ënnerschriwwent Dokument mat Préifprotokoll un den Ofsender zréckschécken – mat Zäitpunkt vum Opmaachen a Préifsumm"
 }

@@ -4,6 +4,12 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-18
 
+### PDFMy app-v403: Unterschriebenes Dokument mit Prüfprotokoll zurücksenden
+- **Zurücksenden:** Bei gültig signierten Dokumenten steht in der Signaturleiste der neue Knopf „Zurücksenden“. PDFMy schickt die unterschriebene Fassung (unverändert, Signatur bleibt gültig) zusammen mit einem „Prüfprotokoll zur Rücksendung“: Prüfergebnis aller Signaturen, Zeitpunkt der Unterschrift, wann das Dokument auf diesem Gerät erstmals in PDFMy geöffnet wurde, Zeitpunkt der Rücksendung und SHA-256-Prüfsumme. Auf Handy und Tablet über „Teilen“ (Mail, Messenger), sonst landen beide Dateien im Download-Ordner und ein Mailentwurf mit Betreff und Text öffnet sich.
+- **Wann geöffnet – ohne Tracking:** Der Absender erfährt den Zeitpunkt des ersten Öffnens aus dem Protokoll, das der Empfänger selbst zurückschickt. Kein Zählpixel, kein Server, keine Übertragung im Hintergrund (Leitplanke 3). Gespeichert wird nur Prüfsumme und Zeitpunkt im Browser, höchstens 300 Dokumente.
+- **Speichern in die Originaldatei:** Verbietet der Browser das Überschreiben (Datei aus Download- oder Systemordner, schreibgeschützt), erscheint statt der englischen Fehlermeldung ein verständlicher Hinweis, und PDFMy fragt gleich nach einem Speicherort – mit der schon signierten Fassung, ohne erneut zu signieren.
+- Übersetzungen in 47 Sprachen, Hilfe ergänzt, Tests in `tests/zuruecksenden-v403.test.js`.
+
 ### PDFMy app-v402: 39 weitere Lücken geschlossen (zweite Runde, docs/Luecken-2026-12.md)
 - **Seiten:** Drehen lässt sich mit Strg+Z zurücknehmen und mit Strg+Y wiederherstellen (E1). Die Mini-Knöpfe ✂, ×, ⟲ und ⟳ haben zugängliche Namen für Screenreader (U44).
 - **Briefe verstehen:** Beträge in Franken („1'234.50 CHF“, B6), Euro-Beträge ohne Tausenderpunkt vor „€“ (B26), Monate in Kurzform („Dez.“, „Sept“, „Jänner“, B27), Zahlungsfristen ohne Jahreszahl („bis zum 30.11.“, auch über den Jahreswechsel, B28) und die Klagefrist im Widerspruchsbescheid mit passender Fristart Sozial-, Finanz- oder Verwaltungsgericht (B29).

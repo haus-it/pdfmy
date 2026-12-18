@@ -5384,5 +5384,19 @@
   "Klage": "Dava",
   "Links drehen": "Sola döndür",
   "Rechts drehen": "Sağa döndür",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Hatayı veya isteği doğrudan PDFMy'ye bildirin – günlükle birlikte, belgeleriniz olmadan"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Hatayı veya isteği doğrudan PDFMy'ye bildirin – günlükle birlikte, belgeleriniz olmadan",
+  "Prüfprotokoll zur Rücksendung": "İade için doğrulama tutanağı",
+  "Erstmals in PDFMy geöffnet": "PDFMy'de ilk kez açıldı",
+  "Zurückgesendet am": "İade tarihi",
+  "Prüfprotokoll wird erstellt …": "Doğrulama tutanağı oluşturuluyor …",
+  "Unterschrieben zurück: {0}": "İmzalandı ve iade edildi: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "imzalı belge ve doğrulama tutanağı ektedir.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "İmza her PDF programında doğrulanabilir, pdfmy.de'de de ücretsiz.",
+  "Zurückgesendet – mit Prüfprotokoll.": "İade edildi – doğrulama tutanağıyla.",
+  "Nicht gesendet.": "Gönderilmedi.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Lütfen İndirilenler klasöründeki iki dosyayı ekleyin.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "İki dosya İndirilenler klasöründe – e-posta penceresinde ekleyip gönderin.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Orijinal dosyanın üzerine burada yazılamaz (tarayıcı koruması veya salt okunur) – lütfen bir konum seçin.",
+  "Zurücksenden": "Geri gönder",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "İmzalı belgeyi doğrulama tutanağıyla gönderene geri gönder – açılma zamanı ve sağlama toplamıyla"
 }

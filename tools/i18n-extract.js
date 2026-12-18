@@ -132,7 +132,7 @@ for (const f of FILES) {
 }
 if (process.argv.includes('--site')) { extractSite(); module.exports = { scan, german, keysOf, volatile }; return; }
 // Technische Werte (Schriftlisten, CSS, PDF-Namen) und Versionsangaben (ändern sich mit jeder Version) nicht übersetzen
-const technical = k => /calc\(|sans-serif|\bserif\b|^(Highlight|Underline|StrikeOut|Multiply|Squiggly|Contents|Popup|Movie|Screen|Sound|Launch|Rendition|Contact|Country|Price|Telephone|Current User|PowerPoint Document|Pictures|,PREF|jän|jänner|mär)$/.test(k) || /^\S*_\S*$/.test(k) || /\bv\d{2,}\b/.test(k);
+const technical = k => /calc\(|sans-serif|\bserif\b|^(Highlight|Underline|StrikeOut|Multiply|Squiggly|Contents|Popup|Movie|Screen|Sound|Launch|Rendition|Contact|Country|Price|Telephone|Current User|PowerPoint Document|Pictures|,PREF|jän|jänner|mär|SHA-256:)$/.test(k) || /^\S*_\S*$/.test(k) || /\bv\d{2,}\b/.test(k);
 const list = [...keys].filter(k => !technical(k)).sort((a, b) => a.localeCompare(b, 'de'));
 fs.mkdirSync(DIR, { recursive: true });
 fs.writeFileSync(path.join(DIR, '_keys.json'), JSON.stringify(list, null, 0).replace(/","/g, '",\n"') + '\n');

@@ -5465,5 +5465,19 @@
   "Klage": "Kanne",
   "Links drehen": "Käännä vasemmalle",
   "Rechts drehen": "Käännä oikealle",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Ilmoita virheestä tai toiveesta suoraan PDFMy:lle – lokin kanssa, ilman asiakirjojasi"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Ilmoita virheestä tai toiveesta suoraan PDFMy:lle – lokin kanssa, ilman asiakirjojasi",
+  "Prüfprotokoll zur Rücksendung": "Tarkastuspöytäkirja palautusta varten",
+  "Erstmals in PDFMy geöffnet": "Avattu ensimmäisen kerran PDFMy:ssä",
+  "Zurückgesendet am": "Palautettu",
+  "Prüfprotokoll wird erstellt …": "Luodaan tarkastuspöytäkirjaa …",
+  "Unterschrieben zurück: {0}": "Allekirjoitettu ja palautettu: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "liitteenä allekirjoitettu asiakirja ja tarkastuspöytäkirja.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Allekirjoituksen voi tarkistaa missä tahansa PDF-ohjelmassa, maksutta myös pdfmy.de:ssä.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Palautettu – tarkastuspöytäkirjan kanssa.",
+  "Nicht gesendet.": "Ei lähetetty.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Liitä molemmat tiedostot Lataukset-kansiosta.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Molemmat tiedostot ovat Lataukset-kansiossa – liitä ne sähköpostiikkunassa ja lähetä.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Alkuperäistä tiedostoa ei voi korvata tässä (selaimen suojaus tai vain luku) – valitse sijainti.",
+  "Zurücksenden": "Lähetä takaisin",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Lähetä allekirjoitettu asiakirja takaisin lähettäjälle tarkastuspöytäkirjan kanssa – avausajan ja tarkistussumman kera"
 }

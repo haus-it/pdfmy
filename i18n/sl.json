@@ -5384,5 +5384,19 @@
   "Klage": "Tožba",
   "Links drehen": "Zavrti levo",
   "Rechts drehen": "Zavrti desno",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Prijavite napako ali željo neposredno PDFMy – z dnevnikom, brez vaših dokumentov"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Prijavite napako ali željo neposredno PDFMy – z dnevnikom, brez vaših dokumentov",
+  "Prüfprotokoll zur Rücksendung": "Zapisnik preverjanja za vračilo",
+  "Erstmals in PDFMy geöffnet": "Prvič odprto v PDFMy",
+  "Zurückgesendet am": "Vrnjeno",
+  "Prüfprotokoll wird erstellt …": "Ustvarja se zapisnik preverjanja …",
+  "Unterschrieben zurück: {0}": "Podpisano in vrnjeno: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "v prilogi je podpisani dokument in zapisnik preverjanja.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Podpis je mogoče preveriti v katerem koli programu PDF, brezplačno tudi na pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Vrnjeno – z zapisnikom preverjanja.",
+  "Nicht gesendet.": "Ni poslano.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Priložite obe datoteki iz mape Prenosi.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Obe datoteki sta v mapi Prenosi – priložite ju v oknu e-pošte in pošljite.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Izvirne datoteke tukaj ni dovoljeno prepisati (zaščita brskalnika ali samo za branje) – izberite mesto.",
+  "Zurücksenden": "Pošlji nazaj",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Pošljite podpisani dokument nazaj pošiljatelju z zapisnikom preverjanja – s časom odprtja in kontrolno vsoto"
 }

@@ -5465,5 +5465,19 @@
   "Klage": "Søgsmål",
   "Links drehen": "Rotér til venstre",
   "Rechts drehen": "Rotér til højre",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Meld en fejl eller et ønske direkte til PDFMy – med log, uden dine dokumenter"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Meld en fejl eller et ønske direkte til PDFMy – med log, uden dine dokumenter",
+  "Prüfprotokoll zur Rücksendung": "Kontrolprotokol til returnering",
+  "Erstmals in PDFMy geöffnet": "Først åbnet i PDFMy",
+  "Zurückgesendet am": "Returneret den",
+  "Prüfprotokoll wird erstellt …": "Opretter kontrolprotokol …",
+  "Unterschrieben zurück: {0}": "Underskrevet og returneret: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "vedhæftet er det underskrevne dokument og kontrolprotokollen.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Underskriften kan kontrolleres i ethvert PDF-program, gratis også på pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Returneret – med kontrolprotokol.",
+  "Nicht gesendet.": "Ikke sendt.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Vedhæft venligst de to filer fra mappen Overførsler.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "De to filer ligger i mappen Overførsler – vedhæft dem i mailvinduet, og send.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Originalfilen må ikke overskrives her (browserbeskyttelse eller skrivebeskyttet) – vælg en placering.",
+  "Zurücksenden": "Send tilbage",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Send det underskrevne dokument tilbage til afsenderen med kontrolprotokol – med tidspunkt for åbning og kontrolsum"
 }

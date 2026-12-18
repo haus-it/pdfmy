@@ -5383,5 +5383,19 @@
   "Klage": "Demanda",
   "Links drehen": "Xirar á esquerda",
   "Rechts drehen": "Xirar á dereita",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar un erro ou unha suxestión directamente a PDFMy – con rexistro, sen os seus documentos"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar un erro ou unha suxestión directamente a PDFMy – con rexistro, sen os seus documentos",
+  "Prüfprotokoll zur Rücksendung": "Rexistro de verificación para a devolución",
+  "Erstmals in PDFMy geöffnet": "Aberto por primeira vez en PDFMy",
+  "Zurückgesendet am": "Devolto o",
+  "Prüfprotokoll wird erstellt …": "Creando o rexistro de verificación …",
+  "Unterschrieben zurück: {0}": "Asinado e devolto: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "achégolle o documento asinado e o rexistro de verificación.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "A sinatura pódese comprobar en calquera programa PDF, tamén de balde en pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Devolto – con rexistro de verificación.",
+  "Nicht gesendet.": "Non enviado.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Achegue os dous ficheiros do cartafol de descargas.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Os dous ficheiros están no cartafol de descargas: achégueos na xanela do correo e envíe.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Aquí non se pode sobrescribir o ficheiro orixinal (protección do navegador ou só lectura): escolla unha localización.",
+  "Zurücksenden": "Devolver",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Devolver o documento asinado ao remitente cun rexistro de verificación, coa hora de apertura e unha suma de comprobación"
 }

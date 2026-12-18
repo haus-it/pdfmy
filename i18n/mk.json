@@ -5384,5 +5384,19 @@
   "Klage": "Тужба",
   "Links drehen": "Ротирај налево",
   "Rechts drehen": "Ротирај надесно",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Пријавете грешка или предлог директно до PDFMy – со дневник, без вашите документи"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Пријавете грешка или предлог директно до PDFMy – со дневник, без вашите документи",
+  "Prüfprotokoll zur Rücksendung": "Записник од проверка за враќање",
+  "Erstmals in PDFMy geöffnet": "Првпат отворено во PDFMy",
+  "Zurückgesendet am": "Вратено на",
+  "Prüfprotokoll wird erstellt …": "Се создава записник од проверка …",
+  "Unterschrieben zurück: {0}": "Потпишано и вратено: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "во прилог е потпишаниот документ и записникот од проверката.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Потписот може да се провери во секоја PDF програма, бесплатно и на pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Вратено – со записник од проверка.",
+  "Nicht gesendet.": "Не е испратено.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Приложете ги двете датотеки од папката за преземања.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Двете датотеки се во папката за преземања – приложете ги во прозорецот за е-пошта и испратете.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Оригиналната датотека тука не смее да се препише (заштита на прелистувачот или само за читање) – изберете локација.",
+  "Zurücksenden": "Врати",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Вратете го потпишаниот документ на испраќачот со записник од проверка – со времето на отворање и контролен збир"
 }

@@ -5383,5 +5383,19 @@
   "Klage": "Demanda",
   "Links drehen": "Biratu ezkerrera",
   "Rechts drehen": "Biratu eskuinera",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Jakinarazi akats edo nahi bat zuzenean PDFMy-ri – erregistroarekin, zure dokumenturik gabe"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Jakinarazi akats edo nahi bat zuzenean PDFMy-ri – erregistroarekin, zure dokumenturik gabe",
+  "Prüfprotokoll zur Rücksendung": "Itzultzeko egiaztapen-erregistroa",
+  "Erstmals in PDFMy geöffnet": "PDFMy-n lehen aldiz irekia",
+  "Zurückgesendet am": "Itzulia",
+  "Prüfprotokoll wird erstellt …": "Egiaztapen-erregistroa sortzen …",
+  "Unterschrieben zurück: {0}": "Sinatuta eta itzulita: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "erantsita doaz sinatutako dokumentua eta egiaztapen-erregistroa.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Sinadura edozein PDF programatan egiazta daiteke, doan pdfmy.de-n ere.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Itzulia – egiaztapen-erregistroarekin.",
+  "Nicht gesendet.": "Ez da bidali.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Erantsi deskargen karpetako bi fitxategiak.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Bi fitxategiak deskargen karpetan daude – erantsi itzazu posta-leihoan eta bidali.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ezin da hemen jatorrizko fitxategia gainidatzi (nabigatzailearen babesa edo irakurtzeko soilik) – aukeratu kokapen bat.",
+  "Zurücksenden": "Itzuli",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Itzuli sinatutako dokumentua igorleari egiaztapen-erregistroarekin – irekitze-orduarekin eta kontrol-baturarekin"
 }

@@ -5465,5 +5465,19 @@
   "Klage": "Hagi",
   "Links drehen": "Pööra vasakule",
   "Rechts drehen": "Pööra paremale",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Teata veast või soovist otse PDFMy-le – logiga, ilma teie dokumentideta"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Teata veast või soovist otse PDFMy-le – logiga, ilma teie dokumentideta",
+  "Prüfprotokoll zur Rücksendung": "Kontrolliprotokoll tagastamiseks",
+  "Erstmals in PDFMy geöffnet": "Esmakordselt avatud PDFMy-s",
+  "Zurückgesendet am": "Tagastatud",
+  "Prüfprotokoll wird erstellt …": "Kontrolliprotokolli koostatakse …",
+  "Unterschrieben zurück: {0}": "Allkirjastatud ja tagastatud: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "manuses on allkirjastatud dokument ja kontrolliprotokoll.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Allkirja saab kontrollida igas PDF-programmis, tasuta ka pdfmy.de-s.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Tagastatud – kontrolliprotokolliga.",
+  "Nicht gesendet.": "Ei saadetud.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Lisage palun mõlemad failid allalaadimiste kaustast.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Mõlemad failid on allalaadimiste kaustas – lisage need meiliaknas ja saatke.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Algfaili ei tohi siin üle kirjutada (brauseri kaitse või kirjutuskaitse) – valige asukoht.",
+  "Zurücksenden": "Saada tagasi",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Saada allkirjastatud dokument kontrolliprotokolliga saatjale tagasi – avamise aja ja kontrollsummaga"
 }

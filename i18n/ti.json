@@ -5384,5 +5384,19 @@
   "Klage": "ክሲ",
   "Links drehen": "ናብ ጸጋም ኣዙር",
   "Rechts drehen": "ናብ የማን ኣዙር",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "ጌጋ ወይ ድሌት ብቐጥታ ናብ PDFMy ሓብሩ – ምስ መዝገብ፣ ብዘይ ሰነዳትኩም"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "ጌጋ ወይ ድሌት ብቐጥታ ናብ PDFMy ሓብሩ – ምስ መዝገብ፣ ብዘይ ሰነዳትኩም",
+  "Prüfprotokoll zur Rücksendung": "ንምምላስ ናይ ምርግጋጽ መዝገብ",
+  "Erstmals in PDFMy geöffnet": "ቀዳማይ ግዜ ኣብ PDFMy ተኸፊቱ",
+  "Zurückgesendet am": "ተመሊሱ",
+  "Prüfprotokoll wird erstellt …": "ናይ ምርግጋጽ መዝገብ ይዳሎ ኣሎ …",
+  "Unterschrieben zurück: {0}": "ተፈሪሙ ተመሊሱ: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "እቲ ዝተፈረመ ሰነድን ናይ ምርግጋጽ መዝገብን ተተሓሒዞም ኣለው።",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "እቲ ፊርማ ኣብ ዝኾነ ናይ PDF ፕሮግራም ክረጋገጽ ይኽእል፣ ብነጻ እውን ኣብ pdfmy.de።",
+  "Zurückgesendet – mit Prüfprotokoll.": "ተመሊሱ – ምስ ናይ ምርግጋጽ መዝገብ።",
+  "Nicht gesendet.": "ኣይተላእከን።",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(በጃኹም ክልቲኦም ፋይላት ካብ ናይ ምውራድ ማህደር ኣተሓሕዙ።)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "ክልቲኦም ፋይላት ኣብ ናይ ምውራድ ማህደር ኣለው – ኣብ መስኮት ኢመይል ኣተሓሒዝኩም ስደዱ።",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "እቲ መበቆላዊ ፋይል ኣብዚ ክጽሓፍ ኣይፍቀድን (ሓለዋ ብራውዘር ወይ ንንባብ ጥራይ) – በጃኹም ቦታ ምረጹ።",
+  "Zurücksenden": "ምለስ",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "ነቲ ዝተፈረመ ሰነድ ምስ ናይ ምርግጋጽ መዝገብ ናብ ሰዳዲ ምለስ – ምስ ግዜ ምኽፋትን ቼክሰምን"
 }

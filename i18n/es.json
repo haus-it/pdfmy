@@ -5465,5 +5465,19 @@
   "Klage": "Demanda",
   "Links drehen": "Girar a la izquierda",
   "Rechts drehen": "Girar a la derecha",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar un error o una sugerencia directamente a PDFMy – con registro, sin sus documentos"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar un error o una sugerencia directamente a PDFMy – con registro, sin sus documentos",
+  "Prüfprotokoll zur Rücksendung": "Registro de verificación para la devolución",
+  "Erstmals in PDFMy geöffnet": "Abierto por primera vez en PDFMy",
+  "Zurückgesendet am": "Devuelto el",
+  "Prüfprotokoll wird erstellt …": "Creando el registro de verificación …",
+  "Unterschrieben zurück: {0}": "Firmado y devuelto: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "le adjunto el documento firmado y el registro de verificación.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "La firma se puede comprobar en cualquier programa PDF, también gratis en pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Devuelto – con registro de verificación.",
+  "Nicht gesendet.": "No enviado.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Adjunte los dos archivos de la carpeta de descargas.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Los dos archivos están en la carpeta de descargas: adjúntelos en la ventana del correo y envíelo.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Aquí no se puede sobrescribir el archivo original (protección del navegador o solo lectura): elija una ubicación.",
+  "Zurücksenden": "Devolver",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Devolver el documento firmado al remitente con un registro de verificación, con la hora de apertura y una suma de comprobación"
 }

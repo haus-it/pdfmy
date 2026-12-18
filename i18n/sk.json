@@ -5465,5 +5465,19 @@
   "Klage": "Žaloba",
   "Links drehen": "Otočiť doľava",
   "Rechts drehen": "Otočiť doprava",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Nahlásiť chybu alebo želanie priamo PDFMy – s protokolom, bez vašich dokumentov"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Nahlásiť chybu alebo želanie priamo PDFMy – s protokolom, bez vašich dokumentov",
+  "Prüfprotokoll zur Rücksendung": "Overovací protokol na vrátenie",
+  "Erstmals in PDFMy geöffnet": "Prvýkrát otvorené v PDFMy",
+  "Zurückgesendet am": "Vrátené",
+  "Prüfprotokoll wird erstellt …": "Vytvára sa overovací protokol …",
+  "Unterschrieben zurück: {0}": "Podpísané a vrátené: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "v prílohe posielam podpísaný dokument a overovací protokol.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Podpis sa dá overiť v ľubovoľnom programe na PDF, bezplatne aj na pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Vrátené – s overovacím protokolom.",
+  "Nicht gesendet.": "Neodoslané.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Priložte, prosím, oba súbory z priečinka Stiahnuté súbory.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Oba súbory sú v priečinku Stiahnuté súbory – priložte ich v okne e-mailu a odošlite.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Pôvodný súbor tu nemožno prepísať (ochrana prehliadača alebo iba na čítanie) – vyberte umiestnenie.",
+  "Zurücksenden": "Poslať späť",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Poslať podpísaný dokument späť odosielateľovi s overovacím protokolom – s časom otvorenia a kontrolným súčtom"
 }

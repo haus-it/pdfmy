@@ -5465,5 +5465,19 @@
   "Klage": "Ieškinys",
   "Links drehen": "Pasukti į kairę",
   "Rechts drehen": "Pasukti į dešinę",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Pranešti apie klaidą ar pageidavimą tiesiogiai PDFMy – su žurnalu, be jūsų dokumentų"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Pranešti apie klaidą ar pageidavimą tiesiogiai PDFMy – su žurnalu, be jūsų dokumentų",
+  "Prüfprotokoll zur Rücksendung": "Tikrinimo protokolas grąžinimui",
+  "Erstmals in PDFMy geöffnet": "Pirmą kartą atidaryta PDFMy",
+  "Zurückgesendet am": "Grąžinta",
+  "Prüfprotokoll wird erstellt …": "Kuriamas tikrinimo protokolas …",
+  "Unterschrieben zurück: {0}": "Pasirašyta ir grąžinta: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "pridedu pasirašytą dokumentą ir tikrinimo protokolą.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Parašą galima patikrinti bet kurioje PDF programoje, nemokamai ir pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Grąžinta – su tikrinimo protokolu.",
+  "Nicht gesendet.": "Neišsiųsta.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Pridėkite abu failus iš atsisiuntimų aplanko.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Abu failai yra atsisiuntimų aplanke – pridėkite juos el. laiško lange ir išsiųskite.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Čia originalaus failo perrašyti negalima (naršyklės apsauga arba tik skaityti) – pasirinkite vietą.",
+  "Zurücksenden": "Grąžinti",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Grąžinti pasirašytą dokumentą siuntėjui su tikrinimo protokolu – su atidarymo laiku ir kontroline suma"
 }

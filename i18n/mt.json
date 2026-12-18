@@ -5384,5 +5384,19 @@
   "Klage": "Kawża",
   "Links drehen": "Dawwar lejn ix-xellug",
   "Rechts drehen": "Dawwar lejn il-lemin",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Irrapporta żball jew suġġeriment direttament lil PDFMy – bil-log, mingħajr id-dokumenti tiegħek"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Irrapporta żball jew suġġeriment direttament lil PDFMy – bil-log, mingħajr id-dokumenti tiegħek",
+  "Prüfprotokoll zur Rücksendung": "Rekord ta' verifika għar-ritorn",
+  "Erstmals in PDFMy geöffnet": "Infetaħ l-ewwel darba f'PDFMy",
+  "Zurückgesendet am": "Mibgħut lura fl-",
+  "Prüfprotokoll wird erstellt …": "Qed jinħoloq ir-rekord ta' verifika …",
+  "Unterschrieben zurück: {0}": "Iffirmat u mibgħut lura: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "mehmuż id-dokument iffirmat u r-rekord ta' verifika.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Il-firma tista' tiġi vverifikata fi kwalunkwe programm tal-PDF, b'xejn ukoll fuq pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Mibgħut lura – b'rekord ta' verifika.",
+  "Nicht gesendet.": "Ma ntbagħatx.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Jekk jogħġbok waħħal iż-żewġ fajls mill-folder tad-Downloads.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Iż-żewġ fajls jinsabu fil-folder tad-Downloads – waħħalhom fit-tieqa tal-email u ibgħat.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Il-fajl oriġinali ma jistax jinkiteb fuqu hawn (protezzjoni tal-browser jew read-only) – agħżel post.",
+  "Zurücksenden": "Ibgħat lura",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ibgħat id-dokument iffirmat lura lill-mittent b'rekord ta' verifika – bil-ħin tal-ftuħ u checksum"
 }

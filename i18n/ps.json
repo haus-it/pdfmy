@@ -5384,5 +5384,19 @@
   "Klage": "دعوه",
   "Links drehen": "کیڼ لور ته څرخول",
   "Rechts drehen": "ښي لور ته څرخول",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "تېروتنه یا وړاندیز مستقیم PDFMy ته راپور کړئ – له لاګ سره، ستاسو له اسنادو پرته"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "تېروتنه یا وړاندیز مستقیم PDFMy ته راپور کړئ – له لاګ سره، ستاسو له اسنادو پرته",
+  "Prüfprotokoll zur Rücksendung": "د بیرته لېږلو لپاره د کتنې پروتوکول",
+  "Erstmals in PDFMy geöffnet": "لومړی ځل په PDFMy کې پرانیستل شو",
+  "Zurückgesendet am": "بیرته ولېږل شو په",
+  "Prüfprotokoll wird erstellt …": "د کتنې پروتوکول جوړېږي …",
+  "Unterschrieben zurück: {0}": "لاسلیک شوی او بیرته ولېږل شو: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "لاسلیک شوی سند او د کتنې پروتوکول ضمیمه دي.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "لاسلیک په هر PDF پروګرام کې کتل کیدی شي، وړیا په pdfmy.de کې هم.",
+  "Zurückgesendet – mit Prüfprotokoll.": "بیرته ولېږل شو – د کتنې پروتوکول سره.",
+  "Nicht gesendet.": "ونه لېږل شو.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(مهرباني وکړئ دواړه فایلونه د ډاونلوډ له فولډر څخه ضمیمه کړئ.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "دواړه فایلونه د ډاونلوډ په فولډر کې دي – د برېښنالیک په کړکۍ کې یې ضمیمه او ولېږئ.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "اصلي فایل دلته نشي بیا لیکل کیدی (د براوزر ساتنه یا یوازې د لوستلو لپاره) – مهرباني وکړئ ځای وټاکئ.",
+  "Zurücksenden": "بیرته لېږل",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "لاسلیک شوی سند د کتنې پروتوکول سره لېږونکي ته بیرته ولېږئ – د پرانیستلو وخت او چیکسم سره"
 }

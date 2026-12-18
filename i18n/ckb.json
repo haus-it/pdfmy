@@ -5384,5 +5384,19 @@
   "Klage": "سکاڵا",
   "Links drehen": "سووڕاندن بۆ چەپ",
   "Rechts drehen": "سووڕاندن بۆ ڕاست",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "هەڵە یان پێشنیار ڕاستەوخۆ بۆ PDFMy ڕابگەیەنە – لەگەڵ تۆمار، بێ بەڵگەنامەکانت"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "هەڵە یان پێشنیار ڕاستەوخۆ بۆ PDFMy ڕابگەیەنە – لەگەڵ تۆمار، بێ بەڵگەنامەکانت",
+  "Prüfprotokoll zur Rücksendung": "تۆماری پشکنین بۆ گەڕاندنەوە",
+  "Erstmals in PDFMy geöffnet": "یەکەم جار لە PDFMy کرایەوە",
+  "Zurückgesendet am": "گەڕێندرایەوە لە",
+  "Prüfprotokoll wird erstellt …": "تۆماری پشکنین دروست دەکرێت …",
+  "Unterschrieben zurück: {0}": "واژۆکرا و گەڕێندرایەوە: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "بەڵگەنامە واژۆکراوەکە و تۆماری پشکنین هاوپێچ کراون.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "واژۆکە لە هەر بەرنامەیەکی PDF دەپشکنرێت، بەخۆڕاییش لە pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "گەڕێندرایەوە – لەگەڵ تۆماری پشکنین.",
+  "Nicht gesendet.": "نەنێردرا.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(تکایە هەردوو فایلەکە لە بوخچەی داگرتنەکان هاوپێچ بکە.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "هەردوو فایلەکە لە بوخچەی داگرتنەکاندان – لە پەنجەرەی ئیمەیڵدا هاوپێچیان بکە و بینێرە.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "لێرە فایلە ڕەسەنەکە ناتوانرێت بنووسرێتەوە (پاراستنی وێبگەڕ یان تەنها خوێندنەوە) – تکایە شوێنێک هەڵبژێرە.",
+  "Zurücksenden": "گەڕاندنەوە",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "بەڵگەنامە واژۆکراوەکە بە تۆماری پشکنینەوە بۆ نێرەر بگەڕێنەوە – لەگەڵ کاتی کردنەوە و کۆی پشکنین"
 }

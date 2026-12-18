@@ -5465,5 +5465,19 @@
   "Klage": "Málshöfðun",
   "Links drehen": "Snúa til vinstri",
   "Rechts drehen": "Snúa til hægri",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Tilkynna villu eða ósk beint til PDFMy – með atvikaskrá, án skjalanna þinna"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Tilkynna villu eða ósk beint til PDFMy – með atvikaskrá, án skjalanna þinna",
+  "Prüfprotokoll zur Rücksendung": "Prófunarskýrsla fyrir endursendingu",
+  "Erstmals in PDFMy geöffnet": "Fyrst opnað í PDFMy",
+  "Zurückgesendet am": "Endursent",
+  "Prüfprotokoll wird erstellt …": "Býr til prófunarskýrslu …",
+  "Unterschrieben zurück: {0}": "Undirritað og endursent: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "meðfylgjandi er undirritaða skjalið og prófunarskýrslan.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Hægt er að sannreyna undirskriftina í hvaða PDF-forriti sem er, líka ókeypis á pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Endursent – með prófunarskýrslu.",
+  "Nicht gesendet.": "Ekki sent.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Vinsamlegast hengdu báðar skrárnar úr niðurhalsmöppunni við.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Báðar skrárnar eru í niðurhalsmöppunni – hengdu þær við í póstglugganum og sendu.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ekki má skrifa yfir upprunalegu skrána hér (vörn vafrans eða skrifvarin) – veldu staðsetningu.",
+  "Zurücksenden": "Senda til baka",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Senda undirritaða skjalið aftur til sendanda með prófunarskýrslu – með opnunartíma og gátsummu"
 }

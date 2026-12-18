@@ -5465,5 +5465,19 @@
   "Klage": "Demanda",
   "Links drehen": "Gira a l'esquerra",
   "Rechts drehen": "Gira a la dreta",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Informeu d'un error o suggeriment directament a PDFMy – amb registre, sense els vostres documents"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Informeu d'un error o suggeriment directament a PDFMy – amb registre, sense els vostres documents",
+  "Prüfprotokoll zur Rücksendung": "Registre de verificació per a la devolució",
+  "Erstmals in PDFMy geöffnet": "Obert per primera vegada a PDFMy",
+  "Zurückgesendet am": "Retornat el",
+  "Prüfprotokoll wird erstellt …": "S'està creant el registre de verificació …",
+  "Unterschrieben zurück: {0}": "Signat i retornat: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "us adjunto el document signat i el registre de verificació.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "La signatura es pot comprovar amb qualsevol programa PDF, també gratuïtament a pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Retornat – amb registre de verificació.",
+  "Nicht gesendet.": "No enviat.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Adjunteu els dos fitxers de la carpeta de baixades.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Els dos fitxers són a la carpeta de baixades – adjunteu-los a la finestra del correu i envieu.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Aquí no es pot sobreescriure el fitxer original (protecció del navegador o només lectura) – trieu una ubicació.",
+  "Zurücksenden": "Retornar",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Retornar el document signat al remitent amb un registre de verificació – amb el moment d'obertura i una suma de verificació"
 }

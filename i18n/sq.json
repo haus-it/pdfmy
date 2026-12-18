@@ -5465,5 +5465,19 @@
   "Klage": "Padi",
   "Links drehen": "Rrotullo majtas",
   "Rechts drehen": "Rrotullo djathtas",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Raportoni një gabim ose dëshirë drejtpërdrejt te PDFMy – me regjistër, pa dokumentet tuaja"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Raportoni një gabim ose dëshirë drejtpërdrejt te PDFMy – me regjistër, pa dokumentet tuaja",
+  "Prüfprotokoll zur Rücksendung": "Procesverbal verifikimi për kthimin",
+  "Erstmals in PDFMy geöffnet": "Hapur për herë të parë në PDFMy",
+  "Zurückgesendet am": "Kthyer më",
+  "Prüfprotokoll wird erstellt …": "Po krijohet procesverbali i verifikimit …",
+  "Unterschrieben zurück: {0}": "Nënshkruar dhe kthyer: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "bashkëngjitur gjeni dokumentin e nënshkruar dhe procesverbalin e verifikimit.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Nënshkrimi mund të verifikohet në çdo program PDF, falas edhe në pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Kthyer – me procesverbal verifikimi.",
+  "Nicht gesendet.": "Nuk u dërgua.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Ju lutemi bashkëngjitni të dy skedarët nga dosja e shkarkimeve.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Të dy skedarët janë në dosjen e shkarkimeve – bashkëngjitini në dritaren e email-it dhe dërgoni.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Skedari origjinal nuk mund të mbishkruhet këtu (mbrojtja e shfletuesit ose vetëm për lexim) – zgjidhni një vendndodhje.",
+  "Zurücksenden": "Kthe mbrapsht",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Kthejeni dokumentin e nënshkruar te dërguesi me procesverbal verifikimi – me kohën e hapjes dhe shumën e kontrollit"
 }

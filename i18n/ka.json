@@ -5416,5 +5416,19 @@
   "Klage": "სარჩელი",
   "Links drehen": "მარცხნივ მობრუნება",
   "Rechts drehen": "მარჯვნივ მობრუნება",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "შეცდომის ან სურვილის შეტყობინება პირდაპირ PDFMy-ს – ჟურნალით, თქვენი დოკუმენტების გარეშე"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "შეცდომის ან სურვილის შეტყობინება პირდაპირ PDFMy-ს – ჟურნალით, თქვენი დოკუმენტების გარეშე",
+  "Prüfprotokoll zur Rücksendung": "შემოწმების ოქმი დასაბრუნებლად",
+  "Erstmals in PDFMy geöffnet": "პირველად გაიხსნა PDFMy-ში",
+  "Zurückgesendet am": "დაბრუნდა",
+  "Prüfprotokoll wird erstellt …": "იქმნება შემოწმების ოქმი …",
+  "Unterschrieben zurück: {0}": "ხელმოწერილი და დაბრუნებული: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "თან ვურთავ ხელმოწერილ დოკუმენტს და შემოწმების ოქმს.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "ხელმოწერის შემოწმება შესაძლებელია ნებისმიერ PDF პროგრამაში, უფასოდ pdfmy.de-ზეც.",
+  "Zurückgesendet – mit Prüfprotokoll.": "დაბრუნდა – შემოწმების ოქმით.",
+  "Nicht gesendet.": "არ გაიგზავნა.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(გთხოვთ, დაურთოთ ორივე ფაილი ჩამოტვირთვების საქაღალდიდან.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "ორივე ფაილი ჩამოტვირთვების საქაღალდეშია – დაურთეთ ელფოსტის ფანჯარაში და გაგზავნეთ.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "აქ ორიგინალი ფაილის გადაწერა დაუშვებელია (ბრაუზერის დაცვა ან მხოლოდ წაკითხვადი) – აირჩიეთ ადგილი.",
+  "Zurücksenden": "დაბრუნება",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "ხელმოწერილი დოკუმენტის დაბრუნება გამგზავნისთვის შემოწმების ოქმით – გახსნის დროითა და საკონტროლო ჯამით"
 }

@@ -5465,5 +5465,19 @@
   "Klage": "Αγωγή",
   "Links drehen": "Περιστροφή αριστερά",
   "Rechts drehen": "Περιστροφή δεξιά",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Αναφέρετε σφάλμα ή πρόταση απευθείας στο PDFMy – με αρχείο καταγραφής, χωρίς τα έγγραφά σας"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Αναφέρετε σφάλμα ή πρόταση απευθείας στο PDFMy – με αρχείο καταγραφής, χωρίς τα έγγραφά σας",
+  "Prüfprotokoll zur Rücksendung": "Πρωτόκολλο ελέγχου για επιστροφή",
+  "Erstmals in PDFMy geöffnet": "Άνοιξε για πρώτη φορά στο PDFMy",
+  "Zurückgesendet am": "Επιστράφηκε στις",
+  "Prüfprotokoll wird erstellt …": "Δημιουργία πρωτοκόλλου ελέγχου …",
+  "Unterschrieben zurück: {0}": "Υπογράφηκε και επιστράφηκε: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "επισυνάπτω το υπογεγραμμένο έγγραφο και το πρωτόκολλο ελέγχου.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Η υπογραφή ελέγχεται σε κάθε πρόγραμμα PDF, δωρεάν και στο pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Επιστράφηκε – με πρωτόκολλο ελέγχου.",
+  "Nicht gesendet.": "Δεν στάλθηκε.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Επισυνάψτε τα δύο αρχεία από τον φάκελο Λήψεις.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Τα δύο αρχεία βρίσκονται στον φάκελο Λήψεις – επισυνάψτε τα στο παράθυρο email και στείλτε.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Το αρχικό αρχείο δεν επιτρέπεται να αντικατασταθεί εδώ (προστασία του προγράμματος περιήγησης ή μόνο για ανάγνωση) – επιλέξτε θέση.",
+  "Zurücksenden": "Επιστροφή",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Επιστροφή του υπογεγραμμένου εγγράφου στον αποστολέα με πρωτόκολλο ελέγχου – με χρόνο ανοίγματος και άθροισμα ελέγχου"
 }

@@ -5465,5 +5465,19 @@
   "Klage": "Ação judicial",
   "Links drehen": "Girar para a esquerda",
   "Rechts drehen": "Girar para a direita",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar um erro ou sugestão diretamente ao PDFMy – com registo, sem os seus documentos"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Comunicar um erro ou sugestão diretamente ao PDFMy – com registo, sem os seus documentos",
+  "Prüfprotokoll zur Rücksendung": "Protocolo de verificação para devolução",
+  "Erstmals in PDFMy geöffnet": "Aberto pela primeira vez no PDFMy",
+  "Zurückgesendet am": "Devolvido em",
+  "Prüfprotokoll wird erstellt …": "A criar o protocolo de verificação …",
+  "Unterschrieben zurück: {0}": "Assinado e devolvido: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "segue em anexo o documento assinado e o protocolo de verificação.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "A assinatura pode ser verificada em qualquer programa PDF, gratuitamente também em pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Devolvido – com protocolo de verificação.",
+  "Nicht gesendet.": "Não enviado.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Anexe os dois ficheiros da pasta Transferências.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Os dois ficheiros estão na pasta Transferências – anexe-os na janela do e-mail e envie.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "O ficheiro original não pode ser substituído aqui (proteção do navegador ou só de leitura) – escolha uma localização.",
+  "Zurücksenden": "Devolver",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Devolver o documento assinado ao remetente com protocolo de verificação – com a hora de abertura e soma de verificação"
 }

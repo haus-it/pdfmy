@@ -5167,6 +5167,8 @@ function renderSigBar() {
   if ($('#sigText').textContent !== t) $('#sigText').textContent = t;
   bar.hidden = false;
   $('#sigCosign').hidden = !!bad.length || !unchanged;
+  $('#sigSend').hidden = !!bad.length;   // nur gültig Signiertes zurücksenden
+  for (const d of sigDocs()) if (!d._sha) noteOpened(d).catch(() => {});   // Zeitpunkt des ersten Öffnens für das Rücksende-Protokoll
 }
 window.renderSigBar = renderSigBar;
 $('#sigMore').onclick = () => sigDetails();
@@ -5180,15 +5182,48 @@ $('#sigList').addEventListener('click', async e => {
   status(I18N.t(`Signierte Fassung von ${sigWho(r)} geöffnet – so sah das Dokument beim Unterschreiben aus.`));
 });
 // Prüfbericht der Signaturprüfung als PDF (S10, app-v388): Inhalt des Fensters mit Dateiname und Prüfzeitpunkt
-$('#sigReport').onclick = async () => {
+async function sigReportBytes(extra = [], titel = 'Prüfbericht Signaturprüfung') {
+  if (!$('#sigDlg').open) sigListRender();   // ohne offenes Fenster: Liste aktuell aufbauen (auch für das Rücksende-Protokoll)
   const docs = sigDocs(), when = I18N.fmtDateTime(new Date());
-  const md = [`# ${I18N.t('Prüfbericht Signaturprüfung')}`, '', `${I18N.t('Datei')}: ${docs.map(d => d.name || '').filter(Boolean).join(', ') || '–'}  `, `${I18N.t('Geprüft am')}: ${when} (PDFMy)`, '',
+  const md = [`# ${I18N.t(titel)}`, '', `${I18N.t('Datei')}: ${docs.map(d => d.name || '').filter(Boolean).join(', ') || '–'}  `, `${I18N.t('Geprüft am')}: ${when} (PDFMy)`, ...extra.map(x => x + '  '), '',
     ...[...$('#sigList').querySelectorAll('.sigcard')].flatMap(c => [`## ${c.querySelector('h4')?.textContent.trim() || ''}`, '', ...[...c.querySelectorAll(':scope > .hint, :scope > p')].map(x => x.textContent.trim()).filter(Boolean).map(t => t + '  '), '',
       ...[...c.querySelectorAll(':scope > ul > li')].map(li => '- ' + li.textContent.replace(/\s+/g, ' ').trim()), '']),
     '', `_${I18N.t('Die Prüfung lief vollständig auf diesem Gerät. Die rechtliche Bewertung im Einzelfall ersetzt sie nicht.')}_`].join('\n');
   const [fk, regular, bold, mono] = await Promise.all([loadFontkit(), asset('font', 'vendor/DejaVuSans.ttf'), asset('font:vendor/dejavu/DejaVuSans-Bold.ttf', 'vendor/dejavu/DejaVuSans-Bold.ttf'), asset('font:vendor/dejavu/DejaVuSansMono.ttf', 'vendor/dejavu/DejaVuSansMono.ttf')]);
-  const bytes = await TextPdf.build(PDFLib, { text: md, kind: 'md', title: I18N.t('Prüfbericht Signaturprüfung'), fonts: { fontkit: fk, regular, bold, mono } });
-  download(bytes, `${I18N.t('Prüfbericht Signatur')} ${new Date().toISOString().slice(0, 10)}.pdf`, 'application/pdf');
+  return TextPdf.build(PDFLib, { text: md, kind: 'md', title: I18N.t(titel), fonts: { fontkit: fk, regular, bold, mono } });
+}
+$('#sigReport').onclick = async () => download(await sigReportBytes(), `${I18N.t('Prüfbericht Signatur')} ${new Date().toISOString().slice(0, 10)}.pdf`, 'application/pdf');
+/* Zurücksenden mit Protokoll (app-v403): signierte Fassung + Prüfprotokoll mit Prüfsumme und dem Zeitpunkt, zu dem das Dokument auf
+   diesem Gerät zuerst in PDFMy geöffnet wurde. So sieht der Absender, wann es geöffnet und wann es unterschrieben wurde – ohne
+   Zählpixel oder Server (Leitplanke 3 „ohne Tracking“): Die Angabe kommt nur mit, weil der Empfänger selbst zurückschickt. */
+const OPENED_KEY = 'pdfmy.sigOpened';
+const hexSha = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+async function noteOpened(d) {
+  if (!d?.bytes) return null;
+  if (!d._sha) d._sha = await hexSha(d.bytes instanceof Uint8Array ? d.bytes : new Uint8Array(d.bytes));
+  let m = {}; try { m = JSON.parse(localStorage.getItem(OPENED_KEY) || '{}'); } catch { /* leer */ }
+  if (!m[d._sha]) { m[d._sha] = new Date().toISOString(); const k = Object.keys(m); if (k.length > 300) for (const x of k.sort((a, b) => m[a].localeCompare(m[b])).slice(0, k.length - 300)) delete m[x]; try { localStorage.setItem(OPENED_KEY, JSON.stringify(m)); } catch { /* voll */ } }
+  return new Date(m[d._sha]);
+}
+$('#sigSend').onclick = async () => {
+  const docs = sigDocs(), d = docs[docs.length - 1]; if (!d?.bytes) return;
+  const raw = d.bytes instanceof Uint8Array ? d.bytes : new Uint8Array(d.bytes);
+  const base = (d.name || 'Dokument').replace(/\.pdf$/i, ''), now = new Date();
+  const opened = await noteOpened(d), last = d.sigs[d.sigs.length - 1];
+  const extra = [`${I18N.t('Erstmals in PDFMy geöffnet')}: ${opened ? I18N.fmtDateTime(opened) : '–'}`, `${I18N.t('Zurückgesendet am')}: ${I18N.fmtDateTime(now)}`, 'SHA-256: ' + d._sha];
+  status(I18N.t('Prüfprotokoll wird erstellt …'));
+  const rep = await sigReportBytes(extra, 'Prüfprotokoll zur Rücksendung');
+  const files = [new File([raw], `${base}.pdf`, { type: 'application/pdf' }), new File([rep], `${I18N.t('Prüfprotokoll')} – ${base}.pdf`, { type: 'application/pdf' })];
+  const subject = I18N.t(`Unterschrieben zurück: ${base}`);
+  const body = [I18N.t('Guten Tag,'), '', I18N.t('anbei das unterschriebene Dokument und das Prüfprotokoll.'), '',
+    `${I18N.t('Erstmals in PDFMy geöffnet')}: ${opened ? I18N.fmtDateTime(opened) : '–'}`, `${I18N.t('Unterschrieben')}: ${sigWho(last)}${fmtWhen(last.time || last.m) ? ', ' + fmtWhen(last.time || last.m) : ''}`,
+    'SHA-256: ' + d._sha, '', I18N.t('Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.'), '', I18N.t('Viele Grüße')].join('\n');
+  let ok = false; try { ok = !!navigator.canShare?.({ files }); } catch { /* nein */ }
+  if (ok) { try { await navigator.share({ files, title: subject, text: body }); status(I18N.t('Zurückgesendet – mit Prüfprotokoll.')); return; } catch (e) { if (e?.name === 'AbortError') { status(I18N.t('Nicht gesendet.')); return; } } }
+  // ohne Teilen-Funktion: beide Dateien speichern und den Mailentwurf öffnen
+  download(raw, files[0].name, 'application/pdf'); download(rep, files[1].name, 'application/pdf');
+  const a = document.createElement('a'); a.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + '\n\n' + I18N.t('(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)'))}`; a.click();
+  status(I18N.t('Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.'));
 };
 /* Klick auf einen sichtbaren Signaturstempel auf der Seite → Details genau dieser Signatur (wie in Acrobat). Die Fläche liegt
    über dem Stempel, ist per Tastatur erreichbar und nennt Unterzeichner und Zustand. */
@@ -5207,6 +5242,12 @@ window.renderSigFields = (ov, p) => {
   }
 };
 function sigDetails(only, focusK = -1) {
+  sigListRender(only, focusK);
+  $('#sigDlg').showModal();
+  const fc = $('#sigList .sigcard.focus');   // vom Stempel aus geöffnet: diese Signatur zeigen und hervorheben
+  if (fc) { fc.scrollIntoView({ block: 'nearest' }); fc.focus(); } else $('#sigClose').focus();
+}
+function sigListRender(only, focusK = -1) {
   const yn = (ok, yes, no, mid) => ok === true ? `<span class="y">✓</span> ${yes}` : ok === false ? `<span class="n">✗</span> ${no}` : `<span class="m">?</span> ${mid || no}`;
   $('#sigList').innerHTML = sigDocs().flatMap(d => d.sigs.map((r, k) => `<div class="sigcard${d === only && k === focusK ? ' focus' : ''}" tabindex="-1"><h4>${esc(sigWho(r))}${d.sigs.length > 1 ? ` <small class="hint">(Signatur ${k + 1} von ${d.sigs.length})</small>` : ''}</h4>
     ${r.usageRights ? '<p class="hint"><b>Art:</b> Nutzungsrechte-Signatur – technische Freischaltung von Formularfunktionen durch den Hersteller der Erstellungssoftware, <b>keine Unterschrift einer Person</b>.</p>' : ''}
@@ -5225,9 +5266,6 @@ function sigDetails(only, focusK = -1) {
       ${r.ltv ? '<li><span class="y">✓</span> Langzeitprüfdaten (LTV) eingebettet – bleibt auch nach Ablauf des Zertifikats prüfbar</li>' : ''}
       ${r.problems.length ? `<li class="hint">${esc(r.problems.join(' · '))}</li>` : ''}
     </ul>${!r.wholeFile && r.end > 0 && d.bytes ? `<button type="button" class="linkbtn" data-sigrev="${state.docs.indexOf(d)}:${k}" title="${esc(I18N.t('Öffnet das Dokument genau so, wie es unterschrieben wurde – ohne spätere Änderungen und Signaturen'))}">${esc(I18N.t('Signierte Fassung anzeigen'))}</button>` : ''}</div>`)).join('');
-  $('#sigDlg').showModal();
-  const fc = $('#sigList .sigcard.focus');   // vom Stempel aus geöffnet: diese Signatur zeigen und hervorheben
-  if (fc) { fc.scrollIntoView({ block: 'nearest' }); fc.focus(); } else $('#sigClose').focus();
 }
 $('#sigClose').onclick = () => $('#sigDlg').close();
 // Mitunterzeichnen bzw. „Digital signieren …“ (Menü): Speichern-Dialog mit „Digital signieren“ und sichtbarem Stempel – bei schon

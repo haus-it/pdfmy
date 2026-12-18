@@ -5384,5 +5384,19 @@
   "Klage": "دعوا",
   "Links drehen": "چرخش به چپ",
   "Rechts drehen": "چرخش به راست",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "گزارش خطا یا پیشنهاد مستقیماً به PDFMy – با گزارش رویداد، بدون اسناد شما"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "گزارش خطا یا پیشنهاد مستقیماً به PDFMy – با گزارش رویداد، بدون اسناد شما",
+  "Prüfprotokoll zur Rücksendung": "گزارش بررسی برای بازگرداندن",
+  "Erstmals in PDFMy geöffnet": "نخستین بار در PDFMy باز شد",
+  "Zurückgesendet am": "بازگردانده شده در",
+  "Prüfprotokoll wird erstellt …": "در حال ساخت گزارش بررسی …",
+  "Unterschrieben zurück: {0}": "امضا شده و بازگردانده: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "سند امضاشده و گزارش بررسی پیوست است.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "امضا را می‌توان در هر برنامهٔ PDF بررسی کرد، رایگان نیز در pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "بازگردانده شد – همراه با گزارش بررسی.",
+  "Nicht gesendet.": "ارسال نشد.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(لطفاً هر دو فایل را از پوشهٔ دانلودها پیوست کنید.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "هر دو فایل در پوشهٔ دانلودها هستند – آن‌ها را در پنجرهٔ ایمیل پیوست و ارسال کنید.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "فایل اصلی اینجا قابل بازنویسی نیست (حفاظت مرورگر یا فقط‌خواندنی) – لطفاً محلی را انتخاب کنید.",
+  "Zurücksenden": "بازگرداندن",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "بازگرداندن سند امضاشده به فرستنده همراه با گزارش بررسی – با زمان باز شدن و چک‌سام"
 }

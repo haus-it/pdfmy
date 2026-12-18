@@ -5465,5 +5465,19 @@
   "Klage": "Caingean dlí",
   "Links drehen": "Rothlaigh ar chlé",
   "Rechts drehen": "Rothlaigh ar dheis",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Tuairiscigh earráid nó moladh go díreach do PDFMy – le loga, gan do dhoiciméid"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Tuairiscigh earráid nó moladh go díreach do PDFMy – le loga, gan do dhoiciméid",
+  "Prüfprotokoll zur Rücksendung": "Taifead seiceála don seoladh ar ais",
+  "Erstmals in PDFMy geöffnet": "Oscailte den chéad uair in PDFMy",
+  "Zurückgesendet am": "Seolta ar ais ar",
+  "Prüfprotokoll wird erstellt …": "Taifead seiceála á chruthú …",
+  "Unterschrieben zurück: {0}": "Sínithe agus seolta ar ais: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "faoi iamh tá an doiciméad sínithe agus an taifead seiceála.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Is féidir an síniú a sheiceáil in aon ríomhchlár PDF, saor in aisce freisin ar pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Seolta ar ais – le taifead seiceála.",
+  "Nicht gesendet.": "Níor seoladh.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Ceangail an dá chomhad ón bhfillteán Íoslódálacha, le do thoil.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Tá an dá chomhad san fhillteán Íoslódálacha – ceangail iad i bhfuinneog an ríomhphoist agus seol.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ní féidir an comhad bunaidh a fhorscríobh anseo (cosaint an bhrabhsálaí nó inléite amháin) – roghnaigh suíomh.",
+  "Zurücksenden": "Seol ar ais",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Seol an doiciméad sínithe ar ais chuig an seoltóir le taifead seiceála – le ham oscailte agus seiceálsuim"
 }

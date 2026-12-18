@@ -5384,5 +5384,19 @@
   "Klage": "Dacwad",
   "Links drehen": "U wareeji bidix",
   "Rechts drehen": "U wareeji midig",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Si toos ah ugu soo sheeg PDFMy cillad ama codsi – diiwaanka la socda, dukumentiyadaada la'aantood"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Si toos ah ugu soo sheeg PDFMy cillad ama codsi – diiwaanka la socda, dukumentiyadaada la'aantood",
+  "Prüfprotokoll zur Rücksendung": "Diiwaanka hubinta ee celinta",
+  "Erstmals in PDFMy geöffnet": "Markii ugu horreysay lagu furay PDFMy",
+  "Zurückgesendet am": "Dib loo celiyay",
+  "Prüfprotokoll wird erstellt …": "Diiwaanka hubinta waa la sameynayaa …",
+  "Unterschrieben zurück: {0}": "La saxiixay oo dib loo celiyay: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "waxaa ku lifaaqan dukumentiga la saxiixay iyo diiwaanka hubinta.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Saxiixa waxaa lagu hubin karaa barnaamij kasta oo PDF ah, bilaash sidoo kale pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Dib loo celiyay – iyadoo leh diiwaanka hubinta.",
+  "Nicht gesendet.": "Lama dirin.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Fadlan ku lifaaq labada fayl ee galka soo dejinta.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Labada fayl waxay ku jiraan galka soo dejinta – ku lifaaq daaqadda iimaylka oo dir.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Faylka asalka ah halkan laguma beddeli karo (ilaalinta browser-ka ama akhris kaliya) – fadlan dooro meel.",
+  "Zurücksenden": "Dib u dir",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Dukumentiga la saxiixay dib ugu dir diraha iyadoo leh diiwaanka hubinta – waqtiga furitaanka iyo wadarta hubinta"
 }

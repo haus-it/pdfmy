@@ -5465,5 +5465,19 @@
   "Klage": "Acțiune în instanță",
   "Links drehen": "Rotire la stânga",
   "Rechts drehen": "Rotire la dreapta",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Raportați o eroare sau o sugestie direct către PDFMy – cu jurnal, fără documentele dvs."
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Raportați o eroare sau o sugestie direct către PDFMy – cu jurnal, fără documentele dvs.",
+  "Prüfprotokoll zur Rücksendung": "Proces-verbal de verificare pentru returnare",
+  "Erstmals in PDFMy geöffnet": "Deschis prima dată în PDFMy",
+  "Zurückgesendet am": "Returnat la",
+  "Prüfprotokoll wird erstellt …": "Se creează procesul-verbal de verificare …",
+  "Unterschrieben zurück: {0}": "Semnat și returnat: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "atașat găsiți documentul semnat și procesul-verbal de verificare.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Semnătura poate fi verificată în orice program PDF, gratuit și pe pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Returnat – cu proces-verbal de verificare.",
+  "Nicht gesendet.": "Nu a fost trimis.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Atașați cele două fișiere din folderul Descărcări.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Cele două fișiere sunt în folderul Descărcări – atașați-le în fereastra e-mailului și trimiteți.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Fișierul original nu poate fi suprascris aici (protecția browserului sau doar citire) – alegeți o locație.",
+  "Zurücksenden": "Trimite înapoi",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Trimite documentul semnat înapoi expeditorului cu proces-verbal de verificare – cu ora deschiderii și sumă de control"
 }

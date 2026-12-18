@@ -5417,5 +5417,19 @@
   "Klage": "دعوى قضائية",
   "Links drehen": "تدوير لليسار",
   "Rechts drehen": "تدوير لليمين",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "أبلغ عن خطأ أو اقتراح مباشرة إلى PDFMy – مع السجل، ودون مستنداتك"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "أبلغ عن خطأ أو اقتراح مباشرة إلى PDFMy – مع السجل، ودون مستنداتك",
+  "Prüfprotokoll zur Rücksendung": "سجل التحقق للإرجاع",
+  "Erstmals in PDFMy geöffnet": "فُتح لأول مرة في PDFMy",
+  "Zurückgesendet am": "أُعيد في",
+  "Prüfprotokoll wird erstellt …": "جارٍ إنشاء سجل التحقق …",
+  "Unterschrieben zurück: {0}": "موقّع ومُعاد: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "مرفق المستند الموقّع وسجل التحقق.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "يمكن التحقق من التوقيع في أي برنامج PDF، ومجانًا أيضًا على pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "تمت الإعادة – مع سجل التحقق.",
+  "Nicht gesendet.": "لم يُرسل.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(يُرجى إرفاق الملفين من مجلد التنزيلات.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "الملفان موجودان في مجلد التنزيلات – أرفقهما في نافذة البريد وأرسل.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "لا يمكن الكتابة فوق الملف الأصلي هنا (حماية المتصفح أو للقراءة فقط) – يُرجى اختيار مكان الحفظ.",
+  "Zurücksenden": "إرجاع",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "إرجاع المستند الموقّع إلى المرسل مع سجل التحقق – مع وقت الفتح ومجموع التحقق"
 }

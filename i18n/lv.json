@@ -5465,5 +5465,19 @@
   "Klage": "Prasība tiesā",
   "Links drehen": "Pagriezt pa kreisi",
   "Rechts drehen": "Pagriezt pa labi",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Ziņot par kļūdu vai vēlmi tieši PDFMy – ar žurnālu, bez jūsu dokumentiem"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Ziņot par kļūdu vai vēlmi tieši PDFMy – ar žurnālu, bez jūsu dokumentiem",
+  "Prüfprotokoll zur Rücksendung": "Pārbaudes protokols atpakaļsūtīšanai",
+  "Erstmals in PDFMy geöffnet": "Pirmoreiz atvērts PDFMy",
+  "Zurückgesendet am": "Nosūtīts atpakaļ",
+  "Prüfprotokoll wird erstellt …": "Tiek veidots pārbaudes protokols …",
+  "Unterschrieben zurück: {0}": "Parakstīts un nosūtīts atpakaļ: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "pielikumā parakstītais dokuments un pārbaudes protokols.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Parakstu var pārbaudīt jebkurā PDF programmā, bez maksas arī pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Nosūtīts atpakaļ – ar pārbaudes protokolu.",
+  "Nicht gesendet.": "Nav nosūtīts.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Lūdzu, pievienojiet abus failus no lejupielāžu mapes.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Abi faili ir lejupielāžu mapē – pievienojiet tos e-pasta logā un nosūtiet.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Šeit sākotnējo failu nedrīkst pārrakstīt (pārlūka aizsardzība vai tikai lasāms) – izvēlieties vietu.",
+  "Zurücksenden": "Sūtīt atpakaļ",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Nosūtīt parakstīto dokumentu atpakaļ sūtītājam ar pārbaudes protokolu – ar atvēršanas laiku un kontrolsummu"
 }

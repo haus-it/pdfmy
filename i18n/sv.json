@@ -5465,5 +5465,19 @@
   "Klage": "Talan",
   "Links drehen": "Rotera åt vänster",
   "Rechts drehen": "Rotera åt höger",
-  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Rapportera ett fel eller önskemål direkt till PDFMy – med logg, utan dina dokument"
+  "Fehler oder Wunsch direkt an PDFMy melden – mit Protokoll, ohne Ihre Dokumente": "Rapportera ett fel eller önskemål direkt till PDFMy – med logg, utan dina dokument",
+  "Prüfprotokoll zur Rücksendung": "Kontrollprotokoll för retur",
+  "Erstmals in PDFMy geöffnet": "Först öppnad i PDFMy",
+  "Zurückgesendet am": "Returnerad",
+  "Prüfprotokoll wird erstellt …": "Skapar kontrollprotokoll …",
+  "Unterschrieben zurück: {0}": "Signerat och returnerat: {0}",
+  "anbei das unterschriebene Dokument und das Prüfprotokoll.": "bifogat finns det signerade dokumentet och kontrollprotokollet.",
+  "Die Signatur lässt sich in jedem PDF-Programm prüfen, kostenlos auch auf pdfmy.de.": "Signaturen kan kontrolleras i alla PDF-program, kostnadsfritt även på pdfmy.de.",
+  "Zurückgesendet – mit Prüfprotokoll.": "Returnerat – med kontrollprotokoll.",
+  "Nicht gesendet.": "Inte skickat.",
+  "(Bitte die beiden Dateien aus dem Download-Ordner anhängen.)": "(Bifoga de två filerna från mappen Hämtade filer.)",
+  "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "De två filerna ligger i mappen Hämtade filer – bifoga dem i e-postfönstret och skicka.",
+  "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Originalfilen får inte skrivas över här (webbläsarens skydd eller skrivskyddad) – välj en plats.",
+  "Zurücksenden": "Skicka tillbaka",
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Skicka tillbaka det signerade dokumentet till avsändaren med kontrollprotokoll – med tidpunkt för öppnande och kontrollsumma"
 }
