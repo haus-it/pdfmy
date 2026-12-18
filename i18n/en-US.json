@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "This is not a PDF file (the content doesn't match the .pdf extension).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "For attachments from Outlook: save the attachment first (right-click → “Save as”) and then open it in PDFMy.",
   "Als CSV": "As CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Table for Outlook (import), Google Contacts or Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Table for Outlook (import), Google Contacts or Excel",
+  "Angaben ausfüllen": "Fill in details",
+  "Gerät zurückgeben": "Hand back device",
+  "Schritt {0} von {1}:": "Step {0} of {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Initials on every page – common for contracts"
 }

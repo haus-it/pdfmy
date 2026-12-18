@@ -490,7 +490,7 @@ $('#btnSigReq').onclick = () => {
   $('#reqSerial').checked = !!cur?.serial; $('#reqList').value = cur?.serial ? cur.serial.map(s => `${s.name}; ${s.email}`).join('\n') : ''; reqSerialUi();
   // Mehr: Gültigkeit, Zugangscode, Zahlung (Empfänger und IBAN wie beim GiroCode-Stempel vorbelegt), Kalender
   const g = LS.get('qrGiro', {}) || {};
-  $('#reqExp').value = cur?.expires || ''; $('#reqAttach').value = cur?.attach || ''; $('#reqLock').checked = !!cur?.lock; $('#reqIcs').checked = cur ? reqWantIcs : true;
+  $('#reqExp').value = cur?.expires || ''; $('#reqAttach').value = cur?.attach || ''; $('#reqLock').checked = !!cur?.lock; $('#reqIcs').checked = cur ? reqWantIcs : true; $('#reqPara').checked = !!LS.get('reqPara', false);
   $('#reqPay').checked = !!cur?.pay; $('#reqPayAmt').value = cur?.pay?.amount != null ? SigReq.money(cur.pay.amount).replace(/\s*€$/, '') : '';
   $('#reqPayName').value = cur?.pay?.name || g.name || S.ownName || ''; $('#reqPayIban').value = cur?.pay ? SigReq.ibanFmt(cur.pay.iban) : g.iban || ''; $('#reqPayPurp').value = cur?.pay?.purpose || '';
   $('#reqPayBox').hidden = !$('#reqPay').checked; $('#reqMore').open = !!(cur?.expires || cur?.lock || cur?.pay);
@@ -587,7 +587,10 @@ $('#reqForm').onsubmit = ev => {
   if (serial) r.serial = serial;   // Felder werden für die erste Person gesetzt und für alle übernommen
   req = r; reqDraft = true; reqDoc = -1; reqFromMe = true; LS.set('reqMail', r.requester.email);
   $('#reqDlg').close();
+  const para = $('#reqPara').checked; LS.set('reqPara', para);
   reqSuggest().then(n => {
+    // Kürzel (Paraphe) auf jeder Seite (app-v405): je Person unten rechts, außer auf Seiten mit ihrer Unterschrift
+    if (para) { const pages = docPages(); for (const f of SigReq.paraphs(req.fields.map(f => ({ ...f, page: pages.indexOf(f.pg) })), pages.length, req.signers.length)) req.fields.push({ ...f, v: '', pg: pages[f.page] }); }
     reqArm = req.signers.findIndex((s, i) => !req.fields.some(f => f.s === i));
     renderReqBar(); renderAnns();
     if (tpl && req.fields.length) toast(`Felder aus der Vorlage „${tpl.name}“ übernommen – bitte prüfen, dann „Senden …“.`, 8000);
@@ -703,13 +706,15 @@ async function reqSignNow() {
       if (t === 'sign' && !mine.some(x => x.t === 'date')) await reqAutoDate(f, today);   // „Paderborn, ____“ über oder neben der Unterschrift
       continue;
     }
-    const text = t === 'date' ? today : t === 'name' ? req.signers[i].name : t === 'check' ? (f.v ? '✓' : '') : String(f.v || '').trim();
+    const text = t === 'date' ? (f.place && reqPlace() ? `${reqPlace()}, ${today}` : today) : t === 'name' ? req.signers[i].name : t === 'check' ? (f.v ? '✓' : '') : String(f.v || '').trim();
     if (t === 'date' || t === 'name') f.v = text;
     reqDrawText(f, text);
   }
   window.reqGuestSigs = null;
   reqSigned = true; state.dirty = true; reqGoto(mine[0]); renderAnns(); renderReqBar();
-  status(reqHere ? 'Unterschrift gesetzt. Jetzt „Fertig – Gerät zurückgeben“.' : 'Unterschrift gesetzt. Jetzt „Unterschrieben – weitersenden“.');
+  const done = reqHere ? 'Unterschrift gesetzt. Jetzt „Fertig – Gerät zurückgeben“.' : 'Unterschrift gesetzt. Jetzt „Unterschrieben – weitersenden“.';
+  status(done); toast(I18N.t(done), 7000);   // geführt (app-v405): nächster Schritt deutlich sichtbar
+  setTimeout(() => $('#reqBtns [data-rq="fwd"], #reqBtns [data-rq="herefin"]')?.focus(), 100);
 }
 // Unterschriftsbild bzw. Text in ein Feld setzen – beim Unterschreiben und beim Zusammenführen gleichzeitiger Unterschriften
 async function reqDrawSig(f, src) {
@@ -730,8 +735,23 @@ async function reqAutoDate(f, today) {
     .filter(s => !(req?.fields || []).some(o => o.pg === p && o.t === 'date' && Math.abs(o.x - s.x) < 0.05 && Math.abs(o.y + o.h - s.y - s.h) < 0.03))
     .sort((a, b) => Math.abs(gap(a)) - Math.abs(gap(b)))[0];
   if (!s) return;
-  const [, h] = SigReq.SIZE.date;
-  reqDrawText({ pg: p, t: 'date', x: s.x, y: Math.max(0, (s.line ? s.y + s.h * 0.9 : s.y + s.h) - h), w: s.w, h }, today);
+  const [, h] = SigReq.SIZE.date, at = o => Math.max(0, (o.line ? o.y + o.h * 0.9 : o.y + o.h) - h);
+  // eigenes Feld „Ort“ in derselben Zeile (app-v405): gespeicherten Ort dort einsetzen, sonst „Ort, Datum“ auf eine Linie
+  const pl = spots.find(o => o.kind === 'place' && Math.abs(o.y - s.y) < 0.02 && !spotDone(p, o));
+  if (pl && reqPlace()) reqDrawText({ pg: p, t: 'text', x: pl.x, y: at(pl), w: pl.w, h }, reqPlace());
+  reqDrawText({ pg: p, t: 'date', x: s.x, y: at(s), w: s.w, h }, s.place && !pl && reqPlace() ? `${reqPlace()}, ${today}` : today);
+}
+/* Ort für „Ort, Datum“ (app-v405): derselbe gespeicherte Ort wie beim Werkzeug „Unterschreiben“ (Einstellung „Ort“);
+   fehlt er, einmal fragen und merken – Abbrechen setzt nur das Datum. */
+let reqPlaceAsked = false;
+function reqPlace() {
+  let v = String(LS.get('signPlace', '') || '').trim();
+  if (!v && !reqPlaceAsked) {
+    reqPlaceAsked = true;
+    v = (prompt(I18N.t('Ort für Ihre Unterschriften (wird gespeichert):'), '') || '').trim().slice(0, 60);
+    if (v) LS.set('signPlace', v);
+  }
+  return v;
 }
 function reqDrawText(f, text) {
   if (!text) return;
@@ -823,7 +843,9 @@ window.reqAfterImport = docIdx => {
   reqBase = { pages: pages.slice(), rot: pages.map(p => p.rotation), ids: new Set(pages.flatMap(p => p.annots.map(a => a.id))) };   // Stand beim Öffnen
   renderReqBar(); renderAnns();
   const i = reqMine();
-  if (i >= 0) { const f = req.fields.find(x => x.s === i && x.pg); if (f) reqGoto(f); }
+  // Geführt (app-v405): direkt zum ersten Feld der Person springen – offene Angaben zuerst, Fokus ins Feld
+  if (i >= 0 && SigReq.open(req).includes(i)) setTimeout(() => { if (req && reqMine() === i && !reqSigned) reqNextField(); }, 250);
+  else if (i >= 0) { const f = req.fields.find(x => x.s === i && x.pg); if (f) reqGoto(f); }
   window.reqSeenPage(cur());
 };
 // „Gelesen“: jede Seite der empfangenen Fassung wurde angezeigt
@@ -1362,7 +1384,7 @@ async function reqHereStart() {
     await reqHereHash();
     req = SigReq.markHere(req, 0); reqDraft = false; reqArm = -1; reqSigned = false; reqSignedIds.clear();
     await reqJournal(req, { rel: '', sha: reqHash });
-    renderReqBar(); renderAnns(); const f = req.fields.find(x => x.s === 0 && x.pg); if (f) reqGoto(f);
+    renderReqBar(); renderAnns(); reqCursor = -1; reqNextField();   // geführt (app-v405): direkt ins erste Feld
     try { await document.documentElement.requestFullscreen?.(); } catch {}
     status(`Bitte das Gerät an ${req.signers[0].name} weitergeben.`);
   } catch (e) { console.error(e); reqHere = false; status(`Vor Ort nicht möglich: ${e.message}`); }
@@ -1383,7 +1405,7 @@ async function reqHereFinish() {
     if (j >= 0) {
       if (confirm(I18N.t(`${req.signers[i].name} hat unterschrieben. Unterschreibt ${req.signers[j].name} ebenfalls hier vor Ort?`))) {
         await reqHereHash(); req = SigReq.markHere(req, j); await reqJournal(req);
-        renderReqBar(); renderAnns(); const f = req.fields.find(x => x.s === j && x.pg); if (f) reqGoto(f);
+        renderReqBar(); renderAnns(); reqCursor = -1; reqNextField();   // geführt: nächste Person beginnt im ersten eigenen Feld
         return status(`Bitte das Gerät an ${req.signers[j].name} weitergeben.`);
       }
       // Rest per E-Mail: wie gewohnt weiter zur nächsten Person
@@ -1495,6 +1517,15 @@ function reqIam(k) {
   renderReqBar(); renderAnns(); const f = req.fields.find(x => x.s === k && x.pg); if (f) reqGoto(f);
   window.reqSeenPage?.(cur());
 }
+/* Schrittanzeige für die unterschreibende Person (app-v405): „Schritt 2 von 3: Unterschreiben · …“
+   Schritte: Angaben ausfüllen (nur wenn es Textfelder gibt) → Unterschreiben → Zurücksenden bzw. Gerät zurückgeben */
+function reqStepText(i) {
+  if (!req || i < 0) return '';
+  const need = req.fields.some(f => f.s === i && f.t === 'text' && f.pg), filled = !SigReq.missing(req, i).some(f => f.pg);
+  const steps = [...(need ? ['Angaben ausfüllen'] : []), 'Unterschreiben', reqHere ? 'Gerät zurückgeben' : 'Zurücksenden'];
+  const k = reqSigned ? steps.length : need && !filled ? 1 : steps.length - 1;
+  return I18N.t(`Schritt ${k} von ${steps.length}:`) + ' ' + I18N.t(steps[k - 1]) + ' · ';
+}
 function renderReqBar() {
   const bar = $('#reqBar'); bar.hidden = !req; if (!req) return;
   const n = req.signers.length, d = SigReq.doneCount(req), i = reqMine(), b = (id, t, cls = '') => `<button type="button" class="linkbtn${cls}" data-rq="${id}">${t}</button>`;
@@ -1511,7 +1542,7 @@ function renderReqBar() {
     btns = b('info', 'Übersicht');
   } else if (i >= 0 && reqHere) {
     // Vor Ort: großes, klares Feld für die Person am Gerät; zurück nur über „Fertig“ (mit PIN, falls gesetzt)
-    text = I18N.t(`Vor Ort: ${req.signers[i].name} unterschreibt auf diesem Gerät (${d} von ${n} unterschrieben)`);
+    text = reqStepText(i) + I18N.t(`Vor Ort: ${req.signers[i].name} unterschreibt auf diesem Gerät (${d} von ${n} unterschrieben)`);
     btns = (reqSigned ? b('herefin', 'Fertig – Gerät zurückgeben', ' strong') : (reqMyFields().length > 1 ? b('nextf', 'Nächstes Feld →') : '') + b('sign', 'Hier unterschreiben', ' strong')) + b('hereback', 'Abbrechen');
   } else if (i >= 0) {
     const parts = [`${req.requester.name || req.requester.email} bittet um Unterschrift: ${req.signers[i].name} ist dran (${d} von ${n} unterschrieben)`];
@@ -1525,8 +1556,9 @@ function renderReqBar() {
     if (SigReq.expired(req)) parts.push(`– abgelaufen am ${SigReq.day(req.expires)}: bitte beim Absender eine neue Anfrage anfordern`);
     const nAtt = req.signers[i].att?.length || 0;
     if (req.attach && !reqSigned) parts.push(nAtt ? `– beigefügt: ${nAtt === 1 ? '1 Anlage' : nAtt + ' Anlagen'}` : `– bitte beifügen: ${req.attach}`);
-    text = parts.map(p => I18N.t(p)).join(' ');   // jeden Teil für sich übersetzen
-    btns = (reqSigned ? b('fwd', SigReq.backToSender(SigReq.markSigned(req, i), i) ? 'Unterschrieben – zurücksenden' : 'Unterschrieben – weitersenden') : (reqExt ? b('ext', 'Als unterschrieben übernehmen …', ' strong') : '') + (reqMyFields().length > 1 ? b('nextf', 'Nächstes Feld →') : '') + b('sign', 'Hier unterschreiben')) + (reqSigned ? '' : b('att', req.signers[i].att?.length ? `Anlage beifügen (${req.signers[i].att.length}) …` : 'Anlage beifügen …', req.attach && !req.signers[i].att?.length ? ' strong' : '')) + b('info', 'Übersicht') + (req.via === 'messenger' && req.rt && req.signers[i].readAt && !reqConfirmed ? b('rconf', 'Lesebestätigung senden', ' strong') : '') + b('decline', 'Ablehnen …') + (reqSigned ? '' : b('deleg', 'Weitergeben …')) + (reqSigned || reqExt ? '' : b('ext', 'In anderem Programm unterschrieben …'));
+    text = reqStepText(i) + parts.map(p => I18N.t(p)).join(' ');   // jeden Teil für sich übersetzen
+    const ready = !SigReq.missing(req, i).some(f => f.pg);   // alle Angaben da → Unterschreiben ist der nächste Schritt
+    btns = (reqSigned ? b('fwd', SigReq.backToSender(SigReq.markSigned(req, i), i) ? 'Unterschrieben – zurücksenden' : 'Unterschrieben – weitersenden', ' strong') : (reqExt ? b('ext', 'Als unterschrieben übernehmen …', ' strong') : '') + (reqMyFields().length > 1 ? b('nextf', 'Nächstes Feld →') : '') + b('sign', 'Hier unterschreiben', ready && !reqExt ? ' strong' : '')) + (reqSigned ? '' : b('att', req.signers[i].att?.length ? `Anlage beifügen (${req.signers[i].att.length}) …` : 'Anlage beifügen …', req.attach && !req.signers[i].att?.length ? ' strong' : '')) + b('info', 'Übersicht') + (req.via === 'messenger' && req.rt && req.signers[i].readAt && !reqConfirmed ? b('rconf', 'Lesebestätigung senden', ' strong') : '') + b('decline', 'Ablehnen …') + (reqSigned ? '' : b('deleg', 'Weitergeben …')) + (reqSigned || reqExt ? '' : b('ext', 'In anderem Programm unterschrieben …'));
   } else if (SigReq.open(req).length && reqFromMe) {
     // Absender, gleichzeitige Stufe: Zwischenstand der zurückgekommenen Fassungen, Zusammenführen sobald alle da sind
     const o = SigReq.open(req), g = SigReq.stageOf(req, o[0]), mem = SigReq.members(req, g), nm = j => req.signers[j].name || req.signers[j].email;
@@ -4960,6 +4992,8 @@ const SPOT_SIGN = /(unterschrift|unterzeichne|signatur\b|signature|sign here|gez
 const SPOT_PLACE = /^(ort|place)\s*[:.]?$/i, SPOT_SIGN_START = /^(unterschrift|unterzeichne|signatur\b|signature|gez\.)/i;
 // Vorgedruckter Ort mit Komma vor der Linie („Paderborn, ________“): dort fehlt nur noch das Datum (app-v404)
 const SPOT_CITY = /^\p{Lu}[\p{L}. \-]{1,30},$/u;
+// „Ort, Datum“ in einer Beschriftung: Ort und Datum gehören auf dieselbe Linie (app-v405)
+const SPOT_ORT = /\b(ort|place)\b/i;
 async function spotsFor(p) {
   if (p.signSpots) return p.signSpots;
   let words = p.ocr?.words || p.nwords;
@@ -4992,8 +5026,9 @@ async function spotsFor(p) {
       const l = labels.filter(l => (near(l, sg) && l.x + l.w <= sg.x + 0.02) || (!l.city && Math.abs(l.y - (sg.y + sg.h)) < 0.035 && l.x < sg.x + sg.w && l.x + l.w > sg.x - 0.02) || (!l.city && Math.abs(sg.y - (l.y + l.h)) < 0.03 && l.x < sg.x + sg.w && l.x + l.w > sg.x - 0.02))
         .sort((a, b) => Math.abs(a.y - sg.y) - Math.abs(b.y - sg.y))[0];
       kind = l?.kind || null; if (l) l.used = true;
-    }
-    if (kind) spots.push({ kind, x: sg.x, y: sg.y, w: Math.min(sg.w, 0.45), h: sg.h, line: true });
+      if (l && kind === 'date' && !l.city && SPOT_ORT.test(l.clean)) sg.place = true;
+    } else if (kind === 'date' && SPOT_ORT.test(sg.before)) sg.place = true;
+    if (kind) spots.push({ kind, x: sg.x, y: sg.y, w: Math.min(sg.w, 0.45), h: sg.h, line: true, ...(sg.place ? { place: true } : {}) });
   }
   // Beschriftung ohne Linie (Linie ist oft gezeichnet, nicht Text): Platz direkt darüber – bis zur nächsten Beschriftung derselben Zeile
   for (const l of labels) {
@@ -5003,7 +5038,7 @@ async function spotsFor(p) {
     // Breite: bis zur nächsten Beschriftung derselben Zeile (so lang wie die gezeichnete Linie), sonst nach Art
     const next = labels.filter(o => o !== l && near(o, l) && o.x > l.x + 0.01).map(o => o.x - 0.015);
     const w = next.length ? Math.min(...next) - l.x : Math.min(1 - 0.02 - l.x, Math.max(Math.min(l.w, 0.45), l.kind === 'sign' ? 0.26 : 0.16));
-    spots.push({ kind: l.kind, x: l.x, y: Math.max(0.01, l.y - 0.006), w: Math.max(0.06, Math.min(w, 0.6)), h: 0.004, line: false });
+    spots.push({ kind: l.kind, x: l.x, y: Math.max(0.01, l.y - 0.006), w: Math.max(0.06, Math.min(w, 0.6)), h: 0.004, line: false, ...(l.kind === 'date' && SPOT_ORT.test(l.clean) ? { place: true } : {}) });
   }
   // Doppelte (gleiche Stelle) entfernen, von oben nach unten
   return p.signSpots = spots.filter((s, i) => !spots.some((o, j) => j < i && Math.abs(o.x - s.x) < 0.03 && Math.abs(o.y - s.y) < 0.02)).sort((a, b) => a.y - b.y || a.x - b.x);

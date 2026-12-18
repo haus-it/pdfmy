@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "دا PDF فایل نه دی (منځپانګه د ‎.pdf له تمدید سره سمون نه خوري).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "د Outlook ضمیمو لپاره: لومړی ضمیمه خوندي کړئ (ښي کلیک ← «خوندي کول په توګه») او بیا یې په PDFMy کې پرانیزئ.",
   "Als CSV": "د CSV په توګه",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "جدول د Outlook (راوړل)، Google اړیکو یا Excel لپاره"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "جدول د Outlook (راوړل)، Google اړیکو یا Excel لپاره",
+  "Angaben ausfüllen": "معلومات ډکول",
+  "Gerät zurückgeben": "وسیله بېرته ورکول",
+  "Schritt {0} von {1}:": "ګام {0} له {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "په هر مخ کې لنډ لاسلیک – په تړونونو کې عام دی"
 }

@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Това не е PDF файл (съдържанието не отговаря на разширението .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "За прикачени файлове от Outlook: първо запазете прикачения файл (десен бутон → „Запиши като“), след това го отворете в PDFMy.",
   "Als CSV": "Като CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Таблица за Outlook (импорт), Google Контакти или Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Таблица за Outlook (импорт), Google Контакти или Excel",
+  "Angaben ausfüllen": "Попълване на данни",
+  "Gerät zurückgeben": "Връщане на устройството",
+  "Schritt {0} von {1}:": "Стъпка {0} от {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Инициали на всяка страница – обичайно за договори"
 }

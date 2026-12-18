@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "To nie jest plik PDF (zawartość nie pasuje do rozszerzenia .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Załączniki z Outlooka: najpierw zapisz załącznik (prawy przycisk → „Zapisz jako”), a potem otwórz go w PDFMy.",
   "Als CSV": "Jako CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabela dla Outlooka (import), Kontaktów Google lub Excela"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabela dla Outlooka (import), Kontaktów Google lub Excela",
+  "Angaben ausfüllen": "Uzupełnij dane",
+  "Gerät zurückgeben": "Oddaj urządzenie",
+  "Schritt {0} von {1}:": "Krok {0} z {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Parafa na każdej stronie – typowe przy umowach"
 }

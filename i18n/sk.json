@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Toto nie je súbor PDF (obsah nezodpovedá prípone .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Pri prílohách z Outlooku: prílohu najprv uložte (pravé tlačidlo → „Uložiť ako“) a potom ju otvorte v PDFMy.",
   "Als CSV": "Ako CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabuľka pre Outlook (import), Kontakty Google alebo Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabuľka pre Outlook (import), Kontakty Google alebo Excel",
+  "Angaben ausfüllen": "Vyplniť údaje",
+  "Gerät zurückgeben": "Vrátiť zariadenie",
+  "Schritt {0} von {1}:": "Krok {0} z {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Parafa na každej strane – pri zmluvách bežné"
 }

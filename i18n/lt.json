@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Tai ne PDF failas (turinys neatitinka plėtinio .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "„Outlook“ priedams: pirmiausia išsaugokite priedą (dešinysis spustelėjimas → „Įrašyti kaip“), tada atidarykite jį PDFMy.",
   "Als CSV": "Kaip CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Lentelė „Outlook“ (importui), „Google“ kontaktams arba „Excel“"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Lentelė „Outlook“ (importui), „Google“ kontaktams arba „Excel“",
+  "Angaben ausfüllen": "Užpildyti duomenis",
+  "Gerät zurückgeben": "Grąžinti įrenginį",
+  "Schritt {0} von {1}:": "{0} žingsnis iš {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Inicialai kiekviename puslapyje – įprasta sutartyse"
 }

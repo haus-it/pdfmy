@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ní comhad PDF é seo (ní hionann an t-ábhar agus an iarmhír .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Le haghaidh ceangaltán ó Outlook: sábháil an ceangaltán ar dtús (deaschliceáil → \"Sábháil mar\") agus ansin oscail in PDFMy é.",
   "Als CSV": "Mar CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tábla le haghaidh Outlook (iompórtáil), Google Contacts nó Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tábla le haghaidh Outlook (iompórtáil), Google Contacts nó Excel",
+  "Angaben ausfüllen": "Líon isteach sonraí",
+  "Gerät zurückgeben": "Tabhair an gléas ar ais",
+  "Schritt {0} von {1}:": "Céim {0} as {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Ceannlitreacha ar gach leathanach – coitianta i gconarthaí"
 }

@@ -5435,5 +5435,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "ეს არ არის PDF ფაილი (შიგთავსი არ შეესაბამება .pdf გაფართოებას).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook-ის დანართებისთვის: ჯერ შეინახეთ დანართი (მარჯვენა ღილაკი → „შენახვა როგორც“), შემდეგ გახსენით PDFMy-ში.",
   "Als CSV": "CSV-ად",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "ცხრილი Outlook-ისთვის (იმპორტი), Google კონტაქტებისთვის ან Excel-ისთვის"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "ცხრილი Outlook-ისთვის (იმპორტი), Google კონტაქტებისთვის ან Excel-ისთვის",
+  "Angaben ausfüllen": "მონაცემების შევსება",
+  "Gerät zurückgeben": "მოწყობილობის დაბრუნება",
+  "Schritt {0} von {1}:": "ნაბიჯი {0} / {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "ინიციალები ყველა გვერდზე – ხელშეკრულებებში ჩვეულებრივია"
 }

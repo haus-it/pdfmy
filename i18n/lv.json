@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Šis nav PDF fails (saturs neatbilst paplašinājumam .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook pielikumiem: vispirms saglabājiet pielikumu (labā poga → “Saglabāt kā”) un tad atveriet to PDFMy.",
   "Als CSV": "Kā CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabula Outlook (importam), Google kontaktiem vai Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabula Outlook (importam), Google kontaktiem vai Excel",
+  "Angaben ausfüllen": "Aizpildīt datus",
+  "Gerät zurückgeben": "Atdot ierīci",
+  "Schritt {0} von {1}:": "{0}. solis no {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Iniciāļi katrā lappusē – ierasts līgumos"
 }

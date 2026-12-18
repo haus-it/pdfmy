@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Dan mhuwiex fajl PDF (il-kontenut ma jaqbilx mal-estensjoni .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Għal annessi minn Outlook: l-ewwel issejvja l-anness (klikk tal-lemin → \"Issejvja bħala\") u mbagħad iftħu f'PDFMy.",
   "Als CSV": "Bħala CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabella għal Outlook (importazzjoni), Google Contacts jew Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabella għal Outlook (importazzjoni), Google Contacts jew Excel",
+  "Angaben ausfüllen": "Imla d-dettalji",
+  "Gerät zurückgeben": "Irritorna l-apparat",
+  "Schritt {0} von {1}:": "Pass {0} minn {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Inizjali fuq kull paġna – komuni fil-kuntratti"
 }

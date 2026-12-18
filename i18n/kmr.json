@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ev ne pelê PDF e (naverok bi paşgira .pdf re li hev nayê).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Ji bo pêvekên ji Outlook: pêşî pêvekê tomar bike (klîka rast → „Tomar bike wek“) û paşê di PDFMy de veke.",
   "Als CSV": "Wek CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tablo ji bo Outlook (anîn), Têkiliyên Google an Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tablo ji bo Outlook (anîn), Têkiliyên Google an Excel",
+  "Angaben ausfüllen": "Agahiyan dagire",
+  "Gerät zurückgeben": "Amûrê vegerîne",
+  "Schritt {0} von {1}:": "Gav {0} ji {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Paraf li ser her rûpelî – di peymanan de asayî ye"
 }

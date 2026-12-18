@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "See ei ole PDF-fail (sisu ei vasta laiendile .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlooki manuste puhul: salvestage manus kõigepealt (paremklõps → „Salvesta nimega“) ja avage see siis PDFMy-s.",
   "Als CSV": "CSV-na",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel Outlooki (import), Google'i kontaktide või Exceli jaoks"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel Outlooki (import), Google'i kontaktide või Exceli jaoks",
+  "Angaben ausfüllen": "Täida andmed",
+  "Gerät zurückgeben": "Tagasta seade",
+  "Schritt {0} von {1}:": "Samm {0}/{1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Initsiaalid igal lehel – lepingute puhul tavaline"
 }

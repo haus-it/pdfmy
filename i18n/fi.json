@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Tämä ei ole PDF-tiedosto (sisältö ei vastaa .pdf-päätettä).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlookin liitteet: tallenna liite ensin (hiiren oikea painike → ”Tallenna nimellä”) ja avaa se sitten PDFMy:ssä.",
   "Als CSV": "CSV:nä",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taulukko Outlookiin (tuonti), Google-yhteystietoihin tai Exceliin"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taulukko Outlookiin (tuonti), Google-yhteystietoihin tai Exceliin",
+  "Angaben ausfüllen": "Täytä tiedot",
+  "Gerät zurückgeben": "Palauta laite",
+  "Schritt {0} von {1}:": "Vaihe {0}/{1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Nimikirjaimet joka sivulle – tavallista sopimuksissa"
 }

@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Dit is geen pdf-bestand (de inhoud past niet bij de extensie .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Bij bijlagen uit Outlook: sla de bijlage eerst op (rechtsklik → ‘Opslaan als’) en open hem daarna in PDFMy.",
   "Als CSV": "Als CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel voor Outlook (importeren), Google Contacten of Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel voor Outlook (importeren), Google Contacten of Excel",
+  "Angaben ausfüllen": "Gegevens invullen",
+  "Gerät zurückgeben": "Apparaat teruggeven",
+  "Schritt {0} von {1}:": "Stap {0} van {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Paraaf op elke pagina – gebruikelijk bij contracten"
 }

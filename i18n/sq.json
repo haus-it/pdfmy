@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ky nuk është skedar PDF (përmbajtja nuk përputhet me prapashtesën .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Për bashkëngjitjet nga Outlook: ruani fillimisht bashkëngjitjen (klikim i djathtë → „Ruaj si“) dhe pastaj hapeni në PDFMy.",
   "Als CSV": "Si CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabelë për Outlook (importim), Google Contacts ose Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabelë për Outlook (importim), Google Contacts ose Excel",
+  "Angaben ausfüllen": "Plotëso të dhënat",
+  "Gerät zurückgeben": "Kthe pajisjen",
+  "Schritt {0} von {1}:": "Hapi {0} nga {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Inicialet në çdo faqe – e zakonshme te kontratat"
 }

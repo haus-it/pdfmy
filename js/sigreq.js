@@ -488,7 +488,7 @@
       // nur neben einer Unterschrift derselben Seite – oder in derselben Spalte darüber („Paderborn, ____“ über der Unterschriftslinie, app-v404)
       const above = near && near.x < s.x + (s.w || 0.1) + 0.03 && near.x + near.w > s.x - 0.03 && near.y - (s.y + s.h) > -0.01 && near.y - (s.y + s.h) < 0.16;
       if (!near || (Math.abs(near.y + near.h - s.y - s.h) > 0.08 && !above)) continue;
-      const [w, h] = SIZE.date; out.push({ page: s.page, s: near.s, t: 'date', x: s.x, y: Math.max(0, s.y + s.h - h), w: Math.max(w, Math.min(0.25, s.w || w)), h });
+      const [w, h] = SIZE.date; out.push({ page: s.page, s: near.s, t: 'date', x: s.x, y: Math.max(0, s.y + s.h - h), w: Math.max(w, Math.min(0.25, s.w || w)), h, ...(s.place ? { place: true } : {}) });   // „Ort, Datum“: Ort mit einsetzen
     }
     return out;
   }
@@ -547,6 +547,17 @@
   }
   async function verifyRead(rt, p) { return !!(rt && p) && await readMac(rt, p.id, p.i, p.t, p.name) === p.mac; }
 
-  const api = { invalid, fmtOf, fmtHint, cleanOpts, ibanOk, templateFile, parseTemplate, checkHash, checkUrl, parseCheck, mailLang, langOk, stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
+  /* Kürzel (Paraphe) auf jeder Seite (app-v405): je Person ein Kürzelfeld unten rechts, nebeneinander;
+     Seiten, auf denen die Person schon unterschreibt oder ein Kürzel hat, bleiben frei */
+  function paraphs(fields, pages, n) {
+    const [w, h] = SIZE.initials, out = [];
+    for (let pg = 0; pg < pages; pg++) for (let k = 0; k < n; k++) {
+      if ((fields || []).some(f => f.page === pg && f.s === k && (f.t === 'sign' || f.t === 'initials' || !f.t))) continue;
+      out.push({ page: pg, s: k, t: 'initials', x: Math.max(0.02, 1 - 0.04 - (n - k) * (w + 0.01)), y: 0.9, w, h });
+    }
+    return out;
+  }
+
+  const api = { paraphs, invalid, fmtOf, fmtHint, cleanOpts, ibanOk, templateFile, parseTemplate, checkHash, checkUrl, parseCheck, mailLang, langOk, stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.SigReq = api;
 })(typeof self !== 'undefined' ? self : globalThis);

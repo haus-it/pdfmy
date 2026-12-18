@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Bu bir PDF dosyası değil (içerik .pdf uzantısıyla uyuşmuyor).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook ekleri için: eki önce kaydedin (sağ tık → \"Farklı kaydet\"), ardından PDFMy'de açın.",
   "Als CSV": "CSV olarak",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Outlook (içe aktarma), Google Kişiler veya Excel için tablo"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Outlook (içe aktarma), Google Kişiler veya Excel için tablo",
+  "Angaben ausfüllen": "Bilgileri doldur",
+  "Gerät zurückgeben": "Cihazı geri ver",
+  "Schritt {0} von {1}:": "Adım {0}/{1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Her sayfada paraf – sözleşmelerde olağan"
 }

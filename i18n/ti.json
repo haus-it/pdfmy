@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "እዚ ፋይል PDF ኣይኮነን (ትሕዝቶኡ ምስ ቅጥያ .pdf ኣይሰማማዕን)።",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "ካብ Outlook ንዝመጹ ተተሓሒዞም: ቅድም ነቲ ተተሓሒዙ ዘሎ ዓቅቡ (የማናይ ጠውቕ → \"ዓቅብ ከም\") ድሕሪኡ ኣብ PDFMy ክፈትዎ።",
   "Als CSV": "ከም CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "ሰንጠረዥ ን Outlook (ምእታው)፣ Google Contacts ወይ Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "ሰንጠረዥ ን Outlook (ምእታው)፣ Google Contacts ወይ Excel",
+  "Angaben ausfüllen": "ዝርዝራት ምልኣት",
+  "Gerät zurückgeben": "መሳርሒ ምምላስ",
+  "Schritt {0} von {1}:": "ስጉምቲ {0} ካብ {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "ፊደላት ስም ኣብ ነፍሲ ወከፍ ገጽ – ኣብ ውዕላት ልሙድ"
 }

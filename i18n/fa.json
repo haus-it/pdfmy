@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "این فایل PDF نیست (محتوا با پسوند ‎.pdf مطابقت ندارد).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "برای پیوست‌های Outlook: ابتدا پیوست را ذخیره کنید (کلیک راست ← «ذخیره به‌عنوان») و سپس آن را در PDFMy باز کنید.",
   "Als CSV": "به‌صورت CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "جدول برای Outlook (وارد کردن)، مخاطبین Google یا Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "جدول برای Outlook (وارد کردن)، مخاطبین Google یا Excel",
+  "Angaben ausfüllen": "پر کردن اطلاعات",
+  "Gerät zurückgeben": "بازگرداندن دستگاه",
+  "Schritt {0} von {1}:": "مرحله {0} از {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "پاراف در هر صفحه – در قراردادها رایج است"
 }

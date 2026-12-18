@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Questo non è un file PDF (il contenuto non corrisponde all'estensione .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Per gli allegati di Outlook: salva prima l'allegato (clic destro → «Salva con nome») e poi aprilo in PDFMy.",
   "Als CSV": "Come CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabella per Outlook (importazione), Contatti Google o Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabella per Outlook (importazione), Contatti Google o Excel",
+  "Angaben ausfüllen": "Compilare i dati",
+  "Gerät zurückgeben": "Restituire il dispositivo",
+  "Schritt {0} von {1}:": "Passo {0} di {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Sigla su ogni pagina – consueto nei contratti"
 }

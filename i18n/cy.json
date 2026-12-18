@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Nid ffeil PDF yw hon (nid yw'r cynnwys yn cyfateb i'r estyniad .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Ar gyfer atodiadau o Outlook: cadwch yr atodiad yn gyntaf (de-glicio → \"Cadw fel\") ac yna ei agor yn PDFMy.",
   "Als CSV": "Fel CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabl ar gyfer Outlook (mewnforio), Google Contacts neu Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabl ar gyfer Outlook (mewnforio), Google Contacts neu Excel",
+  "Angaben ausfüllen": "Llenwi manylion",
+  "Gerät zurückgeben": "Rhoi'r ddyfais yn ôl",
+  "Schritt {0} von {1}:": "Cam {0} o {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Llythrennau blaen ar bob tudalen – arferol ar gyfer contractau"
 }

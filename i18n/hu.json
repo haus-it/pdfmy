@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ez nem PDF-fájl (a tartalom nem egyezik a .pdf kiterjesztéssel).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook-mellékleteknél: előbb mentse a mellékletet (jobb gomb → „Mentés másként”), majd nyissa meg a PDFMy-ban.",
   "Als CSV": "CSV-ként",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Táblázat Outlookhoz (importálás), Google Névjegyekhez vagy Excelhez"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Táblázat Outlookhoz (importálás), Google Névjegyekhez vagy Excelhez",
+  "Angaben ausfüllen": "Adatok kitöltése",
+  "Gerät zurückgeben": "Eszköz visszaadása",
+  "Schritt {0} von {1}:": "{0}/{1}. lépés:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Kézjegy minden oldalon – szerződéseknél szokásos"
 }

@@ -5402,5 +5402,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Hau ez da PDF fitxategi bat (edukia ez dator bat .pdf luzapenarekin).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook-eko eranskinetarako: gorde lehenik eranskina (eskuineko botoia → «Gorde honela») eta ireki gero PDFMy-n.",
   "Als CSV": "CSV gisa",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taula Outlook-erako (inportazioa), Google Kontaktuetarako edo Excel-erako"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taula Outlook-erako (inportazioa), Google Kontaktuetarako edo Excel-erako",
+  "Angaben ausfüllen": "Datuak bete",
+  "Gerät zurückgeben": "Gailua itzuli",
+  "Schritt {0} von {1}:": "{0}/{1}. urratsa:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Inizialak orrialde guztietan – ohikoa kontratuetan"
 }

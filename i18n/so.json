@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Kani maaha fayl PDF ah (waxa ku jira kuma habboona dhammaadka .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Lifaaqyada Outlook: marka hore kaydi lifaaqa (guji midig → \"U kaydi sida\") kadibna ku fur PDFMy.",
   "Als CSV": "Sida CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Shax loogu talagalay Outlook (soo gelin), Google Contacts ama Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Shax loogu talagalay Outlook (soo gelin), Google Contacts ama Excel",
+  "Angaben ausfüllen": "Buuxi faahfaahinta",
+  "Gerät zurückgeben": "Celi qalabka",
+  "Schritt {0} von {1}:": "Tallaabada {0} ee {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Xarfaha bilowga bog kasta – caadi ku ah heshiisyada"
 }

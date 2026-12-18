@@ -5403,5 +5403,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ovo nije PDF datoteka (sadržaj ne odgovara ekstenziji .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Za priloge iz Outlooka: prvo sačuvajte prilog (desni klik → „Sačuvaj kao“), zatim ga otvorite u PDFMy.",
   "Als CSV": "Kao CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabela za Outlook (uvoz), Google kontakte ili Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabela za Outlook (uvoz), Google kontakte ili Excel",
+  "Angaben ausfüllen": "Popuniti podatke",
+  "Gerät zurückgeben": "Vratiti uređaj",
+  "Schritt {0} von {1}:": "Korak {0} od {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Inicijali na svakoj stranici – uobičajeno kod ugovora"
 }

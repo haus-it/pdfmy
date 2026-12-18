@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Dette er ikke en PDF-fil (indholdet passer ikke til endelsen .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Ved vedhæftede filer fra Outlook: gem først den vedhæftede fil (højreklik → \"Gem som\"), og åbn den derefter i PDFMy.",
   "Als CSV": "Som CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel til Outlook (import), Google Kontakter eller Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel til Outlook (import), Google Kontakter eller Excel",
+  "Angaben ausfüllen": "Udfyld oplysninger",
+  "Gerät zurückgeben": "Giv enheden tilbage",
+  "Schritt {0} von {1}:": "Trin {0} af {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Initialer på hver side – almindeligt ved kontrakter"
 }

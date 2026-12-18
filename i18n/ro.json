@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Acesta nu este un fișier PDF (conținutul nu corespunde extensiei .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Pentru atașamente din Outlook: salvați mai întâi atașamentul (clic dreapta → „Salvare ca”), apoi deschideți-l în PDFMy.",
   "Als CSV": "Ca CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel pentru Outlook (import), Google Contacts sau Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel pentru Outlook (import), Google Contacts sau Excel",
+  "Angaben ausfüllen": "Completați datele",
+  "Gerät zurückgeben": "Returnați dispozitivul",
+  "Schritt {0} von {1}:": "Pasul {0} din {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Inițiale pe fiecare pagină – obișnuit la contracte"
 }

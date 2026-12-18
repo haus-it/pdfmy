@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Això no és un fitxer PDF (el contingut no coincideix amb l'extensió .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Per als adjunts d'Outlook: deseu primer l'adjunt (botó dret → «Desa com a») i després obriu-lo a PDFMy.",
   "Als CSV": "Com a CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taula per a Outlook (importació), Contactes de Google o Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taula per a Outlook (importació), Contactes de Google o Excel",
+  "Angaben ausfüllen": "Omplir les dades",
+  "Gerät zurückgeben": "Retornar el dispositiu",
+  "Schritt {0} von {1}:": "Pas {0} de {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Inicials a cada pàgina – habitual en contractes"
 }

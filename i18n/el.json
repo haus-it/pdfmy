@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Αυτό δεν είναι αρχείο PDF (το περιεχόμενο δεν ταιριάζει με την επέκταση .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Για συνημμένα από το Outlook: αποθηκεύστε πρώτα το συνημμένο (δεξί κλικ → «Αποθήκευση ως») και μετά ανοίξτε το στο PDFMy.",
   "Als CSV": "Ως CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Πίνακας για Outlook (εισαγωγή), Επαφές Google ή Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Πίνακας για Outlook (εισαγωγή), Επαφές Google ή Excel",
+  "Angaben ausfüllen": "Συμπλήρωση στοιχείων",
+  "Gerät zurückgeben": "Επιστροφή συσκευής",
+  "Schritt {0} von {1}:": "Βήμα {0} από {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Μονογραφή σε κάθε σελίδα – συνηθισμένο στα συμβόλαια"
 }

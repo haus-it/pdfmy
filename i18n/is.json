@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Þetta er ekki PDF-skrá (innihaldið passar ekki við endinguna .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Fyrir viðhengi úr Outlook: vistaðu viðhengið fyrst (hægrismella → „Vista sem“) og opnaðu það svo í PDFMy.",
   "Als CSV": "Sem CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tafla fyrir Outlook (innflutningur), Google Contacts eða Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tafla fyrir Outlook (innflutningur), Google Contacts eða Excel",
+  "Angaben ausfüllen": "Fylla út upplýsingar",
+  "Gerät zurückgeben": "Skila tækinu",
+  "Schritt {0} von {1}:": "Skref {0} af {1}:",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Upphafsstafir á hverri síðu – algengt í samningum"
 }

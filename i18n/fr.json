@@ -5484,5 +5484,9 @@
   "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ce n'est pas un fichier PDF (le contenu ne correspond pas à l'extension .pdf).",
   "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Pour les pièces jointes d'Outlook : enregistrez d'abord la pièce jointe (clic droit → « Enregistrer sous »), puis ouvrez-la dans PDFMy.",
   "Als CSV": "En CSV",
-  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tableau pour Outlook (importation), Google Contacts ou Excel"
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tableau pour Outlook (importation), Google Contacts ou Excel",
+  "Angaben ausfüllen": "Remplir les informations",
+  "Gerät zurückgeben": "Rendre l'appareil",
+  "Schritt {0} von {1}:": "Étape {0} sur {1} :",
+  "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich": "Paraphe sur chaque page – usuel pour les contrats"
 }
