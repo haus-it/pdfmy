@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "هر دو فایل در پوشهٔ دانلودها هستند – آن‌ها را در پنجرهٔ ایمیل پیوست و ارسال کنید.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "فایل اصلی اینجا قابل بازنویسی نیست (حفاظت مرورگر یا فقط‌خواندنی) – لطفاً محلی را انتخاب کنید.",
   "Zurücksenden": "بازگرداندن",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "بازگرداندن سند امضاشده به فرستنده همراه با گزارش بررسی – با زمان باز شدن و چک‌سام"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "بازگرداندن سند امضاشده به فرستنده همراه با گزارش بررسی – با زمان باز شدن و چک‌سام",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "مخاطب به‌صورت CSV ذخیره شد – آن را در Outlook، مخاطبین Google یا Excel وارد کنید.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "این فایل PDF نیست (محتوا با پسوند ‎.pdf مطابقت ندارد).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "برای پیوست‌های Outlook: ابتدا پیوست را ذخیره کنید (کلیک راست ← «ذخیره به‌عنوان») و سپس آن را در PDFMy باز کنید.",
+  "Als CSV": "به‌صورت CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "جدول برای Outlook (وارد کردن)، مخاطبین Google یا Excel"
 }

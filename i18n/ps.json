@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "دواړه فایلونه د ډاونلوډ په فولډر کې دي – د برېښنالیک په کړکۍ کې یې ضمیمه او ولېږئ.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "اصلي فایل دلته نشي بیا لیکل کیدی (د براوزر ساتنه یا یوازې د لوستلو لپاره) – مهرباني وکړئ ځای وټاکئ.",
   "Zurücksenden": "بیرته لېږل",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "لاسلیک شوی سند د کتنې پروتوکول سره لېږونکي ته بیرته ولېږئ – د پرانیستلو وخت او چیکسم سره"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "لاسلیک شوی سند د کتنې پروتوکول سره لېږونکي ته بیرته ولېږئ – د پرانیستلو وخت او چیکسم سره",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "اړیکه د CSV په توګه خوندي شوه – په Outlook، Google اړیکو یا Excel کې یې راواردئ.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "دا PDF فایل نه دی (منځپانګه د ‎.pdf له تمدید سره سمون نه خوري).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "د Outlook ضمیمو لپاره: لومړی ضمیمه خوندي کړئ (ښي کلیک ← «خوندي کول په توګه») او بیا یې په PDFMy کې پرانیزئ.",
+  "Als CSV": "د CSV په توګه",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "جدول د Outlook (راوړل)، Google اړیکو یا Excel لپاره"
 }

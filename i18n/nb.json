@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "De to filene ligger i Nedlastinger-mappen – legg dem ved i e-postvinduet og send.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Originalfilen kan ikke overskrives her (nettleserbeskyttelse eller skrivebeskyttet) – velg en plassering.",
   "Zurücksenden": "Send tilbake",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Send det signerte dokumentet tilbake til avsenderen med kontrollprotokoll – med tidspunkt for åpning og kontrollsum"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Send det signerte dokumentet tilbake til avsenderen med kontrollprotokoll – med tidspunkt for åpning og kontrollsum",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontakt lagret som CSV – importer den i Outlook, Google Kontakter eller Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Dette er ikke en PDF-fil (innholdet passer ikke til filtypen .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "For vedlegg fra Outlook: lagre vedlegget først (høyreklikk → «Lagre som»), og åpne det deretter i PDFMy.",
+  "Als CSV": "Som CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabell for Outlook (import), Google Kontakter eller Excel"
 }

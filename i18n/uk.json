@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Обидва файли в папці «Завантаження» – додайте їх у вікні листа й надішліть.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Тут не можна перезаписати оригінальний файл (захист браузера або лише для читання) – виберіть місце.",
   "Zurücksenden": "Повернути",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Повернути підписаний документ відправникові з протоколом перевірки – з часом відкриття та контрольною сумою"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Повернути підписаний документ відправникові з протоколом перевірки – з часом відкриття та контрольною сумою",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Контакт збережено як CSV – імпортуйте його в Outlook, Google Контакти або Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Це не PDF-файл (вміст не відповідає розширенню .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Для вкладень з Outlook: спочатку збережіть вкладення (права кнопка → «Зберегти як»), потім відкрийте його в PDFMy.",
+  "Als CSV": "Як CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Таблиця для Outlook (імпорт), Google Контактів або Excel"
 }

@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Els dos fitxers són a la carpeta de baixades – adjunteu-los a la finestra del correu i envieu.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Aquí no es pot sobreescriure el fitxer original (protecció del navegador o només lectura) – trieu una ubicació.",
   "Zurücksenden": "Retornar",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Retornar el document signat al remitent amb un registre de verificació – amb el moment d'obertura i una suma de verificació"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Retornar el document signat al remitent amb un registre de verificació – amb el moment d'obertura i una suma de verificació",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contacte desat com a CSV: importeu-lo a Outlook, Contactes de Google o Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Això no és un fitxer PDF (el contingut no coincideix amb l'extensió .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Per als adjunts d'Outlook: deseu primer l'adjunt (botó dret → «Desa com a») i després obriu-lo a PDFMy.",
+  "Als CSV": "Com a CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taula per a Outlook (importació), Contactes de Google o Excel"
 }

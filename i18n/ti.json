@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "ክልቲኦም ፋይላት ኣብ ናይ ምውራድ ማህደር ኣለው – ኣብ መስኮት ኢመይል ኣተሓሒዝኩም ስደዱ።",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "እቲ መበቆላዊ ፋይል ኣብዚ ክጽሓፍ ኣይፍቀድን (ሓለዋ ብራውዘር ወይ ንንባብ ጥራይ) – በጃኹም ቦታ ምረጹ።",
   "Zurücksenden": "ምለስ",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "ነቲ ዝተፈረመ ሰነድ ምስ ናይ ምርግጋጽ መዝገብ ናብ ሰዳዲ ምለስ – ምስ ግዜ ምኽፋትን ቼክሰምን"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "ነቲ ዝተፈረመ ሰነድ ምስ ናይ ምርግጋጽ መዝገብ ናብ ሰዳዲ ምለስ – ምስ ግዜ ምኽፋትን ቼክሰምን",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "ርክክብ ከም CSV ተዓቂቡ – ናብ Outlook፣ Google Contacts ወይ Excel ኣእትዎ።",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "እዚ ፋይል PDF ኣይኮነን (ትሕዝቶኡ ምስ ቅጥያ .pdf ኣይሰማማዕን)።",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "ካብ Outlook ንዝመጹ ተተሓሒዞም: ቅድም ነቲ ተተሓሒዙ ዘሎ ዓቅቡ (የማናይ ጠውቕ → \"ዓቅብ ከም\") ድሕሪኡ ኣብ PDFMy ክፈትዎ።",
+  "Als CSV": "ከም CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "ሰንጠረዥ ን Outlook (ምእታው)፣ Google Contacts ወይ Excel"
 }

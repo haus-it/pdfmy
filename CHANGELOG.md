@@ -4,6 +4,12 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-18
 
+### PDFMy app-v404: Datum automatisch beim Unterschreiben, Kontakt als CSV, klarere Meldung beim Öffnen
+- **Datum automatisch (Meldung 2026-0028):** Steht über oder neben der Unterschrift „Ort, Datum ____“ oder ein vorgedruckter Ort wie „Paderborn, ____“, trägt PDFMy beim Unterschreiben einer Signaturanfrage das heutige Datum dort ein – auch wenn die Anfrage kein eigenes Datumsfeld hat. Die Spalte der Gegenpartei bleibt unberührt. Die Feldvorschläge ordnen solche Datumslinien jetzt dem Unterzeichner in derselben Spalte zu.
+- **Kontakt als CSV (Meldung 2026-0025):** Im Visitenkarten-Dialog speichert „Als CSV“ den Kontakt im Outlook-Spaltenformat (UTF-8, für Outlook, Google Kontakte und Excel) – zusätzlich zur .vcf-Datei. Formelschutz gegen eingeschleuste Excel-Formeln, Telefonnummern bleiben unverändert.
+- **Öffnen aus Outlook (Meldung 2026-0027):** Ist die Datei leer oder keine PDF, sagt PDFMy das jetzt deutlich und erklärt, den Anhang zuerst zu speichern – statt „beschädigt“.
+- ISO 25010: Funktionale Eignung (Datum, Kontaktformate), Benutzbarkeit (verständliche Fehlermeldung), Sicherheit (CSV-Formelschutz, keine Netzwerkzugriffe).
+
 ### PDFMy app-v403: Unterschriebenes Dokument mit Prüfprotokoll zurücksenden
 - **Zurücksenden:** Bei gültig signierten Dokumenten steht in der Signaturleiste der neue Knopf „Zurücksenden“. PDFMy schickt die unterschriebene Fassung (unverändert, Signatur bleibt gültig) zusammen mit einem „Prüfprotokoll zur Rücksendung“: Prüfergebnis aller Signaturen, Zeitpunkt der Unterschrift, wann das Dokument auf diesem Gerät erstmals in PDFMy geöffnet wurde, Zeitpunkt der Rücksendung und SHA-256-Prüfsumme. Auf Handy und Tablet über „Teilen“ (Mail, Messenger), sonst landen beide Dateien im Download-Ordner und ein Mailentwurf mit Betreff und Text öffnet sich.
 - **Wann geöffnet – ohne Tracking:** Der Absender erfährt den Zeitpunkt des ersten Öffnens aus dem Protokoll, das der Empfänger selbst zurückschickt. Kein Zählpixel, kein Server, keine Übertragung im Hintergrund (Leitplanke 3). Gespeichert wird nur Prüfsumme und Zeitpunkt im Browser, höchstens 300 Dokumente.

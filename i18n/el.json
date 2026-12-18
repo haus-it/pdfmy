@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Τα δύο αρχεία βρίσκονται στον φάκελο Λήψεις – επισυνάψτε τα στο παράθυρο email και στείλτε.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Το αρχικό αρχείο δεν επιτρέπεται να αντικατασταθεί εδώ (προστασία του προγράμματος περιήγησης ή μόνο για ανάγνωση) – επιλέξτε θέση.",
   "Zurücksenden": "Επιστροφή",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Επιστροφή του υπογεγραμμένου εγγράφου στον αποστολέα με πρωτόκολλο ελέγχου – με χρόνο ανοίγματος και άθροισμα ελέγχου"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Επιστροφή του υπογεγραμμένου εγγράφου στον αποστολέα με πρωτόκολλο ελέγχου – με χρόνο ανοίγματος και άθροισμα ελέγχου",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Η επαφή αποθηκεύτηκε ως CSV – εισαγάγετέ την στο Outlook, στις Επαφές Google ή στο Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Αυτό δεν είναι αρχείο PDF (το περιεχόμενο δεν ταιριάζει με την επέκταση .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Για συνημμένα από το Outlook: αποθηκεύστε πρώτα το συνημμένο (δεξί κλικ → «Αποθήκευση ως») και μετά ανοίξτε το στο PDFMy.",
+  "Als CSV": "Ως CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Πίνακας για Outlook (εισαγωγή), Επαφές Google ή Excel"
 }

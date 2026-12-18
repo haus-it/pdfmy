@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Obje datoteke su u mapi za preuzimanja – priložite ih u prozoru e-pošte i pošaljite.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Originalna datoteka se ovdje ne može prepisati (zaštita preglednika ili samo za čitanje) – odaberite lokaciju.",
   "Zurücksenden": "Vrati",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Vratite potpisani dokument pošiljaocu s protokolom provjere – s vremenom otvaranja i kontrolnim zbirom"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Vratite potpisani dokument pošiljaocu s protokolom provjere – s vremenom otvaranja i kontrolnim zbirom",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontakt sačuvan kao CSV – uvezite ga u Outlook, Google kontakte ili Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ovo nije PDF datoteka (sadržaj ne odgovara ekstenziji .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Za priloge iz Outlooka: prvo sačuvajte prilog (desni klik → „Sačuvaj kao“), zatim ga otvorite u PDFMy.",
+  "Als CSV": "Kao CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabela za Outlook (uvoz), Google kontakte ili Excel"
 }

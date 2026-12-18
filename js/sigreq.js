@@ -485,7 +485,9 @@
     for (const s of signs) { const [w, h] = SIZE.sign; out.push({ page: s.page, s: k++ % n, t: 'sign', x: s.x, y: Math.max(0, s.y + s.h - h), w: Math.max(0.18, Math.min(0.35, s.w || w)), h }); }
     for (const s of spots.filter(x => x.kind === 'date')) {
       const dist = o => Math.abs(o.y + o.h - s.y - s.h) * 4 + Math.abs(o.x - s.x), near = out.filter(o => o.page === s.page && o.t === 'sign').sort((a, b) => dist(a) - dist(b))[0];
-      if (!near || Math.abs(near.y + near.h - s.y - s.h) > 0.08) continue;   // nur neben einer Unterschrift derselben Seite
+      // nur neben einer Unterschrift derselben Seite – oder in derselben Spalte darüber („Paderborn, ____“ über der Unterschriftslinie, app-v404)
+      const above = near && near.x < s.x + (s.w || 0.1) + 0.03 && near.x + near.w > s.x - 0.03 && near.y - (s.y + s.h) > -0.01 && near.y - (s.y + s.h) < 0.16;
+      if (!near || (Math.abs(near.y + near.h - s.y - s.h) > 0.08 && !above)) continue;
       const [w, h] = SIZE.date; out.push({ page: s.page, s: near.s, t: 'date', x: s.x, y: Math.max(0, s.y + s.h - h), w: Math.max(w, Math.min(0.25, s.w || w)), h });
     }
     return out;

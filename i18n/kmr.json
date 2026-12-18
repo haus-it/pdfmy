@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Her du pel di peldanka daxistinan de ne – di pencereya e-nameyê de pêve bike û bişîne.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Pelê resen li vir nayê ser nivîsandin (parastina gerokê an tenê-xwendin) – ji kerema xwe cihekî hilbijêre.",
   "Zurücksenden": "Vegerîne",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Belgeya îmzekirî bi protokola kontrolê ji şîner re vegerîne – bi dema vekirinê û kontrol-hevokê"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Belgeya îmzekirî bi protokola kontrolê ji şîner re vegerîne – bi dema vekirinê û kontrol-hevokê",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Têkilî wek CSV hat tomarkirin – wê bixe nav Outlook, Têkiliyên Google an Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ev ne pelê PDF e (naverok bi paşgira .pdf re li hev nayê).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Ji bo pêvekên ji Outlook: pêşî pêvekê tomar bike (klîka rast → „Tomar bike wek“) û paşê di PDFMy de veke.",
+  "Als CSV": "Wek CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tablo ji bo Outlook (anîn), Têkiliyên Google an Excel"
 }

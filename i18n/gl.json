@@ -5397,5 +5397,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Os dous ficheiros están no cartafol de descargas: achégueos na xanela do correo e envíe.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Aquí non se pode sobrescribir o ficheiro orixinal (protección do navegador ou só lectura): escolla unha localización.",
   "Zurücksenden": "Devolver",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Devolver o documento asinado ao remitente cun rexistro de verificación, coa hora de apertura e unha suma de comprobación"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Devolver o documento asinado ao remitente cun rexistro de verificación, coa hora de apertura e unha suma de comprobación",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contacto gardado como CSV: impórtao en Outlook, Contactos de Google ou Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Isto non é un ficheiro PDF (o contido non coincide coa extensión .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Para anexos de Outlook: garda primeiro o anexo (clic dereito → «Gardar como») e despois ábreo en PDFMy.",
+  "Als CSV": "Como CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Táboa para Outlook (importar), Contactos de Google ou Excel"
 }

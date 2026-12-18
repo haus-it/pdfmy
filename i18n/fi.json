@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Molemmat tiedostot ovat Lataukset-kansiossa – liitä ne sähköpostiikkunassa ja lähetä.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Alkuperäistä tiedostoa ei voi korvata tässä (selaimen suojaus tai vain luku) – valitse sijainti.",
   "Zurücksenden": "Lähetä takaisin",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Lähetä allekirjoitettu asiakirja takaisin lähettäjälle tarkastuspöytäkirjan kanssa – avausajan ja tarkistussumman kera"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Lähetä allekirjoitettu asiakirja takaisin lähettäjälle tarkastuspöytäkirjan kanssa – avausajan ja tarkistussumman kera",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Yhteystieto tallennettiin CSV-muodossa – tuo se Outlookiin, Google-yhteystietoihin tai Exceliin.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Tämä ei ole PDF-tiedosto (sisältö ei vastaa .pdf-päätettä).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlookin liitteet: tallenna liite ensin (hiiren oikea painike → ”Tallenna nimellä”) ja avaa se sitten PDFMy:ssä.",
+  "Als CSV": "CSV:nä",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taulukko Outlookiin (tuonti), Google-yhteystietoihin tai Exceliin"
 }

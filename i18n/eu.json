@@ -5397,5 +5397,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Bi fitxategiak deskargen karpetan daude – erantsi itzazu posta-leihoan eta bidali.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ezin da hemen jatorrizko fitxategia gainidatzi (nabigatzailearen babesa edo irakurtzeko soilik) – aukeratu kokapen bat.",
   "Zurücksenden": "Itzuli",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Itzuli sinatutako dokumentua igorleari egiaztapen-erregistroarekin – irekitze-orduarekin eta kontrol-baturarekin"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Itzuli sinatutako dokumentua igorleari egiaztapen-erregistroarekin – irekitze-orduarekin eta kontrol-baturarekin",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontaktua CSV gisa gorde da: inportatu Outlook-en, Google Kontaktuetan edo Excel-en.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Hau ez da PDF fitxategi bat (edukia ez dator bat .pdf luzapenarekin).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook-eko eranskinetarako: gorde lehenik eranskina (eskuineko botoia → «Gorde honela») eta ireki gero PDFMy-n.",
+  "Als CSV": "CSV gisa",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Taula Outlook-erako (inportazioa), Google Kontaktuetarako edo Excel-erako"
 }

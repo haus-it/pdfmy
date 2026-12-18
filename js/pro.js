@@ -700,6 +700,7 @@ async function reqSignNow() {
       const src = sigs[t]; if (!src) continue;
       if (SigReq.together(req, i) && !reqHere) f.img = src;   // gleichzeitige Stufe: Bild reist in der Anfrage mit – der Absender führt zusammen
       await reqDrawSig(f, src);
+      if (t === 'sign' && !mine.some(x => x.t === 'date')) await reqAutoDate(f, today);   // „Paderborn, ____“ über oder neben der Unterschrift
       continue;
     }
     const text = t === 'date' ? today : t === 'name' ? req.signers[i].name : t === 'check' ? (f.v ? '✓' : '') : String(f.v || '').trim();
@@ -716,6 +717,21 @@ async function reqDrawSig(f, src) {
   const ar = im.height / im.width; let w = f.w, h = w * ar * p.w / p.h;
   if (h > f.h) { h = f.h; w = h / (ar * p.w / p.h); }
   p.annots.push({ id: ++uid, type: 'sign', kind: f.t || 'sign', img: src, ar, x: f.x + (f.w - w) / 2, y: f.y + f.h - h, w, h }); reqSignedIds.add(uid);
+}
+/* Datum automatisch (app-v404): Hat die Anfrage kein Datumsfeld, trägt PDFMy das heutige Datum an der erkannten Datumsstelle
+   („Ort, Datum ____“ oder vorgedruckter Ort „Paderborn, ____“) derselben Spalte ein – darüber (bis knapp 2 Zeilenhöhen Abstand
+   über dem Unterschriftsfeld) oder in derselben Zeile. Andere Spalten (Gegenpartei) bleiben unberührt. */
+async function reqAutoDate(f, today) {
+  const p = f.pg; let spots;
+  try { spots = await spotsFor(p); } catch { return; }
+  const over = s => s.x < f.x + f.w + 0.03 && s.x + s.w > f.x - 0.03;
+  const gap = s => f.y - (s.y + s.h);   // positiv: Linie liegt über dem Feld
+  const s = (spots || []).filter(s => s.kind === 'date' && over(s) && !spotDone(p, s) && gap(s) < 0.16 && gap(s) > -(f.h + 0.03))
+    .filter(s => !(req?.fields || []).some(o => o.pg === p && o.t === 'date' && Math.abs(o.x - s.x) < 0.05 && Math.abs(o.y + o.h - s.y - s.h) < 0.03))
+    .sort((a, b) => Math.abs(gap(a)) - Math.abs(gap(b)))[0];
+  if (!s) return;
+  const [, h] = SigReq.SIZE.date;
+  reqDrawText({ pg: p, t: 'date', x: s.x, y: Math.max(0, (s.line ? s.y + s.h * 0.9 : s.y + s.h) - h), w: s.w, h }, today);
 }
 function reqDrawText(f, text) {
   if (!text) return;
@@ -4942,6 +4958,8 @@ $('#btnProps').onclick = openProps;
 const SPOT_SIGN = /(unterschrift|unterzeichne|signatur\b|signature|sign here|gez\.)/i, SPOT_DATE = /(ort\s*[,/]?\s*datum|^datum\b|\bdate\b)/i;
 // „Ort“ allein (eigenes Feld neben „Datum“); lange Beschriftungen zählen, wenn sie mit „Unterschrift …“ beginnen
 const SPOT_PLACE = /^(ort|place)\s*[:.]?$/i, SPOT_SIGN_START = /^(unterschrift|unterzeichne|signatur\b|signature|gez\.)/i;
+// Vorgedruckter Ort mit Komma vor der Linie („Paderborn, ________“): dort fehlt nur noch das Datum (app-v404)
+const SPOT_CITY = /^\p{Lu}[\p{L}. \-]{1,30},$/u;
 async function spotsFor(p) {
   if (p.signSpots) return p.signSpots;
   let words = p.ocr?.words || p.nwords;
@@ -4957,8 +4975,8 @@ async function spotsFor(p) {
     }
     const clean = t.replace(/[_.…]{4,}/g, ' ').trim();
     if (clean && clean.length <= 40) {
-      const kind = SPOT_PLACE.test(clean) ? 'place' : SPOT_DATE.test(clean) ? 'date' : SPOT_SIGN.test(clean) ? 'sign' : null;
-      if (kind) labels.push({ ...w, kind, clean });
+      const kind = SPOT_PLACE.test(clean) ? 'place' : SPOT_DATE.test(clean) ? 'date' : SPOT_SIGN.test(clean) ? 'sign' : SPOT_CITY.test(clean) ? 'date' : null;
+      if (kind) labels.push({ ...w, kind, clean, city: SPOT_CITY.test(clean) && !SPOT_DATE.test(clean) });
     } else if (clean && clean.length <= 160 && SPOT_SIGN_START.test(clean)) labels.push({ ...w, kind: 'sign' });   // „Unterschrift des Grundstückseigentümers …“
   }
   const near = (a, b) => Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) < Math.max(a.h, b.h) * 0.8;
@@ -4968,9 +4986,10 @@ async function spotsFor(p) {
   for (const sg of segs) {
     if (sg.w < 0.08) continue;
     // Beschriftung im selben Textabschnitt, links in derselben Zeile, direkt darunter oder darüber
-    let kind = SPOT_DATE.test(sg.before) ? 'date' : SPOT_SIGN.test(sg.before) ? 'sign' : null;
+    let kind = SPOT_DATE.test(sg.before) || SPOT_CITY.test(sg.before.trim()) ? 'date' : SPOT_SIGN.test(sg.before) ? 'sign' : null;
     if (!kind) {
-      const l = labels.filter(l => (near(l, sg) && l.x + l.w <= sg.x + 0.02) || (Math.abs(l.y - (sg.y + sg.h)) < 0.035 && l.x < sg.x + sg.w && l.x + l.w > sg.x - 0.02) || (Math.abs(sg.y - (l.y + l.h)) < 0.03 && l.x < sg.x + sg.w && l.x + l.w > sg.x - 0.02))
+      // ein vorgedruckter Ort („Paderborn,“) zählt nur links in derselben Zeile, nicht darüber oder darunter
+      const l = labels.filter(l => (near(l, sg) && l.x + l.w <= sg.x + 0.02) || (!l.city && Math.abs(l.y - (sg.y + sg.h)) < 0.035 && l.x < sg.x + sg.w && l.x + l.w > sg.x - 0.02) || (!l.city && Math.abs(sg.y - (l.y + l.h)) < 0.03 && l.x < sg.x + sg.w && l.x + l.w > sg.x - 0.02))
         .sort((a, b) => Math.abs(a.y - sg.y) - Math.abs(b.y - sg.y))[0];
       kind = l?.kind || null; if (l) l.used = true;
     }
@@ -4980,7 +4999,7 @@ async function spotsFor(p) {
   for (const l of labels) {
     // schon eine Stelle für genau diese Beschriftung? (gleiche Zeile UND waagerecht überlappend – Nachbarn wie „Datum“ zählen nicht)
     const overX = s => s.x < l.x + l.w && s.x + s.w > l.x;
-    if (l.used || spots.some(s => (near(s, l) && overX(s)) || (Math.abs(l.y - (s.y + s.h)) < 0.035 && Math.abs(l.x - s.x) < 0.03))) continue;
+    if (l.used || l.city || spots.some(s => (near(s, l) && overX(s)) || (Math.abs(l.y - (s.y + s.h)) < 0.035 && Math.abs(l.x - s.x) < 0.03))) continue;
     // Breite: bis zur nächsten Beschriftung derselben Zeile (so lang wie die gezeichnete Linie), sonst nach Art
     const next = labels.filter(o => o !== l && near(o, l) && o.x > l.x + 0.01).map(o => o.x - 0.015);
     const w = next.length ? Math.min(...next) - l.x : Math.min(1 - 0.02 - l.x, Math.max(Math.min(l.w, 0.45), l.kind === 'sign' ? 0.26 : 0.16));

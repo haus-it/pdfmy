@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "İki dosya İndirilenler klasöründe – e-posta penceresinde ekleyip gönderin.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Orijinal dosyanın üzerine burada yazılamaz (tarayıcı koruması veya salt okunur) – lütfen bir konum seçin.",
   "Zurücksenden": "Geri gönder",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "İmzalı belgeyi doğrulama tutanağıyla gönderene geri gönder – açılma zamanı ve sağlama toplamıyla"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "İmzalı belgeyi doğrulama tutanağıyla gönderene geri gönder – açılma zamanı ve sağlama toplamıyla",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kişi CSV olarak kaydedildi – Outlook, Google Kişiler veya Excel'e aktarın.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Bu bir PDF dosyası değil (içerik .pdf uzantısıyla uyuşmuyor).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook ekleri için: eki önce kaydedin (sağ tık → \"Farklı kaydet\"), ardından PDFMy'de açın.",
+  "Als CSV": "CSV olarak",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Outlook (içe aktarma), Google Kişiler veya Excel için tablo"
 }

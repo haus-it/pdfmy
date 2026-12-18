@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "A két fájl a Letöltések mappában van – csatolja őket az e-mail ablakban, és küldje el.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Az eredeti fájl itt nem írható felül (böngészővédelem vagy írásvédett) – válasszon helyet.",
   "Zurücksenden": "Visszaküldés",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Az aláírt dokumentum visszaküldése a feladónak ellenőrzési jegyzőkönyvvel – a megnyitás idejével és ellenőrzőösszeggel"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Az aláírt dokumentum visszaküldése a feladónak ellenőrzési jegyzőkönyvvel – a megnyitás idejével és ellenőrzőösszeggel",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "A névjegy CSV-ként mentve – importálja az Outlookba, a Google Névjegyekbe vagy az Excelbe.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ez nem PDF-fájl (a tartalom nem egyezik a .pdf kiterjesztéssel).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook-mellékleteknél: előbb mentse a mellékletet (jobb gomb → „Mentés másként”), majd nyissa meg a PDFMy-ban.",
+  "Als CSV": "CSV-ként",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Táblázat Outlookhoz (importálás), Google Névjegyekhez vagy Excelhez"
 }

@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Cele două fișiere sunt în folderul Descărcări – atașați-le în fereastra e-mailului și trimiteți.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Fișierul original nu poate fi suprascris aici (protecția browserului sau doar citire) – alegeți o locație.",
   "Zurücksenden": "Trimite înapoi",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Trimite documentul semnat înapoi expeditorului cu proces-verbal de verificare – cu ora deschiderii și sumă de control"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Trimite documentul semnat înapoi expeditorului cu proces-verbal de verificare – cu ora deschiderii și sumă de control",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contact salvat ca CSV – importați-l în Outlook, Google Contacts sau Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Acesta nu este un fișier PDF (conținutul nu corespunde extensiei .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Pentru atașamente din Outlook: salvați mai întâi atașamentul (clic dreapta → „Salvare ca”), apoi deschideți-l în PDFMy.",
+  "Als CSV": "Ca CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel pentru Outlook (import), Google Contacts sau Excel"
 }

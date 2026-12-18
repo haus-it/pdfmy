@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Të dy skedarët janë në dosjen e shkarkimeve – bashkëngjitini në dritaren e email-it dhe dërgoni.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Skedari origjinal nuk mund të mbishkruhet këtu (mbrojtja e shfletuesit ose vetëm për lexim) – zgjidhni një vendndodhje.",
   "Zurücksenden": "Kthe mbrapsht",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Kthejeni dokumentin e nënshkruar te dërguesi me procesverbal verifikimi – me kohën e hapjes dhe shumën e kontrollit"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Kthejeni dokumentin e nënshkruar te dërguesi me procesverbal verifikimi – me kohën e hapjes dhe shumën e kontrollit",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontakti u ruajt si CSV – importojeni në Outlook, Google Contacts ose Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ky nuk është skedar PDF (përmbajtja nuk përputhet me prapashtesën .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Për bashkëngjitjet nga Outlook: ruani fillimisht bashkëngjitjen (klikim i djathtë → „Ruaj si“) dhe pastaj hapeni në PDFMy.",
+  "Als CSV": "Si CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabelë për Outlook (importim), Google Contacts ose Excel"
 }

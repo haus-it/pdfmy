@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "De twee bestanden staan in de map Downloads – voeg ze toe in het e-mailvenster en verstuur.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Het originele bestand mag hier niet worden overschreven (bescherming van de browser of alleen-lezen) – kies een locatie.",
   "Zurücksenden": "Terugsturen",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ondertekend document met controleprotocol terugsturen naar de afzender – met tijdstip van openen en controlesom"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ondertekend document met controleprotocol terugsturen naar de afzender – met tijdstip van openen en controlesom",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contact opgeslagen als CSV – importeer het in Outlook, Google Contacten of Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Dit is geen pdf-bestand (de inhoud past niet bij de extensie .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Bij bijlagen uit Outlook: sla de bijlage eerst op (rechtsklik → ‘Opslaan als’) en open hem daarna in PDFMy.",
+  "Als CSV": "Als CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabel voor Outlook (importeren), Google Contacten of Excel"
 }

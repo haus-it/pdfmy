@@ -853,6 +853,10 @@ function markupAnnot(m, vp) {
 }
 async function importPdf(file) {
   let bytes = new Uint8Array(await file.arrayBuffer()), password = null, retry = null, js;
+  /* Leere oder fremde Datei statt PDF (Meldung 2026-0027): Anhänge aus dem klassischen Outlook kommen beim Ziehen oder „Öffnen mit“
+     manchmal leer bzw. als Verweis an – dann verständlich sagen, wie es geht, statt „beschädigt“ */
+  if (!bytes.length || !new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).includes('%' + 'PDF'))
+    throw new Error(I18N.t(bytes.length ? 'Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).' : 'Die Datei ist leer.') + ' ' + I18N.t('Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.'));
   // Passwortgeschützt? Passwort abfragen, Datei für die Weiterverarbeitung entschlüsseln
   for (;;) {
     try { js = await openPdf(bytes.slice(), { password: password ?? undefined }); break; }

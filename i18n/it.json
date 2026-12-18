@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "I due file si trovano nella cartella Download: allegali nella finestra dell'e-mail e invia.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Il file originale non può essere sovrascritto qui (protezione del browser o sola lettura): scegli una posizione.",
   "Zurücksenden": "Restituisci",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Restituisci il documento firmato al mittente con un verbale di verifica, con l'ora di apertura e un checksum"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Restituisci il documento firmato al mittente con un verbale di verifica, con l'ora di apertura e un checksum",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contatto salvato come CSV: importalo in Outlook, Contatti Google o Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Questo non è un file PDF (il contenuto non corrisponde all'estensione .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Per gli allegati di Outlook: salva prima l'allegato (clic destro → «Salva con nome») e poi aprilo in PDFMy.",
+  "Als CSV": "Come CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabella per Outlook (importazione), Contatti Google o Excel"
 }

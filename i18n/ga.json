@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Tá an dá chomhad san fhillteán Íoslódálacha – ceangail iad i bhfuinneog an ríomhphoist agus seol.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ní féidir an comhad bunaidh a fhorscríobh anseo (cosaint an bhrabhsálaí nó inléite amháin) – roghnaigh suíomh.",
   "Zurücksenden": "Seol ar ais",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Seol an doiciméad sínithe ar ais chuig an seoltóir le taifead seiceála – le ham oscailte agus seiceálsuim"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Seol an doiciméad sínithe ar ais chuig an seoltóir le taifead seiceála – le ham oscailte agus seiceálsuim",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Sábháladh an teagmhálaí mar CSV – iompórtáil é in Outlook, Google Contacts nó Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ní comhad PDF é seo (ní hionann an t-ábhar agus an iarmhír .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Le haghaidh ceangaltán ó Outlook: sábháil an ceangaltán ar dtús (deaschliceáil → \"Sábháil mar\") agus ansin oscail in PDFMy é.",
+  "Als CSV": "Mar CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tábla le haghaidh Outlook (iompórtáil), Google Contacts nó Excel"
 }

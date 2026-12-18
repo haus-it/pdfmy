@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Báðar skrárnar eru í niðurhalsmöppunni – hengdu þær við í póstglugganum og sendu.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ekki má skrifa yfir upprunalegu skrána hér (vörn vafrans eða skrifvarin) – veldu staðsetningu.",
   "Zurücksenden": "Senda til baka",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Senda undirritaða skjalið aftur til sendanda með prófunarskýrslu – með opnunartíma og gátsummu"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Senda undirritaða skjalið aftur til sendanda með prófunarskýrslu – með opnunartíma og gátsummu",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Tengiliður vistaður sem CSV – fluttu hann inn í Outlook, Google Contacts eða Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Þetta er ekki PDF-skrá (innihaldið passar ekki við endinguna .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Fyrir viðhengi úr Outlook: vistaðu viðhengið fyrst (hægrismella → „Vista sem“) og opnaðu það svo í PDFMy.",
+  "Als CSV": "Sem CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tafla fyrir Outlook (innflutningur), Google Contacts eða Excel"
 }

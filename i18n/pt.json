@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Os dois ficheiros estão na pasta Transferências – anexe-os na janela do e-mail e envie.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "O ficheiro original não pode ser substituído aqui (proteção do navegador ou só de leitura) – escolha uma localização.",
   "Zurücksenden": "Devolver",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Devolver o documento assinado ao remetente com protocolo de verificação – com a hora de abertura e soma de verificação"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Devolver o documento assinado ao remetente com protocolo de verificação – com a hora de abertura e soma de verificação",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contacto guardado como CSV – importe-o no Outlook, nos Contactos Google ou no Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Isto não é um ficheiro PDF (o conteúdo não corresponde à extensão .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Para anexos do Outlook: guarde primeiro o anexo (clique direito → «Guardar como») e depois abra-o no PDFMy.",
+  "Als CSV": "Como CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabela para Outlook (importar), Contactos Google ou Excel"
 }

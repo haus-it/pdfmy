@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Déi zwee Fichiere leien am Download-Dossier – an der Mail uhänken a schécken.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "D'Originaldatei däerf hei net iwwerschriwwe ginn (Schutz vum Browser oder nëmme liesbar) – w.e.g. eng Plaz wielen.",
   "Zurücksenden": "Zréckschécken",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ënnerschriwwent Dokument mat Préifprotokoll un den Ofsender zréckschécken – mat Zäitpunkt vum Opmaachen a Préifsumm"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ënnerschriwwent Dokument mat Préifprotokoll un den Ofsender zréckschécken – mat Zäitpunkt vum Opmaachen a Préifsumm",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontakt als CSV gespäichert – an Outlook (Importéieren), Google Kontakter oder Excel aliesen.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Dat ass keng PDF-Datei (den Inhalt passt net zur Endung .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Bei Unhäng aus Outlook: den Unhang fir d'éischt späicheren (Rietsklick → „Späicheren ënner“) an dann a PDFMy opmaachen.",
+  "Als CSV": "Als CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabell fir Outlook (Importéieren), Google Kontakter oder Excel"
 }

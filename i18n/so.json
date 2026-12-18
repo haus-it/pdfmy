@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Labada fayl waxay ku jiraan galka soo dejinta – ku lifaaq daaqadda iimaylka oo dir.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Faylka asalka ah halkan laguma beddeli karo (ilaalinta browser-ka ama akhris kaliya) – fadlan dooro meel.",
   "Zurücksenden": "Dib u dir",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Dukumentiga la saxiixay dib ugu dir diraha iyadoo leh diiwaanka hubinta – waqtiga furitaanka iyo wadarta hubinta"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Dukumentiga la saxiixay dib ugu dir diraha iyadoo leh diiwaanka hubinta – waqtiga furitaanka iyo wadarta hubinta",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Xiriirka waxaa loo kaydiyay CSV – soo geli Outlook, Google Contacts ama Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Kani maaha fayl PDF ah (waxa ku jira kuma habboona dhammaadka .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Lifaaqyada Outlook: marka hore kaydi lifaaqa (guji midig → \"U kaydi sida\") kadibna ku fur PDFMy.",
+  "Als CSV": "Sida CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Shax loogu talagalay Outlook (soo gelin), Google Contacts ama Excel"
 }

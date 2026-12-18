@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "هەردوو فایلەکە لە بوخچەی داگرتنەکاندان – لە پەنجەرەی ئیمەیڵدا هاوپێچیان بکە و بینێرە.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "لێرە فایلە ڕەسەنەکە ناتوانرێت بنووسرێتەوە (پاراستنی وێبگەڕ یان تەنها خوێندنەوە) – تکایە شوێنێک هەڵبژێرە.",
   "Zurücksenden": "گەڕاندنەوە",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "بەڵگەنامە واژۆکراوەکە بە تۆماری پشکنینەوە بۆ نێرەر بگەڕێنەوە – لەگەڵ کاتی کردنەوە و کۆی پشکنین"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "بەڵگەنامە واژۆکراوەکە بە تۆماری پشکنینەوە بۆ نێرەر بگەڕێنەوە – لەگەڵ کاتی کردنەوە و کۆی پشکنین",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "پەیوەندی وەک CSV پاشەکەوت کرا – بیهێنە ناو Outlook، پەیوەندییەکانی Google یان Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "ئەمە فایلی PDF نییە (ناوەڕۆکەکە لەگەڵ پاشگری ‎.pdf ناگونجێت).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "بۆ هاوپێچەکانی Outlook: سەرەتا هاوپێچەکە پاشەکەوت بکە (کرتەی ڕاست ← «پاشەکەوتکردن وەک») و پاشان لە PDFMy بیکەرەوە.",
+  "Als CSV": "وەک CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "خشتە بۆ Outlook (هێنان)، پەیوەندییەکانی Google یان Excel"
 }

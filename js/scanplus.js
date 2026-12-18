@@ -158,7 +158,22 @@
     return L.join('\r\n') + '\r\n';
   }
 
-  const api = { findItems, gutter, idLayout, ID1, parseCard, toVcf };
+  /* Kontakt als CSV (Meldung 2026-0025, app-v404): Spalten wie der Outlook-Export – Outlook, Google Kontakte, Apple (über Google)
+     und Excel lesen das. UTF-8 mit BOM, Werte in Anführungszeichen, Formelschutz gegen eingeschleuste Excel-Formeln
+     (Telefonnummern wie „+49 171 …“ bleiben unverändert). */
+  // i18n-aus – Spaltennamen des Outlook-Formats, bleiben englisch
+  const CSV_COLS = ['First Name', 'Last Name', 'Title', 'Company', 'Job Title', 'Business Phone', 'Mobile Phone', 'Business Fax', 'E-mail Address', 'E-mail 2 Address', 'Web Page', 'Business Street', 'Business City', 'Business Postal Code', 'Business Country/Region'];
+  // i18n-an
+  function toCsv(list) {
+    const q = v => { let t = String(v ?? '').replace(/\r?\n/g, ' '); if (/^(?:[=@\t\r]|[+\-](?![\d ()]+$))/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+    const rows = (Array.isArray(list) ? list : [list]).map(c => {
+      const tel = t => ((c.tel || []).find(x => x.type === t) || {}).nr || '', mails = c.emails && c.emails.length ? c.emails : c.email ? [c.email] : [];
+      return [c.first, c.last, c.prefix, c.org, c.title, tel('WORK'), tel('CELL'), tel('FAX'), mails[0], mails[1], c.url, c.street, c.city, c.zip, c.country].map(q).join(',');
+    });
+    return '\ufeff' + [CSV_COLS.map(q).join(','), ...rows].join('\r\n') + '\r\n';
+  }
+
+  const api = { findItems, gutter, idLayout, ID1, parseCard, toVcf, toCsv };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   /* ------------------------------ Browser ------------------------------ */
@@ -262,6 +277,17 @@
       download(toVcf(out), name + '.vcf', 'text/vcard');
       d.close();
       status(I18N.t('Kontakt gespeichert – die .vcf-Datei öffnen, um ihn in Outlook, im Handy-Adressbuch oder in Thunderbird zu übernehmen.'));
+    };
+    const csvBtn = d.querySelector('[data-vc="csv"]');
+    if (csvBtn) csvBtn.onclick = e => {
+      e.preventDefault();
+      const g = k => f.elements['vc-' + k].value.trim();
+      const out = { prefix: g('prefix'), first: g('first'), last: g('last'), org: g('org'), title: g('title'), email: g('email'), url: g('url'), street: g('street'), zip: g('zip'), city: g('city'), country: c.country,
+        tel: [['WORK', g('work')], ['CELL', g('cell')], ['FAX', g('fax')]].filter(([, nr]) => nr).map(([type, nr]) => ({ type, nr })) };
+      const name = ([out.first, out.last].filter(Boolean).join(' ') || out.org || 'Kontakt').replace(/[\\/:*?"<>|]+/g, '').trim();
+      download(toCsv(out), name + '.csv', 'text/csv');
+      d.close();
+      status(I18N.t('Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.'));
     };
     d.querySelector('[data-vc="cancel"]').onclick = e => { e.preventDefault(); d.close(); };
   }

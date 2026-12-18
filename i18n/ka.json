@@ -5430,5 +5430,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "ორივე ფაილი ჩამოტვირთვების საქაღალდეშია – დაურთეთ ელფოსტის ფანჯარაში და გაგზავნეთ.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "აქ ორიგინალი ფაილის გადაწერა დაუშვებელია (ბრაუზერის დაცვა ან მხოლოდ წაკითხვადი) – აირჩიეთ ადგილი.",
   "Zurücksenden": "დაბრუნება",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "ხელმოწერილი დოკუმენტის დაბრუნება გამგზავნისთვის შემოწმების ოქმით – გახსნის დროითა და საკონტროლო ჯამით"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "ხელმოწერილი დოკუმენტის დაბრუნება გამგზავნისთვის შემოწმების ოქმით – გახსნის დროითა და საკონტროლო ჯამით",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "კონტაქტი შენახულია CSV-ად – შემოიტანეთ Outlook-ში, Google კონტაქტებში ან Excel-ში.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "ეს არ არის PDF ფაილი (შიგთავსი არ შეესაბამება .pdf გაფართოებას).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Outlook-ის დანართებისთვის: ჯერ შეინახეთ დანართი (მარჯვენა ღილაკი → „შენახვა როგორც“), შემდეგ გახსენით PDFMy-ში.",
+  "Als CSV": "CSV-ად",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "ცხრილი Outlook-ისთვის (იმპორტი), Google კონტაქტებისთვის ან Excel-ისთვის"
 }

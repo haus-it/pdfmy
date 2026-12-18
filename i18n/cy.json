@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Mae'r ddwy ffeil yn y ffolder Llwythi i Lawr – atodwch nhw yn ffenestr yr e-bost ac anfonwch.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Ni ellir trosysgrifo'r ffeil wreiddiol yma (diogelwch y porwr neu darllen yn unig) – dewiswch leoliad.",
   "Zurücksenden": "Anfon yn ôl",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Anfon y ddogfen wedi'i llofnodi yn ôl at yr anfonwr gyda chofnod gwirio – gydag amser agor a siec-swm"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Anfon y ddogfen wedi'i llofnodi yn ôl at yr anfonwr gyda chofnod gwirio – gydag amser agor a siec-swm",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Cadwyd y cyswllt fel CSV – mewnforiwch ef i Outlook, Google Contacts neu Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Nid ffeil PDF yw hon (nid yw'r cynnwys yn cyfateb i'r estyniad .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Ar gyfer atodiadau o Outlook: cadwch yr atodiad yn gyntaf (de-glicio → \"Cadw fel\") ac yna ei agor yn PDFMy.",
+  "Als CSV": "Fel CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabl ar gyfer Outlook (mewnforio), Google Contacts neu Excel"
 }

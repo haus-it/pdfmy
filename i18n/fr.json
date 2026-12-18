@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Les deux fichiers se trouvent dans le dossier Téléchargements – joignez-les dans la fenêtre de l'e-mail et envoyez.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Le fichier d'origine ne peut pas être écrasé ici (protection du navigateur ou lecture seule) – veuillez choisir un emplacement.",
   "Zurücksenden": "Renvoyer",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Renvoyer le document signé à l'expéditeur avec un procès-verbal de contrôle – avec l'heure d'ouverture et une somme de contrôle"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Renvoyer le document signé à l'expéditeur avec un procès-verbal de contrôle – avec l'heure d'ouverture et une somme de contrôle",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contact enregistré au format CSV – importez-le dans Outlook, Google Contacts ou Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Ce n'est pas un fichier PDF (le contenu ne correspond pas à l'extension .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Pour les pièces jointes d'Outlook : enregistrez d'abord la pièce jointe (clic droit → « Enregistrer sous »), puis ouvrez-la dans PDFMy.",
+  "Als CSV": "En CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tableau pour Outlook (importation), Google Contacts ou Excel"
 }

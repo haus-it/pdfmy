@@ -5431,5 +5431,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "الملفان موجودان في مجلد التنزيلات – أرفقهما في نافذة البريد وأرسل.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "لا يمكن الكتابة فوق الملف الأصلي هنا (حماية المتصفح أو للقراءة فقط) – يُرجى اختيار مكان الحفظ.",
   "Zurücksenden": "إرجاع",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "إرجاع المستند الموقّع إلى المرسل مع سجل التحقق – مع وقت الفتح ومجموع التحقق"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "إرجاع المستند الموقّع إلى المرسل مع سجل التحقق – مع وقت الفتح ومجموع التحقق",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "حُفظت جهة الاتصال بصيغة CSV – استوردها في Outlook أو جهات اتصال Google أو Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "هذا ليس ملف PDF (المحتوى لا يطابق الامتداد ‎.pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "للمرفقات من Outlook: احفظ المرفق أولًا (زر الفأرة الأيمن ← «حفظ باسم») ثم افتحه في PDFMy.",
+  "Als CSV": "بصيغة CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "جدول لـ Outlook (استيراد) أو جهات اتصال Google أو Excel"
 }

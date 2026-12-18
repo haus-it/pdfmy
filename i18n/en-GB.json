@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "The two files are in the Downloads folder – attach them in the email window and send.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "The original file may not be overwritten here (browser protection or read-only) – please choose a location.",
   "Zurücksenden": "Send back",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Send the signed document back to the sender with an audit trail – including when it was opened and a checksum"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Send the signed document back to the sender with an audit trail – including when it was opened and a checksum",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Contact saved as CSV – import it into Outlook, Google Contacts or Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "This is not a PDF file (the content does not match the .pdf extension).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "For attachments from Outlook: save the attachment first (right-click → “Save as”) and then open it in PDFMy.",
+  "Als CSV": "As CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Table for Outlook (import), Google Contacts or Excel"
 }

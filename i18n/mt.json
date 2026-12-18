@@ -5398,5 +5398,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Iż-żewġ fajls jinsabu fil-folder tad-Downloads – waħħalhom fit-tieqa tal-email u ibgħat.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Il-fajl oriġinali ma jistax jinkiteb fuqu hawn (protezzjoni tal-browser jew read-only) – agħżel post.",
   "Zurücksenden": "Ibgħat lura",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ibgħat id-dokument iffirmat lura lill-mittent b'rekord ta' verifika – bil-ħin tal-ftuħ u checksum"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Ibgħat id-dokument iffirmat lura lill-mittent b'rekord ta' verifika – bil-ħin tal-ftuħ u checksum",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Il-kuntatt ġie ssejvjat bħala CSV – importah f'Outlook, Google Contacts jew Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Dan mhuwiex fajl PDF (il-kontenut ma jaqbilx mal-estensjoni .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Għal annessi minn Outlook: l-ewwel issejvja l-anness (klikk tal-lemin → \"Issejvja bħala\") u mbagħad iftħu f'PDFMy.",
+  "Als CSV": "Bħala CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabella għal Outlook (importazzjoni), Google Contacts jew Excel"
 }

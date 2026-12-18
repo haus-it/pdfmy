@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Abu failai yra atsisiuntimų aplanke – pridėkite juos el. laiško lange ir išsiųskite.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Čia originalaus failo perrašyti negalima (naršyklės apsauga arba tik skaityti) – pasirinkite vietą.",
   "Zurücksenden": "Grąžinti",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Grąžinti pasirašytą dokumentą siuntėjui su tikrinimo protokolu – su atidarymo laiku ir kontroline suma"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Grąžinti pasirašytą dokumentą siuntėjui su tikrinimo protokolu – su atidarymo laiku ir kontroline suma",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontaktas išsaugotas kaip CSV – importuokite jį į „Outlook“, „Google“ kontaktus arba „Excel“.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Tai ne PDF failas (turinys neatitinka plėtinio .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "„Outlook“ priedams: pirmiausia išsaugokite priedą (dešinysis spustelėjimas → „Įrašyti kaip“), tada atidarykite jį PDFMy.",
+  "Als CSV": "Kaip CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Lentelė „Outlook“ (importui), „Google“ kontaktams arba „Excel“"
 }

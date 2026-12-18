@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Оба файла в папке «Загрузки» – приложите их в окне письма и отправьте.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Исходный файл здесь нельзя перезаписать (защита браузера или только чтение) – выберите место сохранения.",
   "Zurücksenden": "Вернуть",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Вернуть подписанный документ отправителю с протоколом проверки – с временем открытия и контрольной суммой"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Вернуть подписанный документ отправителю с протоколом проверки – с временем открытия и контрольной суммой",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Контакт сохранён как CSV – импортируйте его в Outlook, Google Контакты или Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Это не PDF-файл (содержимое не соответствует расширению .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Для вложений из Outlook: сначала сохраните вложение (правая кнопка → «Сохранить как»), затем откройте его в PDFMy.",
+  "Als CSV": "Как CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Таблица для Outlook (импорт), Google Контактов или Excel"
 }

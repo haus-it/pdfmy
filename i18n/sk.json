@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Oba súbory sú v priečinku Stiahnuté súbory – priložte ich v okne e-mailu a odošlite.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Pôvodný súbor tu nemožno prepísať (ochrana prehliadača alebo iba na čítanie) – vyberte umiestnenie.",
   "Zurücksenden": "Poslať späť",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Poslať podpísaný dokument späť odosielateľovi s overovacím protokolom – s časom otvorenia a kontrolným súčtom"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Poslať podpísaný dokument späť odosielateľovi s overovacím protokolom – s časom otvorenia a kontrolným súčtom",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontakt uložený ako CSV – importujte ho do Outlooku, Kontaktov Google alebo Excelu.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Toto nie je súbor PDF (obsah nezodpovedá prípone .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Pri prílohách z Outlooku: prílohu najprv uložte (pravé tlačidlo → „Uložiť ako“) a potom ju otvorte v PDFMy.",
+  "Als CSV": "Ako CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabuľka pre Outlook (import), Kontakty Google alebo Excel"
 }

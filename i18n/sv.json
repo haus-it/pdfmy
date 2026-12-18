@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "De två filerna ligger i mappen Hämtade filer – bifoga dem i e-postfönstret och skicka.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Originalfilen får inte skrivas över här (webbläsarens skydd eller skrivskyddad) – välj en plats.",
   "Zurücksenden": "Skicka tillbaka",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Skicka tillbaka det signerade dokumentet till avsändaren med kontrollprotokoll – med tidpunkt för öppnande och kontrollsumma"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Skicka tillbaka det signerade dokumentet till avsändaren med kontrollprotokoll – med tidpunkt för öppnande och kontrollsumma",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontakten sparades som CSV – importera den i Outlook, Google Kontakter eller Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Det här är ingen PDF-fil (innehållet stämmer inte med filändelsen .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "För bilagor från Outlook: spara först bilagan (högerklicka → ”Spara som”) och öppna den sedan i PDFMy.",
+  "Als CSV": "Som CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabell för Outlook (import), Google Kontakter eller Excel"
 }

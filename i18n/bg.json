@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Двата файла са в папката за изтегляния – прикачете ги в прозореца на имейла и изпратете.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Оригиналният файл не може да бъде презаписан тук (защита на браузъра или само за четене) – моля, изберете място за запис.",
   "Zurücksenden": "Върни",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Върни подписания документ на подателя с протокол от проверката – с часа на отваряне и контролна сума"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Върни подписания документ на подателя с протокол от проверката – с часа на отваряне и контролна сума",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Контактът е запазен като CSV – импортирайте го в Outlook, Google Контакти или Excel.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "Това не е PDF файл (съдържанието не отговаря на разширението .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "За прикачени файлове от Outlook: първо запазете прикачения файл (десен бутон → „Запиши като“), след това го отворете в PDFMy.",
+  "Als CSV": "Като CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Таблица за Outlook (импорт), Google Контакти или Excel"
 }

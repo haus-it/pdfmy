@@ -5479,5 +5479,10 @@
   "Die beiden Dateien liegen im Download-Ordner – im Mailfenster anhängen und senden.": "Oba pliki są w folderze Pobrane – dołącz je w oknie wiadomości i wyślij.",
   "Die Originaldatei darf hier nicht überschrieben werden (Schutz des Browsers oder schreibgeschützt) – bitte einen Speicherort wählen.": "Tutaj nie można nadpisać oryginalnego pliku (ochrona przeglądarki lub tylko do odczytu) – wybierz lokalizację.",
   "Zurücksenden": "Odeślij",
-  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Odeślij podpisany dokument nadawcy z protokołem weryfikacji – z czasem otwarcia i sumą kontrolną"
+  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme": "Odeślij podpisany dokument nadawcy z protokołem weryfikacji – z czasem otwarcia i sumą kontrolną",
+  "Kontakt als CSV gespeichert – in Outlook (Importieren), Google Kontakte oder Excel einlesen.": "Kontakt zapisano jako CSV – zaimportuj go do Outlooka, Kontaktów Google lub Excela.",
+  "Das ist keine PDF-Datei (der Inhalt passt nicht zur Endung .pdf).": "To nie jest plik PDF (zawartość nie pasuje do rozszerzenia .pdf).",
+  "Bei Anhängen aus Outlook: den Anhang zuerst speichern (Rechtsklick → „Speichern unter“) und dann in PDFMy öffnen.": "Załączniki z Outlooka: najpierw zapisz załącznik (prawy przycisk → „Zapisz jako”), a potem otwórz go w PDFMy.",
+  "Als CSV": "Jako CSV",
+  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel": "Tabela dla Outlooka (import), Kontaktów Google lub Excela"
 }
