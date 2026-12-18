@@ -405,3 +405,4 @@ Automatisch geschrieben von tools\deploy.ps1 bei jeder Veröffentlichung.
 | 2026-12-16 15:20 | pdfmy-202612161412-v399 | 1.25.0 | fc7775519fc1537c… | 745/745 Tests bestanden, Probelauf bestanden | 64 | Administrator | 64e6f24cbc75f990 |
 | 2026-12-16 16:04 | pdfmy-202612161448-v400 | 1.25.0 | fc7775519fc1537c… | 746/746 Tests bestanden, Probelauf bestanden | 62 | Administrator | 55db4136405d33f1 |
 | 2026-12-17 20:10 | pdfmy-202612171856-v401 | 1.25.0 | fc7775519fc1537c… | 752/752 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (außerhalb 8–16 Uhr): Alte PowerPoint-Dateien (.ppt) im Browser; Freigabe GF 17.12.2026 | 214 | Administrator | ffae9ed78b1a25d5 |
+| 2026-12-18 01:56 | pdfmy-202612180016-v402 | 1.25.0 | fc7775519fc1537c… | 774/774 Tests bestanden, Probelauf bestanden · Ausnahme Freigabefenster (außerhalb 8–16 Uhr): app-v402: 39 Luecken der zweiten Runde; Freigabe GF 17.12.2026 | 226 | Administrator | d33d00669aab4d21 |
