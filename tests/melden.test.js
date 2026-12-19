@@ -77,9 +77,10 @@ test('PDFMy: „Direkt senden“ angebunden, Rückfall auf den Mail-Weg, Datensc
   assert.match(web, /löschen wir Bericht und E-Mail-Adresse nach 90 Tagen/);
 });
 
-test('melden.php: Partner pdfmy.ge darf direkt melden, sonst keine fremde Herkunft, Betreiber-Funktionen ohne CORS', () => {
+test('melden.php: keine Partnerfassung freigeschaltet (pdfmy.ge beendet 19.12.2026), keine fremde Herkunft, Betreiber-Funktionen ohne CORS', () => {
   const php = fs.readFileSync(path.join(__dirname, '..', 'tools', 'site', 'melden.php'), 'utf8');
-  assert.match(php, /const PARTNER = \['https:\/\/pdfmy\.ge' => 'pdfmy\.ge', 'https:\/\/www\.pdfmy\.ge' => 'pdfmy\.ge'\];/);
+  assert.match(php, /const PARTNER = \[\];/);
+  assert.doesNotMatch(php, /=> 'pdfmy\.ge'/);
   assert.match(php, /if \(isset\(PARTNER\[\$origin\]\) && !isset\(\$_GET\['admin'\]\)\)/);
   assert.doesNotMatch(php, /Access-Control-Allow-Origin: \*/);
   assert.doesNotMatch(php, /Access-Control-Allow-Headers:[^']*x-melde-key/i);

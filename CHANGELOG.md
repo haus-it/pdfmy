@@ -2,6 +2,14 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-19
+
+### Zusammenarbeit mit pdfmy.ge beendet (GF 19.12.2026)
+- Lizenzeintrag PDFMy-L-2026-002 aus LIZENZEN.md und der Hinweis auf die georgische Fassung aus dem README entfernt.
+- Meldeweg: melden.php nimmt keine Meldungen mehr von pdfmy.ge an; die Partner-Korrekturseite bietet pdfmy.ge nicht mehr an.
+- **pdfmy Scan 1.26.0 (Windows) und 1.16.0 (Mac/Linux):** pdfmy.ge ist nicht mehr als Webseite zugelassen – nur noch pdfmy.de. Ausrollen schrittweise (10 %).
+- Die Georgisch-Oberfläche von pdfmy.de bleibt.
+
 ## 2026-12-18
 
 ### PDFMy app-v405: Vertragssignatur geführt – Schrittanzeige, Kürzel auf jeder Seite, Ort automatisch

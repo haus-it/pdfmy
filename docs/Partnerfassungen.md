@@ -2,6 +2,8 @@
 
 Stand 14.12.2026 · Pilot: pdfmy.ge · Entscheidung GF 14.12.2026
 
+> **Beendet 19.12.2026 (GF):** Die Zusammenarbeit mit pdfmy.ge ist komplett beendet. Lizenzeintrag, Hinweis im README, Meldeweg (melden.php) und die Freigabe in pdfmy Scan (ab Windows 1.26.0, Mac/Linux 1.16.0) sind entfernt; es werden keine Updates oder Pakete mehr geliefert. Das Modell unten bleibt als Vorlage für künftige Partner.
+
 ## 1. Ziel
 
 PDFMy wird auch von Partnern mit eigener Gestaltung und eigenen Inhalten betrieben, zum Beispiel pdfmy.ge für Georgien. Für alle Partner gilt:

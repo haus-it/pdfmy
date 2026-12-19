@@ -63,7 +63,7 @@ Nachtrag 15.11.2026 (Rechtsprüfung – app-v263): Geltende Vorgaben mit Primär
 
 ## 3a. ISO/IEC 25010:2023 – Prüfraster „Was lässt sich verbessern?“ (GF 14.12.2026)
 
-Vor jeder Veröffentlichung, bei jeder Fehlermeldung und bei jedem Vergleich mit Mitbewerbern oder Partnerfassungen (z. B. pdfmy.ge) wird geprüft, ob sich das Produkt in einem der neun Merkmale verbessern lässt. Gefundene Verbesserungen werden umgesetzt oder als offener Punkt mit Begründung festgehalten; der Nachtrag nennt das betroffene Merkmal.
+Vor jeder Veröffentlichung, bei jeder Fehlermeldung und bei jedem Vergleich mit Mitbewerbern oder Partnerfassungen wird geprüft, ob sich das Produkt in einem der neun Merkmale verbessern lässt. Gefundene Verbesserungen werden umgesetzt oder als offener Punkt mit Begründung festgehalten; der Nachtrag nennt das betroffene Merkmal.
 
 | Merkmal | Prüffrage | Typische Nachweise |
 |---|---|---|

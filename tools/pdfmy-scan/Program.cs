@@ -37,7 +37,7 @@ namespace PdfmyScan
         public const int PortFirst = 52880, PortLast = 52889;
         public static int Port = PortFirst;   // tatsächlich belegter Port dieses Benutzers
         public static string PortFile => Path.Combine(DataDir, "port.txt");
-        public const string Version = "1.25.0";
+        public const string Version = "1.26.0";
         public static readonly string AppDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "pdfmy Scan");
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "pdfmy Scan");
 
@@ -1844,10 +1844,9 @@ namespace PdfmyScan
         public static bool Idle => Volatile.Read(ref busy) == 0;   // kein Scan in Arbeit (für automatische Updates)
         public static bool IsAllowed(string origin) => Allowed.Contains(origin, StringComparer.OrdinalIgnoreCase);
 #if DEBUG
-        static readonly string[] Allowed = { "https://pdfmy.de", "https://www.pdfmy.de", "https://pdfmy.ge", "https://www.pdfmy.ge", "http://localhost:8765", "http://localhost:8766", "http://127.0.0.1:8765", "http://127.0.0.1:8766" };
+        static readonly string[] Allowed = { "https://pdfmy.de", "https://www.pdfmy.de", "http://localhost:8765", "http://localhost:8766", "http://127.0.0.1:8765", "http://127.0.0.1:8766" };
 #else
-        // pdfmy.ge: georgische Fassung der Georgien.Now LLC (Lizenz PDFMy-L-2026-002, LIZENZEN.md)
-        static readonly string[] Allowed = { "https://pdfmy.de", "https://www.pdfmy.de", "https://pdfmy.ge", "https://www.pdfmy.ge" };   // Entwicklungsadressen nur im Test-Build
+        static readonly string[] Allowed = { "https://pdfmy.de", "https://www.pdfmy.de" };   // Entwicklungsadressen nur im Test-Build
 #endif
         // Host-Kopf: nur die eigene Adresse – sonst könnte eine fremde Seite per DNS-Rebinding (evil.example → 127.0.0.1) mitlesen
         static string[] Hosts => new[] { "127.0.0.1:" + Program.Port, "localhost:" + Program.Port };

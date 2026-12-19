@@ -75,7 +75,7 @@ test('S48–S50: melden.php nimmt nur JSON von eigener oder Partner-Herkunft, r�
     assert.equal((await post({ 'content-type': 'text/plain' })).status, 415, 'Formular ohne JSON (CSRF ohne Vorabfrage)');
     assert.equal((await post({ 'content-type': 'application/json', origin: 'https://boese.example' })).status, 403, 'fremde Herkunft');
     assert.equal((await post({ 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' })).status, 403, 'cross-site ohne Origin');
-    assert.equal((await post({ 'content-type': 'application/json', origin: 'https://pdfmy.ge' })).status, 200, 'Partner');
+    assert.equal((await post({ 'content-type': 'application/json', origin: 'https://pdfmy.ge' })).status, 403, 'pdfmy.ge beendet (19.12.2026)');
     assert.equal((await post({ 'content-type': 'application/json', origin: `http://127.0.0.1:${port}` })).status, 200, 'eigene Herkunft');
     assert.ok(fs.existsSync(path.join(ablage, '.rate', 'aufraeumen')), 'Aufräumen lief ohne Betreiber-Abruf');
   } finally { srv.kill(); }

@@ -18,7 +18,7 @@
 
   // Vorlage für KI-Assistenten: Überschrift „## Feld“ je Formularfeld; ausgefüllt wieder einfügen → Formular wird gefüllt
   const FELDER = [
-    ['Titel', '#kTitel'], ['Art (bug | idea | text | code)', 'art'], ['Fassung (pdfmy.ge | pdfmy.de | andere | entwicklung)', '#kPartner'],
+    ['Titel', '#kTitel'], ['Art (bug | idea | text | code)', 'art'], ['Fassung (pdfmy.de | andere | entwicklung)', '#kPartner'],
     ['Name oder Kennung', '#kName'], ['Betroffen (Seite, Funktion oder Datei)', '#kBereich'], ['Version', '#kVersion'],
     ['Gerät, System und Browser', '#kGeraet'], ['Sprache der Oberfläche', '#kSprache'],
     ['Schritte zum Nachstellen', '#kSchritte'], ['Was passiert', '#kIst'], ['Was sollte passieren', '#kSoll'],
@@ -29,7 +29,7 @@
     ['Prüfung', '#kPruefung'], ['E-Mail für die Rückmeldung', '#kEmail'],
   ];
   const VORLAGE = '# PDFMy-Meldung\n(Nur ausfüllen, was zutrifft. Überschriften nicht ändern. Keine Zugangsdaten oder persönlichen Daten.)\n\n'
-    + FELDER.map(([t, id]) => `## ${t}\n${id === 'art' ? 'bug' : id === '#kPartner' ? 'pdfmy.ge' : ''}\n`).join('\n');
+    + FELDER.map(([t, id]) => `## ${t}\n${id === 'art' ? 'bug' : id === '#kPartner' ? 'pdfmy.de' : ''}\n`).join('\n');
   $('#kVorlage').textContent = VORLAGE;
   $('#kVorlageKopieren').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(VORLAGE); $('#kVorlageOk').textContent = 'Kopiert.'; }
