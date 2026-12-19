@@ -50,7 +50,7 @@ test('Sprachliste: Oberfläche, Texterkennung, Sprachdaten vorhanden', () => {
   for (const c of ['de', 'kmr', 'so', 'ti', 'ka', 'tr']) assert.strictEqual(I18N.byCode(c).dir, 'ltr', c);
   assert.strictEqual(I18N.pick(['prs-AF']), 'fa'); assert.strictEqual(I18N.pick(['ku']), 'kmr'); assert.strictEqual(I18N.pick(['ku-Arab-IQ']), 'ckb');
   assert.strictEqual(I18N.pick(['ar-SY']), 'ar'); assert.strictEqual(I18N.pick(['ti-ER']), 'ti'); assert.strictEqual(I18N.pick(['ka-GE']), 'ka');
-  // pdfmy.de und pdfmy.ge unabhängig (GF 14.12.2026): Georgisch bleibt hier wählbar, keine Weiterleitung zur Partnerfassung
+  // pdfmy.de und Partnerfassungen unabhängig (GF 14.12.2026): Georgisch bleibt hier wählbar, keine Weiterleitung zur Partnerfassung
   assert.ok(I18N.UI_LANGS.some(l => l.code === 'ka')); assert.strictEqual(I18N.UI_LANGS.length, I18N.LANGS.length);
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'js', 'i18n.js'), 'utf8');
   assert.doesNotMatch(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''), /pdfmy\.ge/);

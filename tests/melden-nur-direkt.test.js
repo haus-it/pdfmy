@@ -1,17 +1,17 @@
 // Copyright (c) 2026 Mentor GmbH, Paderborn (https://mentor-group.de) – PDFMy, https://pdfmy.de
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-/* GF 14.12.2026: Auf pdfmy.de (und beim Partner pdfmy.ge) gehen Meldungen nur direkt ins Meldesystem – kein Weg per E-Mail,
+/* GF 14.12.2026: Auf pdfmy.de gehen Meldungen nur direkt ins Meldesystem – kein Weg per E-Mail,
    keine Adresse sichtbar. Eigene Server behalten den Weg per E-Mail, weil pdfmy.de von dort keine Meldungen annimmt. */
 'use strict';
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
 const R = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
-test('Schalter ist gesetzt und gilt nur auf pdfmy.de und pdfmy.ge', () => {
+test('Schalter ist gesetzt und gilt nur auf pdfmy.de', () => {
   assert.match(R('js/config.js'), /meldenNurDirekt: true/);
   const pro = R('js/pro.js'), m = pro.match(/const NUR_DIREKT = (.+);/);
   assert.ok(m, 'NUR_DIREKT fehlt');
   const nur = (host, flag = true) => new Function('APP', 'location', `return ${m[1]};`)({ meldenNurDirekt: flag }, { hostname: host });
-  assert.equal(nur('pdfmy.de'), true); assert.equal(nur('www.pdfmy.de'), true); assert.equal(nur('pdfmy.ge'), true);
+  assert.equal(nur('pdfmy.de'), true); assert.equal(nur('www.pdfmy.de'), true); assert.equal(nur('pdfmy.ge'), false, 'Partnerschaft beendet 19.12.2026');
   assert.equal(nur('pdf.firma.example'), false, 'eigener Server behält den Weg per E-Mail');
   assert.equal(nur('pdfmy.de.example.com'), false); assert.equal(nur('pdfmy.de', false), false);
 });

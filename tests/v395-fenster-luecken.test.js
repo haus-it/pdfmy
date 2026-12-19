@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Mentor GmbH, Paderborn (https://mentor-group.de) – PDFMy, https://pdfmy.de
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-/* app-v395 (GF 14.12.2026): Übernahmen aus pdfmy.ge – jedes Fenster mit ✕ und Schließen per Tipp daneben (ohne Datenverlust),
+/* app-v395 (GF 14.12.2026): Übernahmen aus einer Partnerfassung – jedes Fenster mit ✕ und Schließen per Tipp daneben (ohne Datenverlust),
    Fußbereich mit „Menü ☰“ am Handy und die allgemeinen Lücken (Scan-Ordner trennen, Kameragröße, 16-px-Felder, Volltextsuche,
    Dateiname Lebenslauf, Kamera-Absicherungen, Nummerierung der Einrichtung, übersetzte Seitenbeschreibungen). */
 'use strict';

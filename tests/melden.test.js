@@ -69,7 +69,7 @@ test('PDFMy: „Direkt senden“ angebunden, Rückfall auf den Mail-Weg, Datensc
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), src = fs.readFileSync(path.join(__dirname, '..', 'js', 'pro.js'), 'utf8');
   const web = fs.readFileSync(path.join(__dirname, '..', 'tools', 'build-web.js'), 'utf8');
   assert.match(html, /class="primary" id="repDirekt"/); assert.match(html, /id="repEmail" type="email"/); assert.match(html, /id="repDankDlg"/);
-  // auf pdfmy.de gleiche Herkunft (CSP connect-src self), auf Partner-Servern (pdfmy.ge) direkt an pdfmy.de
+  // auf pdfmy.de gleiche Herkunft (CSP connect-src self), auf Partner-Servern direkt an pdfmy.de
   assert.match(src, /const MELDE_URL = APP\.edition === 'web' && \/\(\^\|\\\.\)pdfmy\\\.de\$\/\.test\(location\.hostname\) \? 'melden\.php' : 'https:\/\/pdfmy\.de\/melden\.php';/);
   assert.match(src, /LS\.set\('meineMeldungen'/); assert.match(src, /Direkt senden ist gerade nicht möglich – bitte „E-Mail-Programm“ wählen/);
   assert.match(web, /copy\('tools\/site\/melden\.php', 'melden\.php'\)/);
@@ -77,7 +77,7 @@ test('PDFMy: „Direkt senden“ angebunden, Rückfall auf den Mail-Weg, Datensc
   assert.match(web, /löschen wir Bericht und E-Mail-Adresse nach 90 Tagen/);
 });
 
-test('melden.php: keine Partnerfassung freigeschaltet (pdfmy.ge beendet 19.12.2026), keine fremde Herkunft, Betreiber-Funktionen ohne CORS', () => {
+test('melden.php: keine Partnerfassung freigeschaltet (beendet 19.12.2026), keine fremde Herkunft, Betreiber-Funktionen ohne CORS', () => {
   const php = fs.readFileSync(path.join(__dirname, '..', 'tools', 'site', 'melden.php'), 'utf8');
   assert.match(php, /const PARTNER = \[\];/);
   assert.doesNotMatch(php, /=> 'pdfmy\.ge'/);

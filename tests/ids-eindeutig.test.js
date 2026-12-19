@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Mentor GmbH, Paderborn (https://mentor-group.de) – PDFMy, https://pdfmy.de
 // Jede id darf in einer Seite nur einmal vorkommen: $('#…') findet sonst das erste Element. Bis app-v388 war „stScan“ doppelt
 // (Knopf „Wie gescannt“ und Schritt „Scanner“ der Einrichtung) – am Handy blieb so der Schritt mit den Windows-/Mac-Downloads
-// sichtbar (Meldung der georgischen Fassung pdfmy.ge, 13.12.2026).
+// sichtbar (Meldung 13.12.2026).
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 
@@ -27,7 +27,7 @@ test('Einrichtung: Scanner-Schritt hat eine eigene id', () => {
   assert.match(html, /<button type="button" id="stScan">/);
 });
 
-// Funktionssuche: am Handy gibt es kein Esc – Knopf ✕, Tippen daneben schließt, keine Tastatur-Hinweise (Meldung pdfmy.ge, 13.12.2026)
+// Funktionssuche: am Handy gibt es kein Esc – Knopf ✕, Tippen daneben schließt, keine Tastatur-Hinweise (Meldung 13.12.2026)
 test('Funktionssuche lässt sich ohne Esc schließen', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), pro = fs.readFileSync(path.join(root, 'js', 'pro.js'), 'utf8');
   assert.match(html, /<dialog id="cmdDlg"[\s\S]*?id="cmdClose"[\s\S]*?<\/dialog>/);

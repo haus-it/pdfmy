@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Mentor GmbH, Paderborn (https://mentor-group.de) – PDFMy, https://pdfmy.de
-// Allgemeine Korrekturen aus der Prüfliste der georgischen Fassung pdfmy.ge (Davit Kidzinidze, 14.12.2026), für pdfmy.de übernommen:
+// Allgemeine Korrekturen aus der Prüfliste einer Partnerfassung (14.12.2026), für pdfmy.de übernommen:
 // Drehung nur bei echtem Text, Enter in Dialogen = Hauptaktion, Scan-Ordner nach dem Trennen still, unsichere Blatterkennung → Ecken.
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');

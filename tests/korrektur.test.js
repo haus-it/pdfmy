@@ -28,10 +28,10 @@ test('melden.php: Korrektur als reiner Text annehmen, keine Dateien, Grenzen', {
     const post0 = post; post = (body, ...rest) => post0(body.art === 'korrektur' && !('formular' in body) ? { ...body, formular: vorrat.shift() } : body, ...rest);
     const diff = '--- a/js/letter.js\n+++ b/js/letter.js\n@@ -1 +1 @@\n-alt\n+neu\n';
     // 1) Korrektur als reiner Text (Patch im Text)
-    let r = await post({ art: 'korrektur', bestaetigt: true, typ: 'code', betreff: '[Code-Beitrag] Briefanalyse', text: 'Zweck: Lookbehind entfernen\nPatch:\n' + diff, partner: 'pdfmy.ge', bereich: 'js/letter.js' });
+    let r = await post({ art: 'korrektur', bestaetigt: true, typ: 'code', betreff: '[Code-Beitrag] Briefanalyse', text: 'Zweck: Lookbehind entfernen\nPatch:\n' + diff, partner: 'andere', bereich: 'js/letter.js' });
     const a = await r.json(); assert.equal(r.status, 200, JSON.stringify(a));
     const m = JSON.parse(fs.readFileSync(path.join(ablage, a.id + '.json'), 'utf8'));
-    assert.deepEqual([m.art, m.typ, m.partner, m.bereich], ['korrektur', 'code', 'pdfmy.ge', 'js/letter.js']);
+    assert.deepEqual([m.art, m.typ, m.partner, m.bereich], ['korrektur', 'code', 'andere', 'js/letter.js']);
     assert.ok(m.text.includes('+neu'));
     // 1a) Einreicher erfährt den Stand: Stand-Link in der Antwort, jeder Schritt abrufbar (Status, Zeit, Antwort, Version)
     assert.equal(a.stand, `https://pdfmy.de/korrektur-entwicklung.html#stand=${a.id}.${a.token}`);

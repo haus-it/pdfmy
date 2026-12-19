@@ -22,7 +22,7 @@ test('Web-App: Update im ruhigen Moment, nie bei ungespeicherter Arbeit, Dokumen
 
 test('pdfmy Scan: automatisch ohne Meldung, bei laufender Arbeit nach 15 Minuten erneut, nach Fehler nach 1 Stunde', () => {
   assert.match(cs, /public const string Version = "1\.(2[1-9]|[3-9]\d)\.\d+";/); assert.match(R('tools/pdfmy-scan/pdfmy-scan.csproj'), /<Version>1\.(2[1-9]|[3-9]\d)\.\d+<\/Version>/);
-  // Dateiversion (Windows „Eigenschaften“) gleich der Programmversion – Meldung pdfmy.ge 14.12.2026: 1.25.0 zeigte 1.24.0.0
+  // Dateiversion (Windows „Eigenschaften“) gleich der Programmversion – Meldung 14.12.2026: 1.25.0 zeigte 1.24.0.0
   assert.strictEqual(R('tools/pdfmy-scan/pdfmy-scan.csproj').match(/<Version>([\d.]+)<\/Version>/)[1], cs.match(/public const string Version = "([\d.]+)";/)[1]);
   assert.match(cs, /else if \(auto\) \{ updateTimer\.Interval = 15 \* 60 \* 1000;/);
   assert.match(cs, /updateTimer\.Interval = 60 \* 60 \* 1000;/);

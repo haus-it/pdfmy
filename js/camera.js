@@ -353,7 +353,7 @@
   function tick(t) {
     raf = requestAnimationFrame(tick);
     const v = $('#camVideo');
-    if (!v.videoWidth || busy || edit || reviewIdx >= 0 || t - lastTick < 150) return;   // ruht beim Prüfen/Ecken anpassen (pdfmy.ge 14.12.2026)
+    if (!v.videoWidth || busy || edit || reviewIdx >= 0 || t - lastTick < 150) return;   // ruht beim Prüfen/Ecken anpassen (14.12.2026)
     lastTick = t;
     const k = Math.min(1, 320 / Math.max(v.videoWidth, v.videoHeight));
     small.width = Math.round(v.videoWidth * k); small.height = Math.round(v.videoHeight * k);
@@ -394,7 +394,7 @@
         if (track && 'ImageCapture' in window) {
           const ic = new ImageCapture(track), caps = await ic.getPhotoCapabilities().catch(() => null);
           // Nicht blind die volle Sensorgröße: 50–200-Megapixel-Kameras brächten den Tab mit Hunderten MB an Bilddaten zum Absturz
-          // (nach pdfmy.ge, app-v395). A4 mit 300 dpi braucht ~3500 px, 400 dpi ~4700 px – die Grenze richtet sich nach dem Speicher.
+          // (app-v395). A4 mit 300 dpi braucht ~3500 px, 400 dpi ~4700 px – die Grenze richtet sich nach dem Speicher.
           const mem = navigator.deviceMemory || 4, LIM = mem >= 8 ? 5600 : mem >= 4 ? 4200 : 3000;
           let opts = {};
           if (caps?.imageWidth?.max && caps?.imageHeight?.max) {
@@ -494,12 +494,12 @@
       renderStrip();
       if (!auto) shutter.fire(performance.now(), lastDet && plausible(lastDet) ? fingerprint(small, lastDet) : null);
       // Blatt nicht sicher erkannt: nicht stillschweigend das ganze Foto (mit Tisch) als Seite lassen, sondern gleich die Ecken
-      // zum Anpassen zeigen (Meldung pdfmy.ge 14.12.2026). „Abbrechen“ dort behält die Aufnahme, wie sie ist.
+      // zum Anpassen zeigen (Meldung 14.12.2026). „Abbrechen“ dort behält die Aufnahme, wie sie ist.
       if (!use && made.length === 1 && sh.source && shots.includes(sh)) {
         review(shots.indexOf(sh)); cornOpen();
         window.toast?.(T('Blatt nicht sicher erkannt – bitte die vier Ecken auf die Blattkanten ziehen'), 4500);
       }
-    } catch (e) { console.warn('capture', e); window.toast?.(T('Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.'), 6000); }   // statt still zu scheitern (nach pdfmy.ge)
+    } catch (e) { console.warn('capture', e); window.toast?.(T('Die Aufnahme hat nicht geklappt – bitte noch einmal auslösen.'), 6000); }   // statt still zu scheitern
     finally { busy = false; }
   }
   // Reisepass in Originalgröße auf ein weißes A4-Blatt (300 dpi) setzen – wie die Ausweiskopie, nur im Format ID-3 (app-v388)
@@ -527,7 +527,7 @@
       const im = new Image(); im.src = sh.thumb ||= Imaging.scaled(sh.canvas, 120).toDataURL('image/jpeg', 0.7); im.alt = `Seite ${i + 1}`;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'camthumb' + (sh.blurry || sh.glare ? ' camblur' : ''); b.title = shotNote(sh, i + 1) || `Seite ${i + 1} ansehen, drehen oder löschen`;
       b.append(im); const n = document.createElement('span'); n.textContent = i + 1; b.append(n);
-      b.onclick = () => { if (!busy && !edit) review(i); };   // nicht mitten in eine Aufnahme oder das Ecken-Anpassen springen (nach pdfmy.ge)
+      b.onclick = () => { if (!busy && !edit) review(i); };   // nicht mitten in eine Aufnahme oder das Ecken-Anpassen springen
       s.append(b);
     });
     $('#camDone').textContent = shots.length ? `Fertig (${shots.length})` : 'Fertig';
@@ -569,7 +569,7 @@
     $('#camCorners').hidden = false; cornDraw(); $$('.camhandle')[0].focus();
   }
   function cornClose() { edit = null; $('#camCorners').hidden = true; $('#camCornImg').removeAttribute('src'); if (cornUrl) { URL.revokeObjectURL(cornUrl); cornUrl = ''; } }
-  // Doppeltipp auf „Übernehmen“ rechnet nicht zweimal; ein Fehler erscheint als Hinweis, die Seite bleibt wie sie war (nach pdfmy.ge)
+  // Doppeltipp auf „Übernehmen“ rechnet nicht zweimal; ein Fehler erscheint als Hinweis, die Seite bleibt wie sie war
   async function cornApply() {
     if (!edit || busy) return;
     const { i, c } = edit, sh = shots[i]; if (!sh) return cornClose();
@@ -796,7 +796,7 @@
   }
   let closing = false;
   async function close(deliver) {
-    if (closing || busy) return;   // läuft gerade eine Aufnahme, nicht mittendrin schließen – sie käme sonst nicht mehr an (nach pdfmy.ge)
+    if (closing || busy) return;   // läuft gerade eine Aufnahme, nicht mittendrin schließen – sie käme sonst nicht mehr an
     if (edit) cornClose();
     closing = true;
     guardOff(); wakeOff();

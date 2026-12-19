@@ -1,6 +1,6 @@
 // Vertrag zwischen PDFMy-Kern und der Startseite der Partnerfassung (docs/Partnerfassungen.md Abschnitt 8):
 // Jedes Element, das ein Kern-Skript ohne Prüfung anspricht ($('#id').…), muss in index.html vorhanden sein.
-// Anlass 14.12.2026: In der Live-Startseite von pdfmy.ge fehlte #scanInboxOff – mit den v395-Kerndateien brach der Start ab.
+// Anlass 14.12.2026: In der Live-Startseite einer Partnerfassung fehlte #scanInboxOff – mit den v395-Kerndateien brach der Start ab.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '..');
 

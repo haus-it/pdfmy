@@ -1070,7 +1070,7 @@ function renderThumbs() {
     const d = document.createElement('div');
     d.className = 'thumb' + (i === state.sel ? ' sel' : '') + (state.picked.has(p.id) ? ' picked' : '') + (p.splitAfter ? ' split' : '');
     d.draggable = true; d.title = p.label + ' – ' + I18N.t('Strg/Umschalt+Klick für Mehrfachauswahl');
-    d.tabIndex = 0; d.setAttribute('role', 'group'); d.setAttribute('aria-label', I18N.t(`Seite ${i + 1} von ${state.pages.length}`) + (p.blank ? ', ' + I18N.t('Leer') : ''));   // übersetzt (nach pdfmy.ge, app-v395)
+    d.tabIndex = 0; d.setAttribute('role', 'group'); d.setAttribute('aria-label', I18N.t(`Seite ${i + 1} von ${state.pages.length}`) + (p.blank ? ', ' + I18N.t('Leer') : ''));   // übersetzt (app-v395)
     if (i === state.sel) d.setAttribute('aria-current', 'page');
     d.onkeydown = e => { if (e.target !== d) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickPage(i, e); refresh(); $('#thumbs').children[i]?.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); d.nextElementSibling?.focus(); } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); d.previousElementSibling?.focus(); } };
     const waiting = S.autoOcr && p.kind === 'image' && !p.ocr && !p.failed;
@@ -1923,7 +1923,7 @@ async function dblEditText(e) {
   getSelection()?.removeAllRanges();   // Doppelklick markiert sonst ein Wort im Browser
   await editLineAt(p, s);
 }
-/* Jedes Fenster lässt sich ohne Tastatur schließen (nach der Lösung von pdfmy.ge, app-v395): ein ✕ oben rechts und ein Tipp neben das
+/* Jedes Fenster lässt sich ohne Tastatur schließen (app-v395): ein ✕ oben rechts und ein Tipp neben das
    Fenster. Beides wirkt wie Esc – über das cancel-Ereignis, damit Fenster mit eigener Abbruch-Logik (Kamera, Rückfragen) richtig reagieren.
    Ein Tipp daneben schließt nur, wenn noch nichts eingegeben wurde; sonst blinkt das ✕, damit keine Eingabe versehentlich verloren geht.
    Als „daneben“ zählt nur ein Tipp, der außerhalb des Fensters beginnt und dort endet (Ziehen, Markieren und Wischen schließen nicht). */
@@ -1964,7 +1964,7 @@ for (const ev of ['input', 'change']) document.addEventListener(ev, e => { const
 new MutationObserver(ms => { for (const m of ms) { const d = m.target; if (d instanceof HTMLDialogElement && d.open) { delete d.dataset.dirty; dlgAddX(d); dlgFocusFix(d); } } })
   .observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
 document.querySelectorAll('dialog').forEach(dlgAddX);
-// Fußbereich am Handy (pdfmy.de): „Menü ☰“ klappt alle Links als Fläche auf (nach pdfmy.ge, app-v395). Esc, ein Link oder „Schließen ×“ klappt zu.
+// Fußbereich am Handy (pdfmy.de): „Menü ☰“ klappt alle Links als Fläche auf (app-v395). Esc, ein Link oder „Schließen ×“ klappt zu.
 { const more = document.getElementById('footMore'), foot = more?.closest('footer');
   if (more && foot) {
     const set = open => { foot.classList.toggle('expanded', open); more.setAttribute('aria-expanded', String(open)); more.textContent = open ? I18N.t('Schließen') + ' ×' : I18N.t('Menü') + ' ☰'; };
@@ -1974,7 +1974,7 @@ document.querySelectorAll('dialog').forEach(dlgAddX);
     matchMedia('(max-width:760px)').addEventListener('change', e => { if (!e.matches) set(false); });
   } }
 // Enter in einem Eingabefeld eines Dialogs löst die Hauptaktion aus (z. B. „Öffnen“ bei einer geschützten PDF), nicht den ersten Knopf
-// im Formular – der ist oft „Abbrechen“ (Meldung pdfmy.ge 14.12.2026). Die Reihenfolge der Knöpfe bleibt, wie man sie kennt.
+// im Formular – der ist oft „Abbrechen“ (Meldung 14.12.2026). Die Reihenfolge der Knöpfe bleibt, wie man sie kennt.
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
   const el = e.target; if (!(el instanceof HTMLInputElement) || /^(button|submit|reset|checkbox|radio|file|range|color|image)$/.test(el.type)) return;
@@ -2596,7 +2596,7 @@ async function ocrPage(p) {
         seen[dir] = { conf: r.conf, words: ocrWords(r.text), text: r.text };
         if (r.conf > best.conf) best = { dir, conf: r.conf };
       }
-      // Nur drehen, wenn in der neuen Lage wirklich Text steht (Meldung pdfmy.ge 14.12.2026: auf einer leeren Seite las die Erkennung
+      // Nur drehen, wenn in der neuen Lage wirklich Text steht (Meldung 14.12.2026: auf einer leeren Seite las die Erkennung
       // eine einzelne „9“ mit hoher Sicherheit). Schriftneutral gezählt, damit auch arabische, chinesische … Seiten gedreht werden.
       const legible = r => ocrLetters(r.text) >= OCR_MIN_LETTERS;
       let turnTo = best.dir && legible(seen[best.dir]) && best.conf > res.conf + 15 && best.conf >= 60 ? best.dir : 0;   // klar lesbar
@@ -5495,7 +5495,7 @@ async function openScanDialog() {
     a.href = dlBase + linuxPkgFile(a.dataset.pkg); a.hidden = a.dataset.pkg === linuxPkg();
     a.onclick = () => { try { localStorage.setItem('pdfmy.linuxPkg', a.dataset.pkg); } catch {} document.querySelectorAll('.linuxPkgName').forEach(e => e.textContent = linuxPkgFile(a.dataset.pkg)); document.querySelectorAll('.linuxPkgCmd').forEach(e => e.textContent = linuxPkgCmd(a.dataset.pkg)); };
   });
-  // Partnerfassungen ohne eigene Scanner-Seiten verweisen per APP.seiten.scannerBasis auf pdfmy.de (sonst 404, Meldung pdfmy.ge 13.12.2026)
+  // Partnerfassungen ohne eigene Scanner-Seiten verweisen per APP.seiten.scannerBasis auf pdfmy.de (sonst 404, Meldung 13.12.2026)
   const scanBase = APP.seiten?.scannerBasis ?? (APP.edition === 'web' ? '' : 'https://pdfmy.de/');
   document.querySelectorAll('.linuxGuide').forEach(a => a.href = scanBase + 'scanner.html#linux');
   document.querySelectorAll('.devList').forEach(a => a.href = scanBase + 'scanner-geraete.html');
@@ -5559,10 +5559,10 @@ $('#scanAddIp').onclick = async () => {
 };
 $('#scanCancel').onclick = $('#scanClose').onclick = () => $('#scanDlg').close();
 $('#scanPhone').onclick = $('#scanPhoneMac').onclick = () => { $('#scanDlg').close(); $('#camIn').click(); };
-// Verbundenen Scan-Ordner anzeigen und trennen können (nach pdfmy.ge, app-v395): sonst verband er sich bei jedem Start wieder,
+// Verbundenen Scan-Ordner anzeigen und trennen können (app-v395): sonst verband er sich bei jedem Start wieder,
 // und man konnte ihn nur durch einen anderen Ordner ersetzen
-// Partnerfassungen mit eigener Startseite (z. B. pdfmy.ge) haben die Zeile evtl. noch nicht – dann fehlt nur sie, der Start läuft weiter
-// (Meldung pdfmy.ge 14.12.2026: ohne #scanInboxOff brach die Initialisierung ab, die Funktionssuche öffnete sich nicht)
+// Partnerfassungen mit eigener Startseite haben die Zeile evtl. noch nicht – dann fehlt nur sie, der Start läuft weiter
+// (Meldung 14.12.2026: ohne #scanInboxOff brach die Initialisierung ab, die Funktionssuche öffnete sich nicht)
 function inboxRow() { const row = $('#scanInboxRow'), on = !!state.inDir; if (!row) return; row.hidden = !on; if (on && $('#scanInboxName')) $('#scanInboxName').textContent = state.inDir.name; }
 $('#scanDlg').addEventListener('toggle', () => { if ($('#scanDlg').open) inboxRow(); });
 async function disconnectInbox() {
@@ -5736,7 +5736,7 @@ scanHelperRunning().then(ok => { if (ok) setScanReady(true); });
 })();
 async function pollInbox() {
   if (state.polling || !state.inDir || /[?&]automatik=1/.test(location.search)) return;   // Fenster „Ordner überwachen“ (js/hotfolder.js) holt selbst
-  // Während des Durchgangs getrennt oder anderen Ordner gewählt: nichts mehr aus dem alten Ordner übernehmen (Meldung pdfmy.ge 14.12.2026)
+  // Während des Durchgangs getrennt oder anderen Ordner gewählt: nichts mehr aus dem alten Ordner übernehmen (Meldung 14.12.2026)
   state.polling = true; const watched = state.inDir, gone = () => state.inDir !== watched;
   try {
     const fresh = [];
@@ -5777,7 +5777,7 @@ addEventListener('paste', e => {
 });
 // Touch (app-v388): Erklärungen stehen im title und sind am Handy/Tablet unsichtbar – langes Drücken zeigt sie unten an.
 // Tastenkürzel in Klammern („(Strg+Z)“, georgisch „(Ctrl+Z)“, „(Umschalt: Linie gerade)“) helfen am Handy nicht und fallen weg
-// (Meldung der georgischen Fassung pdfmy.ge, 13.12.2026). Erkannt an Tastennamen oder an „Taste+Taste“ – sprachunabhängig.
+// (Meldung 13.12.2026). Erkannt an Tastennamen oder an „Taste+Taste“ – sprachunabhängig.
 function touchTip(s) {
   const key = /(^|[\s+\/,:-])(Strg|Ctrl|Control|Umschalt|Shift|Alt|AltGr|Cmd|Command|⌘|⇧|⌥|Entf|Del|Delete|Enter|Return|Esc|Tab|Space|Leertaste|Pos1|Home|End|Ende|Bild|PgUp|PgDn|F\d{1,2})(?=$|[\s+\/,:-])/i;
   const out = String(s || '').replace(/\s*\(([^()]*)\)/g, (m, inner) => key.test(inner) || /\S\+\S/.test(inner) ? '' : m).replace(/\s{2,}/g, ' ').trim();

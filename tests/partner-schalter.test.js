@@ -1,5 +1,5 @@
 // Partnerfassungen (docs/Partnerfassungen.md): Abweichungen über Einstellungen in js/config.js statt Änderungen am Kern.
-// Anlass 14.12.2026: pdfmy.ge musste dafür js/app.js und js/pro.js selbst ändern (Hilfe im selben Fenster, eigene Scanner-Anleitung).
+// Anlass 14.12.2026: Eine Partnerfassung musste dafür js/app.js und js/pro.js selbst ändern (Hilfe im selben Fenster, eigene Scanner-Anleitung).
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const read = (...p) => fs.readFileSync(path.join(__dirname, '..', ...p), 'utf8');
 

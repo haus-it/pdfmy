@@ -26,6 +26,11 @@ async function admin(was, body) {
     const d = await admin('liste', { offen: !rest.includes('--alle') });
     console.log(JSON.stringify(d.meldungen, null, 1));
     console.error(`${d.meldungen.length} Meldung(en)`);
+  } else if (cmd === 'loeschen') {   // Meldung endgültig entfernen (z. B. Löschwunsch nach DSGVO)
+    const [id] = rest;
+    if (!/^\d{4}-\d{4}$/.test(id || '')) throw new Error('Aufruf: loeschen <id>');
+    await admin('loeschen', { id });
+    console.log(`${id}: gelöscht`);
   } else if (cmd === 'status') {
     const [id, status] = rest;
     if (!id || !status) throw new Error('Aufruf: status <id> <status> [--version …] [--antwort …] [--notiz …]');
@@ -34,6 +39,6 @@ async function admin(was, body) {
     const d = await admin('status', body);
     console.log(`${id}: ${status}${d.mail ? ' – Danke-Mail an den Meldenden gesendet' : ''}`);
   } else {
-    console.log('Aufruf: node tools/meldungen.js liste [--alle] | status <id> <status> [--version …] [--antwort …] [--notiz …]');
+    console.log('Aufruf: node tools/meldungen.js liste [--alle] | status <id> <status> [--version …] [--antwort …] [--notiz …] | loeschen <id>');
   }
 })().catch(e => { console.error(e.message); process.exit(1); });

@@ -79,7 +79,7 @@
     });
   }
   // Dateiname für Portale: lateinische Namen als ASCII (ä → ae, é → e), Unterstriche, keine Leer-/Sonderzeichen. Namen in anderen
-  // Schriften (Kyrillisch, Griechisch, Arabisch, Georgisch …) bleiben erhalten, statt ganz wegzufallen (nach pdfmy.ge, app-v395).
+  // Schriften (Kyrillisch, Griechisch, Arabisch, Georgisch …) bleiben erhalten, statt ganz wegzufallen (app-v395).
   const ascii = s => String(s || '').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
     .normalize('NFKD').replace(/([A-Za-z])[̀-ͯ]+/g, '$1').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '');
   const fileName = (name, firma = '', lang = 'de') => [docT(lang, 'datei'), ascii(name), ascii(firma)].filter(Boolean).join('_').slice(0, 80) + '.pdf';

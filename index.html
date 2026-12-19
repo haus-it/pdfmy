@@ -710,7 +710,7 @@ dialog::backdrop{background:rgba(15,18,30,.45);backdrop-filter:blur(3px)}
 dialog[open]{animation:dlgIn .16s ease-out}
 @keyframes dlgIn{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
 .dlgtitle{font-size:20px;font-weight:800;margin:0 0 16px;letter-spacing:.1px}
-/* ✕ oben rechts in jedem Fenster (app-v395, nach pdfmy.ge) */
+/* ✕ oben rechts in jedem Fenster (app-v395) */
 .dlgxbar{position:sticky;top:0;height:0;z-index:3;margin:0}
 dialog.hasx .dlgtitle{padding-right:40px}
 .dlgx{position:absolute;top:-14px;right:-16px;width:40px;height:40px;min-width:0;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:600 18px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none;touch-action:manipulation}
@@ -720,7 +720,7 @@ dialog.hasx .dlgtitle{padding-right:40px}
 @keyframes dlgxBlink{50%{background:var(--accent);color:#fff;transform:scale(1.12)}}
 @media (max-width:760px){.dlgx{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.dlgx.blink{animation:none;background:var(--accent);color:#fff}}
-/* Eingabefelder am Handy mit 16 px: darunter zoomt Safari auf dem iPhone beim Antippen hinein und das Fenster springt (nach pdfmy.ge, app-v395) */
+/* Eingabefelder am Handy mit 16 px: darunter zoomt Safari auf dem iPhone beim Antippen hinein und das Fenster springt (app-v395) */
 @media (max-width:760px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px}}
 .dlgrow{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);gap:8px}
 .chips label:not(.cb) span{padding:0 13px;height:32px;display:inline-flex;align-items:center;font-weight:500;background:var(--panel);transition:all .12s}
@@ -1095,7 +1095,7 @@ body:not(.has-doc) #btnShareTop{display:none}
 .cmddlg{width:min(620px,94vw);padding:0;margin-top:12vh}
 .cmdq{display:flex;align-items:center;gap:10px;padding:6px 16px;border-bottom:1px solid var(--line)}
 .cmdq .ic{color:var(--muted);width:20px;height:20px}
-/* Suche schließen ohne Tastatur (nach pdfmy.ge, 14.12.2026): großes, gut sichtbares ✕; Suchzeile bleibt bei Tastatur/Drehung sichtbar */
+/* Suche schließen ohne Tastatur (14.12.2026): großes, gut sichtbares ✕; Suchzeile bleibt bei Tastatur/Drehung sichtbar */
 #cmdDlg .cmdq{padding-right:8px;gap:8px;position:sticky;top:0;z-index:2;background:var(--panel)}
 #cmdDlg #cmdQ{min-width:0;flex:1 1 0;font-size:16px}
 #cmdDlg #cmdClose{flex:0 0 46px;width:46px;min-width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;border-radius:50%;background:var(--hover);color:var(--accent);cursor:pointer;touch-action:manipulation}

@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Mentor GmbH, Paderborn (https://mentor-group.de) – PDFMy, https://pdfmy.de
-// Erklärung bei langem Drücken (Handy/Tablet): ohne Tastenkürzel, in allen Sprachen (Meldung der georgischen Fassung pdfmy.ge, 13.12.2026)
+// Erklärung bei langem Drücken (Handy/Tablet): ohne Tastenkürzel, in allen Sprachen (Meldung 13.12.2026)
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
 const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
 const src = app.match(/function touchTip\(s\) \{[\s\S]*?\n\}/)[0];

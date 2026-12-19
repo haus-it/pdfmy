@@ -4,11 +4,12 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-19
 
-### Zusammenarbeit mit pdfmy.ge beendet (GF 19.12.2026)
-- Lizenzeintrag PDFMy-L-2026-002 aus LIZENZEN.md und der Hinweis auf die georgische Fassung aus dem README entfernt.
-- Meldeweg: melden.php nimmt keine Meldungen mehr von pdfmy.ge an; die Partner-Korrekturseite bietet pdfmy.ge nicht mehr an.
-- **pdfmy Scan 1.26.0 (Windows) und 1.16.0 (Mac/Linux):** pdfmy.ge ist nicht mehr als Webseite zugelassen – nur noch pdfmy.de. Ausrollen schrittweise (10 %).
+### Zusammenarbeit mit der georgischen Partnerfassung beendet (GF 19.12.2026)
+- Lizenzeintrag aus LIZENZEN.md und der Hinweis auf die georgische Fassung aus dem README entfernt.
+- Meldeweg: melden.php nimmt keine Meldungen mehr von der Partnerfassung an; die Partner-Korrekturseite bietet sie nicht mehr an.
+- **pdfmy Scan 1.26.0 (Windows) und 1.16.0 (Mac/Linux):** die Partnerfassung ist nicht mehr als Webseite zugelassen – nur noch pdfmy.de. Ausrollen schrittweise (10 %).
 - Die Georgisch-Oberfläche von pdfmy.de bleibt.
+- Löschwunsch des früheren Partners umgesetzt: Namen und Firmenangaben aus Website, Datenschutzerklärung, Code-Kommentaren, Tests und Doku entfernt; „Problem melden“ gilt nur noch auf pdfmy.de als direkter Meldeweg. Neu: `node tools/meldungen.js loeschen <id>`.
 
 ## 2026-12-18
 
@@ -66,7 +67,7 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 - **Getrennt von „Problem melden“:** Partner-Korrekturen haben eine eigene Grenze von 10 je Stunde und eine eigene Eingangs-Mail; die normale Fehlermeldung aus der App bleibt unverändert und wird davon nicht gebremst.
 
 ### PDFMy app-v398: Meldeweg für Partner und Entwickler (korrektur.html, ab app-v399 korrektur-entwicklung.html)
-- **Neue Seite** `pdfmy.de/korrektur.html` für Partnerfassungen (z. B. pdfmy.ge), Übersetzer und Entwickler: Fehler, Verbesserungen, Textkorrekturen und Code-Beiträge gehen direkt ins Meldesystem von pdfmy.de.
+- **Neue Seite** `pdfmy.de/korrektur.html` für Partnerfassungen, Übersetzer und Entwickler: Fehler, Verbesserungen, Textkorrekturen und Code-Beiträge gehen direkt ins Meldesystem von pdfmy.de.
 - **Genaue Angaben je Art:** Schritte zum Nachstellen, Ist und Soll, Nutzen und Vorschlag, bisheriger und richtiger Text; für Entwickler Git-Basis, Dateien und Zeilen, Konsole/Stacktrace, Patch, Testfall und Auswirkungen; Gerät, Version und Sprache. Gesendete Meldungen und ihr Stand stehen unter dem Formular.
 - **Für KI-Assistenten:** Vorlage kopieren, vom Assistenten ausfüllen lassen, einfügen und übernehmen; dazu die Schnittstelle `POST /melden.php` mit JSON-Beispiel (`typ`: bug, idea, text, code).
 - **Rein textbasiert:** kein Datei-Upload (Sicherheit); Patches als Text, bis 60 000 Zeichen.
@@ -90,14 +91,14 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 - **Dateitypen:** `.gz` wird als `application/gzip` ausgeliefert (vorher `application/octet-stream`).
 - **Sicherheitsseite:** neuer Abschnitt „Erster Besuch, Webfilter und Freigabe“ (`sicherheit.html#erster-besuch`) für IT-Abteilungen: was beim Aufruf, was erst bei Nutzung und was nur auf Klick geladen wird, Dateitypen, Empfehlung für die Freigabe, Meldeweg und Selbstbetrieb. Hilfe ergänzt.
 - **Test:** `tests/behoerdennetze.test.js` verhindert Binärdaten, Archive und Dokumente im Startumfang.
-- **pdfmy.de und pdfmy.ge unabhängig (GF 14.12.2026):** Georgisch ist auf pdfmy.de wieder als Oberfläche wählbar (48 Sprachen) und bleibt auf pdfmy.de – keine Weiterleitung mehr zur georgischen Fassung, auch nicht von `/ka/` oder `?lang=ka`. Die georgische Website-Fassung `/ka/` ist wieder da.
-- **Robuster Start für Partnerfassungen:** Fehlt in einer eigenen Startseite die Zeile „Verbundener Scan-Ordner“ (`#scanInboxOff`), startet PDFMy trotzdem vollständig; vorher brach die Initialisierung ab und die Funktionssuche öffnete sich nicht (Meldung pdfmy.ge 14.12.2026).
-- **Funktionssuche am Handy:** Per Finger geöffnet zeigt sie zuerst die Liste ohne Bildschirmtastatur – man kann sofort blättern; die Tastatur kommt beim Tippen ins Suchfeld. Mit Maus und Strg/Cmd+K steht der Cursor wie bisher im Feld (nach pdfmy.ge).
+- **pdfmy.de und Partnerfassung unabhängig (GF 14.12.2026):** Georgisch ist auf pdfmy.de wieder als Oberfläche wählbar (48 Sprachen) und bleibt auf pdfmy.de – keine Weiterleitung mehr zur Partnerfassung, auch nicht von `/ka/` oder `?lang=ka`. Die georgische Website-Fassung `/ka/` ist wieder da.
+- **Robuster Start für Partnerfassungen:** Fehlt in einer eigenen Startseite die Zeile „Verbundener Scan-Ordner“ (`#scanInboxOff`), startet PDFMy trotzdem vollständig; vorher brach die Initialisierung ab und die Funktionssuche öffnete sich nicht (Meldung 14.12.2026).
+- **Funktionssuche am Handy:** Per Finger geöffnet zeigt sie zuerst die Liste ohne Bildschirmtastatur – man kann sofort blättern; die Tastatur kommt beim Tippen ins Suchfeld. Mit Maus und Strg/Cmd+K steht der Cursor wie bisher im Feld (nach einer Partnerfassung).
 - **Einstellungen für Partnerfassungen:** Hilfeseite, Scanner-Anleitung und die Art, wie diese Seiten öffnen, lassen sich in `js/config.js` festlegen (`APP.seiten.hilfe`, `APP.seiten.scanner`, `APP.seiten.scannerBasis`, `APP.seiteOeffnen`) – Partner müssen dafür den Kern nicht mehr ändern. Test: `tests/partner-schalter.test.js`.
 
-### PDFMy app-v395: ✕ und Tipp daneben für alle Fenster, „Menü ☰“ im Fußbereich, weitere Lücken nach pdfmy.ge geschlossen
+### PDFMy app-v395: ✕ und Tipp daneben für alle Fenster, „Menü ☰“ im Fußbereich, weitere Lücken nach einer Partnerfassung geschlossen
 - **Jedes Fenster hat ein ✕** oben rechts, das beim Scrollen sichtbar bleibt. Ein Tipp neben das Fenster schließt es ebenfalls – erst beim Loslassen und ohne dass darunter etwas ausgelöst wird. Wurde im Fenster schon etwas eingetippt, bleibt es offen und das ✕ blinkt kurz, damit keine Eingabe verloren geht. Suche und Kamera behalten ihr eigenes Schließen.
-- **Fußbereich am Handy:** eine Zeile mit „Menü ☰“; ein Tipp klappt alle Links auf (Hilfe, Werkzeuge, Presse, Impressum, Datenschutz, Nutzungsbedingungen, Barrierefreiheit, Quellcode). Vorher fehlten diese am Handy, bei einer Statusmeldung sogar die Pflichtangaben. Am PC unverändert. Lösung nach pdfmy.ge.
+- **Fußbereich am Handy:** eine Zeile mit „Menü ☰“; ein Tipp klappt alle Links auf (Hilfe, Werkzeuge, Presse, Impressum, Datenschutz, Nutzungsbedingungen, Barrierefreiheit, Quellcode). Vorher fehlten diese am Handy, bei einer Statusmeldung sogar die Pflichtangaben. Am PC unverändert. Lösung nach einer Partnerfassung.
 - **Scan-Ordner trennen:** Das Scan-Fenster zeigt den verbundenen Ordner und bietet „Ordner trennen“; danach verbindet er sich auch beim nächsten Start nicht wieder.
 - **Kamera:** fordert nicht mehr die volle Sensorgröße an (50–200-Megapixel-Kameras konnten den Tab abstürzen lassen); die Obergrenze richtet sich nach dem Arbeitsspeicher. Doppeltipp auf „Ecken übernehmen“ und Schließen während einer Aufnahme werden abgefangen, Fehler erscheinen als Hinweis.
 - **Eingabefelder am Handy mit 16 px** – kein Zoomsprung mehr auf dem iPhone beim Antippen.
@@ -108,36 +109,36 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 - Hilfe in allen Sprachen ergänzt (✕, Tipp daneben, „Menü ☰“, „Ordner trennen“). Tests: tests/v395-fenster-luecken.test.js.
 
 ### PDFMy app-v394: Meldungen auf pdfmy.de nur noch direkt ins Meldesystem
-- „Problem melden“ bietet auf pdfmy.de (und beim Partner pdfmy.ge) nur noch „Direkt senden“: keine Knöpfe „E-Mail-Programm“ und „E-Mail mit Anhang (Outlook)“, keine Mailadresse im Fenster (GF 14.12.2026). Scheitert das Senden, bleibt der Text stehen und PDFMy bittet, es in ein paar Minuten noch einmal zu versuchen.
+- „Problem melden“ bietet auf pdfmy.de nur noch „Direkt senden“: keine Knöpfe „E-Mail-Programm“ und „E-Mail mit Anhang (Outlook)“, keine Mailadresse im Fenster (GF 14.12.2026). Scheitert das Senden, bleibt der Text stehen und PDFMy bittet, es in ein paar Minuten noch einmal zu versuchen.
 - Eigene Server (Selbstbetrieb) behalten den Weg per E-Mail, weil pdfmy.de von dort keine Meldungen annimmt.
 - Hilfe: der Absatz zum Melden per Mailprogramm entfällt, in allen Sprachen.
 
-### PDFMy app-v393: Korrekturen aus der Prüfliste von pdfmy.ge übernommen
+### PDFMy app-v393: Korrekturen aus der Prüfliste von der Partnerfassung übernommen
 - **Drehung bei wenig Text:** Eine Seite wird nur noch gedreht, wenn in der neuen Lage wirklich Text steht (mindestens 20 Buchstaben, schriftneutral – auch Arabisch, Chinesisch …). Vorher reichte auf einer leeren Seite eine einzelne zufällig erkannte „9“.
 - **Enter in Dialogen:** Enter in einem Eingabefeld löst die Hauptaktion aus – bei einer geschützten PDF also „Öffnen“, nicht mehr „Abbrechen“. Gilt für alle Fenster, in denen „Abbrechen“ zuerst steht; die Reihenfolge der Knöpfe bleibt.
 - **Scan-Ordner:** Nach dem Trennen oder Wechseln des Ordners wird aus dem alten nichts mehr übernommen; leer angelegte Dateien (Scanner schreibt noch) werden abgewartet – auch im Fenster „Ordner überwachen“.
 - **Kamera:** Wird das Blatt nicht sicher erkannt, öffnet sich gleich „Ecken anpassen“, statt das ganze Foto samt Tisch zu übernehmen. Solange eine Seite geprüft oder ihre Ecken angepasst werden, löst die Kamera nicht aus.
 - Hilfe (alle Sprachen) und Tests (`tests/pdfmy-ge-korrekturen.test.js`) ergänzt. Bereits gleichwertig vorhanden und daher unverändert: Rückfrage beim Schließen der Kamera mit Aufnahmen, kein Neuladen bei ungespeicherter Arbeit.
 
-### PDFMy app-v392: Georgisch nur noch auf pdfmy.ge (Entscheidung GF 14.12.2026)
-- Georgisch ist auf pdfmy.de keine Oberflächensprache mehr: In der Sprachauswahl steht „ქართული – pdfmy.ge ↗“ und führt zur georgischen Fassung der Georgien.Now LLC; `?lang=ka` und die bisherigen Seiten unter pdfmy.de/ka/ leiten dauerhaft (301) dorthin. Wer Georgisch gespeichert hatte, bekommt die Sprache seines Browsers. E-Mails an unterschreibende Personen und Übersetzen gibt es weiter auf Georgisch.
+### PDFMy app-v392: Georgisch nur noch in der Partnerfassung (Entscheidung GF 14.12.2026)
+- Georgisch ist auf pdfmy.de keine Oberflächensprache mehr: In der Sprachauswahl steht ein Hinweis und führt zur damaligen Partnerfassung; `?lang=ka` und die bisherigen Seiten unter pdfmy.de/ka/ leiten dauerhaft (301) dorthin. Wer Georgisch gespeichert hatte, bekommt die Sprache seines Browsers. E-Mails an unterschreibende Personen und Übersetzen gibt es weiter auf Georgisch.
 - Angaben „48 Sprachen“ auf Startseite, Hilfe und Presse in allen Sprachen auf 47 geändert.
-- pdfmy Scan für Windows: Die Dateiversion in den Eigenschaften zeigt jetzt 1.25.0 statt 1.24.0.0 (Meldung pdfmy.ge); ein Test hält beide Angaben gleich.
+- pdfmy Scan für Windows: Die Dateiversion in den Eigenschaften zeigt jetzt 1.25.0 statt 1.24.0.0 (Meldung einer Partnerfassung); ein Test hält beide Angaben gleich.
 
-### PDFMy app-v391: Funktionssuche nach der Lösung von pdfmy.ge
-- Die Funktionssuche übernimmt die Lösung von Davit Kidzinidze (pdfmy.ge): großes, gut sichtbares ✕ (46 × 46 Pixel); ein Tipp neben das Fenster schließt nur, wenn er außen beginnt und endet – dabei wird kein Treffer und nichts unter dem Fenster ausgelöst. Bei eingeblendeter Tastatur und nach dem Drehen bleiben Suchzeile und ✕ sichtbar (visualViewport), nur die Trefferliste scrollt.
+### PDFMy app-v391: Funktionssuche nach der Lösung einer Partnerfassung
+- Die Funktionssuche übernimmt die Lösung einer Partnerfassung: großes, gut sichtbares ✕ (46 × 46 Pixel); ein Tipp neben das Fenster schließt nur, wenn er außen beginnt und endet – dabei wird kein Treffer und nichts unter dem Fenster ausgelöst. Bei eingeblendeter Tastatur und nach dem Drehen bleiben Suchzeile und ✕ sichtbar (visualViewport), nur die Trefferliste scrollt.
 
 ## 2026-12-13
 
-### PDFMy app-v389/v390: Meldungen der georgischen Fassung (pdfmy.ge)
+### PDFMy app-v389/v390: Meldungen einer Partnerfassung
 - Behoben: Die id `stScan` war doppelt vergeben (Knopf „Wie gescannt“ im Geraderücken und Schritt „Scanner“ der Einrichtung). Der Schritt heißt jetzt `stScanner`; am Handy werden die Downloads für Windows und Mac wieder ausgeblendet, der Knopf „Wie gescannt“ bleibt. Neuer Test: keine doppelten ids in `index.html` und den Website-Seiten.
 - Behoben: Die Funktionssuche (Lupe, Strg+K) ließ sich nur mit Esc schließen – am Handy gar nicht. Jetzt mit Knopf ✕ und durch Tippen neben das Fenster; am Handy ohne Tastatur-Hinweise.
 - Behoben: Langes Drücken am Handy zeigt die Erklärung ohne Tastenkürzel wie „(Strg+Z)“ – in allen Sprachen.
 - Behoben: Im Paket für eigene Server führten „Hilfe“ und „Scanner einrichten“ im Scan-Fenster auf fehlende Seiten (404); sie zeigen jetzt auf pdfmy.de.
-- Neu: Meldungen („Direkt senden“) gehen von freigegebenen Partnerfassungen (pdfmy.ge) direkt an pdfmy.de; `melden.php` erlaubt dafür nur diese Herkunft und vermerkt sie. Datenschutzerklärung ergänzt.
+- Neu: Meldungen („Direkt senden“) gehen von freigegebenen Partnerfassungen direkt an pdfmy.de; `melden.php` erlaubt dafür nur diese Herkunft und vermerkt sie. Datenschutzerklärung ergänzt.
 
-### pdfmy Scan 1.25.0 (Windows) und 1.15.0 (Mac/Linux): auch für pdfmy.ge
-- pdfmy Scan nimmt Aufträge jetzt auch von `https://pdfmy.ge` und `https://www.pdfmy.ge` an, der georgischen Fassung der Georgien.Now LLC (Lizenz PDFMy-L-2026-002, `LIZENZEN.md`). Dasselbe gilt für pdfmy Scan für Mac und Linux ab 1.15.0. Andere Seiten bleiben ausgeschlossen. Die Fassung ist wie bisher von der Mentor GmbH signiert.
+### pdfmy Scan 1.25.0 (Windows) und 1.15.0 (Mac/Linux): auch für die Partnerfassung
+- pdfmy Scan nimmt Aufträge jetzt auch von der damaligen Partnerfassung an. Dasselbe gilt für pdfmy Scan für Mac und Linux ab 1.15.0. Andere Seiten bleiben ausgeschlossen. Die Fassung ist wie bisher von der Mentor GmbH signiert.
 - Neu: `LIZENZEN.md` listet die erteilten kommerziellen Lizenzen (Verweis in `NOTICE` und `README.md`).
 
 ## 2026-12-10

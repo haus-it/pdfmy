@@ -68,7 +68,7 @@
     { code: 'ko', name: '한국어', de: 'Koreanisch', ocr: 'kor', bcp: 'ko-KR' }];
   const byCode = c => LANGS.find(l => l.code === c);
   /* pdfmy.de und Partnerfassungen sind in der Nutzung unabhängig (GF 14.12.2026): Wer hier eine Sprache wählt – auch Georgisch –,
-     bleibt auf dieser Seite; es gibt keine Weiterleitung zu einer Partnerfassung (z. B. pdfmy.ge). */
+     bleibt auf dieser Seite; es gibt keine Weiterleitung zu einer Partnerfassung. */
   const UI_LANGS = LANGS;
   const uiByCode = c => UI_LANGS.find(l => l.code === c);
   const byOcr = o => LANGS.find(l => l.ocr === o) || OCR_EXTRA.find(l => l.ocr === o);

@@ -111,7 +111,7 @@ async function ftScan() {
       if (e && (e.m === f.lastModified || e.m === 0)) { if (e.m === 0) e.m = f.lastModified; continue; }
       $('#jIdx').textContent = `Ablage wird durchsuchbar gemacht … ${++k}`;
       // Seite für Seite mit Aufräumen; scheitert eine Seite, wird die Datei beim nächsten Mal erneut gelesen (m: -1), statt mit halbem
-      // Text für immer als „fertig“ zu gelten; das PDF wird in jedem Fall wieder freigegeben (nach pdfmy.ge, app-v395)
+      // Text für immer als „fertig“ zu gelten; das PDF wird in jedem Fall wieder freigegeben (app-v395)
       let t = '', ok = true, js = null;
       try {
         js = await openPdf(new Uint8Array(await f.arrayBuffer()));
@@ -2630,8 +2630,8 @@ function renderCmds() {
   if (cmdList.length) $('#cmdQ').setAttribute('aria-activedescendant', 'cmd-' + cmdSel); else $('#cmdQ').removeAttribute('aria-activedescendant');
 }
 function runCmd(c) { if (!c) return; $('#cmdDlg').close(); setTimeout(() => c.el.click(), 30); }
-// Schließen ohne Esc: Knopf ✕ und Tippen/Klicken neben das Fenster – am Handy gibt es kein Esc. Lösung von Davit Kidzinidze
-// (pdfmy.ge, 14.12.2026): Nur ein Tipp, der außerhalb beginnt UND endet, schließt; der folgende Klick wird abgefangen, damit kein
+// Schließen ohne Esc: Knopf ✕ und Tippen/Klicken neben das Fenster – am Handy gibt es kein Esc
+// (14.12.2026): Nur ein Tipp, der außerhalb beginnt UND endet, schließt; der folgende Klick wird abgefangen, damit kein
 // Treffer und nichts unter dem Fenster ausgelöst wird. Markieren/Ziehen/Scrollen im Fenster schließt nicht.
 (function installSearchDismissal(dialog) {
   const outside = e => { const box = dialog.getBoundingClientRect(); return e.clientX < box.left || e.clientX >= box.right || e.clientY < box.top || e.clientY >= box.bottom; };
@@ -2647,7 +2647,7 @@ function runCmd(c) { if (!c) return; $('#cmdDlg').close(); setTimeout(() => c.el
   fit(); window.visualViewport?.addEventListener('resize', fit); window.visualViewport?.addEventListener('scroll', fit);
 })($('#cmdDlg'));
 // Per Finger geöffnet (Handy, Tablet): erst stöbern und wischen, die Bildschirmtastatur kommt erst beim Tippen ins Suchfeld – sonst
-// verdeckt sie die halbe Trefferliste (nach pdfmy.ge, 14.12.2026). Mit Maus oder Strg/Cmd+K steht der Cursor wie bisher im Feld.
+// verdeckt sie die halbe Trefferliste (14.12.2026). Mit Maus oder Strg/Cmd+K steht der Cursor wie bisher im Feld.
 const cmdByTouch = ev => !!ev && (ev.pointerType === 'touch' || ev.pointerType === 'pen' || (ev.type === 'click' && !ev.pointerType && matchMedia('(hover: none)').matches));
 function openCmd(ev) {
   if ($('#cmdDlg').open) return; document.querySelectorAll('dialog[open]').forEach(d => d.close()); closeMenu(); $('#cmdQ').value = ''; cmdSel = 0; renderCmds();
@@ -2826,9 +2826,9 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- Problem melden: Fehlerbericht mit Protokoll per E-Mail an den Support ---------- */
 const SUPPORT = APP.supportMail || 'wumertens@mentor-group.de';
-// Meldungen nur direkt ins Meldesystem auf pdfmy.de – kein Weg per E-Mail, keine Adresse sichtbar (GF 14.12.2026). Gilt auf pdfmy.de und
-// beim Partner pdfmy.ge; eigene Server (Selbstbetrieb) behalten den Weg per E-Mail, weil pdfmy.de von dort keine Meldungen annimmt.
-const NUR_DIREKT = !!APP.meldenNurDirekt && /(^|\.)pdfmy\.(de|ge)$/.test(location.hostname);
+// Meldungen nur direkt ins Meldesystem auf pdfmy.de – kein Weg per E-Mail, keine Adresse sichtbar (GF 14.12.2026). Gilt nur auf
+// pdfmy.de; eigene Server (Selbstbetrieb) behalten den Weg per E-Mail, weil pdfmy.de von dort keine Meldungen annimmt.
+const NUR_DIREKT = !!APP.meldenNurDirekt && /(^|\.)pdfmy\.de$/.test(location.hostname);
 let repBase = '';
 async function buildReport(context) {
   const nr = await versionNo(), v = [nr && nr.replace(/^v/, 'Version '), await versionLabel(true)].filter(Boolean).join(', '), running = await scanHelperRunning();
@@ -2984,9 +2984,9 @@ $('#btnReport').onclick = () => openReport('');
 /* Direkt senden an pdfmy.de (app-v329, Entscheidung GF 22.11.2026): ohne Mailprogramm, gleicher Inhalt wie in der Vorschau, keine
    Dokumente. Antwort: Meldungsnummer und Token (nur auf diesem Gerät gespeichert) für „Meine Meldungen“. Klappt es nicht (offline,
    eigener Server ohne Empfänger), bleiben die Wege über das Mailprogramm. */
-// Meldungen gehen immer an pdfmy.de: auf pdfmy.de selbst relativ, sonst (eigener Server, Partner wie pdfmy.ge) absolut. melden.php
+// Meldungen gehen immer an pdfmy.de: auf pdfmy.de selbst relativ, sonst (eigener Server) absolut. melden.php
 // nimmt fremde Herkunft nur von freigegebenen Partnern an (CORS) – bei allen anderen scheitert die Vorabfrage, es geht nichts raus,
-// und PDFMy bietet wie bisher den Weg per E-Mail an (Ziel GF 13.12.2026: Fehler von pdfmy.ge direkt an uns).
+// und PDFMy bietet wie bisher den Weg per E-Mail an (Ziel GF 13.12.2026).
 const MELDE_URL = APP.edition === 'web' && /(^|\.)pdfmy\.de$/.test(location.hostname) ? 'melden.php' : 'https://pdfmy.de/melden.php';
 const meineMeldungen = () => { const l = LS.get('meineMeldungen', []); return Array.isArray(l) ? l : []; };
 const MELDE_STAND = { neu: 'angekommen', 'in Arbeit': 'in Arbeit', 'in Prüfung': 'wird geprüft', erledigt: 'erledigt', 'kein Fehler': 'geprüft – kein Fehler gefunden', beantwortet: 'beantwortet' };
@@ -3399,7 +3399,7 @@ syncMobBar();
 /* ---------- Einrichtung beim ersten Start: Name, Ablageordner, Scanner, PDF-Standard ---------- */
 async function renderSetup() {
   try { await renderSetupInner(); }
-  // Sichtbare Schritte fortlaufend nummerieren – am Handy/Safari fehlen Ablage oder Scanner, sonst stünde dort 1, 3, 4 (nach pdfmy.ge, app-v395)
+  // Sichtbare Schritte fortlaufend nummerieren – am Handy/Safari fehlen Ablage oder Scanner, sonst stünde dort 1, 3, 4 (app-v395)
   finally { let n = 0; for (const s of document.querySelectorAll('#setupDlg .setstep')) { const num = s.querySelector('.setnum'); if (num && !s.hidden) num.textContent = String(++n); } }
 }
 async function renderSetupInner() {
@@ -3413,7 +3413,7 @@ async function renderSetupInner() {
   $('#setAutoRow').hidden = !saved; $('#setAuto').checked = !!S.autopilot;
   const helper = !IS_HANDHELD && await scanHelperRunning();
   // Schritt „Scanner“ heißt #stScanner – #stScan ist der Knopf „Wie gescannt“ im Geraderücken-Dialog (bis app-v388 doppelt vergeben:
-  // am Handy wurde dann dieser Knopf ausgeblendet statt der Windows-/Mac-Downloads; Meldung pdfmy.ge 13.12.2026)
+  // am Handy wurde dann dieser Knopf ausgeblendet statt der Windows-/Mac-Downloads; Meldung 13.12.2026)
   $('#stScanner').hidden = IS_HANDHELD;   // auch Tablets im Desktop-Modus (z. B. Redmi Pad): kein pdfmy Scan
   $('#stScanner').classList.toggle('ok', helper || (IS_MAC && !!state.inDir));
   $('#setScanInfo').textContent = helper ? `pdfmy Scan ${state.scanVersion} läuft – Scanner im Netzwerk und am PC werden gefunden.` : 'Für Scanner und Multifunktionsgeräte am PC braucht PDFMy das kleine Programm „pdfmy Scan“ (einmal öffnen, es richtet sich selbst ein).';
