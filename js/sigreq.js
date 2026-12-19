@@ -54,17 +54,20 @@
     };
   }
   // Fehler beim Anlegen (für den Dialog): leere Liste, fehlende Namen/E-Mails, eigene Adresse
-  function problems(r, today = new Date()) {
-    const p = [];
+  // here: alle unterschreiben vor Ort auf diesem Gerät (app-v407) – E-Mail-Adressen sind dann freiwillig, ungültige werden trotzdem gemeldet
+  function problems(r, today = new Date(), { here = false } = {}) {
+    const p = [], mailOk = e => here ? !e || isMail(e) : isMail(e);
     if (!r.signers.length) p.push('Mindestens eine Person eintragen, die unterschreiben soll.');
-    r.signers.forEach((s, i) => { if (!s.name) p.push(`Name von Person ${i + 1} fehlt.`); if (!isMail(s.email)) p.push(`E-Mail-Adresse von ${s.name || 'Person ' + (i + 1)} fehlt oder ist ungültig.`); });
-    if (!isMail(r.requester.email)) p.push('Ihre eigene E-Mail-Adresse fehlt – dorthin kommt das unterschriebene Dokument zurück.');
+    r.signers.forEach((s, i) => { if (!s.name) p.push(`Name von Person ${i + 1} fehlt.`); if (!mailOk(s.email)) p.push(`E-Mail-Adresse von ${s.name || 'Person ' + (i + 1)} fehlt oder ist ungültig.`); });
+    if (!mailOk(r.requester.email)) p.push('Ihre eigene E-Mail-Adresse fehlt – dorthin kommt das unterschriebene Dokument zurück.');
     const bad = (r.cc || []).filter(x => !isMail(x)); if (bad.length) p.push(`Ungültige Adresse bei „Zur Kenntnis“: ${bad.join(', ')}.`);
     if (r.expires && Date.parse(r.expires + 'T00:00:00Z') < utcDay(today)) p.push('Das Ablaufdatum liegt in der Vergangenheit.');
     if (r.expires && r.due && r.expires < r.due) p.push('Das Ablaufdatum liegt vor der Frist – bitte ein späteres Datum wählen.');
     if (r.pay && !r.pay.name) p.push('Bei „Zahlung anfordern“ fehlt der Empfänger.');
     return p;
   }
+  // Personen ohne eigenes Unterschriftsfeld (app-v407): Kürzel, Datum, Name, Text oder Haken ersetzen die Unterschrift nicht
+  function noSign(r) { return r.signers.map((s, i) => i).filter(i => !r.fields.some(f => f.s === i && (!('pg' in f) || f.pg) && (f.t || 'sign') === 'sign')); }
   function parse(json) {
     try {
       const r = typeof json === 'string' ? JSON.parse(json) : json;
@@ -558,6 +561,6 @@
     return out;
   }
 
-  const api = { paraphs, invalid, fmtOf, fmtHint, cleanOpts, ibanOk, templateFile, parseTemplate, checkHash, checkUrl, parseCheck, mailLang, langOk, stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
+  const api = { noSign, paraphs, invalid, fmtOf, fmtHint, cleanOpts, ibanOk, templateFile, parseTemplate, checkHash, checkUrl, parseCheck, mailLang, langOk, stageOf, members, together, parallel, open, stages, stageNo, afterStage, backToSender, markSentOpen, backMail, merge, signedIn, isImg, addAttachment, removeAttachment, expired, delegate, withdraw, markHere, withdrawMail, payText, ics, senderIcs, signerIcs, newCode, codeFmt, codeNorm, ibanFmt, money, newToken, readLink, parseRead, verifyRead, advice, urgent, markSent, markOpened, markRead, stage, steps, waiting, STAGE, recipients, reminder, formName, formField, template, dueIn, day, KEY, FILE, DONE, DECLINED, TYPES, SIZE, declined, decline, missing, auditLines, suggest, create, problems, parse, serialize, next, doneCount, complete, markSigned, summaryText, mail, fmt, isMail };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.SigReq = api;
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -459,7 +459,8 @@ function reqMine() {
 let reqPw = '', reqHere = false, reqPin = '', reqWantIcs = false;
 // Anlagen der unterschreibenden Person (app-v246): SHA-256 → { name, bytes, mime } – reisen beim Weitersenden als Anlage in der PDF mit
 const reqAttNew = new Map();
-window.reqReset = () => { reqWho = -1; reqPar = null; reqAttNew.clear(); reqPw = ''; reqHere = false; reqPin = ''; reqFromMe = false; reqConfirmed = false; reqTrack = -1; reqSeen = new Set(); req = null; reqDoc = -1; reqArm = -1; reqDraft = false; reqHash = ''; reqSigned = false; reqExt = false; reqBytes = null; reqBase = null; reqIsSealed = false; renderReqBar(); };
+let reqHereOnly = false;   // Anfrage nur für „Vor Ort“ angelegt (app-v407): ohne E-Mail-Adressen, kein Versand
+window.reqReset = () => { reqHereOnly = false; reqWho = -1; reqPar = null; reqAttNew.clear(); reqPw = ''; reqHere = false; reqPin = ''; reqFromMe = false; reqConfirmed = false; reqTrack = -1; reqSeen = new Set(); req = null; reqDoc = -1; reqArm = -1; reqDraft = false; reqHash = ''; reqSigned = false; reqExt = false; reqBytes = null; reqBase = null; reqIsSealed = false; renderReqBar(); };
 const RQ_PAR = 'Gleichzeitig mit der vorherigen Person';
 /* Sprache je Person (P2, app-v379): E-Mail, Frist-Termin und Erinnerung gehen in dieser Sprache hinaus; leer = Sprache der Oberfläche.
    Das Prüfprotokoll bleibt in der Sprache des Absenders. Sprachnamen in Eigenbezeichnung (nicht übersetzen). */
@@ -487,6 +488,7 @@ $('#btnSigReq').onclick = () => {
   $('#reqMe').value = cur?.requester.name || S.author || ''; $('#reqMeMail').value = cur?.requester.email || LS.get('reqMail', '') || team[S.author] || '';
   $('#reqMsg').value = cur?.message || ''; $('#reqDue').value = cur?.due || ''; $('#reqCc').value = (cur?.cc || []).join(', '); $('#reqErr').textContent = '';
   reqTplFill(cur ? '' : null);
+  $('#reqHereMode').checked = !!cur && reqHereOnly;
   $('#reqSerial').checked = !!cur?.serial; $('#reqList').value = cur?.serial ? cur.serial.map(s => `${s.name}; ${s.email}`).join('\n') : ''; reqSerialUi();
   // Mehr: Gültigkeit, Zugangscode, Zahlung (Empfänger und IBAN wie beim GiroCode-Stempel vorbelegt), Kalender
   const g = LS.get('qrGiro', {}) || {};
@@ -577,23 +579,25 @@ $('#reqForm').onsubmit = ev => {
   if (serial && $('#reqLock').checked) { $('#reqMore').open = true; $('#reqErr').textContent = 'Der Zugangscode ist beim Serienversand nicht möglich – bitte einzeln senden oder den Haken entfernen.'; return; }
   const r = SigReq.create({ title: $('#reqTitle').value, requester: { name: $('#reqMe').value, email: $('#reqMeMail').value }, signers, message: $('#reqMsg').value, due: $('#reqDue').value, cc: $('#reqCc').value, id: reqDraft && req ? req.id : undefined,
     expires: $('#reqExp').value, lock: $('#reqLock').checked, pay, attach: $('#reqAttach').value });
-  const pr = SigReq.problems(r); if (pr.length) { $('#reqErr').textContent = pr.join(' '); return; }
-  reqWantIcs = $('#reqIcs').checked;
-  // Felder behalten, soweit die Person noch dabei ist
-  if (reqDraft && req) r.fields = req.fields.map(f => ({ ...f, s: r.signers.findIndex(s => s.email === req.signers[f.s]?.email) })).filter(f => f.s >= 0);
+  const here = !serial && $('#reqHereMode').checked;
+  const pr = SigReq.problems(r, new Date(), { here }); if (pr.length) { $('#reqErr').textContent = pr.join(' '); return; }
+  reqWantIcs = !here && $('#reqIcs').checked;
+  // Felder behalten, soweit die Person noch dabei ist (vor Ort ohne Adresse: über den Namen)
+  if (reqDraft && req) r.fields = req.fields.map(f => { const o = req.signers[f.s]; return { ...f, s: r.signers.findIndex(s => o && (s.email && o.email ? s.email === o.email : s.name === o.name)) }; }).filter(f => f.s >= 0);
   // Vorlage gewählt: ihre Felder übernehmen (Seiten, die es im Dokument nicht gibt, entfallen; Personen über die Reihenfolge)
   const tpl = reqTpls()[+$('#reqTpl').value];
   if (tpl && !r.fields.length) { const pages = docPages(); r.fields = tpl.fields.filter(f => f.page < pages.length && f.s < r.signers.length).map(f => ({ ...f, v: '', pg: pages[f.page] })); }
   if (serial) r.serial = serial;   // Felder werden für die erste Person gesetzt und für alle übernommen
-  req = r; reqDraft = true; reqDoc = -1; reqFromMe = true; LS.set('reqMail', r.requester.email);
+  req = r; reqDraft = true; reqDoc = -1; reqFromMe = true; reqHereOnly = here; if (r.requester.email) LS.set('reqMail', r.requester.email);
   $('#reqDlg').close();
   const para = $('#reqPara').checked; LS.set('reqPara', para);
   reqSuggest().then(n => {
     // Kürzel (Paraphe) auf jeder Seite (app-v405): je Person unten rechts, außer auf Seiten mit ihrer Unterschrift
     if (para) { const pages = docPages(); for (const f of SigReq.paraphs(req.fields.map(f => ({ ...f, page: pages.indexOf(f.pg) })), pages.length, req.signers.length)) req.fields.push({ ...f, v: '', pg: pages[f.page] }); }
-    reqArm = req.signers.findIndex((s, i) => !req.fields.some(f => f.s === i));
+    reqArm = SigReq.noSign(req)[0] ?? -1;   // Kürzel und Datum ersetzen keine Unterschrift (app-v407)
     renderReqBar(); renderAnns();
-    if (tpl && req.fields.length) toast(`Felder aus der Vorlage „${tpl.name}“ übernommen – bitte prüfen, dann „Senden …“.`, 8000);
+    if (here && reqArm < 0) toast('Felder prüfen, dann „Vor Ort unterschreiben lassen …“ – PDFMy führt jede Person durch ihre Felder.', 8000);
+    else if (tpl && req.fields.length) toast(`Felder aus der Vorlage „${tpl.name}“ übernommen – bitte prüfen, dann „Senden …“.`, 8000);
     else if (n) toast(`${n} Felder an erkannten Unterschriftsstellen vorgeschlagen – bitte prüfen. Ein Klick auf den Namen im Feld ordnet es einer anderen Person zu.`, 9000);
     else if (reqArm >= 0) toast(`Jetzt auf die Stelle klicken, an der ${req.signers[reqArm].name} unterschreiben soll.`, 7000);
   });
@@ -622,7 +626,7 @@ window.reqPlaceClick = (p, s) => {
   }
   if (t === 'check') { label = (prompt('Text zum Ankreuzen (z. B. „Ich habe die AGB gelesen“)', '') || '').trim(); if (!label) return true; }
   req.fields.push({ s: reqArm, t, label, ...(opts.length ? { opts } : {}), v: '', pg: p, x: clamp(s.x - w / 2, 0, 1 - w), y: clamp(s.y - h / 2, 0, 1 - h), w, h });
-  const nxt = t === 'sign' ? req.signers.findIndex((x, i) => !req.fields.some(f => f.s === i)) : reqArm;   // nach einer Unterschrift weiter zur nächsten Person ohne Feld
+  const nxt = t === 'sign' ? SigReq.noSign(req)[0] ?? -1 : reqArm;   // nach einer Unterschrift weiter zur nächsten Person ohne Feld
   reqArm = nxt;
   renderAnns(); renderReqBar();
   const msg = nxt >= 0 ? `Feld gesetzt. Jetzt die Stelle für ${req.signers[nxt].name} anklicken.` : 'Alle Felder gesetzt. Weitere Felder über die Namen in der Leiste, dann „Senden …“.';
@@ -688,7 +692,7 @@ async function reqSignNow() {
   const own = reqHere ? { sigs: state.sigs, signature: state.signature } : null;
   if (own) { state.sigs = {}; state.signature = null; window.sigGuest = req.signers[i].name || ' '; }
   const need = k => mine.some(f => (f.t || 'sign') === k) && !state.sigs[k] ? new Promise(res => {
-    reqGoto(mine.find(f => (f.t || 'sign') === k)); openSign(() => res(true), k);
+    reqGoto(mine.find(f => (f.t || 'sign') === k)); openSign(() => res(true), k, { lock: true, name: req.signers[i].name });   // Art fest, Name vorbelegt (app-v407)
     $('#signDlg').addEventListener('close', () => setTimeout(() => res(false), 0), { once: true });   // abgebrochen
   }) : Promise.resolve(true);
   let ok;
@@ -1017,7 +1021,9 @@ async function openEml(bytes, name) {
   download(bytes, name, 'message/rfc822'); return false;
 }
 window.openEml = openEml;
-const emlDone = (opened, to) => opened ? `E-Mail an ${to} ist in Ihrem Mail-Programm geöffnet – prüfen und senden.` : `E-Mail an ${to} vorbereitet – die .eml-Datei öffnen und senden.`;
+const emlDone = (opened, to) => opened === 'share' ? `Geteilt – in der Mail-App ${to} als Empfänger wählen, falls noch nicht geschehen (Adresse und Text stehen in der Nachricht).`
+  : opened === 'abort' ? `Teilen abgebrochen – die PDF ist gespeichert. Bitte an ${to} senden.`
+  : opened ? `E-Mail an ${to} ist in Ihrem Mail-Programm geöffnet – prüfen und senden.` : `E-Mail an ${to} vorbereitet – die .eml-Datei öffnen und senden.`;
 // Zugangscode: die PDF für den Versand verschlüsseln (AES-256, wie „Speichern mit Passwort“); die Ablage-Kopie bleibt unverschlüsselt
 async function reqSeal(bytes) { return req?.lock && reqPw ? encryptPdf(bytes, { password: reqPw, allowPrint: true, allowCopy: true }) : bytes; }
 // Nach dem Senden: Kalender-Erinnerungen für den Absender, Zugangscode anzeigen
@@ -1047,6 +1053,14 @@ async function reqMail(r, bytes, pdfName, opts = {}) {
   const att = [{ name: pdfName, mime: 'application/pdf', bytes }], nx = opts.back >= 0 ? -1 : SigReq.next(r);
   // Frist als Kalendertermin für die Person, die unterschreiben soll (öffnet ihr eigener Kalender, Erinnerung am Vortag)
   if (nx >= 0 && r.due) { const c = SigReq.signerIcs(r, nx, { tr }); if (c) att.push({ name: tr('Frist') + '.ics', mime: 'text/calendar', bytes: new TextEncoder().encode(c) }); }
+  // Handy/Tablet ohne pdfmy Scan (app-v407): Teilen-Menü mit PDF und fertigem Text statt einer .eml-Datei, die dort keine Mail-App öffnet
+  if (!(state.scanVersion && !state.scanMac) && matchMedia('(pointer: coarse)').matches && navigator.canShare) {
+    const files = att.map(a => new File([a.bytes], a.name, { type: a.mime }));
+    if (navigator.canShare({ files })) try {
+      await navigator.share({ files, title: m.subject, text: '✉ ' + [m.to, m.cc].filter(Boolean).join(', ') + `\n${I18N.t('Betreff')}: ${m.subject}\n\n${m.body}` });
+      m.opened = 'share'; return m;
+    } catch (e) { if (e?.name === 'AbortError') { m.opened = 'abort'; download(bytes, pdfName, 'application/pdf'); return m; } }   // abgebrochen: PDF bleibt da
+  }
   const eml = Journal.emlDraft({ to: m.to, cc: m.cc, notify: m.notify, subject: m.subject, body: m.body, attachments: att });
   m.opened = await openEml(new TextEncoder().encode(eml), pdfName.replace(/\.pdf$/i, '') + '.eml');
   return m;
@@ -1096,7 +1110,7 @@ async function reqWithdraw(e) {
 // Bis 10 Empfänger mit pdfmy Scan direkt im Mail-Programm, sonst alle Entwürfe als ZIP (in Outlook per Doppelklick öffnen).
 async function reqSendSerial() {
   const base = req, list = base.serial, direct = state.scanVersion && !state.scanMac && list.length <= 10;
-  if (!base.fields.some(f => f.s === 0 && f.pg)) return status('Bitte zuerst das Unterschriftsfeld für die Empfänger setzen.');
+  if (!base.fields.some(f => f.s === 0 && f.pg && (f.t || 'sign') === 'sign')) return status('Bitte zuerst das Unterschriftsfeld für die Empfänger setzen.');
   if (!confirm(`Für ${list.length} Empfänger je ein eigenes Exemplar mit E-Mail-Entwurf vorbereiten?`)) return;
   const files = [], rows = [['Name', 'E-Mail', 'Datei']], safe = s => s.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40);
   let opened = 0;
@@ -1133,10 +1147,17 @@ async function reqSentBase(bytes) {
   reqBytes = new Uint8Array(bytes); reqHash = await sha256(reqBytes); reqSignedIds.clear();
   reqBase = { pages: pages.slice(), rot: pages.map(p => p.rotation), ids: new Set(pages.flatMap(p => p.annots.map(a => a.id))) };
 }
+/* Vor dem Senden (app-v407): Jede Person braucht ein echtes Unterschriftsfeld – Kürzel oder Datum allein genügen nicht.
+   Fehlt eines, springt die Leiste direkt zur Person, damit ein Klick auf die Seite reicht. */
+function reqSignCheck() {
+  const miss = SigReq.noSign(req); if (!miss.length) return true;
+  reqType = 'sign'; reqArm = miss[0]; renderReqBar();
+  const msg = `Für ${miss.map(i => req.signers[i].name).join(', ')} fehlt noch ein Unterschriftsfeld – jetzt auf die Stelle klicken, an der ${req.signers[miss[0]].name} unterschreiben soll.`;
+  status(msg); toast(msg, 8000); return false;
+}
 async function reqSend() {
   if (req.serial) return reqSendSerial();
-  const miss = req.signers.filter((s, i) => !req.fields.some(f => f.s === i && f.pg));
-  if (miss.length) return status(`Für ${miss.map(s => s.name).join(', ')} fehlt noch ein Unterschriftsfeld – Namen in der Leiste anklicken, dann die Stelle.`);
+  if (!reqSignCheck()) return;
   try {
     status('Bereite die Unterschriftsanfrage vor …');
     if (req.lock && !reqPw) reqPw = SigReq.newCode();
@@ -1157,8 +1178,7 @@ async function reqSend() {
    Absender: der Link (#gelesen=…, geht nie an den Server) wird mit dem Schlüssel geprüft und setzt im Posteingangsbuch „Gelesen“. */
 let reqConfirmed = false;   // Lesebestätigung in dieser Sitzung schon gesendet
 async function reqSendMessenger() {
-  const miss = req.signers.filter((s, i) => !req.fields.some(f => f.s === i && f.pg));
-  if (miss.length) return status(`Für ${miss.map(s => s.name).join(', ')} fehlt noch ein Unterschriftsfeld – Namen in der Leiste anklicken, dann die Stelle.`);
+  if (!reqSignCheck()) return;
   try {
     status('Bereite die Unterschriftsanfrage vor …');
     req.rt ||= SigReq.newToken(); req.via = 'messenger';
@@ -1374,8 +1394,7 @@ $('#reqDelForm').onsubmit = async ev => {
    Optional mit PIN: Zurück zum Absender nur mit der PIN, damit am weitergereichten Gerät nichts anderes geändert wird. */
 async function reqHereHash() { reqHash = await sha256(await reqPdf()); }
 async function reqHereStart() {
-  const miss = req.signers.filter((s, i) => !req.fields.some(f => f.s === i && f.pg));
-  if (miss.length) return status(`Für ${miss.map(s => s.name).join(', ')} fehlt noch ein Unterschriftsfeld – Namen in der Leiste anklicken, dann die Stelle.`);
+  if (!reqSignCheck()) return;
   const pin = prompt(I18N.t('Gerät weitergeben: Optional eine PIN festlegen, die Sie zum Zurückholen eingeben (leer lassen = ohne PIN).'), '');
   if (pin == null) return;
   try {
@@ -1403,7 +1422,7 @@ async function reqHereFinish() {
     req = SigReq.markSigned(req, i, { hash: reqHash, here: true }); reqSigned = false; reqSignedIds.clear();
     const j = SigReq.next(req);
     if (j >= 0) {
-      if (confirm(I18N.t(`${req.signers[i].name} hat unterschrieben. Unterschreibt ${req.signers[j].name} ebenfalls hier vor Ort?`))) {
+      if (!req.signers[j].email || confirm(I18N.t(`${req.signers[i].name} hat unterschrieben. Unterschreibt ${req.signers[j].name} ebenfalls hier vor Ort?`))) {   // ohne Adresse: nur hier möglich
         await reqHereHash(); req = SigReq.markHere(req, j); await reqJournal(req);
         renderReqBar(); renderAnns(); reqCursor = -1; reqNextField();   // geführt: nächste Person beginnt im ersten eigenen Feld
         return status(`Bitte das Gerät an ${req.signers[j].name} weitergeben.`);
@@ -1423,9 +1442,9 @@ async function reqHereFinish() {
     let rel = ''; if (state.outDir) { const w = await deliver(bytes, name, 'application/pdf'); rel = w?.slice(state.outDir.name.length + 1) || ''; } else download(bytes, name, 'application/pdf');
     await reqJournal(req, { rel, sha: await sha256(bytes) });
     if (sl.sealed) await reqSealNote(sl.sealed);
-    const m = await reqMail(req, bytes, name);
+    const m = req.requester.email || req.signers.some(s => s.email) ? await reqMail(req, bytes, name) : null;   // vor Ort ohne Adressen (app-v407): nur speichern
     state.dirty = false; renderReqBar(); renderAnns();
-    status(`Alle haben vor Ort unterschrieben.${rel ? ` Abgelegt: ${rel}.` : ' Die PDF ist gespeichert.'} ${emlDone(m.opened, m.to) + reqSealMsg(sl.sealed)}`);
+    status(`Alle haben vor Ort unterschrieben.${rel ? ` Abgelegt: ${rel}.` : ' Die PDF ist gespeichert.'} ${(m ? emlDone(m.opened, m.to) : '') + reqSealMsg(sl.sealed)}`);
   } catch (e) { console.error(e); status(`Abschließen nicht möglich: ${e.message}`); }
 }
 async function reqHereCancel() {
@@ -1436,7 +1455,7 @@ async function reqHereCancel() {
   const j = SigReq.next(req);
   if (!SigReq.doneCount(req)) { reqDraft = true; renderReqBar(); renderAnns(); return status('Vor Ort abgebrochen – die Anfrage ist wieder im Entwurf.'); }
   // Einige haben schon vor Ort unterschrieben: Rest per E-Mail oder später
-  if (j >= 0 && confirm(I18N.t(`Vor Ort beendet. Die Anfrage per E-Mail an ${req.signers[j].name} weitersenden?`))) {
+  if (j >= 0 && req.signers[j].email && confirm(I18N.t(`Vor Ort beendet. Die Anfrage per E-Mail an ${req.signers[j].name} weitersenden?`))) {
     try {
       req = SigReq.markSentOpen(req);
       const m = await reqMail(req, await reqPdf(), reqFile(req, ' – zur Unterschrift.pdf'));
@@ -1533,7 +1552,7 @@ function renderReqBar() {
   const di = SigReq.declined(req);
   if (reqDraft) {
     text = req.serial ? `Serienversand „${req.title}“ an ${req.serial.length} Empfänger: Felder setzen` : `Unterschriftsanfrage „${req.title}“: Felder setzen`;
-    btns = `<label class="hint">Feldart <select id="reqType">${Object.entries(SigReq.TYPES).map(([k, v]) => `<option value="${k}"${k === reqType ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` + req.signers.map((s, k) => { const c = req.fields.filter(f => f.s === k).length; return `<button type="button" class="linkbtn" data-rarm="${k}"${k === reqArm ? ' aria-pressed="true"' : ''}>${k === reqArm ? '➜ ' : ''}${req.serial ? 'Feld für Empfänger' : `Feld für ${esc(s.name)}`}${c ? ` (${c})` : ''}</button>`; }).join('') + b('send', req.serial ? `An ${req.serial.length} Empfänger senden …` : 'Per E-Mail senden …') + (req.serial ? '' : b('msend', 'Per Messenger senden …') + b('here', 'Vor Ort unterschreiben lassen …')) + b('edit', 'Ändern …') + b('tpl', 'Als Vorlage speichern …') + b('cancel', 'Abbrechen');
+    btns = `<label class="hint">Feldart <select id="reqType">${Object.entries(SigReq.TYPES).map(([k, v]) => `<option value="${k}"${k === reqType ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` + req.signers.map((s, k) => { const c = req.fields.filter(f => f.s === k).length; return `<button type="button" class="linkbtn" data-rarm="${k}"${k === reqArm ? ' aria-pressed="true"' : ''}>${k === reqArm ? '➜ ' : ''}${req.serial ? 'Feld für Empfänger' : `Feld für ${esc(s.name)}`}${c ? ` (${c})` : ''}</button>`; }).join('') + (reqHereOnly ? b('here', 'Vor Ort unterschreiben lassen …', ' strong') : b('send', req.serial ? `An ${req.serial.length} Empfänger senden …` : 'Per E-Mail senden …') + (req.serial ? '' : b('msend', 'Per Messenger senden …') + b('here', 'Vor Ort unterschreiben lassen …'))) + b('edit', 'Ändern …') + b('tpl', 'Als Vorlage speichern …') + b('cancel', 'Abbrechen');
   } else if (req.withdrawn) {
     text = I18N.t(`Diese Anfrage wurde am ${SigReq.fmt(req.withdrawn)} zurückgezogen – bitte nicht mehr unterschreiben.`);
     btns = b('info', 'Übersicht');
@@ -5970,7 +5989,10 @@ function showTool(name) {
   if (name === 'sigreq') {
     const t = $('#fileIn')?.closest('label'); if (!t || state.pages.length) return;
     t.scrollIntoView({ block: 'center' }); t.classList.add('tile-hi'); setTimeout(() => t.classList.remove('tile-hi'), 6000); t.focus({ preventScroll: true });
-    return status('Hier geht\'s los: die PDF mit „Öffnen“ wählen, dann „Mehr → Büro → Zur Unterschrift senden …“.');
+    // app-v407: sobald die PDF offen ist, öffnet sich „Zur Unterschrift senden“ von selbst – kein Suchen im Menü
+    const iv = setInterval(() => { if (!state.pages.length) return; clearInterval(iv); setTimeout(() => { if (!req && !$('#reqDlg').open) $('#btnSigReq').click(); }, 600); }, 500);
+    setTimeout(() => clearInterval(iv), 15 * 60000);
+    return status('Hier geht\'s los: die PDF mit „Öffnen“ wählen – danach öffnet sich „Zur Unterschrift senden“ von selbst.');
   }
   const special = { open: () => $('#fileIn')?.closest('label'), printer: () => { const d = $('#btnPrinter')?.closest('details'); if (d) d.open = true; return $('#btnPrinter'); } };
   const t = name === 'einv' ? $('#tileEinv') : special[name] ? special[name]() : document.querySelector(`.tile[data-intent="${name}"]`);

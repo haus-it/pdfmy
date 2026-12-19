@@ -4,6 +4,15 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-19
 
+### Unterschriften noch einfacher – app-v407 (GF 19.12.2026)
+- **Handy ohne pdfmy Scan:** Die Anfrage geht über das Teilen-Menü direkt in die Mail-App (PDF, Frist-Termin, fertiger Text mit Adresse). Bisher kam dort nur eine .eml-Datei an, die viele Handys nicht öffnen.
+- **Echte Unterschriftsfelder:** Vor dem Senden (E-Mail, Messenger, vor Ort) prüft PDFMy, dass jede Person ein Unterschriftsfeld hat. Kürzel, Datum oder Text allein genügen nicht mehr; fehlt eines, springt die Leiste direkt zur Person.
+- **Unterschreiben in einer Anfrage:** Die Art (Unterschrift bzw. Kürzel) ist fest, der Name ist vorbelegt – vorher konnte man versehentlich „Stempel“ wählen und das Feld blieb leer.
+- **Zeichenfeld am Handy:** behält sein Seitenverhältnis (keine gestauchte Unterschrift mehr) und nutzt quer gehalten fast den ganzen Bildschirm.
+- **Vor Ort ohne E-Mail:** Neuer Haken „Vor Ort auf diesem Gerät“ im Dialog – E-Mail-Adressen sind dann freiwillig, die Leiste zeigt nur noch „Vor Ort unterschreiben lassen …“, am Ende wird gespeichert statt gemailt.
+- **Einstieg von den Werkzeugseiten** (`#werkzeug=sigreq`): Nach dem Öffnen der PDF öffnet sich „Zur Unterschrift senden“ von selbst.
+- Übersetzungen (47 Sprachen) und Hilfe ergänzt; Tests: `tests/signatur-v407.test.js`.
+
 ### Zusammenarbeit mit der georgischen Partnerfassung beendet (GF 19.12.2026)
 - Lizenzeintrag aus LIZENZEN.md und der Hinweis auf die georgische Fassung aus dem README entfernt.
 - Meldeweg: melden.php nimmt keine Meldungen mehr von der Partnerfassung an; die Partner-Korrekturseite bietet sie nicht mehr an.

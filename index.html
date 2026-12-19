@@ -211,6 +211,7 @@ code.sel{user-select:all;-webkit-user-select:all}
 @font-face{font-family:"Sig Allura";src:url(vendor/fonts/sign/allura.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Sig Apple";src:url(vendor/fonts/sign/homemade-apple.woff2) format("woff2");font-display:swap}
 .signdlg{width:min(600px,calc(100vw - 16px))}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){.signdlg{width:calc(100vw - 8px);max-width:none;max-height:calc(100dvh - 8px);padding:6px 10px}.signdlg #signPad{width:auto;max-width:100%;height:calc(100dvh - 150px);margin:0 auto}.signdlg .dlgtitle{margin:0 0 4px;font-size:15px}.signdlg .sgtabs{margin:2px 0}}
 .sgrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
 .chip input,.sw input{position:absolute;opacity:0;pointer-events:none}
 .chip span{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px}
@@ -392,7 +393,7 @@ footer{flex-wrap:wrap;row-gap:2px}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:16px;max-width:calc(100vw - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
-#signPad{display:block;width:520px;max-width:100%;height:190px;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+#signPad{display:block;width:520px;max-width:100%;height:auto;aspect-ratio:1040/380;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none}
 .dlgrow{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;align-items:center}
 .dropping #viewer{outline:3px dashed var(--accent);outline-offset:-10px}
 #btnNew.next{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);animation:pulse 1.2s ease-in-out 3}
@@ -2864,6 +2865,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <div class="row2" id="reqTplRow" hidden><div class="field"><label for="reqTpl">Vorlage</label><select id="reqTpl"></select></div><div class="field" style="align-self:end"><button type="button" class="linkbtn" id="reqTplDel">Vorlage löschen</button> <button type="button" class="linkbtn" id="reqTplOut" title="Vorlage als Datei speichern – z. B. für den Vorstand oder ein gemeinsames Laufwerk">Als Datei weitergeben …</button></div></div>
     <p class="hint" style="margin:2px 0 6px"><button type="button" class="linkbtn" id="reqTplIn" title="Eine weitergegebene Vorlage (.json) übernehmen">Vorlage aus Datei übernehmen …</button><input type="file" id="reqTplFile" accept=".json,application/json" hidden></p>
     <div class="row2"><div class="field"><label for="reqTitle">Dokument</label><input id="reqTitle" maxlength="120" autocomplete="off"></div><div class="field"><label for="reqDue">Frist (optional)</label><input id="reqDue" type="date"></div></div>
+    <label class="cb" title="Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet"><input id="reqHereMode" type="checkbox"> Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig</label>
     <label class="cb" title="Gleiches Dokument an viele Empfänger, z. B. Einverständniserklärungen, Mitgliedsanträge, Hausordnung – jede Person bekommt ihr eigenes Exemplar"><input id="reqSerial" type="checkbox"> Serienversand – jede Person bekommt ein eigenes Exemplar und unterschreibt allein</label>
     <div id="reqSerialBox" hidden>
       <div class="field"><label for="reqList">Empfänger – eine Zeile je Person (Name; E-Mail) oder Liste aus Excel bzw. Outlook einfügen</label><textarea id="reqList" rows="5" spellcheck="false" placeholder="Anna Muster; anna@beispiel.de&#10;Bernd Klein &lt;bernd@beispiel.de&gt;"></textarea></div>

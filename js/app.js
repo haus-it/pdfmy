@@ -2291,15 +2291,18 @@ function armSign(kind) {
   toast(`Jetzt auf die Stelle klicken, an der die ${SIG_KINDS[kind]} stehen soll.`, 6000);
 }
 const initialsOf = n => { n = (n || '').trim(); if (n.length <= 4) return n; return n.split(/[\s-]+/).filter(Boolean).map(w => w[0].toUpperCase()).join('').slice(0, 3); };
-function openSign(cb, kind = 'sign') {
+/* opts.lock: Art fest (Unterschriftsanfrage – sonst würde ein Kürzel oder Stempel stillschweigend übergangen), opts.name: Name vorbelegen */
+function openSign(cb, kind = 'sign', opts = {}) {
   signCb = cb;
   document.querySelector(`[name=sigKind][value="${kind}"]`).checked = true;
+  document.querySelector('#signDlg .sgrow').hidden = !!opts.lock;
+  $('#signT').textContent = opts.lock ? I18N.t(kind === 'initials' ? 'Ihr Kürzel' : 'Ihre Unterschrift') + (opts.name ? ` – ${opts.name}` : '') : I18N.t('Unterschrift');
   strokes = []; upImg = null; drawPad(); $('#sgErr').textContent = '';
   const pv = $('#sgUpPrev'); pv.width = pv.height = 10; pv.hidden = true; $('#sgDropHint').hidden = false;
   $('#sgRemember').checked = !window.sigGuest && LS.get('keepSign', true);   // ab Werk merken – sonst ist die Unterschrift nach dem Neuladen weg
   $('#sgRemember').closest('label')?.toggleAttribute('hidden', !!window.sigGuest);   // vor Ort: nichts merken
   showSaved();
-  const who = window.sigGuest || S.author || '';
+  const who = window.sigGuest || opts.name || S.author || '';
   $('#sgName').value = kind === 'initials' ? initialsOf(who) : (who.length > 4 ? who : '');
   $('#sgKeepColor').checked = kind === 'stamp';
   setSigMode(kind === 'stamp' ? 'upload' : 'draw');
