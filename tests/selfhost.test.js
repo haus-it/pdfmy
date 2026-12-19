@@ -126,8 +126,9 @@ const bash = bashExe();
 // asynchron starten: der Testspiegel läuft im selben Prozess und muss währenddessen antworten können
 const lauf = (exe, args, env) => new Promise(res => {
   const p = cp.spawn(exe, args, { env: { ...process.env, ...env } }); let out = '';
-  // 5 Minuten: auf ausgelasteten Rechnern (Virenschutz prüft jeden Start von curl/openssl/tar) dauerte ein Lauf über 2 Minuten (18.12.2026)
-  const t = setTimeout(() => p.kill(), 300000);
+  // 10 Minuten: auf ausgelasteten Rechnern (Virenschutz prüft jeden Start von curl/openssl/tar) dauerte ein Lauf über 2 Minuten (18.12.2026),
+  // am 19.12.2026 knapp über 5 Minuten – das Update war fertig, nur der Abbruch durch die Zeitgrenze ließ den Test scheitern
+  const t = setTimeout(() => p.kill(), 600000);
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
   p.on('close', status => { clearTimeout(t); res({ status, out }); });
 });
