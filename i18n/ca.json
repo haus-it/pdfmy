@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "La vostra signatura",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Compartició cancel·lada: el PDF s’ha desat. Envieu-lo a {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "En persona en aquest dispositiu: tothom signa aquí, no calen adreces electròniques",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Client, llogater o soci assegut al vostre costat: el dispositiu passa de mà en mà, no s’envia res"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Client, llogater o soci assegut al vostre costat: el dispositiu passa de mà en mà, no s’envia res",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formulari emplenable creat: {0} camps – empleneu-lo directament a la pàgina i després deseu.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulari amb {0} camps detectat – empleneu-lo directament a la pàgina i després deseu (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Darrer camp d’aquesta pàgina.",
+ "Vorschlag": "Suggeriment",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "S’han trobat {0} camp(s) de text i {1} casella(es). Voleu crear-ne un formulari emplenable? S’obre com a document nou: empleneu-lo directament a la pàgina i després deseu."
 }

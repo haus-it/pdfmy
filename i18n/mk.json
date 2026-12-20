@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "Вашиот потпис",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Споделувањето е откажано – PDF-от е зачуван. Испратете го на {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "На лице место на овој уред – сите потпишуваат тука, не се потребни е-адреси",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Клиент, закупец или член седи до вас: уредот се додава, ништо не се испраќа"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Клиент, закупец или член седи до вас: уредот се додава, ништо не се испраќа",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Пронајдени {0} поле(иња) за внес и {1} поле(иња) за штиклирање. Да се направи пополнлив формулар? Се отвора како нов документ – пополнете директно на страницата, потоа зачувајте.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Создаден е пополнлив формулар: {0} полиња – пополнете директно на страницата, потоа зачувајте.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Препознаен е формулар со {0} полиња – пополнете директно на страницата, потоа зачувајте (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Последно поле на оваа страница.",
+ "Vorschlag": "Предлог"
 }

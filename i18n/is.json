@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Undirskriftin þín",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Hætt við að deila – PDF-skjalið er vistað. Sendu það til {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Á staðnum í þessu tæki – allir undirrita hér, netföng eru óþörf",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Viðskiptavinur, leigjandi eða félagi situr hjá þér: tækið er rétt áfram, ekkert er sent"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Viðskiptavinur, leigjandi eða félagi situr hjá þér: tækið er rétt áfram, ekkert er sent",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} innsláttarreit(ir) og {1} gátreit(ir) fundust. Búa til útfyllanlegt eyðublað úr þessu? Það opnast sem nýtt skjal – fylltu út beint á síðunni og vistaðu síðan.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Útfyllanlegt eyðublað búið til: {0} reitir – fylltu út beint á síðunni og vistaðu síðan.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Eyðublað með {0} reitum greint – fylltu út beint á síðunni og vistaðu síðan (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Síðasti reitur á þessari síðu.",
+ "Vorschlag": "Tillaga"
 }

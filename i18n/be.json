@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Ваш подпіс",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Абагульванне скасавана – PDF захаваны. Дашліце яго {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "На месцы на гэтай прыладзе – усе падпісваюць тут, адрасы эл. пошты не патрэбныя",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Кліент, арандатар або ўдзельнік сядзіць побач: прыладу перадаюць, нічога не дасылаецца"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Кліент, арандатар або ўдзельнік сядзіць побач: прыладу перадаюць, нічога не дасылаецца",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Знойдзена палёў уводу: {0} і сцяжкоў: {1}. Зрабіць з іх запаўняльную форму? Яна адкрыецца як новы дакумент – запоўніце проста на старонцы, потым захавайце.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Створана запаўняльная форма: палёў: {0} – запоўніце проста на старонцы, потым захавайце.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Распазнана форма з палямі: {0} – запоўніце проста на старонцы, потым захавайце (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Апошняе поле на гэтай старонцы.",
+ "Vorschlag": "Падказка"
 }

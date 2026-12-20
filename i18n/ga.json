@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Do shíniú",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Cealaíodh an chomhroinnt – sábháladh an PDF. Seol chuig {0} é.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Ar an láthair ar an ngléas seo – síníonn gach duine anseo, níl seoltaí ríomhphoist ag teastáil",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Custaiméir, tionónta nó ball ina shuí in aice leat: tugtar an gléas thart, ní sheoltar aon rud"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Custaiméir, tionónta nó ball ina shuí in aice leat: tugtar an gléas thart, ní sheoltar aon rud",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Aimsíodh {0} réimse ionchuir agus {1} bosca ticeála. Foirm inlíonta a dhéanamh astu? Osclaítear í mar dhoiciméad nua – líon isteach go díreach ar an leathanach, ansin sábháil.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Foirm inlíonta cruthaithe: {0} réimse – líon isteach go díreach ar an leathanach, ansin sábháil.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Foirm le {0} réimse aitheanta – líon isteach go díreach ar an leathanach, ansin sábháil (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "An réimse deireanach ar an leathanach seo.",
+ "Vorschlag": "Moladh"
 }

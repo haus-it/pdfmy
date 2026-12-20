@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "ፌርማኹም",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "ምክፋል ተሰሪዙ – PDF ተዓቂቡ። በጃኹም ናብ {0} ስደዱ።",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "ኣብዚ መሳርሒ ኣብ ቦታኡ – ኩሉ ኣብዚ ይፍርም፡ ኢመይል ኣድራሻ ኣየድልን",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "ዓሚል፡ ተኻራዪ ወይ ኣባል ኣብ ጎንኹም ኮፍ ኢሉ ኣሎ፡ መሳርሒ ካብ ኢድ ናብ ኢድ ይወሃብ፡ ዋላ ሓንቲ ኣይለኣኽን"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "ዓሚል፡ ተኻራዪ ወይ ኣባል ኣብ ጎንኹም ኮፍ ኢሉ ኣሎ፡ መሳርሒ ካብ ኢድ ናብ ኢድ ይወሃብ፡ ዋላ ሓንቲ ኣይለኣኽን",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} ቦታ(ታት) ምእታው {1} ሳጹን(ታት) ምልክትን ተረኺቦም። ካብዚ ክምላእ ዝኽእል ቅጥዒ ይፈጠር? ከም ሓድሽ ሰነድ ይኽፈት – ኣብ ገጽ ብቐጥታ መልኡ፣ ድሕሪኡ ዓቅቡ።",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "ክምላእ ዝኽእል ቅጥዒ ተፈጢሩ: {0} ቦታታት – ኣብ ገጽ ብቐጥታ መልኡ፣ ድሕሪኡ ዓቅቡ።",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "ቅጥዒ ምስ {0} ቦታታት ተለልዩ – ኣብ ገጽ ብቐጥታ መልኡ፣ ድሕሪኡ ዓቅቡ (Tab ⇥)።",
+ "Letztes Feld auf dieser Seite.": "ኣብዚ ገጽ ናይ መወዳእታ መዐቀኒ።",
+ "Vorschlag": "ሓሳብ"
 }

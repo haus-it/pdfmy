@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Ваша подпись",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Отправка отменена – PDF сохранён. Отправьте его {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "На месте на этом устройстве – все подписывают здесь, адреса эл. почты не нужны",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Клиент, арендатор или участник сидит рядом: устройство передают из рук в руки, ничего не отправляется"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Клиент, арендатор или участник сидит рядом: устройство передают из рук в руки, ничего не отправляется",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Найдено полей ввода: {0} и флажков: {1}. Сделать из этого заполняемую форму? Она откроется как новый документ – заполните прямо на странице, затем сохраните.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Заполняемая форма создана: полей – {0}. Заполните прямо на странице, затем сохраните.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Распознана форма с полями: {0} – заполните прямо на странице, затем сохраните (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Последнее поле на этой странице.",
+ "Vorschlag": "Подсказка"
 }

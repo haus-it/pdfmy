@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "Il-firma tiegħek",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Il-qsim ġie kkanċellat – il-PDF ġie ssejvjat. Jekk jogħġbok ibagħtu lil {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Fuq il-post fuq dan l-apparat – kulħadd jiffirma hawn, m’hemmx bżonn indirizzi tal-email",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klijent, kerrej jew membru bilqiegħda ħdejk: l-apparat jgħaddi minn id għal id, ma jintbagħat xejn"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klijent, kerrej jew membru bilqiegħda ħdejk: l-apparat jgħaddi minn id għal id, ma jintbagħat xejn",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Instabu {0} qasam/oqsma tal-input u {1} kaxxa/i tal-immarkar. Tagħmel minnhom formola li tista’ timtela? Tiftaħ bħala dokument ġdid – imla direttament fuq il-paġna, imbagħad issejvja.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Inħolqot formola li tista’ timtela: {0} oqsma – imla direttament fuq il-paġna, imbagħad issejvja.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formola b’{0} oqsma magħrufa – imla direttament fuq il-paġna, imbagħad issejvja (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "L-aħħar qasam f’din il-paġna.",
+ "Vorschlag": "Suġġeriment"
 }

@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "La tua firma",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Condivisione annullata: il PDF è salvato. Invialo a {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Di persona su questo dispositivo: tutti firmano qui, non servono indirizzi e-mail",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Cliente, inquilino o socio seduto accanto a te: il dispositivo passa di mano, non viene inviato nulla"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Cliente, inquilino o socio seduto accanto a te: il dispositivo passa di mano, non viene inviato nulla",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Trovati {0} campi di testo e {1} caselle di controllo. Creare un modulo compilabile? Si apre come nuovo documento – compila direttamente sulla pagina, poi salva.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Modulo compilabile creato: {0} campi – compila direttamente sulla pagina, poi salva.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Modulo con {0} campi riconosciuto – compila direttamente sulla pagina, poi salva (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Ultimo campo di questa pagina.",
+ "Vorschlag": "Suggerimento"
 }

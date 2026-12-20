@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Twój podpis",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Udostępnianie przerwane – PDF został zapisany. Wyślij go do {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Na miejscu na tym urządzeniu – wszyscy podpisują tutaj, adresy e-mail nie są potrzebne",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klient, najemca lub członek siedzi obok: urządzenie jest przekazywane, nic nie jest wysyłane"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klient, najemca lub członek siedzi obok: urządzenie jest przekazywane, nic nie jest wysyłane",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Znaleziono {0} pole(-a) tekstowe i {1} pole(-a) wyboru. Utworzyć z tego formularz do wypełnienia? Otworzy się jako nowy dokument – wypełnij bezpośrednio na stronie, potem zapisz.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Utworzono formularz do wypełnienia: {0} pól – wypełnij bezpośrednio na stronie, potem zapisz.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Rozpoznano formularz z {0} polami – wypełnij bezpośrednio na stronie, potem zapisz (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Ostatnie pole na tej stronie.",
+ "Vorschlag": "Podpowiedź"
 }

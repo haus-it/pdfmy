@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Teie allkiri",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Jagamine katkestati – PDF on salvestatud. Saatke see aadressile {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Kohapeal selles seadmes – kõik allkirjastavad siin, e-posti aadresse pole vaja",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klient, üürnik või liige istub teie kõrval: seade antakse edasi, midagi ei saadeta"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klient, üürnik või liige istub teie kõrval: seade antakse edasi, midagi ei saadeta",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Leiti {0} sisestusvälja ja {1} märkeruutu. Kas teha neist täidetav vorm? See avaneb uue dokumendina – täitke otse lehel, seejärel salvestage.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Täidetav vorm loodud: {0} välja – täitke otse lehel, seejärel salvestage.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Tuvastati {0} väljaga vorm – täitke otse lehel, seejärel salvestage (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Selle lehe viimane väli.",
+ "Vorschlag": "Soovitus"
 }

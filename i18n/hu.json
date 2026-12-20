@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Az Ön aláírása",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Megosztás megszakítva – a PDF mentve. Küldje el ide: {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Helyben ezen az eszközön – mindenki itt ír alá, e-mail-cím nem kell",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Ügyfél, bérlő vagy tag ül Ön mellett: az eszközt átadják, semmit sem küldenek el"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Ügyfél, bérlő vagy tag ül Ön mellett: az eszközt átadják, semmit sem küldenek el",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} beviteli mező és {1} jelölőnégyzet található. Kitölthető űrlapot készít belőle? Új dokumentumként nyílik meg – töltse ki közvetlenül az oldalon, majd mentse.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Kitölthető űrlap elkészült: {0} mező – töltse ki közvetlenül az oldalon, majd mentse.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "{0} mezős űrlap felismerve – töltse ki közvetlenül az oldalon, majd mentse (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Az oldal utolsó mezője.",
+ "Vorschlag": "Javaslat"
 }

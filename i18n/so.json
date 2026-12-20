@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "Saxiixaaga",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Wadaagista waa la joojiyay – PDF-ka waa la keydiyay. Fadlan u dir {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Goobta qalabkan – qof walba halkan ayuu ku saxiixaa, cinwaanno iimayl looma baahna",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Macmiil, kiraysi ama xubin ayaa kuu ag fadhiya: qalabka gacan ayaa loo gudbiyaa, waxba lama diro"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Macmiil, kiraysi ama xubin ayaa kuu ag fadhiya: qalabka gacan ayaa loo gudbiyaa, waxba lama diro",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} goob qoraal iyo {1} sanduuq calaamadayn ayaa la helay. Ma laga samaynayaa foom la buuxin karo? Wuxuu u furmayaa dukumenti cusub – si toos ah bogga ugu buuxi, kadibna kaydi.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Foom la buuxin karo ayaa la sameeyay: {0} goob – si toos ah bogga ugu buuxi, kadibna kaydi.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Foom leh {0} goob ayaa la aqoonsaday – si toos ah bogga ugu buuxi, kadibna kaydi (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Goobta ugu dambeysa ee boggan.",
+ "Vorschlag": "Talo"
 }

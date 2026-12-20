@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Váš podpis",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Zdieľanie zrušené – PDF je uložené. Pošlite ho {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Na mieste na tomto zariadení – všetci podpisujú tu, e-mailové adresy nie sú potrebné",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Zákazník, nájomca alebo člen sedí vedľa vás: zariadenie sa podáva ďalej, nič sa neodosiela"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Zákazník, nájomca alebo člen sedí vedľa vás: zariadenie sa podáva ďalej, nič sa neodosiela",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Nájdené vstupné polia: {0} a zaškrtávacie polia: {1}. Vytvoriť z toho vyplniteľný formulár? Otvorí sa ako nový dokument – vyplňte priamo na stránke, potom uložte.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Vyplniteľný formulár vytvorený: {0} polí – vyplňte priamo na stránke, potom uložte.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Rozpoznaný formulár s {0} poľami – vyplňte priamo na stránke, potom uložte (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Posledné pole na tejto stránke.",
+ "Vorschlag": "Návrh"
 }

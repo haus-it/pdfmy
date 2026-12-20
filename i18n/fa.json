@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "امضای شما",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "اشتراک‌گذاری لغو شد – PDF ذخیره شد. لطفاً آن را به {0} بفرستید.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "حضوری روی همین دستگاه – همه اینجا امضا می‌کنند، نیازی به نشانی ایمیل نیست",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "مشتری، مستأجر یا عضو کنار شما نشسته است: دستگاه دست‌به‌دست می‌شود، چیزی ارسال نمی‌شود"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "مشتری، مستأجر یا عضو کنار شما نشسته است: دستگاه دست‌به‌دست می‌شود، چیزی ارسال نمی‌شود",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} فیلد ورود متن و {1} خانه تیک پیدا شد. از آن یک فرم قابل پر کردن ساخته شود؟ به عنوان سند جدید باز می شود – مستقیماً روی صفحه پر کنید، سپس ذخیره کنید.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "فرم قابل پر کردن ساخته شد: {0} فیلد – مستقیماً روی صفحه پر کنید، سپس ذخیره کنید.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "فرم با {0} فیلد شناسایی شد – مستقیماً روی صفحه پر کنید، سپس ذخیره کنید (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "آخرین فیلد این صفحه.",
+ "Vorschlag": "پیشنهاد"
 }

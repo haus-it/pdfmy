@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Jūsų parašas",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Bendrinimas atšauktas – PDF išsaugotas. Išsiųskite jį {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Vietoje šiame įrenginyje – visi pasirašo čia, el. pašto adresų nereikia",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klientas, nuomininkas ar narys sėdi šalia jūsų: įrenginys perduodamas, nieko nesiunčiama"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klientas, nuomininkas ar narys sėdi šalia jūsų: įrenginys perduodamas, nieko nesiunčiama",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Rasta įvesties laukų: {0} ir žymimųjų langelių: {1}. Paversti tai pildoma forma? Ji atsidarys kaip naujas dokumentas – pildykite tiesiai puslapyje, tada išsaugokite.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Sukurta pildoma forma: {0} laukai – pildykite tiesiai puslapyje, tada išsaugokite.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Atpažinta forma su {0} laukais – pildykite tiesiai puslapyje, tada išsaugokite (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Paskutinis laukas šiame puslapyje.",
+ "Vorschlag": "Pasiūlymas"
 }

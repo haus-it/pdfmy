@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Votre signature",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Partage annulé – le PDF est enregistré. Veuillez l’envoyer à {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Sur place sur cet appareil – tout le monde signe ici, aucune adresse e-mail nécessaire",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Client, locataire ou membre assis à côté de vous : l’appareil est passé de main en main, rien n’est envoyé"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Client, locataire ou membre assis à côté de vous : l’appareil est passé de main en main, rien n’est envoyé",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} champ(s) de saisie et {1} case(s) à cocher trouvés. En faire un formulaire remplissable ? Il s’ouvre comme nouveau document – remplissez directement sur la page, puis enregistrez.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formulaire remplissable créé : {0} champs – remplissez directement sur la page, puis enregistrez.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulaire avec {0} champs détecté – remplissez directement sur la page, puis enregistrez (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Dernier champ de cette page.",
+ "Vorschlag": "Suggestion"
 }

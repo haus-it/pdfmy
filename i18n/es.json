@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Su firma",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Compartir cancelado: el PDF se ha guardado. Envíelo a {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "En persona en este dispositivo: todos firman aquí, no hacen falta direcciones de correo",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Cliente, inquilino o socio sentado a su lado: se pasa el dispositivo, no se envía nada"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Cliente, inquilino o socio sentado a su lado: se pasa el dispositivo, no se envía nada",
+ "Letztes Feld auf dieser Seite.": "Último campo de esta página.",
+ "Vorschlag": "Sugerencia",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Se han encontrado {0} campo(s) de texto y {1} casilla(s). ¿Crear con ellos un formulario rellenable? Se abre como documento nuevo: rellénelo directamente en la página y luego guarde.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formulario rellenable creado: {0} campos. Rellénelo directamente en la página y luego guarde.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulario con {0} campos detectado. Rellénelo directamente en la página (Tab = campo siguiente) y luego guarde."
 }

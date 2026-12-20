@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Semnătura dvs.",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Partajare anulată – PDF-ul a fost salvat. Trimiteți-l la {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Pe loc pe acest dispozitiv – toți semnează aici, nu sunt necesare adrese de e-mail",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Client, chiriaș sau membru stă lângă dvs.: dispozitivul este dat mai departe, nu se trimite nimic"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Client, chiriaș sau membru stă lângă dvs.: dispozitivul este dat mai departe, nu se trimite nimic",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "S-au găsit {0} câmp(uri) de introducere și {1} casetă(e) de bifat. Creați din ele un formular completabil? Se deschide ca document nou – completați direct pe pagină, apoi salvați.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formular completabil creat: {0} câmpuri – completați direct pe pagină, apoi salvați.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formular cu {0} câmpuri recunoscut – completați direct pe pagină, apoi salvați (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Ultimul câmp de pe această pagină.",
+ "Vorschlag": "Sugestie"
 }

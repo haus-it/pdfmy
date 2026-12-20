@@ -2,6 +2,16 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-20
+
+### Formulare direkt auf der Seite ausfüllen – app-v408 (GF 20.12.2026)
+- **Felder auf der Seite:** Text-, Ankreuz-, Auswahl- und Optionsfelder erscheinen als hellblaue Eingabefelder genau dort, wo sie im Formular stehen – wie in Acrobat, aber ohne Konto und ohne Upload. Bisher ging das nur über die Feldliste rechts, am Handy weit unter der Seite.
+- **Weiter mit Tab oder Enter:** Reihenfolge von oben nach unten; ungültige Angaben werden rot markiert, Rechenfelder rechnen sofort mit.
+- **Gleicher Stand überall:** Eingaben auf der Seite und im Bereich „Formular“ rechts gleichen sich sofort ab; beim Schreiben wird die Seite nicht neu aufgebaut, die Schreibmarke bleibt.
+- **Vorschläge aus „Meine Angaben“:** Im leeren Feld steht der passende Wert (Name, Anschrift, Ort …) als Vorschlag – nur aus diesem Browser, nichts wird übertragen. Die Felder tragen dazu die Autofill-Angaben des Browsers.
+- **Papierformulare:** Nach „Felder erkennen“ lässt sich das neue Formular ebenfalls direkt auf der Seite ausfüllen.
+- Gedrehte Seiten und versteckte Felder bleiben wie bisher im Bereich rechts.
+
 ## 2026-12-19
 
 ### Unterschriften noch einfacher – app-v407 (GF 19.12.2026)

@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "İmzanız",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Paylaşma iptal edildi – PDF kaydedildi. Lütfen {0} adresine gönderin.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Bu cihazda yerinde – herkes burada imzalar, e-posta adresi gerekmez",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Müşteri, kiracı veya üye yanınızda oturuyor: cihaz elden ele verilir, hiçbir şey gönderilmez"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Müşteri, kiracı veya üye yanınızda oturuyor: cihaz elden ele verilir, hiçbir şey gönderilmez",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} giriş alanı ve {1} onay kutusu bulundu. Bundan doldurulabilir bir form oluşturulsun mu? Yeni belge olarak açılır – doğrudan sayfada doldurun, ardından kaydedin.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Doldurulabilir form oluşturuldu: {0} alan – doğrudan sayfada doldurun, ardından kaydedin.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "{0} alanlı form algılandı – doğrudan sayfada doldurun, ardından kaydedin (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Bu sayfadaki son alan.",
+ "Vorschlag": "Öneri"
 }

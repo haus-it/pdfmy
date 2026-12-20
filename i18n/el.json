@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Η υπογραφή σας",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Η κοινοποίηση ακυρώθηκε – το PDF αποθηκεύτηκε. Στείλτε το στο {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Επί τόπου σε αυτή τη συσκευή – όλοι υπογράφουν εδώ, δεν χρειάζονται διευθύνσεις email",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Πελάτης, ενοικιαστής ή μέλος κάθεται δίπλα σας: η συσκευή δίνεται από χέρι σε χέρι, δεν αποστέλλεται τίποτα"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Πελάτης, ενοικιαστής ή μέλος κάθεται δίπλα σας: η συσκευή δίνεται από χέρι σε χέρι, δεν αποστέλλεται τίποτα",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Βρέθηκαν {0} πεδίο(α) εισαγωγής και {1} πλαίσιο(α) επιλογής. Δημιουργία συμπληρώσιμης φόρμας; Ανοίγει ως νέο έγγραφο – συμπληρώστε απευθείας στη σελίδα και μετά αποθηκεύστε.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Δημιουργήθηκε συμπληρώσιμη φόρμα: {0} πεδία – συμπληρώστε απευθείας στη σελίδα και μετά αποθηκεύστε.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Αναγνωρίστηκε φόρμα με {0} πεδία – συμπληρώστε απευθείας στη σελίδα και μετά αποθηκεύστε (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Τελευταίο πεδίο σε αυτή τη σελίδα.",
+ "Vorschlag": "Πρόταση"
 }

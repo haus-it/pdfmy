@@ -1434,7 +1434,11 @@ function renderLinks(ov, p) {
     }
   });
 }
+// Fokus in einem Formularfeld auf der Seite merken und nach dem Neuzeichnen wiederherstellen
+function ffSave() { const a = document.activeElement; if (!a?.closest?.('#overlay .ffw')) return null; return { i: [...$('#overlay').querySelectorAll('.ffld')].indexOf(a), s: a.selectionStart, e: a.selectionEnd }; }
+function ffRestore(k) { if (!k) return; const el = $('#overlay').querySelectorAll('.ffld')[k.i]; if (!el) return; el.focus({ preventScroll: true }); try { if (k.s != null) el.setSelectionRange(k.s, k.e); } catch {} }
 function renderAnns() {
+  const ffKeep = ffSave();
   const ov = $('#overlay'), p = cur(); ov.innerHTML = ''; if (!p) return;
   if (state.crop && state.crop.id === p.id) { renderCrop(ov); return; }
   ov.className = 't-' + state.tool;
@@ -1479,6 +1483,7 @@ function renderAnns() {
   }
   window.renderSignSpots?.(ov, p);   // „Hier unterschreiben“-Schilder beim Werkzeug „Unterschrift“
   window.reqRender?.(ov, p);   // Felder einer Unterschriftsanfrage (js/pro.js)
+  formRenderPage(ov, p); ffRestore(ffKeep);   // Formular direkt auf der Seite (app-v408); die Schreibmarke bleibt beim Neuzeichnen
   window.renderSigFields?.(ov, p);   // sichtbare Signaturstempel anklickbar → Signaturdetails (js/pro.js)
   window.renderSigSlot?.(ov, p);   // gewählter Platz für den Signaturstempel (js/pro.js)
   renderLinks(ov, p);   // Links der PDF-Seite anklickbar (app-v376)
@@ -1672,7 +1677,7 @@ function drag(e, move, up) {
 
 $('#overlay').addEventListener('pointerdown', e => {
   const p = cur(); if (!p || e.target.isContentEditable || e.button !== 0) return;
-  if (e.target.closest('.signspot, .reqf')) return;   // „Hier unterschreiben“-Schild bzw. Feld einer Unterschriftsanfrage: eigener Klick (js/pro.js)
+  if (e.target.closest('.signspot, .reqf, .ffw')) return;   // Formularfeld auf der Seite (app-v408): normale Eingabe; „Hier unterschreiben“-Schild bzw. Feld einer Unterschriftsanfrage: eigener Klick (js/pro.js)
   const ov = $('#overlay'), r = ov.getBoundingClientRect();
   const pt = ev => ({ x: clamp((ev.clientX - r.left) / r.width), y: clamp((ev.clientY - r.top) / r.height) });
   const s = pt(e);
@@ -6572,13 +6577,34 @@ async function detectForm(docIdx) {
       else if (f instanceof L.PDFRadioGroup) fields.push({ name, kind: 'select', options: f.getOptions(), value: f.getSelected() || '', ro });
       if (fields.at(-1)?.name === name) try { fields.at(-1).tip = f.acroField.dict.lookup(L.PDFName.of('TU'))?.decodeText?.() || ''; } catch {}   // Kurzinfo (für „Meine Angaben“)
     } catch (e) { odd++; console.warn('Formularfeld:', e); }   // ein ungewöhnliches Feld darf nicht das ganze Formular verstecken
+    // Lage der Felder auf den Seiten (app-v408): zum Ausfüllen direkt auf der Seite. Gedrehte Seiten und versteckte Felder: nur rechts im Bereich „Formular“
+    try {
+      const pages = lib.getPages(), where = new Map(), byName = new Map(fields.map(x => [x.name, x]));
+      pages.forEach((pg, i) => { const an = pg.node.Annots(); if (an) for (let k = 0; k < an.size(); k++) { const r = an.get(k); if (r instanceof L.PDFRef) where.set(r.toString(), i); } });
+      for (const f of lib.getForm().getFields()) {
+        const e = byName.get(f.getName()); if (!e) continue;
+        const opts = f instanceof L.PDFRadioGroup ? f.getOptions() : null, ws = f.acroField.getWidgets(), at = [];
+        if (opts) e.radio = true;
+        ws.forEach((w, k) => {
+          if (w.getFlags() & 2) return;   // versteckt
+          const ref = lib.context.getObjectRef(w.dict); let pi = ref ? where.get(ref.toString()) : undefined;
+          if (pi === undefined) { const P = w.P(); const j = P ? pages.findIndex(pg => pg.ref.toString() === P.toString()) : -1; if (j >= 0) pi = j; }
+          if (pi === undefined || pages[pi].getRotation().angle % 360) return;
+          const cb = pages[pi].getCropBox(), r = w.getRectangle(); if (!cb.width || !cb.height || !(r.width > 0) || !(r.height > 0)) return;
+          if (opts && ws.length !== opts.length) return;   // Optionsfeld ohne eindeutige Zuordnung der Kästchen
+          at.push({ pg: pi, x: (r.x - cb.x) / cb.width, y: 1 - (r.y - cb.y + r.height) / cb.height, w: r.width / cb.width, h: r.height / cb.height, ...(opts ? { opt: opts[k] } : {}) });
+        });
+        if (at.length) e.at = at;
+      }
+    } catch (e) { console.warn(e); }   // Lage der Formularfelder
     d.fields = fields; d.values = {};
     if (odd) setTimeout(() => toast(I18N.t(`${odd} Formularfeld(er) lassen sich hier nicht bearbeiten.`), 8000), 800);
   } catch (e) { noteError(e, 'Formular lesen'); d.fields = []; }
   try { renderForm(); } catch (e) { noteError(e, 'Formular anzeigen'); }   // Anzeigefehler darf das Öffnen nicht abbrechen
   if (d.fields.length) {
-    status(`Formular mit ${d.fields.length} Feldern erkannt – Felder ausfüllen, dann speichern.`);
-    if (state.intent === 'form') $('#formSec').scrollIntoView({ behavior: 'smooth' });
+    status(d.fields.some(f => f.at) ? `Formular mit ${d.fields.length} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.` : `Formular mit ${d.fields.length} Feldern erkannt – Felder ausfüllen, dann speichern.`);
+    if (d.fields.some(f => f.at)) { try { renderAnns(); } catch {} }   // Eingabefelder auf der Seite sofort zeigen
+    else if (state.intent === 'form') $('#formSec').scrollIntoView({ behavior: 'smooth' });
   } else if (state.intent !== 'form') formHint(docIdx);   // Kachel „Formular“: Suche nach Schreiblinien startet in applyIntent, wenn die Seiten da sind
 }
 // Skripte eines Formularfelds (Berechnen, Formatieren, Tastatur, Prüfen) als Text – für FormCalc.readScripts
@@ -6637,6 +6663,76 @@ async function formHint(docIdx, tries = 0) {
 $('#formHintGo').onclick = () => { $('#formHint').hidden = true; window.autoForm?.(false); };
 $('#formHintNo').onclick = () => { $('#formHint').hidden = true; };
 const formTimers = {};
+const ffLabel = f => f.tip && f.tip.trim().length <= 120 ? f.tip.trim() : f.name.replace(/^.*\.(?=[^.\]]+(\[\d+\])?$)/, '').replace(/\[\d+\]$/, '');
+/* ---------- Formular direkt auf der Seite ausfüllen (app-v408) ----------
+   Eingabefelder genau über den Feldern des Formulars – ohne Konto und ohne Upload. Gleicher Wert wie im Bereich „Formular“ rechts;
+   nach kurzer Pause wird er in die PDF geschrieben (applyForm). Reihenfolge für Tab und Enter: von oben nach unten. */
+function formRenderPage(ov, p) {
+  if (p.kind !== 'pdf' || S.formOnPage === false || state.tool !== 'select' || state.crop || (p.rotation || 0) % 360) return;
+  const d = state.docs[p.docIdx]; if (!d?.fields?.length || !d.fields.some(f => f.at)) return;
+  const H = ov.clientHeight || 800, r = formEvaluate(d), list = [];
+  // „Meine Angaben“ (nur in diesem Browser): passender Wert als Vorschlag im leeren Feld; dazu die Autofill-Angabe des Browsers
+  const prof = LS.get('profile', null), sug = prof && window.FormProfile ? FormProfile.fill(d.fields.map(f => ({ ...f, value: '' })), prof).values : {};
+  const AUTO = { vorname: 'given-name', nachname: 'family-name', geburtsdatum: 'bday', strasse: 'address-line1', plz: 'postal-code', ort: 'address-level2', land: 'country-name', telefon: 'tel', email: 'email', firma: 'organization', iban: 'off' };
+  for (const f of d.fields) for (const a of f.at || []) if (a.pg === p.pageIdx) list.push({ f, a });
+  list.sort((u, v) => Math.abs(u.a.y - v.a.y) > 0.006 ? u.a.y - v.a.y : u.a.x - v.a.x);
+  for (const { f, a } of list) {
+    const v = d.values[f.name] ?? f.value, wrap = document.createElement('div'); let el;
+    wrap.className = 'ffw'; placeEl(wrap, { x: a.x, y: a.y, w: a.w, h: a.h });
+    if (f.kind === 'check') { el = document.createElement('input'); el.type = 'checkbox'; el.checked = !!v; }
+    else if (f.radio) { el = document.createElement('input'); el.type = 'radio'; el.name = 'ffr-' + f.name; el.value = a.opt; el.checked = v === a.opt; }
+    else if (f.kind === 'select') { el = document.createElement('select'); el.append(new Option('', '')); for (const o of f.options) el.append(new Option(o, o, false, o === v)); el.style.fontSize = clamp(a.h * H * 0.6, 8, 18) + 'px'; }
+    else {
+      el = document.createElement(f.multi ? 'textarea' : 'input'); el.value = v ?? ''; if (f.max) el.maxLength = f.max;
+      if (f.calc) { el.readOnly = true; el.classList.add('calc'); }
+      if (f.fmt === 'amount' || f.fmt === 'number') el.inputMode = 'decimal'; else if (f.fmt === 'plz') el.inputMode = 'numeric';
+      el.style.fontSize = clamp(a.h * H * (f.multi ? 0.28 : 0.6), 8, 20) + 'px';
+      if (!f.multi && !f.calc) {
+        el.autocomplete = window.FormProfile ? AUTO[FormProfile.match(f.tip) || FormProfile.match(f.name)] || 'off' : 'off';
+        if (sug[f.name] && !String(v ?? '').trim()) { const dl = document.createElement('datalist'); dl.id = 'ffs-' + Math.random().toString(36).slice(2, 9); dl.append(new Option(sug[f.name])); wrap.append(dl); el.setAttribute('list', dl.id); el.placeholder = I18N.t('Vorschlag') + ': ' + sug[f.name]; el.classList.add('sug'); }
+      }
+    }
+    el.classList.add('ffld'); el.dataset.ff = f.name; el.disabled = !!f.ro; el.required = !!f.req;
+    el.setAttribute('aria-label', ffLabel(f) + (f.radio ? ': ' + a.opt : '')); el.title = ffLabel(f);
+    if (d.values[f.name] !== undefined && r.errors.has(f.name)) el.setAttribute('aria-invalid', 'true');
+    wrap.append(el); ov.append(wrap);
+  }
+}
+// Wert eines Felds überall zeigen: andere Kästchen desselben Felds auf der Seite und Bereich „Formular“
+function ffMirror(name, v, from) {
+  for (const o of $('#overlay').querySelectorAll('.ffld')) if (o !== from && o.dataset.ff === name) { if (o.type === 'checkbox') o.checked = !!v; else if (o.type === 'radio') o.checked = o.value === v; else o.value = v ?? ''; }
+  const side = $('#formFields').querySelector(`.field[data-name="${CSS.escape(name)}"]`)?.querySelector('input,select,textarea');
+  if (side && side !== from) { if (side.type === 'checkbox') side.checked = !!v; else side.value = v ?? ''; }
+}
+// Rechenfelder und Prüfung auf der Seite nachziehen
+function ffSync(d) {
+  const r = formEvaluate(d);
+  for (const o of $('#overlay').querySelectorAll('.ffld')) {
+    const f = d.fields.find(x => x.name === o.dataset.ff); if (!f) continue;
+    if (f.calc && r.calcs[f.name] && o !== document.activeElement) o.value = d.values[f.name];
+    if (d.values[f.name] !== undefined && r.errors.has(f.name)) o.setAttribute('aria-invalid', 'true'); else o.removeAttribute('aria-invalid');
+  }
+}
+function ffChange(e) {
+  const el = e.target.closest?.('.ffld'); if (!el) return;
+  const p = cur(), d = p && state.docs[p.docIdx], f = d?.fields?.find(x => x.name === el.dataset.ff); if (!f || f.ro || f.calc) return;
+  const typed = f.kind === 'text'; if (typed ? e.type !== 'input' : e.type !== 'change') return;
+  if (f.radio && !el.checked) return;
+  const v = f.kind === 'check' ? el.checked : el.value;
+  d.values[f.name] = v; state.dirty = true;
+  ffMirror(f.name, v, el); formLive(d, $('#formFields')); ffSync(d);
+  clearTimeout(formTimers[d.name]); formTimers[d.name] = setTimeout(() => { delete formTimers[d.name]; applyForm(d); }, 600);
+}
+$('#overlay').addEventListener('input', ffChange);
+$('#overlay').addEventListener('change', ffChange);
+// Enter im einzeiligen Feld: weiter zum nächsten Feld (Tab geht ohnehin der Reihe nach)
+$('#overlay').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.shiftKey || !e.target.matches?.('input.ffld')) return;
+  e.preventDefault(); const all = [...$('#overlay').querySelectorAll('.ffld:not([disabled])')], i = all.indexOf(e.target);
+  if (all[i + 1]) all[i + 1].focus(); else { e.target.blur(); status(I18N.t('Letztes Feld auf dieser Seite.')); }
+});
+// Während der Eingabe nicht neu zeichnen (sonst ginge die Schreibmarke verloren) – erst, wenn das letzte Feld verlassen wird
+$('#overlay').addEventListener('focusout', () => setTimeout(() => { if (state.ffStale && !document.activeElement?.closest?.('#overlay .ffw')) { state.ffStale = false; renderStage(); } }, 0));
 function renderForm() {
   const box = $('#formFields'); box.innerHTML = '';
   const docs = state.docs.filter(d => d.fields?.length && state.pages.some(p => p.kind === 'pdf' && state.docs[p.docIdx] === d));
@@ -6647,7 +6743,7 @@ function renderForm() {
       const wrap = document.createElement('div'); wrap.className = 'field';
       const id = 'f-' + Math.random().toString(36).slice(2, 9), v = d.values[f.name] ?? f.value;
       // Beschriftung: Kurzinfo (TU) des Felds, wenn vorhanden – statt technischer Namen wie „Text1“ oder „form1[0].Seite1[0]…“ (app-v388)
-      const shown = (f.tip && f.tip.trim().length <= 120 ? f.tip.trim() : f.name.replace(/^.*\.(?=[^.\]]+(\[\d+\])?$)/, '').replace(/\[\d+\]$/, '')).replace(/[<>&]/g, '');
+      const shown = ffLabel(f).replace(/[<>&]/g, '');
       const label = `<label for="${id}" title="${f.name.replace(/[<>&"]/g, '')}">${shown}</label>`;
       if (f.kind === 'check') wrap.innerHTML = `<label class="cb" title="${f.name.replace(/[<>&"]/g, '')}"><input id="${id}" type="checkbox" ${v ? 'checked' : ''} ${f.ro ? 'disabled' : ''}> ${shown}</label>`;
       else if (f.kind === 'select') {
@@ -6664,7 +6760,7 @@ function renderForm() {
       const el = wrap.querySelector('input,select,textarea');
       el.addEventListener(f.kind === 'text' ? 'input' : 'change', () => {
         d.values[f.name] = f.kind === 'check' ? el.checked : el.value;
-        state.dirty = true; formLive(d, box);
+        state.dirty = true; formLive(d, box); ffMirror(f.name, d.values[f.name], el); ffSync(d);
         clearTimeout(formTimers[d.name]); formTimers[d.name] = setTimeout(() => { delete formTimers[d.name]; applyForm(d); }, 600);
       });
       box.append(wrap);
@@ -6717,7 +6813,7 @@ async function applyFormRun(d) {
     const js = await openPdf(filled.slice());
     const oldJs = d.js; d.filledForm = keep; d.filled = filled; d.lib = null; d.js = js; if (oldJs !== js) freeJsLater(oldJs);
     for (const p of state.pages) if (p.kind === 'pdf' && state.docs[p.docIdx] === d) { await renderPdfPreview(p); p.thumbL = null; }
-    renderThumbs(); renderStage(); if (state.view === 'grid') renderGrid();
+    renderThumbs(); if (document.activeElement?.closest?.('#overlay .ffw')) state.ffStale = true; else renderStage(); if (state.view === 'grid') renderGrid();
     if (bad) toast(I18N.t(`${bad} Feld(er) konnten nicht übernommen werden.`), 8000);
   } catch (e) { noteError(e, 'Formular'); status(`Formular konnte nicht übernommen werden: ${e.message}`); toast(`Formular konnte nicht übernommen werden: ${e.message}`, 10000); }
 }

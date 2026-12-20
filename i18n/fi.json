@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Allekirjoituksesi",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Jakaminen peruttu – PDF on tallennettu. Lähetä se henkilölle {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Paikan päällä tällä laitteella – kaikki allekirjoittavat tässä, sähköpostiosoitteita ei tarvita",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Asiakas, vuokralainen tai jäsen istuu vieressäsi: laite annetaan kädestä käteen, mitään ei lähetetä"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Asiakas, vuokralainen tai jäsen istuu vieressäsi: laite annetaan kädestä käteen, mitään ei lähetetä",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Löytyi {0} syöttökenttä(ä) ja {1} valintaruutu(a). Tehdäänkö niistä täytettävä lomake? Se avautuu uutena asiakirjana – täytä suoraan sivulla ja tallenna sitten.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Täytettävä lomake luotu: {0} kenttää – täytä suoraan sivulla ja tallenna sitten.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Lomake, jossa {0} kenttää, tunnistettu – täytä suoraan sivulla ja tallenna sitten (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Tämän sivun viimeinen kenttä.",
+ "Vorschlag": "Ehdotus"
 }

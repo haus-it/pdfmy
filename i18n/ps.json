@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "ستاسو لاسلیک",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "شریکول لغوه شول – PDF خوندي شو. مهرباني وکړئ {0} ته یې ولېږئ.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "په همدې وسیله کې په ځای کې – ټول دلته لاسلیک کوي، برېښنالیک پتو ته اړتیا نشته",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "پیرودونکی، کرایه‌دار یا غړی ستاسو تر څنګ ناست دی: وسیله لاس په لاس ورکول کېږي، هېڅ نه لېږل کېږي"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "پیرودونکی، کرایه‌دار یا غړی ستاسو تر څنګ ناست دی: وسیله لاس په لاس ورکول کېږي، هېڅ نه لېږل کېږي",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} د لیکلو ساحه(ې) او {1} د نښې بکس(ونه) وموندل شول. له دې څخه د ډکولو وړ فورمه جوړه کړو؟ د نوي سند په توګه پرانیستل کېږي – مستقیماً په پاڼه کې يې ډک کړئ، بيا يې خوندي کړئ.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "د ډکولو وړ فورمه جوړه شوه: {0} ساحې – مستقیماً په پاڼه کې يې ډک کړئ، بيا يې خوندي کړئ.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "د {0} ساحو سره فورمه وپېژندل شوه – مستقیماً په پاڼه کې يې ډک کړئ، بيا يې خوندي کړئ (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "پدې پاڼه کې وروستۍ ساحه.",
+ "Vorschlag": "وړاندیز"
 }

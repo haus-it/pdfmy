@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "Vaš potpis",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Dijeljenje otkazano – PDF je sačuvan. Pošaljite ga na {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Na licu mjesta na ovom uređaju – svi potpisuju ovdje, adrese e-pošte nisu potrebne",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klijent, zakupac ili član sjedi pored vas: uređaj se dodaje, ništa se ne šalje"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klijent, zakupac ili član sjedi pored vas: uređaj se dodaje, ništa se ne šalje",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Pronađeno polja za unos: {0} i polja za označavanje: {1}. Napraviti od toga obrazac koji se može popuniti? Otvorit će se kao novi dokument – popunite direktno na stranici, zatim sačuvajte.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Kreiran obrazac za popunjavanje: polja: {0} – popunite direktno na stranici, zatim sačuvajte.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Prepoznat obrazac s poljima: {0} – popunite direktno na stranici, zatim sačuvajte (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Zadnje polje na ovoj stranici.",
+ "Vorschlag": "Prijedlog"
 }

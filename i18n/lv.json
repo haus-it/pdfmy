@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Jūsu paraksts",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Kopīgošana atcelta – PDF ir saglabāts. Lūdzu, nosūtiet to {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Uz vietas šajā ierīcē – visi parakstās šeit, e-pasta adreses nav vajadzīgas",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klients, īrnieks vai biedrs sēž blakus: ierīce tiek nodota tālāk, nekas netiek sūtīts"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klients, īrnieks vai biedrs sēž blakus: ierīce tiek nodota tālāk, nekas netiek sūtīts",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Atrasts(-i) {0} ievades lauks(-i) un {1} izvēles rūtiņa(-s). Izveidot no tā aizpildāmu veidlapu? Tā atvērsies kā jauns dokuments – aizpildiet tieši lapā, pēc tam saglabājiet.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Izveidota aizpildāma veidlapa: {0} lauki – aizpildiet tieši lapā, pēc tam saglabājiet.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Atpazīta veidlapa ar {0} laukiem – aizpildiet tieši lapā, pēc tam saglabājiet (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Pēdējais lauks šajā lapā.",
+ "Vorschlag": "Ieteikums"
 }

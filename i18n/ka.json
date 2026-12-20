@@ -5448,5 +5448,10 @@
  "Ihre Unterschrift": "თქვენი ხელმოწერა",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "გაზიარება გაუქმდა – PDF შენახულია. გთხოვთ, გაუგზავნოთ {0}-ს.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "ადგილზე ამ მოწყობილობაზე – ყველა აქ აწერს ხელს, ელფოსტის მისამართები საჭირო არ არის",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "კლიენტი, დამქირავებელი ან წევრი თქვენ გვერდით ზის: მოწყობილობა ხელიდან ხელში გადაეცემა, არაფერი იგზავნება"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "კლიენტი, დამქირავებელი ან წევრი თქვენ გვერდით ზის: მოწყობილობა ხელიდან ხელში გადაეცემა, არაფერი იგზავნება",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "ნაპოვნია {0} შესაყვანი ველი და {1} მოსანიშნი უჯრა. გავაკეთოთ აქედან შესავსები ფორმა? ის გაიხსნება ახალ დოკუმენტად – შეავსეთ პირდაპირ გვერდზე, შემდეგ შეინახეთ.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "შეიქმნა შესავსები ფორმა: {0} ველი – შეავსეთ პირდაპირ გვერდზე, შემდეგ შეინახეთ.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "ამოცნობილია ფორმა {0} ველით – შეავსეთ პირდაპირ გვერდზე, შემდეგ შეინახეთ (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "ამ გვერდის ბოლო ველი.",
+ "Vorschlag": "შეთავაზება"
 }

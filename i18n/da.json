@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Din underskrift",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Deling annulleret – PDF’en er gemt. Send den til {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "På stedet på denne enhed – alle skriver under her, e-mailadresser er ikke nødvendige",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Kunde, lejer eller medlem sidder ved siden af dig: enheden gives videre, intet sendes"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Kunde, lejer eller medlem sidder ved siden af dig: enheden gives videre, intet sendes",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} indtastningsfelt(er) og {1} afkrydsningsfelt(er) fundet. Lav en udfyldbar formular ud af det? Den åbnes som nyt dokument – udfyld direkte på siden, og gem derefter.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Udfyldbar formular oprettet: {0} felter – udfyld direkte på siden, og gem derefter.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formular med {0} felter genkendt – udfyld direkte på siden, og gem derefter (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Sidste felt på denne side.",
+ "Vorschlag": "Forslag"
 }

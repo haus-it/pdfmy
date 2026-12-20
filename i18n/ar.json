@@ -5449,5 +5449,10 @@
  "Ihre Unterschrift": "توقيعك",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "أُلغيت المشاركة – تم حفظ ملف PDF. يُرجى إرساله إلى {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "حضوريًا على هذا الجهاز – يوقّع الجميع هنا، ولا حاجة إلى عناوين بريد إلكتروني",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "العميل أو المستأجر أو العضو يجلس بجانبك: يُمرَّر الجهاز من يد إلى يد، ولا يُرسل شيء"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "العميل أو المستأجر أو العضو يجلس بجانبك: يُمرَّر الجهاز من يد إلى يد، ولا يُرسل شيء",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "تم العثور على {0} حقل/حقول إدخال و{1} خانة/خانات اختيار. هل تريد إنشاء نموذج قابل للتعبئة منها؟ سيُفتح كمستند جديد – املأه مباشرة على الصفحة، ثم احفظ.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "تم إنشاء نموذج قابل للتعبئة: {0} حقول – املأه مباشرة على الصفحة، ثم احفظ.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "تم التعرف على نموذج فيه {0} حقول – املأه مباشرة على الصفحة، ثم احفظ (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "آخر حقل في هذه الصفحة.",
+ "Vorschlag": "اقتراح"
 }

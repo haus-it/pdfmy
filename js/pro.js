@@ -3976,7 +3976,7 @@ window.autoForm = async (fromIntent) => {
   }
   if (!found.length) { status(fromIntent ? 'Keine Schreiblinien, Kästen oder Ankreuzfelder gefunden. Mit dem Text-Werkzeug können Sie direkt auf die Seite schreiben.' : 'Keine Schreiblinien, Kästen oder Ankreuzfelder gefunden.'); if (fromIntent) setTool('text'); return; }
   const nT = found.filter(f => f.type === 'text').length, nC = found.length - nT;
-  if (!confirm(`${nT} Eingabefeld(er) und ${nC} Ankreuzfeld(er) gefunden.\n\nDaraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – rechts ausfüllen, dann speichern.`)) return status('Abgebrochen.');
+  if (!confirm(`${nT} Eingabefeld(er) und ${nC} Ankreuzfeld(er) gefunden.\n\nDaraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.`)) return status('Abgebrochen.');
   const bytes = await buildPdf(pages, state.meta, { pdfa: false });
   const doc = await PDFDocument.load(bytes), form = doc.getForm(), seen = new Map();
   const uniq = n => { const k = (seen.get(n) || 0) + 1; seen.set(n, k); return k > 1 ? `${n} ${k}` : n; };
@@ -3988,7 +3988,7 @@ window.autoForm = async (fromIntent) => {
   const out = await doc.save(), name = filename().replace(/\.pdf$/i, '') + '_ausfuellbar.pdf';
   resetDoc(); state.intent = 'form';
   await importFiles([new File([out], name, { type: 'application/pdf' })]);
-  status(`Ausfüllbares Formular erstellt: ${nT + nC} Felder – rechts unter „Formular“ ausfüllen, dann speichern.`);
+  status(`Ausfüllbares Formular erstellt: ${nT + nC} Felder – direkt auf der Seite ausfüllen, dann speichern.`);
 };
 $('#btnAutoForm').onclick = () => window.autoForm(false);
 

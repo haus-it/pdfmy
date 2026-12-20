@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "A sua assinatura",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Partilha cancelada – o PDF foi guardado. Envie-o a {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Presencialmente neste dispositivo – todos assinam aqui, não são precisos endereços de e-mail",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Cliente, inquilino ou sócio sentado ao seu lado: o dispositivo é passado, nada é enviado"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Cliente, inquilino ou sócio sentado ao seu lado: o dispositivo é passado, nada é enviado",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Encontrados {0} campo(s) de texto e {1} caixa(s) de verificação. Criar um formulário preenchível? Abre como novo documento – preencha diretamente na página e depois guarde.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formulário preenchível criado: {0} campos – preencha diretamente na página e depois guarde.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulário com {0} campos detetado – preencha diretamente na página e depois guarde (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Último campo desta página.",
+ "Vorschlag": "Sugestão"
 }

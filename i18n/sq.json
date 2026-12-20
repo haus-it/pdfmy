@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Nënshkrimi juaj",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Ndarja u anulua – PDF-ja u ruajt. Dërgojeni te {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Në vend në këtë pajisje – të gjithë nënshkruajnë këtu, nuk nevojiten adresa emaili",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klienti, qiramarrësi ose anëtari ulet pranë jush: pajisja kalon dorë më dorë, asgjë nuk dërgohet"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klienti, qiramarrësi ose anëtari ulet pranë jush: pajisja kalon dorë më dorë, asgjë nuk dërgohet",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "U gjetën {0} fushë(a) hyrëse dhe {1} kuti zgjedhjeje. Të krijohet prej tyre një formular i plotësueshëm? Hapet si dokument i ri – plotësojeni drejtpërdrejt në faqe, pastaj ruajeni.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "U krijua formular i plotësueshëm: {0} fusha – plotësojeni drejtpërdrejt në faqe, pastaj ruajeni.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "U njoh formular me {0} fusha – plotësojeni drejtpërdrejt në faqe, pastaj ruajeni (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Fusha e fundit në këtë faqe.",
+ "Vorschlag": "Sugjerim"
 }

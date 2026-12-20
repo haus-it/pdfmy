@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Your signature",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Sharing cancelled – the PDF has been saved. Please send it to {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "In person on this device – everyone signs here, no email addresses needed",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Customer, tenant or member is sitting next to you: the device is handed over, nothing is sent"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Customer, tenant or member is sitting next to you: the device is handed over, nothing is sent",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} input field(s) and {1} checkbox(es) found. Turn this into a fillable form? It opens as a new document – fill in directly on the page, then save.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Fillable form created: {0} fields – fill in directly on the page, then save.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Form with {0} fields detected – fill in directly on the page, then save (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Last field on this page.",
+ "Vorschlag": "Suggestion"
 }

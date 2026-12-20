@@ -5416,5 +5416,10 @@
  "Ihre Unterschrift": "Îmzeya te",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Parvekirin hate betalkirin – PDF hate tomarkirin. Ji kerema xwe bişîne ji {0} re.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Li cih li ser vê amûrê – her kes li vir îmze dike, navnîşanên e-nameyê ne hewce ne",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Xerîdar, kirêdar an endam li kêleka te rûniştiye: amûr dest bi dest tê dayîn, tiştek nayê şandin"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Xerîdar, kirêdar an endam li kêleka te rûniştiye: amûr dest bi dest tê dayîn, tiştek nayê şandin",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} qadên nivîsê û {1} qutiyên kontrolê hatin dîtin. Ji wan formeke dagirtbar çêbikin? Ew wekî belgeyeke nû vedibe – rasterast li ser rûpelê dagire, paşê tomar bike.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Forma dagirtbar hate çêkirin: {0} qad – rasterast li ser rûpelê dagire, paşê tomar bike.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Form bi {0} qadan hate naskirin – rasterast li ser rûpelê dagire, paşê tomar bike (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Qada dawî ya vê rûpelê.",
+ "Vorschlag": "Pêşniyar"
 }

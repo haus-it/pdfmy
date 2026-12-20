@@ -5497,5 +5497,10 @@
  "Ihre Unterschrift": "Uw handtekening",
  "Teilen abgebrochen – die PDF ist gespeichert. Bitte an {0} senden.": "Delen geannuleerd – de pdf is opgeslagen. Stuur hem naar {0}.",
  "Vor Ort auf diesem Gerät – alle unterschreiben hier, E-Mail-Adressen sind dann nicht nötig": "Ter plaatse op dit apparaat – iedereen tekent hier, e-mailadressen zijn niet nodig",
- "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klant, huurder of lid zit naast u: het apparaat wordt doorgegeven, er wordt niets verzonden"
+ "Kunde, Mieter oder Mitglied sitzt neben Ihnen: das Gerät wird weitergereicht, nichts wird versendet": "Klant, huurder of lid zit naast u: het apparaat wordt doorgegeven, er wordt niets verzonden",
+ "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "{0} invoerveld(en) en {1} selectievakje(s) gevonden. Hiervan een invulbaar formulier maken? Het opent als nieuw document – direct op de pagina invullen, dan opslaan.",
+ "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Invulbaar formulier gemaakt: {0} velden – direct op de pagina invullen, dan opslaan.",
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulier met {0} velden herkend – direct op de pagina invullen, dan opslaan (Tab ⇥).",
+ "Letztes Feld auf dieser Seite.": "Laatste veld op deze pagina.",
+ "Vorschlag": "Suggestie"
 }
