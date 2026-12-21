@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Aqoonsiga iibiyaha, lambarka diiwaangelinta ama lambarka VAT-ka ayaa maqan",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Aqoonsiga iibiyaha, lambarka diiwaangelinta ama lambarka VAT-ka ayaa maqan (lambarka canshuurta oo keliya kuma filna sida EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Waqtiga waxaa sheegay kombiyuutarka saxiixaha oo keliya – lama xaqiijin shaabad waqti la'aan",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Lambarka qaansheegga {0} waxaa horay loo isticmaalay {1} ({2}). Lambarrada qaansheegyadu waa inay kala gaar ahaadaan – dooro lambar kale ama mar kale guji “Samee” si aad isla qaansheegga mar kale u soo saarto."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Lambarka qaansheegga {0} waxaa horay loo isticmaalay {1} ({2}). Lambarrada qaansheegyadu waa inay kala gaar ahaadaan – dooro lambar kale ama mar kale guji “Samee” si aad isla qaansheegga mar kale u soo saarto.",
+ "Dest": "Dest"
 }

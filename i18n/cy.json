@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Mae dynodwr, rhif cofrestru neu rif TAW y gwerthwr ar goll",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Mae dynodwr y gwerthwr, rhif cofrestru neu rif TAW ar goll (nid yw’r rhif treth ar ei ben ei hun yn ddigon yn ôl EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Amser a nodwyd gan gyfrifiadur y llofnodwr yn unig – heb stamp amser nid yw wedi’i gadarnhau",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Cafodd rhif anfoneb {0} ei ddefnyddio eisoes ar {1} ({2}). Rhaid i rifau anfoneb fod yn unigryw – dewiswch rif arall, neu cliciwch “Creu” eto i ailgyhoeddi’r un anfoneb."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Cafodd rhif anfoneb {0} ei ddefnyddio eisoes ar {1} ({2}). Rhaid i rifau anfoneb fod yn unigryw – dewiswch rif arall, neu cliciwch “Creu” eto i ailgyhoeddi’r un anfoneb.",
+ "Dest": "Dest"
 }

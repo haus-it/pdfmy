@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Chybí identifikátor, registrační číslo nebo DIČ prodávajícího",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Chybí identifikátor prodávajícího, registrační číslo nebo DIČ (samotné daňové číslo podle EN 16931 nestačí)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Čas uvedl jen počítač podepisujícího – bez časového razítka nepotvrzen",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Číslo faktury {0} už bylo přiděleno {1} ({2}). Čísla faktur musí být jedinečná – zvolte jiné číslo, nebo znovu klikněte na „Vytvořit“ a vystavte stejnou fakturu znovu."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Číslo faktury {0} už bylo přiděleno {1} ({2}). Čísla faktur musí být jedinečná – zvolte jiné číslo, nebo znovu klikněte na „Vytvořit“ a vystavte stejnou fakturu znovu.",
+ "Dest": "Dest"
 }

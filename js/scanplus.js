@@ -173,7 +173,43 @@
     return '\ufeff' + [CSV_COLS.map(q).join(','), ...rows].join('\r\n') + '\r\n';
   }
 
-  const api = { findItems, gutter, idLayout, ID1, parseCard, toVcf, toCsv };
+  // Kontakt aus einem QR-Code der Visitenkarte (vCard oder MeCard) – genauer als die Texterkennung (Lücke K42)
+  function parseCardQr(text) {
+    const t = String(text || '').trim(), c = { prefix: '', first: '', last: '', org: '', title: '', tel: [], email: '', emails: [], url: '', street: '', zip: '', city: '', country: '' };
+    const un = v => String(v || '').replace(/\\n/gi, '\n').replace(/\\([,;:\\])/g, '$1').trim();
+    const split = (v, sep) => { const out = []; let cur = ''; for (let i = 0; i < v.length; i++) { if (v[i] === '\\' && i + 1 < v.length) { cur += v[i] + v[++i]; continue; } if (v[i] === sep) { out.push(cur); cur = ''; } else cur += v[i]; } out.push(cur); return out; };
+    const adr = parts => { const [, ext = '', street = '', city = '', , zip = '', country = ''] = parts.map(un); c.street = [street, ext].filter(Boolean).join(', '); c.city = city; c.zip = zip; c.country = country; };
+    const mail = v => { if (v && !c.emails.includes(v)) c.emails.push(v); if (!c.email) c.email = v; };
+    if (/^BEGIN:VCARD/i.test(t)) {
+      for (const line of t.replace(/\r?\n[ \t]/g, '').split(/\r?\n/)) {
+        const i = line.indexOf(':'); if (i < 0) continue;
+        const key = line.slice(0, i).split(';')[0].replace(/^item\d+\./i, '').toUpperCase(), val = line.slice(i + 1);
+        if (key === 'N') { const [last, first, , prefix] = split(val, ';').map(un); c.last = last || ''; c.first = first || ''; c.prefix = prefix || ''; }
+        else if (key === 'FN' && !c.last && !c.first) { const n = un(val).split(' '); c.last = n.pop() || ''; c.first = n.join(' '); }
+        else if (key === 'ORG') c.org = split(val, ';').map(un).filter(Boolean).join(', ');
+        else if (key === 'TITLE') c.title = un(val);
+        else if (key === 'TEL') { const v = un(val).replace(/^tel:/i, ''), ty = line.slice(0, i).toUpperCase(); if (v) c.tel.push({ type: /FAX/.test(ty) ? 'FAX' : /CELL|MOBILE/.test(ty) ? 'CELL' : 'WORK', nr: v }); }
+        else if (key === 'EMAIL') mail(un(val));
+        else if (key === 'URL' && !c.url) c.url = un(val);
+        else if (key === 'ADR' && !c.street && !c.city) adr(split(val, ';'));
+      }
+    } else if (/^MECARD:/i.test(t)) {
+      for (const f of split(t.slice(7), ';')) {
+        const i = f.indexOf(':'); if (i < 0) continue;
+        const key = f.slice(0, i).toUpperCase(), val = f.slice(i + 1);
+        if (key === 'N') { const [last, first] = split(val, ',').map(un); c.last = last || ''; c.first = first || ''; }
+        else if (key === 'ORG') c.org = un(val);
+        else if (key === 'TEL') { const v = un(val); if (v) c.tel.push({ type: /^(\+49\s?1[5-7]|01[5-7])/.test(v.replace(/[\s()/-]/g, '')) ? 'CELL' : 'WORK', nr: v }); }
+        else if (key === 'EMAIL') mail(un(val));
+        else if (key === 'URL' && !c.url) c.url = un(val);
+        else if (key === 'ADR') { const parts = split(val, ','); if (parts.length >= 6) adr(parts); else c.street = un(val); }
+        else if (key === 'TITLE') c.title = un(val);
+      }
+    } else return null;
+    return c.last || c.first || c.org || c.email || c.tel.length ? c : null;
+  }
+
+  const api = { findItems, gutter, idLayout, ID1, parseCard, parseCardQr, toVcf, toCsv };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   /* ------------------------------ Browser ------------------------------ */
@@ -254,9 +290,11 @@
     $('#btnVcard').onclick = async () => {
       if (typeof closeMenu === 'function') closeMenu();
       const p = cur(); if (!p) return;
-      let text = pageText(p);
-      if (!text && p.kind === 'image') { status(I18N.t('Text der Visitenkarte wird erkannt …')); await ocrPage(p); text = pageText(p); }
-      const c = parseCard(text);
+      // Steht auf der Karte ein QR-Code mit Kontakt (vCard/MeCard), gilt er – genauer als die Texterkennung (K42)
+      if (!p.cardQr && p.kind === 'image' && typeof QR !== 'undefined') try { await loadJsQR(); if (typeof jsQR === 'function') qrTexts(p, QR.scan(p.orig)); } catch (e) { console.warn('QR', e); }
+      let text = p.cardQr ? '' : pageText(p);
+      if (!text && !p.cardQr && p.kind === 'image') { status(I18N.t('Text der Visitenkarte wird erkannt …')); await ocrPage(p); text = pageText(p); }
+      const c = p.cardQr ? { ...p.cardQr, tel: p.cardQr.tel.map(t => ({ ...t })), emails: [...p.cardQr.emails] } : parseCard(text);
       if (!c.last && !c.org && !c.email && !c.tel.length) { toast(I18N.t('Auf dieser Seite wurden keine Kontaktdaten erkannt.'), 6000); return; }
       vcardDialog(c);
     };

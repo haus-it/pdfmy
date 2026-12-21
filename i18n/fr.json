@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Identifiant, numéro d’immatriculation ou numéro de TVA du vendeur manquant",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Identifiant du vendeur, numéro d’immatriculation ou numéro de TVA manquant (le numéro fiscal seul ne suffit pas selon EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Heure indiquée uniquement par l’ordinateur du signataire – non confirmée sans horodatage",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Le numéro de facture {0} a déjà été attribué le {1} ({2}). Les numéros de facture doivent être uniques – choisissez un autre numéro ou cliquez à nouveau sur « Créer » pour réémettre la même facture."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Le numéro de facture {0} a déjà été attribué le {1} ({2}). Les numéros de facture doivent être uniques – choisissez un autre numéro ou cliquez à nouveau sur « Créer » pour réémettre la même facture.",
+ "Dest": "Dest"
 }

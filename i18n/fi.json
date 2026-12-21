@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Myyjän tunniste, rekisterinumero tai ALV-tunniste puuttuu",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Myyjän tunniste, rekisterinumero tai ALV-tunniste puuttuu (pelkkä verotunniste ei riitä EN 16931:n mukaan)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ajan ilmoitti vain allekirjoittajan tietokone – ei vahvistettu ilman aikaleimaa",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Laskunumero {0} on jo käytetty {1} ({2}). Laskunumeroiden on oltava yksilöllisiä – valitse toinen numero tai napsauta ”Luo” uudelleen, jos haluat laatia saman laskun uudelleen."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Laskunumero {0} on jo käytetty {1} ({2}). Laskunumeroiden on oltava yksilöllisiä – valitse toinen numero tai napsauta ”Luo” uudelleen, jos haluat laatia saman laskun uudelleen.",
+ "Dest": "Dest"
 }

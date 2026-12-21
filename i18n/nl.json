@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Verkopers-ID, registratienummer of btw-nummer van de verkoper ontbreekt",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Verkopers-ID, registratienummer of btw-nummer ontbreekt (het fiscale nummer alleen volstaat niet volgens EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tijdstip alleen door de computer van de ondertekenaar opgegeven – zonder tijdstempel niet bevestigd",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Factuurnummer {0} is al op {1} gebruikt ({2}). Factuurnummers moeten uniek zijn – kies een ander nummer of klik nogmaals op ‘Maken’ om dezelfde factuur opnieuw uit te geven."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Factuurnummer {0} is al op {1} gebruikt ({2}). Factuurnummers moeten uniek zijn – kies een ander nummer of klik nogmaals op ‘Maken’ om dezelfde factuur opnieuw uit te geven.",
+ "Dest": "Dest"
 }

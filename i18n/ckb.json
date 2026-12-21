@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "ناسێنەر، ژمارەی تۆمار یان ژمارەی باجی بەهای زیادکراوی فرۆشیار نییە",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "ناسێنەری فرۆشیار، ژمارەی تۆمار یان ژمارەی باجی بەهای زیادکراو نییە (بەپێی EN 16931 تەنها ژمارەی باج بەس نییە)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "کات تەنها لەلایەن کۆمپیوتەری واژۆکەرەوە دیاری کراوە – بەبێ مۆری کات پشتڕاست نەکراوەتەوە",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ژمارەی پسوولە {0} پێشتر لە {1} بەکارهاتووە ({2}). ژمارەی پسوولەکان دەبێت تاک بن – ژمارەیەکی تر هەڵبژێرە یان دووبارە «دروستکردن» دابگرە بۆ دەرکردنەوەی هەمان پسوولە."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ژمارەی پسوولە {0} پێشتر لە {1} بەکارهاتووە ({2}). ژمارەی پسوولەکان دەبێت تاک بن – ژمارەیەکی تر هەڵبژێرە یان دووبارە «دروستکردن» دابگرە بۆ دەرکردنەوەی هەمان پسوولە.",
+ "Dest": "Dest"
 }

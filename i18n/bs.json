@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Nedostaje identifikator, registracijski broj ili PDV broj prodavača",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Nedostaje identifikator prodavača, registracijski broj ili PDV broj (sam porezni broj prema EN 16931 nije dovoljan)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Vrijeme je naveo samo računar potpisnika – bez vremenskog pečata nije potvrđeno",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Broj računa {0} već je dodijeljen {1} ({2}). Brojevi računa moraju biti jedinstveni – odaberite drugi broj ili ponovo kliknite „Kreiraj” da ponovo izdate isti račun."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Broj računa {0} već je dodijeljen {1} ({2}). Brojevi računa moraju biti jedinstveni – odaberite drugi broj ili ponovo kliknite „Kreiraj” da ponovo izdate isti račun.",
+ "Dest": "Dest"
 }

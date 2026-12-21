@@ -5460,5 +5460,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "معرّف البائع أو رقم التسجيل أو رقم ضريبة القيمة المضافة مفقود",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "معرّف البائع أو رقم التسجيل أو رقم ضريبة القيمة المضافة مفقود (الرقم الضريبي وحده لا يكفي وفق EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "الوقت مذكور من حاسوب الموقّع فقط – غير مؤكد دون ختم زمني",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "رقم الفاتورة {0} مستخدم بالفعل في {1} ({2}). يجب أن تكون أرقام الفواتير فريدة – اختر رقمًا آخر أو انقر «إنشاء» مرة أخرى لإعادة إصدار الفاتورة نفسها."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "رقم الفاتورة {0} مستخدم بالفعل في {1} ({2}). يجب أن تكون أرقام الفواتير فريدة – اختر رقمًا آخر أو انقر «إنشاء» مرة أخرى لإعادة إصدار الفاتورة نفسها.",
+ "Dest": "Dest"
 }

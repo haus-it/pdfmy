@@ -1086,6 +1086,8 @@ function renderThumbs() {
     [...box.children].forEach((d, i) => { const on = i === state.sel; d.classList.toggle('sel', on); if (on) d.setAttribute('aria-current', 'page'); else d.removeAttribute('aria-current'); });
     return;
   }
+  // Fokus und Scrollposition beim Neuaufbau behalten – sonst springt beides, sobald die Texterkennung eine Seite fertig hat (Lücke U43)
+  const focusIdx = box.contains(document.activeElement) ? [...box.children].indexOf(document.activeElement.closest('.thumb')) : -1, scroll = [box.scrollTop, box.scrollLeft];
   renderThumbs.key = key; box.innerHTML = '';
   state.pages.forEach((p, i) => {
     if (!p.thumb && p.processed && i < 24) p.thumb = makeThumb(p.processed);
@@ -1119,6 +1121,8 @@ function renderThumbs() {
     };
     box.append(d);
   });
+  box.scrollTop = scroll[0]; box.scrollLeft = scroll[1];
+  if (focusIdx >= 0) box.children[Math.min(focusIdx, box.children.length - 1)]?.focus({ preventScroll: true });
 }
 
 /* Auswahl: Klick = eine Seite, Strg = umschalten, Umschalt = Bereich */
@@ -3431,6 +3435,7 @@ function readQr(p, img) {
 function qrTexts(p, list) {
   for (const t of list) {
     if (t === QR.SEPARATOR) { p.blank = true; p.separator = true; p.label += ' (Trennblatt)'; }
+    else if (/^(BEGIN:VCARD|MECARD:)/i.test(t)) { if (!p.cardQr && window.ScanPlus) p.cardQr = ScanPlus.parseCardQr(t) || undefined; }   // Visitenkarte (K42)
     else { const pay = Letter.parsePaymentQr(t); if (pay && !p.payQr) p.payQr = pay; }
   }
 }
@@ -3901,11 +3906,22 @@ async function keepStructure(out, pages, { placed, copiers, pdfa, clean, bea, ra
   const L = PDFLib, N = L.PDFName.of, ctx = out.context, cat = out.catalog;
   const ids = [...new Set(pages.filter(p => p.kind === 'pdf').map(p => p.docIdx))]; if (!ids.length) return;
   const docs = ids.map(i => [i, state.docs[i]]);
+  // Geschwärzte Begriffe dürfen auch nicht über Seitenbezeichnungen, Sprungziel-Namen oder Link-Adressen herauskommen (Lücke S44)
+  const red = redactedTokens(pages);
+  if (red.size) for (const pg of out.getPages()) {
+    const an = pg.node.lookup(N('Annots')); if (!(an instanceof L.PDFArray)) continue;
+    for (let k = an.size() - 1; k >= 0; k--) {
+      const a = an.lookup(k); if (!(a instanceof L.PDFDict)) continue;
+      const act = a.lookup(N('A')), txt = o => o?.decodeText ? o.decodeText() : o instanceof L.PDFName ? o.decodeText?.() ?? String(o).slice(1) : '';
+      const vals = [txt(a.lookup(N('Dest'))), txt(a.lookup(N('Contents'))), act instanceof L.PDFDict ? txt(act.lookup(N('URI'))) + ' ' + txt(act.lookup(N('D'))) + ' ' + txt(act.lookup(N('F'))) : ''];
+      if (vals.some(v => leaks(v, red))) an.remove(k);
+    }
+  }
   // Seitenbezeichnungen: je Seite als Text, damit sie auch nach dem Umsortieren oder Zusammenfügen stimmen
   if (out.getPageCount() === pages.length) {
     const labels = new Map(); for (const [i, d] of docs) { const l = await d.js.getPageLabels().catch(() => null); if (l) labels.set(i, l); }
     if (labels.size) {
-      const nums = []; pages.forEach((p, k) => { const t = p.kind === 'pdf' ? labels.get(p.docIdx)?.[p.pageIdx] : null; nums.push(k, ctx.obj({ P: L.PDFHexString.fromText(t || String(k + 1)) })); });
+      const nums = []; pages.forEach((p, k) => { const t = p.kind === 'pdf' ? labels.get(p.docIdx)?.[p.pageIdx] : null; nums.push(k, ctx.obj({ P: L.PDFHexString.fromText(t && !leaks(t, red) ? t : String(k + 1)) })); });
       cat.set(N('PageLabels'), ctx.obj({ Nums: nums }));
     }
   }
@@ -3924,7 +3940,7 @@ async function keepStructure(out, pages, { placed, copiers, pdfa, clean, bea, ra
     const nt = lib.catalog.lookup(N('Names')); if (nt instanceof L.PDFDict) walk(nt.lookup(N('Dests')));
     for (const name of names) {
       const a = await d.js.getDestination(name).catch(() => null);
-      if (!Array.isArray(a) || dests.has(N(name))) continue;
+      if (!Array.isArray(a) || dests.has(N(name)) || leaks(name, red)) continue;   // S44
       const idx = typeof a[0] === 'number' ? a[0] : await d.js.getPageIndex(a[0]).catch(() => -1), to = placed.get(`${i}:${idx}`); if (!to) continue;
       dests.set(N(name), ctx.obj([to.ref, N(a[1]?.name || 'Fit'), ...a.slice(2).map(v => v == null ? L.PDFNull : ctx.obj(v))]));
     }
@@ -4316,6 +4332,9 @@ async function buildPdfInner(pages, meta, { pdfa = false, bea = false, onPage, s
   if (bookmarks) {
     let marks = outlineFor(pages);
     if (T && !state.marks && !marks.length && heads.length > 1) marks = headOutline(heads);   // barrierefrei: Inhaltsverzeichnis aus den Überschriften
+    // Lesezeichen mit geschwärzten Begriffen heißen nur „Seite N“ (Lücke S44)
+    const redM = redactedTokens(pages), scrub = ns => ns.map(n => ({ ...n, title: leaks(n.title, redM) ? `Seite ${n.pageIndex + 1}` : n.title, children: scrub(n.children || []) }));
+    if (redM.size) marks = scrub(marks);
     if (marks.length > 1 || marks[0]?.children.length || (state.marks && marks.length)) addOutline(out, marks);
   }
   // Metadaten (Info und XMP identisch, sekundengenau)

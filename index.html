@@ -2542,7 +2542,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <p class="hint">Keine Spenderliste? „Spenden aus dem Kontoauszug …“ findet die Spenden eines Jahres im Export Ihres Online-Bankings. Wählen Sie die Mitgliederliste gleich mit aus (Strg-Klick), dann stehen die Anschriften schon drin.</p>
     <input type="file" id="zuwKontoIn" hidden multiple accept=".csv,.txt,.xml,.xlsx">
     <p id="zuwSerMsg" class="hint" role="status"></p></fieldset>
-  <input type="file" id="zuwIn" hidden accept=".csv,.txt,.xlsx">
+  <input type="file" id="zuwIn" hidden accept=".csv,.txt,.xlsx,.xlsm,.ods,.xls">
   <div class="dlgrow"><button type="button" id="zuwCancel">Schließen</button></div>
 </form></dialog>
 <dialog id="sepaDlg" class="sharedlg propdlg" aria-labelledby="sepaT"><form id="sepaForm">
@@ -2559,7 +2559,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
   <div class="field" id="sepaVorabF"><label for="sepaKontakt">Rückfragen an (E-Mail oder Telefon, freiwillig)</label><input id="sepaKontakt" autocomplete="email" placeholder="z. B. kasse@meinverein.de"></div>
   <p id="sepaHinweis" class="hint" role="status"></p>
   <p id="sepaMsg" class="hint" role="status"></p>
-  <input type="file" id="sepaIn" hidden accept=".csv,.txt,.xlsx">
+  <input type="file" id="sepaIn" hidden accept=".csv,.txt,.xlsx,.xlsm,.ods,.xls">
   <div class="dlgrow"><button type="button" id="sepaCancel">Schließen</button><button type="submit" class="primary">Mitgliederliste wählen …</button></div>
 </form></dialog>
 <dialog id="bwDlg" class="sharedlg propdlg" aria-labelledby="bwT"><form id="bwForm">
@@ -2576,7 +2576,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
   <p class="hint">Mitgliederliste (Excel oder CSV): Name bzw. Vorname/Nachname und Beitrag; wahlweise Mitgliedsnummer (wird Teil der Referenz), Straße, PLZ, Ort, E-Mail.</p>
   <label><input type="checkbox" id="bwErinn" checked> Beim Abgleich Zahlungserinnerungen für alle Offenen erstellen</label>
   <p id="bwMsg" class="hint" role="status"></p>
-  <input type="file" id="bwListe" hidden accept=".csv,.txt,.xlsx"><input type="file" id="bwKonto" hidden accept=".csv,.txt,.xml">
+  <input type="file" id="bwListe" hidden accept=".csv,.txt,.xlsx,.xlsm,.ods,.xls"><input type="file" id="bwKonto" hidden accept=".csv,.txt,.xml">
   <div class="dlgrow"><button type="button" id="bwCancel">Schließen</button><button type="button" id="bwAbgleich">Zahlungen abgleichen …</button><button type="submit" class="primary">Beitragsrechnungen erstellen …</button></div>
 </form></dialog>
 <dialog id="mvDlg" class="sharedlg propdlg" aria-labelledby="mvT"><form id="mvForm">
@@ -2602,7 +2602,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <label><input type="checkbox" id="mvProt" checked> Protokoll zum Ausfüllen</label></fieldset>
   <p id="mvFristOut" class="hint" aria-live="polite"></p>
   <p id="mvMsg" class="hint" role="status"></p>
-  <input type="file" id="mvIn" hidden accept=".csv,.txt,.xlsx">
+  <input type="file" id="mvIn" hidden accept=".csv,.txt,.xlsx,.xlsm,.ods,.xls">
   <div class="dlgrow"><button type="button" id="mvCancel">Abbrechen</button><button type="button" id="mvListe">Mit Mitgliederliste (je Mitglied ein Brief) …</button><button type="submit" class="primary">PDF erstellen</button></div>
 </form></dialog>
 <dialog id="lvDlg" class="sharedlg propdlg" aria-labelledby="lvT"><form id="lvForm">
@@ -2668,7 +2668,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <div class="field"><label for="kbEnde">Kontostand am Ende laut Auszug (für den Abgleich)</label><input id="kbEnde" inputmode="decimal" placeholder="z. B. 3.120,35"></div></div>
   <label><input type="checkbox" id="kbCsv"> Zusätzlich die Buchungsliste mit Kategorien als Excel-Datei speichern – zum Korrigieren und erneut Wählen</label>
   <p id="kbMsg" class="hint" role="status"></p>
-  <input type="file" id="kbIn" hidden accept=".csv,.txt,.xlsx,.xml">
+  <input type="file" id="kbIn" hidden accept=".csv,.txt,.xlsx,.xlsm,.ods,.xls,.xml">
   <div class="dlgrow"><button type="button" id="kbCancel">Schließen</button><button type="submit" class="primary">Kontoauszug oder Kassenbuch wählen …</button></div>
 </form></dialog>
 <dialog id="bewDlg"class="sharedlg propdlg" aria-labelledby="bewT"><form id="bewForm">
@@ -2740,7 +2740,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <div class="dlgrow" style="justify-content:flex-start"><button type="button" id="fdCollect">Ausgefüllte PDFs wählen …</button></div>
     <p id="fdCollectMsg" class="hint" role="status"></p></fieldset>
   <input type="file" id="fdCollectIn" hidden multiple accept=".pdf,application/pdf">
-  <input type="file" id="fdIn" hidden accept=".xfdf,.fdf,.xml,.json,.csv,.txt,.xlsx">
+  <input type="file" id="fdIn" hidden accept=".xfdf,.fdf,.xml,.json,.csv,.txt,.xlsx,.xlsm,.ods,.xls">
   <div class="dlgrow"><button type="submit">Schließen</button></div>
 </form></dialog>
 <dialog id="anlDlg" class="sharedlg propdlg" aria-labelledby="anlT"><form id="anlForm">

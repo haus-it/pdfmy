@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Selgers ID, registreringsnummer eller MVA-nummer mangler",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Selgers ID, registreringsnummer eller MVA-nummer mangler (skattenummeret alene er ikke nok etter EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tidspunkt bare oppgitt av signerers datamaskin – ikke bekreftet uten tidsstempel",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Fakturanummer {0} ble allerede brukt {1} ({2}). Fakturanumre må være unike – velg et annet nummer, eller klikk «Opprett» igjen for å utstede samme faktura på nytt."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Fakturanummer {0} ble allerede brukt {1} ({2}). Fakturanumre må være unike – velg et annet nummer, eller klikk «Opprett» igjen for å utstede samme faktura på nytt.",
+ "Dest": "Dest"
 }

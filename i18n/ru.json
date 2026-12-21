@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Отсутствует идентификатор, регистрационный номер или номер плательщика НДС продавца",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Отсутствует идентификатор продавца, регистрационный номер или номер плательщика НДС (одного налогового номера по EN 16931 недостаточно)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Время указано только компьютером подписавшего – без метки времени не подтверждено",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Номер счёта {0} уже был присвоен {1} ({2}). Номера счетов должны быть уникальными – выберите другой номер или снова нажмите «Создать», чтобы повторно выставить тот же счёт."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Номер счёта {0} уже был присвоен {1} ({2}). Номера счетов должны быть уникальными – выберите другой номер или снова нажмите «Создать», чтобы повторно выставить тот же счёт.",
+ "Dest": "Dest"
 }

@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Manca l’identificativo, il numero di registro o la partita IVA del venditore",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Manca l’identificativo del venditore, il numero di registro o la partita IVA (il solo codice fiscale non basta secondo EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora indicata solo dal computer del firmatario – senza marca temporale non confermata",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Il numero di fattura {0} è già stato assegnato il {1} ({2}). I numeri di fattura devono essere univoci – scegliere un altro numero o fare di nuovo clic su «Crea» per riemettere la stessa fattura."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Il numero di fattura {0} è già stato assegnato il {1} ({2}). I numeri di fattura devono essere univoci – scegliere un altro numero o fare di nuovo clic su «Crea» per riemettere la stessa fattura.",
+ "Dest": "Dest"
 }

@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Brak identyfikatora, numeru rejestrowego lub numeru VAT sprzedawcy",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Brak identyfikatora sprzedawcy, numeru rejestrowego lub numeru VAT (sam numer podatkowy nie wystarcza wg EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Czas podany tylko przez komputer podpisującego – bez znacznika czasu niepotwierdzony",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numer faktury {0} został już nadany {1} ({2}). Numery faktur muszą być unikalne – wybierz inny numer lub kliknij ponownie „Utwórz”, aby ponownie wystawić tę samą fakturę."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numer faktury {0} został już nadany {1} ({2}). Numery faktur muszą być unikalne – wybierz inny numer lub kliknij ponownie „Utwórz”, aby ponownie wystawić tę samą fakturę.",
+ "Dest": "Dest"
 }

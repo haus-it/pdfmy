@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Trūkst pārdevēja identifikatora, reģistrācijas numura vai PVN numura",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Trūkst pārdevēja identifikatora, reģistrācijas numura vai PVN numura (tikai nodokļu numurs saskaņā ar EN 16931 nav pietiekams)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Laiku norādījis tikai parakstītāja dators – bez laika zīmoga nav apstiprināts",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Rēķina numurs {0} jau tika piešķirts {1} ({2}). Rēķinu numuriem jābūt unikāliem – izvēlieties citu numuru vai vēlreiz noklikšķiniet uz “Izveidot”, lai izrakstītu to pašu rēķinu atkārtoti."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Rēķina numurs {0} jau tika piešķirts {1} ({2}). Rēķinu numuriem jābūt unikāliem – izvēlieties citu numuru vai vēlreiz noklikšķiniet uz “Izveidot”, lai izrakstītu to pašu rēķinu atkārtoti.",
+ "Dest": "Dest"
 }

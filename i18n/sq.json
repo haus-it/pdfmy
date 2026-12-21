@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Mungon identifikuesi, numri i regjistrimit ose numri i TVSH-së i shitësit",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Mungon identifikuesi i shitësit, numri i regjistrimit ose numri i TVSH-së (vetëm numri tatimor nuk mjafton sipas EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora e dhënë vetëm nga kompjuteri i nënshkruesit – pa vulë kohore nuk është konfirmuar",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numri i faturës {0} është caktuar tashmë më {1} ({2}). Numrat e faturave duhet të jenë unikë – zgjidhni një numër tjetër ose klikoni sërish “Krijo” për ta lëshuar sërish të njëjtën faturë."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numri i faturës {0} është caktuar tashmë më {1} ({2}). Numrat e faturave duhet të jenë unikë – zgjidhni një numër tjetër ose klikoni sërish “Krijo” për ta lëshuar sërish të njëjtën faturë.",
+ "Dest": "Dest"
 }

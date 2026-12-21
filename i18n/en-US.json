@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Seller identifier, registration number or VAT ID of the seller is missing",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Seller identifier, registration number or VAT ID is missing (the tax number alone is not enough under EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Time stated only by the signer’s computer – not confirmed without a timestamp",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Invoice number {0} was already used on {1} ({2}). Invoice numbers must be unique – please choose another number, or click “Create” again to reissue the same invoice."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Invoice number {0} was already used on {1} ({2}). Invoice numbers must be unique – please choose another number, or click “Create” again to reissue the same invoice.",
+ "Dest": "Dest"
 }

@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Hiányzik az eladó azonosítója, cégjegyzékszáma vagy közösségi adószáma",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Hiányzik az eladó azonosítója, cégjegyzékszáma vagy közösségi adószáma (az adószám önmagában az EN 16931 szerint nem elég)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Az időpontot csak az aláíró számítógépe adta meg – időbélyeg nélkül nincs megerősítve",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "A(z) {0} számlaszámot már kiadták ekkor: {1} ({2}). A számlaszámoknak egyedinek kell lenniük – válasszon másik számot, vagy kattintson újra a „Létrehozás” gombra ugyanazon számla újbóli kiállításához."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "A(z) {0} számlaszámot már kiadták ekkor: {1} ({2}). A számlaszámoknak egyedinek kell lenniük – válasszon másik számot, vagy kattintson újra a „Létrehozás” gombra ugyanazon számla újbóli kiállításához.",
+ "Dest": "Dest"
 }

@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Nieqes l-identifikatur, in-numru tar-reġistrazzjoni jew in-numru tal-VAT tal-bejjiegħ",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Nieqes l-identifikatur tal-bejjiegħ, in-numru tar-reġistrazzjoni jew in-numru tal-VAT (in-numru tat-taxxa waħdu mhux biżżejjed skont EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Il-ħin indikat biss mill-kompjuter tal-firmatarju – mhux ikkonfermat mingħajr timbru tal-ħin",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "In-numru tal-fattura {0} diġà ntuża fl-{1} ({2}). In-numri tal-fatturi għandhom ikunu uniċi – agħżel numru ieħor jew erġa’ kklikkja “Oħloq” biex toħroġ l-istess fattura mill-ġdid."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "In-numru tal-fattura {0} diġà ntuża fl-{1} ({2}). In-numri tal-fatturi għandhom ikunu uniċi – agħżel numru ieħor jew erġa’ kklikkja “Oħloq” biex toħroġ l-istess fattura mill-ġdid.",
+ "Dest": "Dest"
 }

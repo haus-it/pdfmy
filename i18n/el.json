@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Λείπει το αναγνωριστικό, ο αριθμός μητρώου ή το ΑΦΜ ΦΠΑ του πωλητή",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Λείπει το αναγνωριστικό του πωλητή, ο αριθμός μητρώου ή το ΑΦΜ ΦΠΑ (μόνο ο φορολογικός αριθμός δεν αρκεί κατά EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Η ώρα δηλώθηκε μόνο από τον υπολογιστή του υπογράφοντος – χωρίς χρονοσήμανση δεν επιβεβαιώνεται",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Ο αριθμός τιμολογίου {0} έχει ήδη δοθεί στις {1} ({2}). Οι αριθμοί τιμολογίων πρέπει να είναι μοναδικοί – επιλέξτε άλλο αριθμό ή πατήστε ξανά «Δημιουργία» για να εκδώσετε ξανά το ίδιο τιμολόγιο."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Ο αριθμός τιμολογίου {0} έχει ήδη δοθεί στις {1} ({2}). Οι αριθμοί τιμολογίων πρέπει να είναι μοναδικοί – επιλέξτε άλλο αριθμό ή πατήστε ξανά «Δημιουργία» για να εκδώσετε ξανά το ίδιο τιμολόγιο.",
+ "Dest": "Dest"
 }

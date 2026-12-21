@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Trūksta pardavėjo identifikatoriaus, registracijos numerio arba PVM mokėtojo kodo",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Trūksta pardavėjo identifikatoriaus, registracijos numerio arba PVM mokėtojo kodo (vien mokesčių numerio pagal EN 16931 nepakanka)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Laiką nurodė tik pasirašiusiojo kompiuteris – be laiko žymos nepatvirtintas",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Sąskaitos numeris {0} jau buvo suteiktas {1} ({2}). Sąskaitų numeriai turi būti unikalūs – pasirinkite kitą numerį arba dar kartą spustelėkite „Sukurti“, kad pakartotinai išrašytumėte tą pačią sąskaitą."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Sąskaitos numeris {0} jau buvo suteiktas {1} ({2}). Sąskaitų numeriai turi būti unikalūs – pasirinkite kitą numerį arba dar kartą spustelėkite „Sukurti“, kad pakartotinai išrašytumėte tą pačią sąskaitą.",
+ "Dest": "Dest"
 }

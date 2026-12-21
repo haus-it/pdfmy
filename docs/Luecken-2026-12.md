@@ -183,14 +183,14 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | B31 | Kontoauszug als Tabulator-CSV liefert 0 Umsätze | ✅ v402 |
 | B32 | Englische Bank-Exporte (N26, Revolut, Wise, PayPal) | ✅ v402 |
 | B33 | CAMT-Sammelbuchungen in Einzelbuchungen aufteilen | ⏳ |
-| B34 | Sammelbestätigung: Anlage bricht nach ~40 Zuwendungen ab | ⏳ |
+| B34 | Sammelbestätigung: Anlage bricht nach ~40 Zuwendungen ab | ✅ v410 |
 | B35 | E-Rechnung: BR-CO-26 falsch bewertet | ✅ v409 |
 | B36 | E-Rechnung erstellen: Steuersätze AT/CH in der Auswahl | ✅ v409 |
 | B37 | ZUGFeRD-PDF: Einzelpreis auf 2 Stellen gerundet | ✅ v409 |
 | B38 | Doppelte Rechnungsnummern, Nummernfolge bei eigenem Format | ✅ v409 |
 | B39 | ZUGFeRD 1.0 erkennen | ⏳ |
 | B40 | E-Rechnungs-XML: &#x…; und ISO-8859-1 | ✅ v409 |
-| B41 | Vereinslisten auch als .ods/.xls | ⏳ |
+| B41 | Vereinslisten auch als .ods/.xls | ✅ v410 |
 | B42 | Vereinsbriefe je Mitglied als PDF und E-Mail-Entwurf | ⏳ |
 | B43 | Zuwendungsbestätigung für Sachzuwendungen | ⏳ |
 | B44 | Bewerbungsliste: Windows-1252 und Komma-CSV | ✅ v402 |
@@ -223,7 +223,7 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | S41 | Schwärzen: Nachprüfung scheitert still | ✅ v402 |
 | S42 | Schwärzen: kurze Wörter bleiben in Metadaten | ✅ v402 |
 | S43 | Schwärzen: Begriff bleibt im Dateinamen | ✅ v402 |
-| S44 | Schwärzen: Seitenbezeichnungen, Sprungziele, Link-Adressen | ⏳ |
+| S44 | Schwärzen: Seitenbezeichnungen, Sprungziele, Link-Adressen | ✅ v410 |
 | S45 | PDF/A-Prüfung: Links ohne Druck-Kennzeichen | ✅ v402 |
 | S46 | Service Worker speichert melden.php-Antworten (mit Token) | ✅ v402 |
 | S47 | Service Worker: ignoreSearch liefert fremde Antworten | ✅ v402 |
@@ -251,7 +251,7 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | K39 | Visitenkarte: Namen in Großbuchstaben | ✅ v402 |
 | K40 | Visitenkarte: Telefonnummern international (+49, ohne (0)) | ✅ v402 |
 | K41 | Visitenkarten: mehrere als Sammel-vCard und Outlook/Google-CSV | ⏳ |
-| K42 | Visitenkarte: vCard/MeCard aus QR-Code | ⏳ |
+| K42 | Visitenkarte: vCard/MeCard aus QR-Code | ✅ v410 |
 | K43 | E-Mail-Import: Kopfzeilen in rohem UTF-8 | ✅ v409 |
 | K44 | E-Mail-Import: Datum (.msg), An/Cc | ✅ v409 |
 | K45 | E-Mail als Seite: Abbruch nach 600 Zeilen | ✅ v409 |
@@ -282,7 +282,7 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | U40 | Browser-Erweiterung nur in 29 Sprachen | ⏳ |
 | U41 | Browser-Erweiterung: lokale PDFs (file://) | ⏳ |
 | U42 | Rechts-nach-links: Ausrichtung vieler Teile | ⏳ |
-| U43 | Seitenleiste wird bei jeder OCR-Änderung neu gebaut, Fokus springt | ⏳ |
+| U43 | Seitenleiste wird bei jeder OCR-Änderung neu gebaut, Fokus springt | ✅ v410 |
 | U44 | Mini-Knöpfe ✂ und × ohne zugänglichen Namen | ✅ v402 |
 | U45 | Hinweise verschwinden auch bei Maus/Fokus darauf (WCAG 2.2.1) | ✅ v409 |
 | U46 | Auswahl „Unterschrift“: aria-expanded, schließt nicht beim Wegtabben | ✅ v409 |

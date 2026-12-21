@@ -5459,5 +5459,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "აკლია გამყიდველის იდენტიფიკატორი, სარეგისტრაციო ნომერი ან დღგ-ის ნომერი",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "აკლია გამყიდველის იდენტიფიკატორი, სარეგისტრაციო ნომერი ან დღგ-ის ნომერი (EN 16931-ის მიხედვით მხოლოდ საგადასახადო ნომერი საკმარისი არ არის)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "დრო მხოლოდ ხელმომწერის კომპიუტერმა მიუთითა – დროის ნიშნულის გარეშე დაუდასტურებელია",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ინვოისის ნომერი {0} უკვე გაიცა {1}-ში ({2}). ინვოისის ნომრები უნიკალური უნდა იყოს – აირჩიეთ სხვა ნომერი ან კვლავ დააჭირეთ „შექმნას“ იმავე ინვოისის ხელახლა გასაცემად."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ინვოისის ნომერი {0} უკვე გაიცა {1}-ში ({2}). ინვოისის ნომრები უნიკალური უნდა იყოს – აირჩიეთ სხვა ნომერი ან კვლავ დააჭირეთ „შექმნას“ იმავე ინვოისის ხელახლა გასაცემად.",
+ "Dest": "Dest"
 }

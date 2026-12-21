@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "شناسه، شماره ثبت یا شماره مالیات بر ارزش افزوده فروشنده وجود ندارد",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "شناسه فروشنده، شماره ثبت یا شماره مالیات بر ارزش افزوده وجود ندارد (طبق EN 16931 شماره مالیاتی به‌تنهایی کافی نیست)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "زمان فقط از سوی رایانه امضاکننده اعلام شده – بدون مهر زمانی تأیید نشده است",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "شماره فاکتور {0} قبلاً در {1} استفاده شده است ({2}). شماره فاکتورها باید یکتا باشند – شماره دیگری انتخاب کنید یا دوباره «ایجاد» را بزنید تا همان فاکتور دوباره صادر شود."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "شماره فاکتور {0} قبلاً در {1} استفاده شده است ({2}). شماره فاکتورها باید یکتا باشند – شماره دیگری انتخاب کنید یا دوباره «ایجاد» را بزنید تا همان فاکتور دوباره صادر شود.",
+ "Dest": "Dest"
 }

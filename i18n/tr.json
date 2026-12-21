@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Satıcının kimliği, sicil numarası veya KDV numarası eksik",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Satıcı kimliği, sicil numarası veya KDV numarası eksik (EN 16931’e göre yalnızca vergi numarası yeterli değildir)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Saat yalnızca imzalayanın bilgisayarınca belirtildi – zaman damgası olmadan doğrulanmadı",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "{0} fatura numarası {1} tarihinde zaten verildi ({2}). Fatura numaraları benzersiz olmalıdır – başka bir numara seçin veya aynı faturayı yeniden düzenlemek için tekrar “Oluştur”a tıklayın."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "{0} fatura numarası {1} tarihinde zaten verildi ({2}). Fatura numaraları benzersiz olmalıdır – başka bir numara seçin veya aynı faturayı yeniden düzenlemek için tekrar “Oluştur”a tıklayın.",
+ "Dest": "Dest"
 }

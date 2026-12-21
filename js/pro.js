@@ -6598,11 +6598,13 @@ const fdMsg = (el, parts) => el.replaceChildren(...parts.filter(Boolean).flatMap
 async function fdReadTable(file) {
   await window.lateReady();   // Office.xlsx im späten Bündel
   const buf = new Uint8Array(await file.arrayBuffer());
-  if (/\.xlsx$/i.test(file.name)) { const t = (await Office.xlsx(buf)).blocks.find(b => b.type === 'table'); return t ? t.rows : []; }
+  // Tabellen auch aus LibreOffice (.ods) und älterem Excel (.xls) – Lücke B41; erste Tabelle der Mappe
+  const sheet = /\.(xlsx|xlsm)$/i.test(file.name) ? await Office.xlsx(buf) : /\.ods$/i.test(file.name) ? await Office.ods(buf) : /\.xls$/i.test(file.name) ? Office.xls(buf) : null;
+  if (sheet) { const t = sheet.blocks.find(b => b.type === 'table'); return t ? t.rows : []; }
   let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { t = new TextDecoder('windows-1252').decode(buf); }   // ältere Excel-CSV
   return TextPdf.parseCsv(t);
 }
-const fdIsTable = n => /\.(csv|txt|xlsx)$/i.test(n);
+const fdIsTable = n => /\.(csv|txt|xlsx|xlsm|ods|xls)$/i.test(n);
 function fdOpen() {
   const d = fdDoc(); if (!d) return;
   fdTable = null; $('#fdSer').hidden = true; $('#fdLoadMsg').textContent = ''; $('#fdSerProg').hidden = true;

@@ -150,18 +150,23 @@
     const dd = sammel ? { ...d, betrag: d.zuwendungen.reduce((s, z) => s + Number(z.betrag || 0), 0), von: d.von || d.zuwendungen[0].datum, bis: d.bis || d.zuwendungen[d.zuwendungen.length - 1].datum } : d;
     vorderseite({ page: doc.addPage(A4), R, B, ink, blue }, dd, sammel);
     if (sammel) {   // Anlage 14, Seite 2
-      const page = doc.addPage(A4), ctx = { page, R, B, ink, blue }; let y = A4[1] - 70;
-      page.drawText(T.anlage, { x: M, y, size: 12, font: B, color: ink }); y -= 22;
+      const ctx = { page: doc.addPage(A4), R, B, ink, blue }; let y;
       const cw = [W * 0.2, W * 0.34, W * 0.28, W * 0.18], cx = cw.map((_, i) => M + cw.slice(0, i).reduce((a, b) => a + b, 0));
-      const head = 30; T.spalten.forEach((s, i) => { box(ctx, cx[i], y - head, cw[i], head); flow(ctx, [[s, 1]], cx[i] + 4, y - 10, cw[i] - 8, 7.5, 1.2); }); y -= head;
+      // Kopf der Anlage – bei vielen Zuwendungen auf jeder Folgeseite wiederholt (Lücke B34: vorher endete die Liste nach einer Seite, ~40 Zeilen)
+      const kopf = folge => {
+        y = A4[1] - 70; ctx.page.drawText(folge ? `${T.anlage} – Fortsetzung` : T.anlage, { x: M, y, size: 12, font: B, color: ink }); y -= 22;
+        const head = 30; T.spalten.forEach((s, i) => { box(ctx, cx[i], y - head, cw[i], head); flow(ctx, [[s, 1]], cx[i] + 4, y - 10, cw[i] - 8, 7.5, 1.2); }); y -= head;
+      };
+      kopf(false);
       for (const z of d.zuwendungen) {
-        if (y < 90) break;   // eine Seite Anlage (bei sehr vielen Zuwendungen: Hinweis in der Oberfläche)
+        if (y < 90) { ctx.page = doc.addPage(A4); kopf(true); }
         cw.forEach((w, i) => box(ctx, cx[i], y - 16, w, 16));
         value(ctx, dt(z.datum), cx[0] + 4, y - 11, 9); value(ctx, z.art === 'mitglied' ? 'Mitgliedsbeitrag' : 'Geldzuwendung', cx[1] + 4, y - 11, 9);
         value(ctx, z.verzicht ? 'ja' : 'nein', cx[2] + 4, y - 11, 9); const b = euro(z.betrag); value(ctx, b, cx[3] + cw[3] - 4 - R.widthOfTextAtSize(b, 9), y - 11, 9); y -= 16;
       }
-      box(ctx, M, y - 18, W, 18); page.drawText(T.summe, { x: M + 4, y: y - 12, size: 9.5, font: B, color: ink });
-      const s = euro(dd.betrag); page.drawText(s, { x: M + W - 4 - B.widthOfTextAtSize(s, 9.5), y: y - 12, size: 9.5, font: B, color: blue });
+      if (y < 60) { ctx.page = doc.addPage(A4); kopf(true); }
+      box(ctx, M, y - 18, W, 18); ctx.page.drawText(T.summe, { x: M + 4, y: y - 12, size: 9.5, font: B, color: ink });
+      const s = euro(dd.betrag); ctx.page.drawText(s, { x: M + W - 4 - B.widthOfTextAtSize(s, 9.5), y: y - 12, size: 9.5, font: B, color: blue });
     }
     return doc.save();
   }

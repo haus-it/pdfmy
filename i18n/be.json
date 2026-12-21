@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Адсутнічае ідэнтыфікатар, рэгістрацыйны нумар або нумар плацельшчыка ПДВ прадаўца",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Адсутнічае ідэнтыфікатар прадаўца, рэгістрацыйны нумар або нумар плацельшчыка ПДВ (аднаго падатковага нумара паводле EN 16931 недастаткова)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Час пазначаны толькі камп’ютарам падпісанта – без пазнакі часу не пацверджаны",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Нумар рахунку {0} ужо быў прысвоены {1} ({2}). Нумары рахункаў павінны быць унікальнымі – выберыце іншы нумар або зноў націсніце «Стварыць», каб паўторна выставіць той жа рахунак."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Нумар рахунку {0} ужо быў прысвоены {1} ({2}). Нумары рахункаў павінны быць унікальнымі – выберыце іншы нумар або зноў націсніце «Стварыць», каб паўторна выставіць той жа рахунак.",
+ "Dest": "Dest"
 }

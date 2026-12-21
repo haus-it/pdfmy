@@ -4,6 +4,14 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-21
 
+### 5 weitere Lücken geschlossen – app-v410 (GF 21.12.2026)
+
+- **Vereine – Sammelbestätigung:** Die Anlage mit den einzelnen Zuwendungen läuft bei vielen Einträgen auf Folgeseiten weiter (Kopfzeile wiederholt, Summe am Ende). Bisher endete sie nach einer Seite, ab etwa 40 Zuwendungen fehlten Einträge (B34).
+- **Vereine – Listen:** Mitglieder-, Spender- und Beitragslisten dürfen auch aus LibreOffice (.ods) oder älterem Excel (.xls) kommen – für SEPA-Lastschrift, Zuwendungsbestätigungen, Beiträge, Mitgliederversammlung, Kassenbericht und Serienformulare (B41).
+- **Schwärzen:** Steht ein geschwärzter Begriff in einem Link (z. B. einer E-Mail-Adresse), einer Seitenbezeichnung, einem Sprungziel oder einem Lesezeichen, wird der Link beim Speichern entfernt bzw. die Bezeichnung durch die Seitenzahl ersetzt (S44).
+- **Seitenleiste:** Wenn die Texterkennung eine Seite fertig hat, bleiben Tastatur-Fokus und Scrollposition in der Seitenleiste erhalten; bisher sprangen beide an den Anfang (U43).
+- **Visitenkarte als Kontakt:** Trägt die Karte einen QR-Code mit Kontaktdaten (vCard oder MeCard), übernimmt PDFMy Name, Firma, Telefon, E-Mail und Anschrift genau aus dem Code statt aus der Texterkennung (K42).
+
 ### 20 Lücken geschlossen – app-v409 (GF 21.12.2026)
 - **E-Mails öffnen (.eml, .msg):** Anhänge als Präsentation, RTF, Text, Webseite, XPS, weitergeleitete E-Mail und ZIP werden jetzt übernommen statt verworfen (K46). Umlaute in Betreff und Absender ohne Kodierung werden richtig gelesen (K43). Die E-Mail als Seite zeigt auch Empfänger, Kopie und bei Outlook-.msg das Datum (K44) und bricht nicht mehr nach 600 Zeilen ab (K45). Behoben: Bei Base64-kodierten Anhängen und Betreffzeilen fehlten am Ende 1–2 Bytes – Umlaute in Textanhängen wurden verstümmelt, Betreffzeilen verloren ihre letzten Zeichen.
 - **Signaturprüfung:** Ein selbst ausgestelltes Zertifikat zeigt gelb „Identität nicht bestätigt“ statt grün (S32). Ohne Zeitstempel ist die Uhrzeit als nur vom Rechner des Unterzeichners angegeben gekennzeichnet (S34).

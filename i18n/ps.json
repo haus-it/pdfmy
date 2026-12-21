@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "د پلورونکي پېژندنه، د ثبت شمېره یا د ارزښت زیات شوي مالیې شمېره نشته",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "د پلورونکي پېژندنه، د ثبت شمېره یا د ارزښت زیات شوي مالیې شمېره نشته (د EN 16931 له مخې یوازې مالیاتي شمېره بسنه نه کوي)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "وخت یوازې د لاسلیک کوونکي کمپیوټر ښودلی – له وخت مهر پرته نه دی تایید شوی",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "د بل شمېره {0} مخکې په {1} کارول شوې ({2}). د بلونو شمېرې باید یوازینۍ وي – بله شمېره وټاکئ یا بیا «جوړول» کېکاږئ چې همغه بل بیا صادر شي."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "د بل شمېره {0} مخکې په {1} کارول شوې ({2}). د بلونو شمېرې باید یوازینۍ وي – بله شمېره وټاکئ یا بیا «جوړول» کېکاږئ چې همغه بل بیا صادر شي.",
+ "Dest": "Dest"
 }

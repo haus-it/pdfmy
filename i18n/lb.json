@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Verkeeferkennung, Registernummer oder TVA-Nummer vum Verkeefer feelt",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Verkeeferkennung, Registernummer oder TVA-Nummer feelt (d’Steiernummer eleng geet no EN 16931 net duer)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Zäitpunkt nëmme vum Computer vum Ënnerschreiwer uginn – ouni Zäitstempel net bestätegt",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "D’Rechnungsnummer {0} gouf schonn den {1} vergi ({2}). Rechnungsnummere mussen eemoleg sinn – w.e.g. eng aner Nummer wielen oder nach eng Kéier „Erstellen“, fir déi selwecht Rechnung nei auszestellen."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "D’Rechnungsnummer {0} gouf schonn den {1} vergi ({2}). Rechnungsnummere mussen eemoleg sinn – w.e.g. eng aner Nummer wielen oder nach eng Kéier „Erstellen“, fir déi selwecht Rechnung nei auszestellen.",
+ "Dest": "Dest"
 }

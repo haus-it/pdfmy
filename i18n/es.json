@@ -5508,5 +5508,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Falta el identificador, el número de registro o el NIF-IVA del vendedor",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Falta el identificador del vendedor, el número de registro o el NIF-IVA (el número fiscal por sí solo no basta según EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Hora indicada solo por el ordenador del firmante: sin sello de tiempo no está confirmada",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "El número de factura {0} ya se asignó el {1} ({2}). Los números de factura deben ser únicos: elija otro número o pulse de nuevo «Crear» para volver a emitir la misma factura."
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "El número de factura {0} ya se asignó el {1} ({2}). Los números de factura deben ser únicos: elija otro número o pulse de nuevo «Crear» para volver a emitir la misma factura.",
+ "Dest": "Dest"
 }

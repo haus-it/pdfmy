@@ -5427,5 +5427,6 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "መለለዪ፡ ቁጽሪ ምዝገባ ወይ ቁጽሪ ቫት ናይ ሸያጢ የለን",
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "መለለዪ ሸያጢ፡ ቁጽሪ ምዝገባ ወይ ቁጽሪ ቫት የለን (ብመሰረት EN 16931 ቁጽሪ ግብሪ ጥራይ ኣይኣክልን)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "ግዜ ብኮምፒተር ፈራሚ ጥራይ ተሓቢሩ – ብዘይ ማሕተም ግዜ ኣይተረጋገጸን",
- "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ቁጽሪ ፋክቱር {0} ኣብ {1} ድሮ ተዋሂቡ ኣሎ ({2})። ቁጽሪ ፋክቱራት ፍሉይ ክኸውን ኣለዎ – ካልእ ቁጽሪ ምረጹ ወይ ነታ ሓንቲ ፋክቱር ዳግማይ ንምውጻእ ደጊምኩም «ፍጠር» ጠውቑ።"
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ቁጽሪ ፋክቱር {0} ኣብ {1} ድሮ ተዋሂቡ ኣሎ ({2})። ቁጽሪ ፋክቱራት ፍሉይ ክኸውን ኣለዎ – ካልእ ቁጽሪ ምረጹ ወይ ነታ ሓንቲ ፋክቱር ዳግማይ ንምውጻእ ደጊምኩም «ፍጠር» ጠውቑ።",
+ "Dest": "Dest"
 }
