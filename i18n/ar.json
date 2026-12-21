@@ -5461,5 +5461,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "معرّف البائع أو رقم التسجيل أو رقم ضريبة القيمة المضافة مفقود (الرقم الضريبي وحده لا يكفي وفق EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "الوقت مذكور من حاسوب الموقّع فقط – غير مؤكد دون ختم زمني",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "رقم الفاتورة {0} مستخدم بالفعل في {1} ({2}). يجب أن تكون أرقام الفواتير فريدة – اختر رقمًا آخر أو انقر «إنشاء» مرة أخرى لإعادة إصدار الفاتورة نفسها.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "لم يكن التعرّف على النص متأكدًا من هذه الكلمات. في الأعلى مقتطف من الصفحة، وفي الأسفل الكلمة المتعرَّف عليها: صحّحها عند الحاجة واضغط Enter. تركها فارغة يحذف الكلمة.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "يحتوي هذا الملف على طبقة نص حقيقية – لا يوجد نص متعرَّف عليه للتدقيق.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "تم تدقيق النص المتعرَّف عليه: تصحيح {0} كلمة.",
+ "Erkannten Text prüfen": "تدقيق النص المتعرَّف عليه",
+ "Erkanntes Wort": "الكلمة المتعرَّف عليها",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "لا توجد كلمات غير مؤكدة – التعرّف على النص متأكد في كل مكان.",
+ "Seite {0} – Wort {1} von {2}": "الصفحة {0} – الكلمة {1} من {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "جارٍ التعرّف على النص – ثم يعرض PDFMy الكلمات غير المؤكدة …",
+ "Überspringen": "تخطٍّ",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "عرض الكلمات غير المؤكدة من التعرّف على النص واحدة تلو الأخرى وتصحيحها – مع مقتطف من الصورة، دون رفع",
+ "Zuerst eine PDF oder einen Scan öffnen.": "افتح ملف PDF أو مسحًا ضوئيًا أولًا.",
+ "Zurück": "رجوع"
 }

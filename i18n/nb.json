@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Selgers ID, registreringsnummer eller MVA-nummer mangler (skattenummeret alene er ikke nok etter EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tidspunkt bare oppgitt av signerers datamaskin – ikke bekreftet uten tidsstempel",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Fakturanummer {0} ble allerede brukt {1} ({2}). Fakturanumre må være unike – velg et annet nummer, eller klikk «Opprett» igjen for å utstede samme faktura på nytt.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Tekstgjenkjenningen var usikker på disse ordene. Øverst utdraget fra siden, under det gjenkjente ordet: rett det ved behov og trykk Enter. Tomt felt sletter ordet.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Denne filen har et ekte tekstlag – det finnes ingen gjenkjent tekst å kontrollere.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Gjenkjent tekst kontrollert: {0} ord rettet.",
+ "Erkannten Text prüfen": "Kontroller gjenkjent tekst",
+ "Erkanntes Wort": "Gjenkjent ord",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Ingen usikre ord – tekstgjenkjenningen er sikker overalt.",
+ "Seite {0} – Wort {1} von {2}": "Side {0} – ord {1} av {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Tekstgjenkjenning pågår – deretter viser PDFMy de usikre ordene …",
+ "Überspringen": "Hopp over",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Vis usikre ord fra tekstgjenkjenningen ett om gangen og rett dem – med bildeutdrag, uten opplasting",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Åpne først en PDF eller skanning.",
+ "Zurück": "Tilbake"
 }

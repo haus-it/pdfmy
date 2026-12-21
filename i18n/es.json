@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Falta el identificador del vendedor, el número de registro o el NIF-IVA (el número fiscal por sí solo no basta según EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Hora indicada solo por el ordenador del firmante: sin sello de tiempo no está confirmada",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "El número de factura {0} ya se asignó el {1} ({2}). Los números de factura deben ser únicos: elija otro número o pulse de nuevo «Crear» para volver a emitir la misma factura.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "El reconocimiento de texto no estaba seguro de estas palabras. Arriba, el fragmento de la página; abajo, la palabra reconocida: corríjala si hace falta y pulse Intro. Dejarla vacía borra la palabra.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Este archivo tiene una capa de texto real: no hay texto reconocido que revisar.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Texto reconocido revisado: {0} palabra(s) corregida(s).",
+ "Erkannten Text prüfen": "Revisar el texto reconocido",
+ "Erkanntes Wort": "Palabra reconocida",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "No hay palabras dudosas: el reconocimiento de texto está seguro en todo.",
+ "Seite {0} – Wort {1} von {2}": "Página {0} – palabra {1} de {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Reconociendo el texto; después PDFMy muestra las palabras dudosas …",
+ "Überspringen": "Omitir",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Mostrar una a una las palabras dudosas del reconocimiento de texto y corregirlas, con fragmento de imagen y sin subir nada",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Abra primero un PDF o un escaneo.",
+ "Zurück": "Atrás"
 }

@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Myyjän tunniste, rekisterinumero tai ALV-tunniste puuttuu (pelkkä verotunniste ei riitä EN 16931:n mukaan)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ajan ilmoitti vain allekirjoittajan tietokone – ei vahvistettu ilman aikaleimaa",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Laskunumero {0} on jo käytetty {1} ({2}). Laskunumeroiden on oltava yksilöllisiä – valitse toinen numero tai napsauta ”Luo” uudelleen, jos haluat laatia saman laskun uudelleen.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Tekstintunnistus oli epävarma näistä sanoista. Ylhäällä ote sivulta, alla tunnistettu sana: korjaa se tarvittaessa ja paina Enter. Tyhjäksi jättäminen poistaa sanan.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Tiedostossa on oikea tekstikerros – tarkistettavaa tunnistettua tekstiä ei ole.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Tunnistettu teksti tarkistettu: {0} sanaa korjattu.",
+ "Erkannten Text prüfen": "Tarkista tunnistettu teksti",
+ "Erkanntes Wort": "Tunnistettu sana",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Ei epävarmoja sanoja – tekstintunnistus on kaikkialla varma.",
+ "Seite {0} – Wort {1} von {2}": "Sivu {0} – sana {1}/{2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Tekstiä tunnistetaan – sen jälkeen PDFMy näyttää epävarmat sanat …",
+ "Überspringen": "Ohita",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Näytä tekstintunnistuksen epävarmat sanat yksi kerrallaan ja korjaa ne – kuvaotteen kanssa, ilman lähetystä",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Avaa ensin PDF tai skannaus.",
+ "Zurück": "Takaisin"
 }

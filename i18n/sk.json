@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Chýba identifikátor predávajúceho, registračné číslo alebo IČ DPH (samotné daňové číslo podľa EN 16931 nestačí)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Čas uviedol len počítač podpisujúceho – bez časovej pečiatky nepotvrdený",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Číslo faktúry {0} už bolo pridelené {1} ({2}). Čísla faktúr musia byť jedinečné – zvoľte iné číslo alebo znova kliknite na „Vytvoriť“ a vystavte rovnakú faktúru znova.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Rozpoznávanie textu si pri týchto slovách nebolo isté. Hore výrez zo strany, pod ním rozpoznané slovo: v prípade potreby ho opravte a stlačte Enter. Prázdne pole slovo vymaže.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Tento súbor má skutočnú textovú vrstvu – nie je čo kontrolovať.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Rozpoznaný text skontrolovaný: opravené slová: {0}.",
+ "Erkannten Text prüfen": "Skontrolovať rozpoznaný text",
+ "Erkanntes Wort": "Rozpoznané slovo",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Žiadne neisté slová – rozpoznávanie textu si je všade isté.",
+ "Seite {0} – Wort {1} von {2}": "Strana {0} – slovo {1} z {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Prebieha rozpoznávanie textu – potom PDFMy ukáže neisté slová …",
+ "Überspringen": "Preskočiť",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Postupne zobraziť neisté slová z rozpoznávania textu a opraviť ich – s výrezom obrázka, bez nahrávania",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Najprv otvorte PDF alebo sken.",
+ "Zurück": "Späť"
 }

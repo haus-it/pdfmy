@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "شناسه فروشنده، شماره ثبت یا شماره مالیات بر ارزش افزوده وجود ندارد (طبق EN 16931 شماره مالیاتی به‌تنهایی کافی نیست)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "زمان فقط از سوی رایانه امضاکننده اعلام شده – بدون مهر زمانی تأیید نشده است",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "شماره فاکتور {0} قبلاً در {1} استفاده شده است ({2}). شماره فاکتورها باید یکتا باشند – شماره دیگری انتخاب کنید یا دوباره «ایجاد» را بزنید تا همان فاکتور دوباره صادر شود.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "تشخیص متن درباره این واژه‌ها مطمئن نبود. بالا بخشی از صفحه و پایین واژه تشخیص‌داده‌شده است: در صورت نیاز اصلاحش کنید و Enter را بزنید. خالی گذاشتن واژه را حذف می‌کند.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "این پرونده لایه متنی واقعی دارد – متن تشخیص‌داده‌شده‌ای برای بررسی نیست.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "متن تشخیص‌داده‌شده بررسی شد: {0} واژه اصلاح شد.",
+ "Erkannten Text prüfen": "بررسی متن تشخیص‌داده‌شده",
+ "Erkanntes Wort": "واژه تشخیص‌داده‌شده",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "واژه نامطمئنی نیست – تشخیص متن همه‌جا مطمئن است.",
+ "Seite {0} – Wort {1} von {2}": "صفحه {0} – واژه {1} از {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "در حال تشخیص متن – سپس PDFMy واژه‌های نامطمئن را نشان می‌دهد …",
+ "Überspringen": "رد شدن",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "نمایش یکی‌یکی واژه‌های نامطمئن تشخیص متن و اصلاح آن‌ها – با بخشی از تصویر، بدون بارگذاری",
+ "Zuerst eine PDF oder einen Scan öffnen.": "نخست یک PDF یا اسکن را باز کنید.",
+ "Zurück": "بازگشت"
 }

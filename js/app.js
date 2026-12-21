@@ -2225,6 +2225,80 @@ $('#btnOcrAll').onclick = () => {
 };
 addEventListener('resize', () => renderStage());
 
+/* ---------- Erkannten Text prüfen (Lücke K24): unsichere Wörter der Texterkennung nacheinander zeigen und verbessern ----------
+   Wie „Verdächtige Wörter korrigieren“ in Acrobat Pro – mit Bildausschnitt, Enter zum nächsten Wort, alles auf dem Gerät. */
+const OCR_UNSURE = 75;
+const ocrSuspects = () => state.pages.flatMap((p, pi) => (p.ocr?.words || []).map((w, i) => ({ p, pi, i, w }))
+  .filter(({ w }) => w.c != null && w.c < OCR_UNSURE && !w.ok && /[\p{L}\p{N}]/u.test(w.t)));
+let ocrChk = null;
+async function ocrCheckOpen() {
+  if (!state.pages.length) return status(I18N.t('Zuerst eine PDF oder einen Scan öffnen.'));
+  const todo = state.pages.filter(p => !p.native && !p.ocr && !(p.blank && !p.keepBlank));
+  if (todo.length) {
+    todo.forEach(p => Object.assign(p, { failed: false, forceOcr: true }));
+    status(I18N.t('Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …'), 0); await runOcrAll();
+  }
+  if (!state.pages.some(p => p.ocr)) { toast(I18N.t('Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.'), 7000); return; }
+  const list = ocrSuspects().map(({ p, w }) => ({ p, w }));
+  if (!list.length) { toast(I18N.t('Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.'), 7000); return; }
+  ocrChk = { list, k: 0, fixed: 0 };
+  $('#ocrChkDlg').showModal(); await ocrCheckShow();
+}
+async function ocrCheckShow() {
+  const { list, k } = ocrChk, { p, w } = list[k], pi = state.pages.indexOf(p);
+  $('#ocrChkPos').textContent = I18N.t(`Seite ${pi + 1} – Wort ${k + 1} von ${list.length}`);
+  $('#ocrChkBack').disabled = k === 0;
+  const inp = $('#ocrChkIn'); inp.value = w.t; inp.focus(); inp.select();
+  if (state.sel !== pi && pi >= 0) { state.sel = pi; refresh(); }
+  // Bildausschnitt: das Wort mit etwas Umgebung, das Wort gelb umrandet
+  try {
+    const img = p.kind === 'image' ? p.processed : (p._chkImg ||= await renderPdf(p, 160));
+    if (ocrChk?.list[ocrChk.k]?.w !== w) return;   // inzwischen weitergeblättert
+    const W = img.width, H = img.height, x0 = Math.max(0, (w.x - 0.1) * W), x1 = Math.min(W, (w.x + w.w + 0.1) * W), y0 = Math.max(0, (w.y - w.h * 1.2) * H), y1 = Math.min(H, (w.y + w.h * 2.2) * H);
+    const cv = $('#ocrChkImg'), sc = Math.min(3, 560 / Math.max(1, x1 - x0)); cv.width = Math.round((x1 - x0) * sc); cv.height = Math.round((y1 - y0) * sc);
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+    if (img instanceof ImageData) { const t = document.createElement('canvas'); t.width = W; t.height = H; t.getContext('2d').putImageData(img, 0, 0); g.drawImage(t, x0, y0, x1 - x0, y1 - y0, 0, 0, cv.width, cv.height); }
+    else g.drawImage(img, x0, y0, x1 - x0, y1 - y0, 0, 0, cv.width, cv.height);
+    g.strokeStyle = '#e0a800'; g.lineWidth = 3; g.strokeRect((w.x * W - x0) * sc - 3, (w.y * H - y0) * sc - 3, w.w * W * sc + 6, w.h * H * sc + 6);
+    cv.hidden = false;
+  } catch (e) { console.warn(e); $('#ocrChkImg').hidden = true; }
+}
+function ocrCheckApply(val) {
+  const { p, w } = ocrChk.list[ocrChk.k], o = p.ocr, old = w.t, nv = String(val).replace(/\s+/g, ' ').trim();
+  if (nv !== old) {
+    // im Seitentext dieselbe Stelle ändern (n-tes Vorkommen des Worts)
+    const n = o.words.slice(0, o.words.indexOf(w)).filter(x => x.t === old).length;
+    let pos = -1; for (let j = 0; j <= n; j++) { pos = o.text.indexOf(old, pos + 1); if (pos < 0) break; }
+    if (pos >= 0) o.text = o.text.slice(0, pos) + nv + o.text.slice(pos + old.length).replace(nv ? /^/ : /^ /, '');
+    const a = (o.allWords || []).find(x => x.x === w.x && x.y === w.y && x.t === old);
+    if (nv) { w.t = nv; if (a) a.t = nv; }
+    else { o.words.splice(o.words.indexOf(w), 1); if (a) o.allWords.splice(o.allWords.indexOf(a), 1); }   // leer = Wort löschen (Fleck, Strich)
+    p.nwords = null; ocrChk.fixed++; state.dirty = true;
+  }
+  w.ok = true;
+  return ocrCheckNext(1);
+}
+function ocrCheckNext(step) {
+  ocrChk.k += step;
+  if (ocrChk.k < 0) ocrChk.k = 0;
+  if (ocrChk.k >= ocrChk.list.length) return ocrCheckDone();
+  return ocrCheckShow();
+}
+function ocrCheckDone() {
+  if (!ocrChk) return;
+  const n = ocrChk.fixed; ocrChk = null;
+  if ($('#ocrChkDlg').open) $('#ocrChkDlg').close();
+  state.pages.forEach(p => { delete p._chkImg; });
+  if (n) { renderStage(); analyze(); }
+  toast(I18N.t(`Erkannten Text geprüft: ${n} Wort/Wörter verbessert.`), 6000);
+}
+$('#btnOcrCheck').onclick = () => { if (typeof closeMenu === 'function') closeMenu(); ocrCheckOpen(); };
+$('#ocrChkForm').onsubmit = e => { e.preventDefault(); ocrCheckApply($('#ocrChkIn').value); };
+$('#ocrChkSkip').onclick = () => ocrCheckNext(1);
+$('#ocrChkBack').onclick = () => ocrCheckNext(-1);
+$('#ocrChkDone').onclick = () => ocrCheckDone();
+$('#ocrChkDlg').addEventListener('close', () => { if (ocrChk) ocrCheckDone(); });
+
 /* ---------- Zuschneiden / Entzerren ---------- */
 function renderCrop(ov) {
   ov.className = 't-crop';
@@ -2602,7 +2676,8 @@ async function recognize(img) {
 function ocrResult(data, img) {
   let words = data.words;
   if (!words || !words.length) words = (data.blocks || []).flatMap(b => b.paragraphs.flatMap(pa => pa.lines.flatMap(l => l.words)));
-  const box = x => ({ t: x.text.trim(), x: x.bbox.x0 / img.width, y: x.bbox.y0 / img.height, w: (x.bbox.x1 - x.bbox.x0) / img.width, h: (x.bbox.y1 - x.bbox.y0) / img.height });
+  // c = Sicherheit der Texterkennung je Wort (0–100) – für „Erkannten Text prüfen“ (K24)
+  const box = x => ({ t: x.text.trim(), x: x.bbox.x0 / img.width, y: x.bbox.y0 / img.height, w: (x.bbox.x1 - x.bbox.x0) / img.width, h: (x.bbox.y1 - x.bbox.y0) / img.height, c: Math.round(x.confidence) });
   return {
     text: data.text || '', conf: data.confidence || 0,
     words: words.filter(x => x.confidence > 25 && x.text.trim()).map(box),

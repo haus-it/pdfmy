@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Säljarens id, registreringsnummer eller momsregistreringsnummer saknas (enbart skattenummer räcker inte enligt EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tidpunkten anges bara av undertecknarens dator – inte bekräftad utan tidsstämpel",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Fakturanummer {0} användes redan {1} ({2}). Fakturanummer måste vara unika – välj ett annat nummer eller klicka på ”Skapa” igen för att utfärda samma faktura på nytt.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Textigenkänningen var osäker på de här orden. Överst utdraget ur sidan, under det det igenkända ordet: rätta det vid behov och tryck på Enter. Tomt fält tar bort ordet.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Den här filen har ett riktigt textlager – det finns ingen igenkänd text att kontrollera.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Igenkänd text kontrollerad: {0} ord rättade.",
+ "Erkannten Text prüfen": "Kontrollera igenkänd text",
+ "Erkanntes Wort": "Igenkänt ord",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Inga osäkra ord – textigenkänningen är säker överallt.",
+ "Seite {0} – Wort {1} von {2}": "Sida {0} – ord {1} av {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Textigenkänning pågår – sedan visar PDFMy de osäkra orden …",
+ "Überspringen": "Hoppa över",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Visa osäkra ord från textigenkänningen ett i taget och rätta dem – med bildutdrag, utan uppladdning",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Öppna först en PDF eller skanning.",
+ "Zurück": "Tillbaka"
 }

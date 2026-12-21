@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Λείπει το αναγνωριστικό του πωλητή, ο αριθμός μητρώου ή το ΑΦΜ ΦΠΑ (μόνο ο φορολογικός αριθμός δεν αρκεί κατά EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Η ώρα δηλώθηκε μόνο από τον υπολογιστή του υπογράφοντος – χωρίς χρονοσήμανση δεν επιβεβαιώνεται",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Ο αριθμός τιμολογίου {0} έχει ήδη δοθεί στις {1} ({2}). Οι αριθμοί τιμολογίων πρέπει να είναι μοναδικοί – επιλέξτε άλλο αριθμό ή πατήστε ξανά «Δημιουργία» για να εκδώσετε ξανά το ίδιο τιμολόγιο.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Η αναγνώριση κειμένου δεν ήταν σίγουρη για αυτές τις λέξεις. Πάνω το απόσπασμα της σελίδας, κάτω η αναγνωρισμένη λέξη: διορθώστε την αν χρειάζεται και πατήστε Enter. Κενό πεδίο διαγράφει τη λέξη.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Αυτό το αρχείο έχει πραγματικό επίπεδο κειμένου – δεν υπάρχει αναγνωρισμένο κείμενο για έλεγχο.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Το αναγνωρισμένο κείμενο ελέγχθηκε: διορθώθηκαν {0} λέξεις.",
+ "Erkannten Text prüfen": "Έλεγχος αναγνωρισμένου κειμένου",
+ "Erkanntes Wort": "Αναγνωρισμένη λέξη",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Καμία αβέβαιη λέξη – η αναγνώριση κειμένου είναι παντού σίγουρη.",
+ "Seite {0} – Wort {1} von {2}": "Σελίδα {0} – λέξη {1} από {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Αναγνώριση κειμένου σε εξέλιξη – μετά το PDFMy δείχνει τις αβέβαιες λέξεις …",
+ "Überspringen": "Παράλειψη",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Εμφάνιση των αβέβαιων λέξεων της αναγνώρισης μία μία και διόρθωσή τους – με απόσπασμα εικόνας, χωρίς αποστολή",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Ανοίξτε πρώτα ένα PDF ή μια σάρωση.",
+ "Zurück": "Πίσω"
 }

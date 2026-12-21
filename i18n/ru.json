@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Отсутствует идентификатор продавца, регистрационный номер или номер плательщика НДС (одного налогового номера по EN 16931 недостаточно)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Время указано только компьютером подписавшего – без метки времени не подтверждено",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Номер счёта {0} уже был присвоен {1} ({2}). Номера счетов должны быть уникальными – выберите другой номер или снова нажмите «Создать», чтобы повторно выставить тот же счёт.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Распознавание текста не было уверено в этих словах. Сверху фрагмент страницы, ниже распознанное слово: при необходимости исправьте его и нажмите Enter. Пустое поле удаляет слово.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "В этом файле есть настоящий текстовый слой – распознанного текста для проверки нет.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Распознанный текст проверен: исправлено слов: {0}.",
+ "Erkannten Text prüfen": "Проверить распознанный текст",
+ "Erkanntes Wort": "Распознанное слово",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Неуверенных слов нет – распознавание текста везде уверено.",
+ "Seite {0} – Wort {1} von {2}": "Страница {0} – слово {1} из {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Идёт распознавание текста – затем PDFMy покажет неуверенные слова …",
+ "Überspringen": "Пропустить",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Показывать неуверенные слова распознавания по одному и исправлять их – с фрагментом изображения, без загрузки",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Сначала откройте PDF или скан.",
+ "Zurück": "Назад"
 }

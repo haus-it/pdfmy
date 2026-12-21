@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Auðkenni seljanda, skráningarnúmer eða VSK-númer vantar (skattnúmer eitt nægir ekki skv. EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tími aðeins gefinn upp af tölvu undirritara – ekki staðfestur án tímastimpils",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Reikningsnúmer {0} var þegar notað {1} ({2}). Reikningsnúmer verða að vera einkvæm – veldu annað númer eða smelltu aftur á „Búa til“ til að gefa sama reikning út aftur.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Textagreiningin var óviss um þessi orð. Efst er bútur úr síðunni, fyrir neðan greinda orðið: leiðréttu það ef þarf og ýttu á Enter. Autt reitur eyðir orðinu.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Þessi skrá er með raunverulegt textalag – enginn greindur texti til að yfirfara.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Greindur texti yfirfarinn: {0} orð leiðrétt.",
+ "Erkannten Text prüfen": "Yfirfara greindan texta",
+ "Erkanntes Wort": "Greint orð",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Engin óviss orð – textagreiningin er alls staðar viss.",
+ "Seite {0} – Wort {1} von {2}": "Síða {0} – orð {1} af {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Texti greindur – síðan sýnir PDFMy óviss orð …",
+ "Überspringen": "Sleppa",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Sýna óviss orð úr textagreiningu eitt í einu og leiðrétta þau – með myndbút, án upphleðslu",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Opnaðu fyrst PDF eða skönnun.",
+ "Zurück": "Til baka"
 }

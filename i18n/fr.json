@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Identifiant du vendeur, numéro d’immatriculation ou numéro de TVA manquant (le numéro fiscal seul ne suffit pas selon EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Heure indiquée uniquement par l’ordinateur du signataire – non confirmée sans horodatage",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Le numéro de facture {0} a déjà été attribué le {1} ({2}). Les numéros de facture doivent être uniques – choisissez un autre numéro ou cliquez à nouveau sur « Créer » pour réémettre la même facture.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "La reconnaissance de texte n’était pas sûre de ces mots. En haut l’extrait de la page, en dessous le mot reconnu : corrigez-le si nécessaire et appuyez sur Entrée. Laisser vide supprime le mot.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Ce fichier a une vraie couche de texte – il n’y a pas de texte reconnu à vérifier.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Texte reconnu vérifié : {0} mot(s) corrigé(s).",
+ "Erkannten Text prüfen": "Vérifier le texte reconnu",
+ "Erkanntes Wort": "Mot reconnu",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Aucun mot incertain – la reconnaissance de texte est sûre partout.",
+ "Seite {0} – Wort {1} von {2}": "Page {0} – mot {1} sur {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Reconnaissance du texte – ensuite PDFMy affiche les mots incertains …",
+ "Überspringen": "Ignorer",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Afficher un à un les mots incertains de la reconnaissance de texte et les corriger – avec extrait d’image, sans envoi",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Ouvrez d’abord un PDF ou un scan.",
+ "Zurück": "Retour"
 }

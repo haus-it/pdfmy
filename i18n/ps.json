@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "د پلورونکي پېژندنه، د ثبت شمېره یا د ارزښت زیات شوي مالیې شمېره نشته (د EN 16931 له مخې یوازې مالیاتي شمېره بسنه نه کوي)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "وخت یوازې د لاسلیک کوونکي کمپیوټر ښودلی – له وخت مهر پرته نه دی تایید شوی",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "د بل شمېره {0} مخکې په {1} کارول شوې ({2}). د بلونو شمېرې باید یوازینۍ وي – بله شمېره وټاکئ یا بیا «جوړول» کېکاږئ چې همغه بل بیا صادر شي.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "د متن پېژندنه په دې کلمو ډاډه نه وه. پورته د پاڼې ټوټه، لاندې پېژندل شوې کلمه: که اړتیا وي سمه یې کړئ او Enter کېکاږئ. تش پرېښودل کلمه ړنګوي.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "دا فایل رښتینی متني پوښ لري – د کتنې لپاره پېژندل شوی متن نشته.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "پېژندل شوی متن وکتل شو: {0} کلمې سمې شوې.",
+ "Erkannten Text prüfen": "پېژندل شوی متن وګورئ",
+ "Erkanntes Wort": "پېژندل شوې کلمه",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "هېڅ نامعلومه کلمه نشته – د متن پېژندنه هر ځای ډاډه ده.",
+ "Seite {0} – Wort {1} von {2}": "پاڼه {0} – کلمه {1} له {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "متن پېژندل کېږي – بیا PDFMy نامعلومې کلمې ښيي …",
+ "Überspringen": "پرېښودل",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "د متن پېژندنې نامعلومې کلمې یوه یوه وښایاست او سمې یې کړئ – د انځور له ټوټې سره، پرته له پورته کولو",
+ "Zuerst eine PDF oder einen Scan öffnen.": "لومړی یو PDF یا سکن پرانیزئ.",
+ "Zurück": "شاته"
 }

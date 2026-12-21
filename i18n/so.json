@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Aqoonsiga iibiyaha, lambarka diiwaangelinta ama lambarka VAT-ka ayaa maqan (lambarka canshuurta oo keliya kuma filna sida EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Waqtiga waxaa sheegay kombiyuutarka saxiixaha oo keliya – lama xaqiijin shaabad waqti la'aan",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Lambarka qaansheegga {0} waxaa horay loo isticmaalay {1} ({2}). Lambarrada qaansheegyadu waa inay kala gaar ahaadaan – dooro lambar kale ama mar kale guji “Samee” si aad isla qaansheegga mar kale u soo saarto.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Aqoonsiga qoraalku kuma kalsoonayn erayadan. Kor waa qayb bogga ka mid ah, hoos waa erayga la aqoonsaday: haddii loo baahdo sax oo riix Enter. Haddii la madhiyo, eraygu wuu tirtirmaa.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Faylkan wuxuu leeyahay lakab qoraal oo dhab ah – ma jiro qoraal la aqoonsaday oo la hubiyo.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Qoraalka la aqoonsaday waa la hubiyay: {0} eray ayaa la saxay.",
+ "Erkannten Text prüfen": "Hubi qoraalka la aqoonsaday",
+ "Erkanntes Wort": "Erayga la aqoonsaday",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Ma jiraan erayo aan la hubin – aqoonsiga qoraalku meel walba wuu hubaa.",
+ "Seite {0} – Wort {1} von {2}": "Bogga {0} – erayga {1} ee {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Qoraalka ayaa la aqoonsanayaa – kadib PDFMy wuxuu muujinayaa erayada aan la hubin …",
+ "Überspringen": "Ka bood",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Muuji erayada aan la hubin ee aqoonsiga qoraalka mid mid oo sax – leh qayb sawir, la’aan soo gelin",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Marka hore fur PDF ama sawir-iskaan.",
+ "Zurück": "Dib u noqo"
 }

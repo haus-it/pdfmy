@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Hiányzik az eladó azonosítója, cégjegyzékszáma vagy közösségi adószáma (az adószám önmagában az EN 16931 szerint nem elég)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Az időpontot csak az aláíró számítógépe adta meg – időbélyeg nélkül nincs megerősítve",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "A(z) {0} számlaszámot már kiadták ekkor: {1} ({2}). A számlaszámoknak egyedinek kell lenniük – válasszon másik számot, vagy kattintson újra a „Létrehozás” gombra ugyanazon számla újbóli kiállításához.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "A szövegfelismerés ezekben a szavakban bizonytalan volt. Fent az oldal részlete, alatta a felismert szó: szükség esetén javítsa ki, és nyomja meg az Entert. Üresen hagyva a szó törlődik.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Ennek a fájlnak valódi szövegrétege van – nincs ellenőrizendő felismert szöveg.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Felismert szöveg ellenőrizve: {0} szó javítva.",
+ "Erkannten Text prüfen": "Felismert szöveg ellenőrzése",
+ "Erkanntes Wort": "Felismert szó",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Nincsenek bizonytalan szavak – a szövegfelismerés mindenhol biztos.",
+ "Seite {0} – Wort {1} von {2}": "{0}. oldal – {1}. szó / {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Szövegfelismerés folyamatban – utána a PDFMy megmutatja a bizonytalan szavakat …",
+ "Überspringen": "Kihagyás",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "A szövegfelismerés bizonytalan szavainak egyenkénti megjelenítése és javítása – képrészlettel, feltöltés nélkül",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Először nyisson meg egy PDF-et vagy szkennelt dokumentumot.",
+ "Zurück": "Vissza"
 }

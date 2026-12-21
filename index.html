@@ -1284,6 +1284,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
           <button class="mi" id="btnCam" title="Kamera mit automatischer Blatterkennung – mehrere Seiten am Stück"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span>Mit Kamera scannen</span></button>
           <input id="camIn" type="file" accept="image/*" capture="environment" hidden>
           <button class="mi doc" id="btnOcrAll"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg><span>Texterkennung (OCR) für alle Seiten</span></button>
+          <button class="mi doc" id="btnOcrCheck" title="Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg><span>Erkannten Text prüfen</span></button>
           <button class="mi doc" id="btnReader" title="Text neu umbrechen – bequem lesen auf dem Handy, mit einstellbarer Schrift und Inhaltsverzeichnis"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg><span>Lesemodus</span></button>
           <button class="mi doc" id="btnTranslate" disabled title="Text des Dokuments in eine andere Sprache übersetzen – auf diesem Gerät, ohne Upload"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg><span>Übersetzen …</span></button>
           <button class="mi doc" id="btnSummary" disabled title="Kernpunkte des Dokuments zusammenfassen oder Fragen dazu stellen – mit der KI auf diesem Gerät, ohne Upload"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Zusammenfassen und fragen …</span></button>
@@ -2682,6 +2683,14 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
     <div class="field"><label for="bewTrink">Trinkgeld (falls gegeben)</label><input id="bewTrink" inputmode="decimal" placeholder="z. B. 5,00 €"></div></div>
   <div class="field"><label for="bewGast">Gastgeber (Name, Firma)</label><input id="bewGast" required></div>
   <div class="dlgrow"><button type="button" id="bewCancel">Abbrechen</button><button type="submit" class="primary">Seite anfügen</button></div>
+</form></dialog>
+<dialog id="ocrChkDlg" class="sharedlg propdlg" aria-labelledby="ocrChkT"><form id="ocrChkForm">
+  <h3 class="dlgtitle" id="ocrChkT">Erkannten Text prüfen</h3>
+  <p class="hint" style="margin-top:0">Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.</p>
+  <p class="hint" id="ocrChkPos" aria-live="polite" style="margin:0 0 6px"></p>
+  <canvas id="ocrChkImg" style="display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 auto 10px" aria-hidden="true"></canvas>
+  <div class="field"><label for="ocrChkIn">Erkanntes Wort</label><input id="ocrChkIn" name="ocrChkIn" autocomplete="off" spellcheck="true"></div>
+  <div class="dlgrow"><button type="button" id="ocrChkDone">Fertig</button><button type="button" id="ocrChkBack">Zurück</button><button type="button" id="ocrChkSkip">Überspringen</button><button type="submit" class="primary">Übernehmen</button></div>
 </form></dialog>
 <dialog id="vcardDlg" class="sharedlg propdlg" aria-labelledby="vcardT"><form id="vcardForm">
   <h3 class="dlgtitle" id="vcardT">Visitenkarte als Kontakt speichern</h3>

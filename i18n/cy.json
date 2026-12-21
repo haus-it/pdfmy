@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Mae dynodwr y gwerthwr, rhif cofrestru neu rif TAW ar goll (nid yw’r rhif treth ar ei ben ei hun yn ddigon yn ôl EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Amser a nodwyd gan gyfrifiadur y llofnodwr yn unig – heb stamp amser nid yw wedi’i gadarnhau",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Cafodd rhif anfoneb {0} ei ddefnyddio eisoes ar {1} ({2}). Rhaid i rifau anfoneb fod yn unigryw – dewiswch rif arall, neu cliciwch “Creu” eto i ailgyhoeddi’r un anfoneb.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Roedd adnabod testun yn ansicr am y geiriau hyn. Uchod mae darn o’r dudalen, isod y gair a adnabuwyd: cywirwch ef os oes angen a phwyswch Enter. Mae gadael yn wag yn dileu’r gair.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Mae gan y ffeil hon haen destun go iawn – does dim testun wedi’i adnabod i’w wirio.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Gwiriwyd y testun a adnabuwyd: cywirwyd {0} gair.",
+ "Erkannten Text prüfen": "Gwirio’r testun a adnabuwyd",
+ "Erkanntes Wort": "Gair a adnabuwyd",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Dim geiriau ansicr – mae adnabod testun yn sicr ym mhobman.",
+ "Seite {0} – Wort {1} von {2}": "Tudalen {0} – gair {1} o {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Wrthi’n adnabod testun – wedyn bydd PDFMy yn dangos y geiriau ansicr …",
+ "Überspringen": "Hepgor",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Dangos geiriau ansicr adnabod testun fesul un a’u cywiro – gyda darn o’r ddelwedd, heb uwchlwytho",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Agorwch PDF neu sgan yn gyntaf.",
+ "Zurück": "Yn ôl"
 }

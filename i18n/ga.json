@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Tá aitheantóir an díoltóra, uimhir chláraithe nó uimhir CBL ar iarraidh (ní leor an uimhir chánach amháin de réir EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Am a thug ríomhaire an tsínitheora amháin – gan stampa ama níl sé dearbhaithe",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Úsáideadh uimhir sonraisc {0} cheana ar {1} ({2}). Caithfidh uimhreacha sonraisc a bheith uathúil – roghnaigh uimhir eile, nó cliceáil “Cruthaigh” arís chun an sonrasc céanna a atheisiúint.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Ní raibh aithint téacs cinnte de na focail seo. Thuas tá sliocht den leathanach, thíos an focal a aithníodh: ceartaigh é más gá agus brúigh Enter. Má fhágtar folamh é, scriostar an focal.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Tá fíorchiseal téacs sa chomhad seo – níl aon téacs aitheanta le seiceáil.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Seiceáladh an téacs aitheanta: ceartaíodh {0} focal.",
+ "Erkannten Text prüfen": "Seiceáil an téacs aitheanta",
+ "Erkanntes Wort": "Focal aitheanta",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Níl aon fhocal éiginnte – tá aithint téacs cinnte i ngach áit.",
+ "Seite {0} – Wort {1} von {2}": "Leathanach {0} – focal {1} as {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Téacs á aithint – ansin taispeánfaidh PDFMy na focail éiginnte …",
+ "Überspringen": "Scipeáil",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Taispeáin focail éiginnte aitheanta téacs ceann ar cheann agus ceartaigh iad – le sliocht íomhá, gan uaslódáil",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Oscail PDF nó scanadh ar dtús.",
+ "Zurück": "Siar"
 }

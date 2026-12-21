@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Brak identyfikatora sprzedawcy, numeru rejestrowego lub numeru VAT (sam numer podatkowy nie wystarcza wg EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Czas podany tylko przez komputer podpisującego – bez znacznika czasu niepotwierdzony",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numer faktury {0} został już nadany {1} ({2}). Numery faktur muszą być unikalne – wybierz inny numer lub kliknij ponownie „Utwórz”, aby ponownie wystawić tę samą fakturę.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Rozpoznawanie tekstu nie było pewne tych słów. U góry fragment strony, poniżej rozpoznane słowo: popraw je w razie potrzeby i naciśnij Enter. Pozostawienie pustego pola usuwa słowo.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Ten plik ma prawdziwą warstwę tekstu – nie ma rozpoznanego tekstu do sprawdzenia.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Sprawdzono rozpoznany tekst: poprawiono słów: {0}.",
+ "Erkannten Text prüfen": "Sprawdź rozpoznany tekst",
+ "Erkanntes Wort": "Rozpoznane słowo",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Brak niepewnych słów – rozpoznawanie tekstu jest wszędzie pewne.",
+ "Seite {0} – Wort {1} von {2}": "Strona {0} – słowo {1} z {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Trwa rozpoznawanie tekstu – potem PDFMy pokaże niepewne słowa …",
+ "Überspringen": "Pomiń",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Pokazuj po kolei niepewne słowa z rozpoznawania tekstu i poprawiaj je – z wycinkiem obrazu, bez wysyłania",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Najpierw otwórz PDF lub skan.",
+ "Zurück": "Wstecz"
 }

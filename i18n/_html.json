@@ -1865,5 +1865,11 @@
  "Unterschriebenes Dokument mit Prüfprotokoll an den Absender zurückschicken – mit Zeitpunkt des Öffnens und Prüfsumme",
  "Als CSV",
  "Tabelle für Outlook (Importieren), Google Kontakte oder Excel",
- "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich"
+ "Kürzel (Paraphe) auf jeder Seite – bei Verträgen üblich",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload",
+ "Erkannten Text prüfen",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.",
+ "Erkanntes Wort",
+ "Zurück",
+ "Überspringen"
 ]

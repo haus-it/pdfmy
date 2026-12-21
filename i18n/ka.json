@@ -5460,5 +5460,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "აკლია გამყიდველის იდენტიფიკატორი, სარეგისტრაციო ნომერი ან დღგ-ის ნომერი (EN 16931-ის მიხედვით მხოლოდ საგადასახადო ნომერი საკმარისი არ არის)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "დრო მხოლოდ ხელმომწერის კომპიუტერმა მიუთითა – დროის ნიშნულის გარეშე დაუდასტურებელია",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ინვოისის ნომერი {0} უკვე გაიცა {1}-ში ({2}). ინვოისის ნომრები უნიკალური უნდა იყოს – აირჩიეთ სხვა ნომერი ან კვლავ დააჭირეთ „შექმნას“ იმავე ინვოისის ხელახლა გასაცემად.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "ტექსტის ამოცნობა ამ სიტყვებში დარწმუნებული არ იყო. ზემოთ გვერდის ფრაგმენტია, ქვემოთ — ამოცნობილი სიტყვა: საჭიროების შემთხვევაში შეასწორეთ და დააჭირეთ Enter-ს. ცარიელი ველი სიტყვას წაშლის.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "ამ ფაილს ნამდვილი ტექსტური ფენა აქვს – შესამოწმებელი ამოცნობილი ტექსტი არ არის.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "ამოცნობილი ტექსტი შემოწმდა: შესწორდა {0} სიტყვა.",
+ "Erkannten Text prüfen": "ამოცნობილი ტექსტის შემოწმება",
+ "Erkanntes Wort": "ამოცნობილი სიტყვა",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "გაურკვეველი სიტყვები არ არის – ტექსტის ამოცნობა ყველგან დარწმუნებულია.",
+ "Seite {0} – Wort {1} von {2}": "გვერდი {0} – სიტყვა {1} / {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "მიმდინარეობს ტექსტის ამოცნობა – შემდეგ PDFMy გაჩვენებთ გაურკვეველ სიტყვებს …",
+ "Überspringen": "გამოტოვება",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "ტექსტის ამოცნობის გაურკვეველი სიტყვების სათითაოდ ჩვენება და შესწორება – გამოსახულების ფრაგმენტით, ატვირთვის გარეშე",
+ "Zuerst eine PDF oder einen Scan öffnen.": "ჯერ გახსენით PDF ან სკანი.",
+ "Zurück": "უკან"
 }

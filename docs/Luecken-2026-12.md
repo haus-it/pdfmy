@@ -92,7 +92,7 @@ Status: ✅ geschlossen (Version) · ⏳ offen · ◐ teilweise. Reihenfolge der
 | K21 | Gewölbte Buchseiten begradigen | ⏳ |
 | K22 | Mehrere Belege trennen: schräge Belege gerade richten | ⏳ |
 | K23 | Ausweiskopie für Reisepass (ID-3) | ✅ v388 |
-| K24 | OCR-Text prüfen und korrigieren, unsichere Wörter markieren | ⏳ |
+| K24 | OCR-Text prüfen und korrigieren, unsichere Wörter markieren | ✅ v411 |
 | K25 | RTF mit Formatierung, XPS mit Linien und Flächen | ✅ v388 |
 
 ## E – Bearbeiten, Formulare, Export

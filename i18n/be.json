@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Адсутнічае ідэнтыфікатар прадаўца, рэгістрацыйны нумар або нумар плацельшчыка ПДВ (аднаго падатковага нумара паводле EN 16931 недастаткова)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Час пазначаны толькі камп’ютарам падпісанта – без пазнакі часу не пацверджаны",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Нумар рахунку {0} ужо быў прысвоены {1} ({2}). Нумары рахункаў павінны быць унікальнымі – выберыце іншы нумар або зноў націсніце «Стварыць», каб паўторна выставіць той жа рахунак.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Распазнаванне тэксту не было ўпэўнена ў гэтых словах. Уверсе фрагмент старонкі, ніжэй распазнанае слова: пры неабходнасці выпраўце яго і націсніце Enter. Пустое поле выдаляе слова.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "У гэтым файле ёсць сапраўдны тэкставы слой – распазнанага тэксту для праверкі няма.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Распазнаны тэкст правераны: выпраўлена слоў: {0}.",
+ "Erkannten Text prüfen": "Праверыць распазнаны тэкст",
+ "Erkanntes Wort": "Распазнанае слова",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Няўпэўненых слоў няма – распазнаванне тэксту ўсюды ўпэўненае.",
+ "Seite {0} – Wort {1} von {2}": "Старонка {0} – слова {1} з {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Ідзе распазнаванне тэксту – потым PDFMy пакажа няўпэўненыя словы …",
+ "Überspringen": "Прапусціць",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Паказваць няўпэўненыя словы распазнавання па адным і выпраўляць іх – з фрагментам выявы, без запампоўкі",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Спачатку адкрыйце PDF або скан.",
+ "Zurück": "Назад"
 }

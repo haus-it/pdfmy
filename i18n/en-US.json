@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Seller identifier, registration number or VAT ID is missing (the tax number alone is not enough under EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Time stated only by the signer’s computer – not confirmed without a timestamp",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Invoice number {0} was already used on {1} ({2}). Invoice numbers must be unique – please choose another number, or click “Create” again to reissue the same invoice.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Text recognition was unsure about these words. Above is the excerpt from the page, below the recognised word: correct it if needed and press Enter. Leaving it empty deletes the word.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "This file has a real text layer – there is no recognised text to check.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Recognised text checked: {0} word(s) corrected.",
+ "Erkannten Text prüfen": "Check recognised text",
+ "Erkanntes Wort": "Recognised word",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "No uncertain words – text recognition is confident everywhere.",
+ "Seite {0} – Wort {1} von {2}": "Page {0} – word {1} of {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Recognising text – then PDFMy shows the uncertain words …",
+ "Überspringen": "Skip",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Show uncertain words from text recognition one by one and correct them – with an image excerpt, no upload",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Open a PDF or scan first.",
+ "Zurück": "Back"
 }

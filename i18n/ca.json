@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Falta l’identificador del venedor, el número de registre o el NIF-IVA (el número fiscal sol no n’hi ha prou segons EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Hora indicada només per l’ordinador del signant: sense segell de temps no està confirmada",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "El número de factura {0} ja es va assignar el {1} ({2}). Els números de factura han de ser únics: trieu-ne un altre o torneu a fer clic a «Crea» per tornar a emetre la mateixa factura.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "El reconeixement de text no estava segur d’aquestes paraules. A dalt, el fragment de la pàgina; a sota, la paraula reconeguda: corregiu-la si cal i premeu Retorn. Deixar-la buida esborra la paraula.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Aquest fitxer té una capa de text real: no hi ha text reconegut per revisar.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Text reconegut revisat: {0} paraula/es corregida/es.",
+ "Erkannten Text prüfen": "Revisa el text reconegut",
+ "Erkanntes Wort": "Paraula reconeguda",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Cap paraula dubtosa: el reconeixement de text és segur a tot arreu.",
+ "Seite {0} – Wort {1} von {2}": "Pàgina {0} – paraula {1} de {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "S’està reconeixent el text; després PDFMy mostra les paraules dubtoses …",
+ "Überspringen": "Omet",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Mostra una a una les paraules dubtoses del reconeixement de text i corregeix-les, amb fragment d’imatge i sense pujar res",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Obriu primer un PDF o un escaneig.",
+ "Zurück": "Enrere"
 }

@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Mungon identifikuesi i shitësit, numri i regjistrimit ose numri i TVSH-së (vetëm numri tatimor nuk mjafton sipas EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora e dhënë vetëm nga kompjuteri i nënshkruesit – pa vulë kohore nuk është konfirmuar",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numri i faturës {0} është caktuar tashmë më {1} ({2}). Numrat e faturave duhet të jenë unikë – zgjidhni një numër tjetër ose klikoni sërish “Krijo” për ta lëshuar sërish të njëjtën faturë.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Njohja e tekstit nuk ishte e sigurt për këto fjalë. Sipër është pjesa e faqes, poshtë fjala e njohur: korrigjojeni nëse duhet dhe shtypni Enter. Fusha bosh e fshin fjalën.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Ky skedar ka një shtresë të vërtetë teksti – nuk ka tekst të njohur për të kontrolluar.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Teksti i njohur u kontrollua: u korrigjuan {0} fjalë.",
+ "Erkannten Text prüfen": "Kontrollo tekstin e njohur",
+ "Erkanntes Wort": "Fjala e njohur",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Asnjë fjalë e pasigurt – njohja e tekstit është kudo e sigurt.",
+ "Seite {0} – Wort {1} von {2}": "Faqja {0} – fjala {1} nga {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Po njihet teksti – pastaj PDFMy shfaq fjalët e pasigurta …",
+ "Überspringen": "Kapërce",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Shfaq një nga një fjalët e pasigurta të njohjes së tekstit dhe korrigjoji – me pjesë të figurës, pa ngarkim",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Hapni fillimisht një PDF ose skanim.",
+ "Zurück": "Mbrapa"
 }

@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Manjka identifikator prodajalca, matična številka ali ID za DDV (sama davčna številka po EN 16931 ne zadošča)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Čas je navedel le računalnik podpisnika – brez časovnega žiga ni potrjen",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Številka računa {0} je bila že dodeljena {1} ({2}). Številke računov morajo biti enolične – izberite drugo številko ali znova kliknite »Ustvari«, da isti račun izdate znova.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Prepoznavanje besedila pri teh besedah ni bilo prepričano. Zgoraj je izsek strani, spodaj prepoznana beseda: po potrebi jo popravite in pritisnite Enter. Prazno polje besedo izbriše.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Ta datoteka ima pravo besedilno plast – prepoznanega besedila za preverjanje ni.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Prepoznano besedilo preverjeno: popravljenih besed: {0}.",
+ "Erkannten Text prüfen": "Preveri prepoznano besedilo",
+ "Erkanntes Wort": "Prepoznana beseda",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Ni negotovih besed – prepoznavanje besedila je povsod zanesljivo.",
+ "Seite {0} – Wort {1} von {2}": "Stran {0} – beseda {1} od {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Prepoznavanje besedila poteka – nato PDFMy pokaže negotove besede …",
+ "Überspringen": "Preskoči",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Prikazuj negotove besede prepoznavanja eno za drugo in jih popravi – z izsekom slike, brez nalaganja",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Najprej odprite PDF ali skeniran dokument.",
+ "Zurück": "Nazaj"
 }

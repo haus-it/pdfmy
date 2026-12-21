@@ -4,6 +4,11 @@ Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwe
 
 ## 2026-12-21
 
+### Erkannten Text prüfen – app-v411 (GF 21.12.2026)
+
+- **Neu: „Erkannten Text prüfen“** (Mehr → Erfassen & lesen): PDFMy zeigt die Wörter, bei denen sich die Texterkennung unsicher war, eins nach dem anderen mit dem Ausschnitt aus der Seite (Wort gelb umrandet). Richtig schreiben und Enter drücken, „Überspringen“ lässt das Wort, „Zurück“ geht ein Wort zurück, ein leeres Feld löscht Flecken und Striche. Der verbesserte Text gilt sofort für Suche, Kopieren, Briefdaten, Exporte und die Textebene der gespeicherten PDF; geprüfte Wörter kommen nicht wieder. Bisher gab es das nur in Acrobat Pro („Verdächtige Wörter korrigieren“) – bei PDFMy kostenlos und ohne Upload (K24).
+- Die Texterkennung merkt sich dafür je Wort, wie sicher sie war.
+
 ### 5 weitere Lücken geschlossen – app-v410 (GF 21.12.2026)
 
 - **Vereine – Sammelbestätigung:** Die Anlage mit den einzelnen Zuwendungen läuft bei vielen Einträgen auf Folgeseiten weiter (Kopfzeile wiederholt, Summe am Ende). Bisher endete sie nach einer Seite, ab etwa 40 Zuwendungen fehlten Einträge (B34).

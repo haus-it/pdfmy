@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Nieqes l-identifikatur tal-bejjiegħ, in-numru tar-reġistrazzjoni jew in-numru tal-VAT (in-numru tat-taxxa waħdu mhux biżżejjed skont EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Il-ħin indikat biss mill-kompjuter tal-firmatarju – mhux ikkonfermat mingħajr timbru tal-ħin",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "In-numru tal-fattura {0} diġà ntuża fl-{1} ({2}). In-numri tal-fatturi għandhom ikunu uniċi – agħżel numru ieħor jew erġa’ kklikkja “Oħloq” biex toħroġ l-istess fattura mill-ġdid.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Ir-rikonoxximent tat-test ma kienx ċert minn dawn il-kliem. Fuq hemm silta mill-paġna, taħt il-kelma rikonoxxuta: ikkoreġiha jekk meħtieġ u agħfas Enter. Jekk tħalliha vojta, il-kelma titħassar.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Dan il-fajl għandu saff ta’ test veru – m’hemmx test rikonoxxut x’tiċċekkja.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Test rikonoxxut iċċekkjat: {0} kelma/kliem ikkoreġuti.",
+ "Erkannten Text prüfen": "Iċċekkja t-test rikonoxxut",
+ "Erkanntes Wort": "Kelma rikonoxxuta",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "L-ebda kelma inċerta – ir-rikonoxximent tat-test huwa ċert kullimkien.",
+ "Seite {0} – Wort {1} von {2}": "Paġna {0} – kelma {1} minn {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Qed jiġi rikonoxxut it-test – imbagħad PDFMy juri l-kliem inċert …",
+ "Überspringen": "Aqbeż",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Uri l-kliem inċert tar-rikonoxximent tat-test wieħed wieħed u kkoreġih – b’silta mill-istampa, mingħajr upload",
+ "Zuerst eine PDF oder einen Scan öffnen.": "L-ewwel iftaħ PDF jew skan.",
+ "Zurück": "Lura"
 }

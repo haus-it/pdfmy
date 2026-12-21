@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Nasnameya firoşkar, hejmara qeydê an hejmara KDV tune ye (li gorî EN 16931 tenê hejmara bacê têr nake)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Dem tenê ji aliyê komputera îmzekar ve hatiye dayîn – bê mohra demê nehatiye piştrastkirin",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Hejmara fatûreyê {0} berê di {1} de hatiye dayîn ({2}). Divê hejmarên fatûreyan yekane bin – hejmareke din hilbijêre an jî dîsa li “Çêke” bitikîne da ku heman fatûreyê dîsa derxî.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Naskirina nivîsê ji van peyvan ne bawer bû. Li jor beşek ji rûpelê, li jêr peyva naskirî: heke pêwîst be rast bike û Enter bitikîne. Vala hiştin peyvê jê dibe.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Ev pel tebeqeyeke nivîsê ya rastîn heye – nivîsa naskirî ya ji bo kontrolkirinê tune.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Nivîsa naskirî hate kontrolkirin: {0} peyv hatin rastkirin.",
+ "Erkannten Text prüfen": "Nivîsa naskirî kontrol bike",
+ "Erkanntes Wort": "Peyva naskirî",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Tu peyvên ne bawer tune – naskirina nivîsê li her derê bawer e.",
+ "Seite {0} – Wort {1} von {2}": "Rûpel {0} – peyv {1} ji {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Nivîs tê naskirin – paşê PDFMy peyvên ne bawer nîşan dide …",
+ "Überspringen": "Derbas bike",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Peyvên ne bawer ên naskirina nivîsê yek bi yek nîşan bide û rast bike – bi beşeke wêneyê, bê barkirin",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Pêşî PDF an skanekê veke.",
+ "Zurück": "Paş"
 }

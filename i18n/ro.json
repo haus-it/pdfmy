@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Lipsește identificatorul vânzătorului, numărul de înregistrare sau codul de TVA (doar codul fiscal nu este suficient conform EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora indicată doar de calculatorul semnatarului – neconfirmată fără marcă temporală",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numărul de factură {0} a fost deja atribuit la {1} ({2}). Numerele de factură trebuie să fie unice – alegeți alt număr sau apăsați din nou „Creare” pentru a reemite aceeași factură.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Recunoașterea textului nu a fost sigură de aceste cuvinte. Sus, fragmentul din pagină; dedesubt, cuvântul recunoscut: corectați-l dacă e nevoie și apăsați Enter. Lăsat gol, cuvântul se șterge.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Acest fișier are un strat de text real – nu există text recunoscut de verificat.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Text recunoscut verificat: {0} cuvânt/cuvinte corectat(e).",
+ "Erkannten Text prüfen": "Verificați textul recunoscut",
+ "Erkanntes Wort": "Cuvânt recunoscut",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Niciun cuvânt nesigur – recunoașterea textului este sigură peste tot.",
+ "Seite {0} – Wort {1} von {2}": "Pagina {0} – cuvântul {1} din {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Se recunoaște textul – apoi PDFMy arată cuvintele nesigure …",
+ "Überspringen": "Omiteți",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Afișați pe rând cuvintele nesigure din recunoașterea textului și corectați-le – cu fragment de imagine, fără încărcare",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Deschideți mai întâi un PDF sau o scanare.",
+ "Zurück": "Înapoi"
 }

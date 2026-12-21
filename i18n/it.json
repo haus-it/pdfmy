@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Manca l’identificativo del venditore, il numero di registro o la partita IVA (il solo codice fiscale non basta secondo EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora indicata solo dal computer del firmatario – senza marca temporale non confermata",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Il numero di fattura {0} è già stato assegnato il {1} ({2}). I numeri di fattura devono essere univoci – scegliere un altro numero o fare di nuovo clic su «Crea» per riemettere la stessa fattura.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Il riconoscimento del testo non era sicuro di queste parole. Sopra l’estratto della pagina, sotto la parola riconosciuta: correggila se serve e premi Invio. Lasciarla vuota elimina la parola.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Questo file ha un vero livello di testo – non c’è testo riconosciuto da controllare.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Testo riconosciuto controllato: {0} parola/e corretta/e.",
+ "Erkannten Text prüfen": "Controlla il testo riconosciuto",
+ "Erkanntes Wort": "Parola riconosciuta",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Nessuna parola incerta – il riconoscimento del testo è sicuro ovunque.",
+ "Seite {0} – Wort {1} von {2}": "Pagina {0} – parola {1} di {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Riconoscimento del testo in corso – poi PDFMy mostra le parole incerte …",
+ "Überspringen": "Salta",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Mostra una alla volta le parole incerte del riconoscimento del testo e correggile – con estratto dell’immagine, senza caricamento",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Apri prima un PDF o una scansione.",
+ "Zurück": "Indietro"
 }

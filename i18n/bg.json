@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Липсва идентификатор на продавача, регистрационен номер или ДДС номер (само данъчният номер не е достатъчен по EN 16931)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Часът е посочен само от компютъра на подписалия – без времеви печат не е потвърден",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Номерът на фактура {0} вече е използван на {1} ({2}). Номерата на фактурите трябва да са уникални – изберете друг номер или натиснете отново „Създаване“, за да издадете същата фактура повторно.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Разпознаването на текст не беше сигурно за тези думи. Отгоре е откъсът от страницата, отдолу – разпознатата дума: поправете я при нужда и натиснете Enter. Празно поле изтрива думата.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Този файл има истински текстов слой – няма разпознат текст за проверка.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Разпознатият текст е проверен: поправени думи: {0}.",
+ "Erkannten Text prüfen": "Проверка на разпознатия текст",
+ "Erkanntes Wort": "Разпозната дума",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Няма несигурни думи – разпознаването на текст е сигурно навсякъде.",
+ "Seite {0} – Wort {1} von {2}": "Страница {0} – дума {1} от {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Разпознаване на текста – след това PDFMy показва несигурните думи …",
+ "Überspringen": "Пропускане",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Показване на несигурните думи от разпознаването една по една и поправянето им – с откъс от изображението, без качване",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Първо отворете PDF или сканиран документ.",
+ "Zurück": "Назад"
 }

@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Відсутній ідентифікатор продавця, реєстраційний номер або номер платника ПДВ (лише податкового номера за EN 16931 недостатньо)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Час указано лише комп’ютером підписанта – без позначки часу не підтверджено",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Номер рахунку {0} уже було присвоєно {1} ({2}). Номери рахунків мають бути унікальними – виберіть інший номер або знову натисніть «Створити», щоб повторно виставити той самий рахунок.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Розпізнавання тексту не було впевнене в цих словах. Угорі фрагмент сторінки, нижче розпізнане слово: за потреби виправте його й натисніть Enter. Порожнє поле видаляє слово.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Цей файл має справжній текстовий шар – розпізнаного тексту для перевірки немає.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Розпізнаний текст перевірено: виправлено слів: {0}.",
+ "Erkannten Text prüfen": "Перевірити розпізнаний текст",
+ "Erkanntes Wort": "Розпізнане слово",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Невпевнених слів немає – розпізнавання тексту скрізь упевнене.",
+ "Seite {0} – Wort {1} von {2}": "Сторінка {0} – слово {1} з {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Триває розпізнавання тексту – потім PDFMy покаже невпевнені слова …",
+ "Überspringen": "Пропустити",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Показувати невпевнені слова розпізнавання по одному й виправляти їх – із фрагментом зображення, без завантаження",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Спершу відкрийте PDF або скан.",
+ "Zurück": "Назад"
 }

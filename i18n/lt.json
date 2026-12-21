@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Trūksta pardavėjo identifikatoriaus, registracijos numerio arba PVM mokėtojo kodo (vien mokesčių numerio pagal EN 16931 nepakanka)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Laiką nurodė tik pasirašiusiojo kompiuteris – be laiko žymos nepatvirtintas",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Sąskaitos numeris {0} jau buvo suteiktas {1} ({2}). Sąskaitų numeriai turi būti unikalūs – pasirinkite kitą numerį arba dar kartą spustelėkite „Sukurti“, kad pakartotinai išrašytumėte tą pačią sąskaitą.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Teksto atpažinimas dėl šių žodžių nebuvo tikras. Viršuje puslapio ištrauka, apačioje atpažintas žodis: jei reikia, pataisykite ir paspauskite Enter. Palikus tuščią, žodis ištrinamas.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Šis failas turi tikrą teksto sluoksnį – nėra atpažinto teksto, kurį reikėtų patikrinti.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Atpažintas tekstas patikrintas: pataisyta žodžių: {0}.",
+ "Erkannten Text prüfen": "Tikrinti atpažintą tekstą",
+ "Erkanntes Wort": "Atpažintas žodis",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Nėra abejotinų žodžių – teksto atpažinimas visur tikras.",
+ "Seite {0} – Wort {1} von {2}": "Puslapis {0} – žodis {1} iš {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Atpažįstamas tekstas – po to PDFMy parodys abejotinus žodžius …",
+ "Überspringen": "Praleisti",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Rodyti abejotinus teksto atpažinimo žodžius po vieną ir juos taisyti – su paveikslėlio ištrauka, be įkėlimo",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Pirmiausia atidarykite PDF arba skenuotą dokumentą.",
+ "Zurück": "Atgal"
 }

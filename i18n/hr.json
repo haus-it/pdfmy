@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Nedostaje identifikator prodavatelja, matični broj ili PDV broj (sam porezni broj prema EN 16931 nije dovoljan)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Vrijeme je naveo samo računalo potpisnika – bez vremenskog žiga nije potvrđeno",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Broj računa {0} već je dodijeljen {1} ({2}). Brojevi računa moraju biti jedinstveni – odaberite drugi broj ili ponovno kliknite „Izradi” kako biste ponovno izdali isti račun.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Prepoznavanje teksta nije bilo sigurno u ove riječi. Gore je isječak stranice, ispod prepoznata riječ: po potrebi je ispravite i pritisnite Enter. Prazno polje briše riječ.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Ova datoteka ima pravi tekstni sloj – nema prepoznatog teksta za provjeru.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Prepoznati tekst provjeren: ispravljeno riječi: {0}.",
+ "Erkannten Text prüfen": "Provjeri prepoznati tekst",
+ "Erkanntes Wort": "Prepoznata riječ",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Nema nesigurnih riječi – prepoznavanje teksta posvuda je sigurno.",
+ "Seite {0} – Wort {1} von {2}": "Stranica {0} – riječ {1} od {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Prepoznavanje teksta u tijeku – zatim PDFMy prikazuje nesigurne riječi …",
+ "Überspringen": "Preskoči",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Prikazuj nesigurne riječi prepoznavanja jednu po jednu i ispravi ih – s isječkom slike, bez prijenosa",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Najprije otvorite PDF ili sken.",
+ "Zurück": "Natrag"
 }

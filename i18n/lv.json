@@ -5509,5 +5509,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Trūkst pārdevēja identifikatora, reģistrācijas numura vai PVN numura (tikai nodokļu numurs saskaņā ar EN 16931 nav pietiekams)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Laiku norādījis tikai parakstītāja dators – bez laika zīmoga nav apstiprināts",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Rēķina numurs {0} jau tika piešķirts {1} ({2}). Rēķinu numuriem jābūt unikāliem – izvēlieties citu numuru vai vēlreiz noklikšķiniet uz “Izveidot”, lai izrakstītu to pašu rēķinu atkārtoti.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "Teksta atpazīšana par šiem vārdiem nebija droša. Augšā lapas fragments, zem tā atpazītais vārds: vajadzības gadījumā izlabojiet un nospiediet Enter. Tukšs lauks dzēš vārdu.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Šim failam ir īsts teksta slānis – nav atpazīta teksta, ko pārbaudīt.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Atpazītais teksts pārbaudīts: izlaboti vārdi: {0}.",
+ "Erkannten Text prüfen": "Pārbaudīt atpazīto tekstu",
+ "Erkanntes Wort": "Atpazītais vārds",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Nav nedrošu vārdu – teksta atpazīšana visur ir droša.",
+ "Seite {0} – Wort {1} von {2}": "Lapa {0} – vārds {1} no {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Notiek teksta atpazīšana – pēc tam PDFMy parādīs nedrošos vārdus …",
+ "Überspringen": "Izlaist",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Rādīt teksta atpazīšanas nedrošos vārdus pa vienam un tos labot – ar attēla fragmentu, bez augšupielādes",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Vispirms atveriet PDF vai skenējumu.",
+ "Zurück": "Atpakaļ"
 }

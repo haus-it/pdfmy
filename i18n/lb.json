@@ -5428,5 +5428,17 @@
  "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Verkeeferkennung, Registernummer oder TVA-Nummer feelt (d’Steiernummer eleng geet no EN 16931 net duer)",
  "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Zäitpunkt nëmme vum Computer vum Ënnerschreiwer uginn – ouni Zäitstempel net bestätegt",
  "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "D’Rechnungsnummer {0} gouf schonn den {1} vergi ({2}). Rechnungsnummere mussen eemoleg sinn – w.e.g. eng aner Nummer wielen oder nach eng Kéier „Erstellen“, fir déi selwecht Rechnung nei auszestellen.",
- "Dest": "Dest"
+ "Dest": "Dest",
+ "Bei diesen Wörtern war sich die Texterkennung unsicher. Oben der Ausschnitt aus der Seite, darunter das erkannte Wort: bei Bedarf richtig schreiben und Enter drücken. Leer lassen löscht das Wort.": "D’Texterkennung war sech bei dëse Wierder net sécher. Uewen den Ausschnëtt vun der Säit, drënner dat erkannt Wuert: wann néideg verbesseren an Enter drécken. Eidel loossen läscht d’Wuert.",
+ "Diese Datei hat eine echte Textebene – es gibt keinen erkannten Text zu prüfen.": "Dëse Fichier huet eng richteg Textschicht – et gëtt keen erkannten Text ze préiwen.",
+ "Erkannten Text geprüft: {0} Wort/Wörter verbessert.": "Erkannten Text gepréift: {0} Wuert/Wierder verbessert.",
+ "Erkannten Text prüfen": "Erkannten Text préiwen",
+ "Erkanntes Wort": "Erkannt Wuert",
+ "Keine unsicheren Wörter – die Texterkennung ist sich überall sicher.": "Keng onsécher Wierder – d’Texterkennung ass sech iwwerall sécher.",
+ "Seite {0} – Wort {1} von {2}": "Säit {0} – Wuert {1} vu(n) {2}",
+ "Texterkennung läuft – danach zeigt PDFMy die unsicheren Wörter …": "Texterkennung leeft – duerno weist PDFMy déi onsécher Wierder …",
+ "Überspringen": "Iwwersprangen",
+ "Unsichere Wörter der Texterkennung nacheinander zeigen und verbessern – mit Bildausschnitt, ohne Upload": "Onsécher Wierder vun der Texterkennung een nom aneren uweisen a verbesseren – mat Bildausschnëtt, ouni Upload",
+ "Zuerst eine PDF oder einen Scan öffnen.": "Fir d’éischt eng PDF oder e Scan opmaachen.",
+ "Zurück": "Zréck"
 }
