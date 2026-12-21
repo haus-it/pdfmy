@@ -4,7 +4,7 @@
    Die Daten aus dem XML sind verbindlich – genauer als jede Texterkennung. Ohne DOM, auch in Node-Tests nutzbar. */
 (function (root) {
   'use strict';
-  const unesc = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').trim();
+  const unesc = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&amp;/g, '&').trim();
   // Erstes Element mit lokalem Namen (Namensraum-Präfix egal); Pfad = verschachtelte Suche
   function el(xml, ...path) {
     let s = xml;
@@ -114,6 +114,9 @@
       f = { spec: txt(xml, 'GuidelineSpecifiedDocumentContextParameter', 'ID'), no: txt(doc, 'ID'), date: txt(doc, 'IssueDateTime'), type: txt(doc, 'TypeCode'), cur,
         sName: txt(seller, 'Name'), sCountry: txt(seller, 'PostalTradeAddress', 'CountryID'), sCity: txt(seller, 'PostalTradeAddress', 'CityName'), sZip: txt(seller, 'PostalTradeAddress', 'PostcodeCode'),
         sTax: all(seller, 'SpecifiedTaxRegistration').map(t => txt(t, 'ID')).filter(Boolean),
+        // BR-CO-26: Verkäuferkennung (BT-29), Registernummer (BT-30) oder USt-IdNr. (BT-31) – die Steuernummer (BT-32) zählt nicht
+        sKeys: [...[seller.replace(/<(?:[\w.-]+:)?(SpecifiedTaxRegistration|PostalTradeAddress|DefinedTradeContact|SpecifiedLegalOrganization|URIUniversalCommunication)[\s>][\s\S]*?<\/(?:[\w.-]+:)?\1>/g, '')].flatMap(x => [...x.matchAll(/<(?:[\w.-]+:)?(?:ID|GlobalID)(?:\s[^>]*)?>\s*([^<\s][^<]*)</g)].map(m => m[1])),
+          txt(seller, 'SpecifiedLegalOrganization', 'ID'), ...[...seller.matchAll(/<(?:[\w.-]+:)?SpecifiedTaxRegistration[\s>][\s\S]*?<(?:[\w.-]+:)?ID([^>]*)>([^<]*)</g)].filter(m => !/schemeID\s*=\s*["']FC["']/i.test(m[1])).map(m => m[2])].map(v => v.trim()).filter(Boolean),
         cName: txt(contact, 'PersonName') || txt(contact, 'DepartmentName'), cPhone: txt(contact, 'TelephoneUniversalCommunication', 'CompleteNumber'), cMail: txt(contact, 'EmailURIUniversalCommunication', 'URIID'),
         bName: txt(buyer, 'Name'), bCountry: txt(buyer, 'PostalTradeAddress', 'CountryID'), bRef: txt(agr, 'BuyerReference'),
         payMeans: txt(set, 'SpecifiedTradeSettlementPaymentMeans', 'TypeCode'),
@@ -128,6 +131,8 @@
       f = { spec: txt(head, 'CustomizationID'), no: txt(head, 'ID'), date: txt(head, 'IssueDate'), type: txt(head, credit ? 'CreditNoteTypeCode' : 'InvoiceTypeCode'), cur,
         sName: txt(sup, 'PartyName', 'Name') || txt(sup, 'PartyLegalEntity', 'RegistrationName'), sCountry: txt(sup, 'PostalAddress', 'Country', 'IdentificationCode'), sCity: txt(sup, 'PostalAddress', 'CityName'), sZip: txt(sup, 'PostalAddress', 'PostalZone'),
         sTax: all(sup, 'PartyTaxScheme').map(t => txt(t, 'CompanyID')).filter(Boolean),
+        sKeys: [...all(sup, 'PartyIdentification').map(t => txt(t, 'ID')), txt(sup, 'PartyLegalEntity', 'CompanyID'),
+          ...all(sup, 'PartyTaxScheme').filter(t => /^\s*VAT\s*$/i.test(txt(t, 'TaxScheme', 'ID') || 'VAT')).map(t => txt(t, 'CompanyID'))].filter(Boolean),
         cName: txt(sup, 'Contact', 'Name'), cPhone: txt(sup, 'Contact', 'Telephone'), cMail: txt(sup, 'Contact', 'ElectronicMail'),
         bName: txt(cus, 'PartyName', 'Name') || txt(cus, 'PartyLegalEntity', 'RegistrationName'), bCountry: txt(cus, 'PostalAddress', 'Country', 'IdentificationCode'), bRef: txt(head, 'BuyerReference'),
         payMeans: txt(xml, 'PaymentMeans', 'PaymentMeansCode'),
@@ -177,7 +182,8 @@
       if (l.qty == null) err('BR-22', `${k}: Menge fehlt`); else if (!l.unit) err('BR-23', `${k}: Mengeneinheit fehlt`);
       if (l.net == null) err('BR-24', `${k}: Nettobetrag fehlt`);
     });
-    if (!f.sTax.length) err('BR-CO-26', 'USt-IdNr. oder Steuernummer des Verkäufers fehlt');
+    // Lücke B35: BR-CO-26 verlangt Verkäuferkennung, Registernummer oder USt-IdNr. – nicht jede Steuernummer, aber auch nicht nur die USt-IdNr.
+    if (!(f.sKeys || f.sTax).length) err('BR-CO-26', f.sTax.length ? 'Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)' : 'Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt');
     // Rechenregeln
     if (f.s106 == null) err('BR-12', 'Summe der Positionen fehlt');
     else { const sl = f.lines.reduce((s, l) => s + (l.net || 0), 0); if (f.lines.length && !eq(sl, f.s106)) err('BR-CO-10', `Summe der Positionen ${eur(sl)} ≠ angegebene Summe ${eur(f.s106)}`); }
@@ -202,6 +208,13 @@
     return { ok, format: fmt, xrechnung: xr, items };
   }
 
-  const api = { parse, toText, check };
+  // XML-Bytes mit dem Zeichensatz aus der Kopfzeile lesen (<?xml … encoding="ISO-8859-1"?>), sonst UTF-8 (Lücke B40)
+  function decode(bytes) {
+    const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return new TextDecoder('utf-8').decode(b.subarray(3));
+    const head = String.fromCharCode(...b.subarray(0, 200)), m = head.match(/^\s*<\?xml[^>]*encoding\s*=\s*["']([A-Za-z0-9._-]+)["']/);
+    try { return new TextDecoder(m ? m[1] : 'utf-8').decode(b); } catch { return new TextDecoder('utf-8').decode(b); }
+  }
+  const api = { parse, toText, check, decode };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.EInvoice = api;
 })(typeof self !== 'undefined' ? self : this);

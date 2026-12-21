@@ -260,7 +260,7 @@ async function unpackArchive(f) {
 async function importFilesRun(files, fromCamera) {
   // Neue Seiten an den Seitenobjekten erkennen, nicht an der Anzahl: Wird während des Imports (z. B. eines Scans) eine Seite gelöscht,
   // ergab die Differenz „−1 Seite(n) importiert“ bzw. 0 – und die neue Seite bekam keine Texterkennung (Meldung 2026-0008)
-  const known = new Set(state.pages), before = state.pages.length, failed = [], queue = [...files];
+  const known = new Set(state.pages), before = state.pages.length, failed = [], whys = [], queue = [...files];
   for (let i = 0; i < queue.length; i++) {
     const f = queue[i], n = f.name.toLowerCase(); rememberFileName(f.name);   // für das Unkenntlichmachen im Fehlerbericht
     try {
@@ -288,12 +288,15 @@ async function importFilesRun(files, fromCamera) {
       if (!state.fromScanner && !window.hotfolderImport) for (const q of state.pages) { if (knownF.has(q)) continue; q.srcName ??= f.name; if (f.archiveName) q.archiveName ??= f.archiveName; }
     } catch (e) {
       noteError(e, 'Öffnen');
-      status(e.name === 'AbortError' ? `${f.name}: Öffnen abgebrochen.` : unreadable(f.name, e));
-      if (e.name !== 'AbortError') failed.push(f.name);
+      const why = e.name === 'AbortError' ? `${f.name}: Öffnen abgebrochen.` : unreadable(f.name, e);
+      status(why);
+      if (e.name !== 'AbortError') { failed.push(f.name); whys.push(why); }
     } finally { asIsImport = false; }
   }
   // Bei mehreren Dateien überschrieb die nächste Meldung den Fehler – am Ende zusammenfassen
   if (failed.length && queue.length > 1) toast(`Nicht geöffnet: ${failed.join(', ')}`, 10000);
+  // Eine Datei ließ sich nicht lesen: Ursache und Ausweg gut sichtbar zeigen, nicht nur in der Statuszeile (Lücke U34)
+  else if (whys.length === 1) toast(whys[0], 15000);
   const added = state.pages.filter(q => !known.has(q)).length;
   if (!added) return;
   state.dirty = true;
@@ -329,6 +332,24 @@ function saveReadPos() {
   }, 800);
 }
 
+// Weitere Anhangsformate (Lücke K46): Office, Präsentation, RTF, Text, Webseite, XPS, weitergeleitete E-Mail, ZIP – sonst Fehler „Format“
+async function mailAttachment(f, depth) {
+  const n = f.name.toLowerCase();
+  if (/\.(docx|docm|xlsx|xlsm|odt|ods|epub|doc|xls)$/.test(n)) return importOffice(f);
+  if (/\.(pptx|ppsx|potx|pptm|ppsm|odp|ppt|pps|pot)$/.test(n)) return importSlides(f);
+  if (/\.rtf$/.test(n)) return importRtf(f);
+  if (/\.(txt|md|markdown|csv)$/.test(n) || /^text\/(plain|markdown|csv)/.test(f.type)) return importText(f);
+  if (/\.(html?|xhtml|mht|mhtml)$/.test(n) || /^text\/html/.test(f.type)) return importHtml(f);
+  if (/\.o?xps$/.test(n)) return importXps(f);
+  if (/\.ps[db]$/.test(n)) return importPsd(f);
+  if (depth < 3 && (/\.(eml|msg)$/.test(n) || f.type === 'message/rfc822')) { f._depth = depth + 1; return importMail(f); }   // weitergeleitete E-Mail, begrenzt verschachtelt
+  if (depth < 3 && /\.(zip|cbz)$/.test(n)) {
+    let ok = 0; for (const e of await unpackArchive(f)) { const en = e.name.toLowerCase();
+      try { if (/\.pdf$/.test(en)) await importPdf(e); else if (/\.(jpe?g|png|webp|bmp|gif|heic|heif|tiff?)$/.test(en)) await importImage(e, false); else if (/\.xml$/.test(en)) await importXml(e); else await mailAttachment(e, depth + 1); ok++; } catch (x) { console.warn(x); } }
+    if (!ok) throw new Error('Format'); return;
+  }
+  throw new Error('Format');
+}
 /* E-Mail (.eml aus Outlook im Web/Thunderbird, .msg aus Outlook): PDF-, Bild- und E-Rechnungs-Anhänge übernehmen.
    Ohne passenden Anhang wird der E-Mail-Text als Seite übernommen. Alles lokal – die E-Mail verlässt den Rechner nicht. */
 async function importMail(file) {
@@ -340,8 +361,7 @@ async function importMail(file) {
       if (a.type === 'application/pdf') await importPdf(f);
       else if (a.type === 'application/xml') await importXml(f);
       else if (/^image\//.test(a.type)) await importImage(f, false);
-      else if (/\.(docx|docm|xlsx|xlsm|odt|ods|doc|xls)$/i.test(a.name)) await importOffice(f);   // Office-Anhänge wie beim Öffnen
-      else throw new Error('Format');
+      else await mailAttachment(f, file._depth || 0);   // weitere Formate wie beim Öffnen, statt sie zu verwerfen (Lücke K46)
       n++;
     } catch (e) { console.warn('Anhang', a.name, e); bad.push(a.name); }   // vorher still übergangen (app-v388)
   }
@@ -359,15 +379,18 @@ async function importMail(file) {
     }
   };
   line(m.subject || '(ohne Betreff)', 15, true); y -= 6;
-  if (m.from) line('Von: ' + m.from, 9.5); if (m.date) line('Datum: ' + m.date, 9.5); y -= 10;
-  for (const t of String(m.body || '(kein Text)').replace(/\r/g, '').split('\n').slice(0, 600)) t.trim() ? line(t) : (y -= 7);
+  if (m.from) line('Von: ' + m.from, 9.5); if (m.to) line('An: ' + m.to, 9.5); if (m.cc) line('Kopie: ' + m.cc, 9.5); if (m.date) line('Datum: ' + m.date, 9.5); y -= 10;
+  // Ganze E-Mail statt nach 600 Zeilen abzubrechen (Lücke K45); Obergrenze nur gegen entgleiste Dateien, dann mit Hinweis im Dokument
+  const rows = String(m.body || '(kein Text)').replace(/\r/g, '').split('\n'), MAXR = 20000;
+  for (const t of rows.slice(0, MAXR)) t.trim() ? line(t) : (y -= 7);
+  if (rows.length > MAXR) { y -= 10; line(`[… ${rows.length - MAXR} weitere Zeilen nicht übernommen]`, 9.5, true); }
   await importPdf(new File([await doc.save()], (m.subject || 'E-Mail').replace(/[\\/:*?"<>|]/g, '_').slice(0, 80) + '.pdf', { type: 'application/pdf' }));
   status(`E-Mail „${m.subject || file.name}“ ohne PDF-Anhang – der E-Mail-Text wurde als Seite übernommen.`);
 }
 
 /* E-Rechnung als reine XML-Datei (XRechnung): lesbare PDF-Seite erzeugen, Original-XML für die Ablage merken */
 async function importXml(file) {
-  const xml = await file.text(), d = EInvoice.parse(xml);
+  const xml = EInvoice.decode(new Uint8Array(await file.arrayBuffer())), d = EInvoice.parse(xml);
   if (!d) throw new Error('keine E-Rechnung (XRechnung/ZUGFeRD) erkannt');
   const doc = await PDFDocument.create(); doc.registerFontkit(await loadFontkit());
   const font = await doc.embedFont(await asset('font', 'vendor/DejaVuSans.ttf'), { subset: true }), cs = new Set(font.getCharacterSet());
@@ -894,7 +917,7 @@ async function importPdf(file) {
   try {
     for (const a of await pdfAttachments(js)) {
       if (!/\.xml$/i.test(a.filename || '') || !a.content) continue;
-      const xml = new TextDecoder().decode(a.content), d = EInvoice.parse(xml);
+      const xml = EInvoice.decode(a.content), d = EInvoice.parse(xml);
       if (d) { state.einv = { data: d, xml, xmlName: a.filename, original: password == null ? bytes.slice() : null, docIdx }; status(`E-Rechnung erkannt (${d.format}) – Daten aus dem eingebetteten XML übernommen.`); break; }
     }
   } catch (e) { console.warn('E-Rechnung:', e); }
@@ -4966,6 +4989,8 @@ function exportLosses(format) {
   if (any('tags') && !pdfa && (toImage || docs.length !== 1 || !samePageSet(state.pages, docs[0]))) parts.push('Struktur-Tags');
   if (parts.length) out.push(`Diese PDF enthält ${parts.join(', ')}. Werden Seiten beim Speichern neu aufgebaut, gehen sie verloren.`);
   if (any('xfa')) out.push('XFA-Formular: Dynamische Teile gehen beim Speichern verloren.');
+  // Mit Kennwort geöffnet, aber ohne Kennwort gespeichert: nicht unbemerkt ungeschützt weitergeben (Lücke S37)
+  if (state.docs.some(d => d?.unlocked) && !$('#x-pw')?.value && !$('#x-lockOnly')?.checked) out.push('Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.');
   if (pdfa) {
     if (state.docs.some(d => d?.fields?.length)) out.push('PDF/A: Die Formularfelder werden fest in die Seiten übernommen und lassen sich danach nicht mehr ausfüllen.');
     const n = (state.files || []).filter(f => !isPdfA(f.data)).length;
@@ -7091,13 +7116,15 @@ function openSignMenu() {
   }));
   window.spotsSummary?.();
   $('#smDate').value = sigDateMode(); $('#smPlace').value = LS.get('signPlace', ''); $('#smPlace').hidden = sigDateMode() !== 'placedate';
-  m.hidden = false;
+  m.hidden = false; btn?.setAttribute('aria-expanded', 'true');
   // unter dem Knopf ausrichten – erst nachdem die Werkzeugleiste zu den Optionen gescrollt hat
   const place = () => { const r = btn?.getBoundingClientRect(); if (r && innerWidth > 700) { m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + 'px'; m.style.top = (r.bottom + 6) + 'px'; } };
   place(); requestAnimationFrame(() => requestAnimationFrame(place)); setTimeout(place, 350);
   (list.querySelector('.smitem') || $('#smNew')).focus();
 }
-const closeSignMenu = () => { $('#signMenu').hidden = true; };
+const closeSignMenu = () => { $('#signMenu').hidden = true; document.querySelector('[data-tool="sign"]')?.setAttribute('aria-expanded', 'false'); };
+// Wegtabben aus der Auswahl schließt sie (Lücke U46) – wie ein Klick daneben
+$('#signMenu').addEventListener('focusout', e => { if (!$('#signMenu').hidden && e.relatedTarget && !e.relatedTarget.closest('#signMenu,[data-tool="sign"]')) closeSignMenu(); });
 $('#smList').addEventListener('click', e => {
   const b = e.target.closest('[data-kind]'); if (!b) return;
   const k = b.dataset.kind; closeSignMenu();
@@ -7159,7 +7186,15 @@ async function versionLabel(report) {   // report: für Fehlerberichte immer deu
 const NEWS = { id: '2026-12-v402', items: ['Alte PowerPoint-Dateien (.ppt) öffnen direkt im Browser', 'Auch das Drehen von Seiten lässt sich mit Strg+Z zurücknehmen', 'Briefe: Fristen ohne Jahreszahl, Beträge in Franken und Klagefristen werden erkannt'] };
 function toast(msg, ms = 6000) {
   const t = $('#toast'); t.textContent = msg; t.hidden = false; requestAnimationFrame(() => t.classList.add('show'));
-  clearTimeout(t._h); t._h = setTimeout(() => { t.classList.remove('show'); setTimeout(() => { t.hidden = true; }, 250); }, ms);
+  const hide = () => { t.classList.remove('show'); setTimeout(() => { if (!t.classList.contains('show')) t.hidden = true; }, 250); };
+  clearTimeout(t._h); t._h = setTimeout(hide, ms);
+  // Hinweis bleibt, solange Maus oder Fokus darauf liegen (WCAG 2.2.1, Lücke U45) – danach noch 3 Sekunden zum Weiterlesen
+  if (!t._hold) {
+    t._hold = true;
+    const stay = () => clearTimeout(t._h), go = () => { clearTimeout(t._h); t._h = setTimeout(() => { if (!t.matches(':hover') && !t.contains(document.activeElement)) { t.classList.remove('show'); setTimeout(() => { if (!t.classList.contains('show')) t.hidden = true; }, 250); } }, 3000); };
+    t.addEventListener('pointerenter', stay); t.addEventListener('focusin', stay);
+    t.addEventListener('pointerleave', go); t.addEventListener('focusout', go);
+  }
 }
 const upd = { reg: null, ready: false, manual: false };
 // Auch ein laufender Scan zählt: bis die erste Seite ankommt, ist das Dokument leer und das Scan-Fenster schon zu – früher lud

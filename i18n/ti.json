@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "USt-IdNr. ናይቲ ተቐባሊ",
  "USt-IdNr. des Leistungsempfängers: {0}.": "USt-IdNr. ናይቲ ተቐባሊ ኣገልግሎት: {0}።",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "USt-IdNr. ወይ ቁጽሪ ግብሪ (ሻያጢ) ይጎድል",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "USt-IdNr. ወይ ቁጽሪ ግብሪ ናይቲ ሻያጢ ይጎድል",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk ይጎድል",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "ክምላእ ዝኽእል ቅጥዒ ተፈጢሩ: {0} ቦታታት – ኣብ ገጽ ብቐጥታ መልኡ፣ ድሕሪኡ ዓቅቡ።",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "ቅጥዒ ምስ {0} ቦታታት ተለልዩ – ኣብ ገጽ ብቐጥታ መልኡ፣ ድሕሪኡ ዓቅቡ (Tab ⇥)።",
  "Letztes Feld auf dieser Seite.": "ኣብዚ ገጽ ናይ መወዳእታ መዐቀኒ።",
- "Vorschlag": "ሓሳብ"
+ "Vorschlag": "ሓሳብ",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "እቲ ፋይል ብመሕለፊ ቃል ዝተሓለወ ነይሩ። ኣብ «መሕለፊ ቃል» ከይኣተወ እንተተዓቂቡ ብዘይ ሓለዋ ይዕቀብ።",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "መንነት ኣይተረጋገጸን፦ ባዕሉ ዝፈረመ ሰርቲፊኬት – በጃኹም ምስ ፈራሚ ኣረጋግጹ።",
+ "Signatur gültig, Identität nicht bestätigt": "ፊርማ ቅኑዕ፡ መንነት ኣይተረጋገጸን",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "መለለዪ፡ ቁጽሪ ምዝገባ ወይ ቁጽሪ ቫት ናይ ሸያጢ የለን",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "መለለዪ ሸያጢ፡ ቁጽሪ ምዝገባ ወይ ቁጽሪ ቫት የለን (ብመሰረት EN 16931 ቁጽሪ ግብሪ ጥራይ ኣይኣክልን)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "ግዜ ብኮምፒተር ፈራሚ ጥራይ ተሓቢሩ – ብዘይ ማሕተም ግዜ ኣይተረጋገጸን",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ቁጽሪ ፋክቱር {0} ኣብ {1} ድሮ ተዋሂቡ ኣሎ ({2})። ቁጽሪ ፋክቱራት ፍሉይ ክኸውን ኣለዎ – ካልእ ቁጽሪ ምረጹ ወይ ነታ ሓንቲ ፋክቱር ዳግማይ ንምውጻእ ደጊምኩም «ፍጠር» ጠውቑ።"
 }

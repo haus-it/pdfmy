@@ -88,8 +88,10 @@
       if (c.letzter >= 0 && get('letzter') && !le) return fehler.push(`${z} (${name}): Datum des letzten Einzugs nicht lesbar.`);
       if (le && le > heute) return fehler.push(`${z} (${name}): Datum des letzten Einzugs liegt in der Zukunft.`);
       seen.add(mandat);
-      const erst = c.seq >= 0 && /erst|first|frst/i.test(get('seq'));
-      const p = { name: sepaText(name, 70), iban, bic, betrag, mandat, mandatsdatum: md, zweck: sepaText(get('zweck') || opts.zweck || 'Mitgliedsbeitrag', 140), seq: erst ? 'FRST' : 'RCUR',
+      // Einmalige Lastschrift (OOFF, Lücke B50): Spalte „einmalig“/„OOFF“ oder Vorgabe für die ganze Liste (opts.einmalig)
+      const einmal = opts.einmalig || (c.seq >= 0 && /einmal|once|one-?off|ooff|single/i.test(get('seq')));
+      const erst = !einmal && c.seq >= 0 && /erst|first|frst/i.test(get('seq'));
+      const p = { name: sepaText(name, 70), iban, bic, betrag, mandat, mandatsdatum: md, zweck: sepaText(get('zweck') || opts.zweck || 'Mitgliedsbeitrag', 140), seq: einmal ? 'OOFF' : erst ? 'FRST' : 'RCUR',
         // für die Vorabankündigung (app-v326): Name und Zweck im Klartext, Anschrift und E-Mail, wenn die Liste sie hat
         klar: name, zweckKlar: get('zweck') || opts.zweck || 'Mitgliedsbeitrag', strasse: get('strasse'), plzOrt: [get('plz'), get('ort')].filter(Boolean).join(' '), email: get('email'),
         prevIban, prevBic, prevMandat, letzterEinzug: le };
@@ -132,7 +134,7 @@
   // 36 Monate ohne Einzug: Bezug ist der letzte Einzug, bei einer Erstlastschrift ohne bekannten Einzug das Mandatsdatum
   function verfall(p, stichtag = new Date()) {
     const le = p.letzterEinzug ? (p.letzterEinzug instanceof Date ? p.letzterEinzug : datum(p.letzterEinzug)) : null;
-    const ref = le || (p.seq === 'FRST' && p.mandatsdatum ? (p.mandatsdatum instanceof Date ? p.mandatsdatum : datum(p.mandatsdatum)) : null);
+    const ref = le || ((p.seq === 'FRST' || p.seq === 'OOFF') && p.mandatsdatum ? (p.mandatsdatum instanceof Date ? p.mandatsdatum : datum(p.mandatsdatum)) : null);
     const s = stichtag instanceof Date ? stichtag : datum(stichtag);
     if (!ref || !s) return '';
     const grenze = new Date(ref.getFullYear(), ref.getMonth() + 36, ref.getDate());
@@ -256,7 +258,7 @@
     const f =g.faellig instanceof Date ? iso(g.faellig) : String(g.faellig).slice(0, 10), stamp = jetzt.toISOString().replace(/\.\d+Z$/, '');
     const id = sepaRef(msgId || `PDFMY-${stamp.replace(/\D/g, '')}`), sum = a => betragTxt(a.reduce((s, p) => s + Math.round(p.betrag * 100), 0) / 100);
     const name = sepaText(g.name, 70), gid = cleanIban(g.glaeubigerId);
-    const gruppen = ['FRST', 'RCUR'].map(s => [s, posten.filter(p => p.seq === s)]).filter(([, a]) => a.length);
+    const gruppen = ['FRST', 'RCUR', 'OOFF'].map(s => [s, posten.filter(p => p.seq === s)]).filter(([, a]) => a.length);
     let e2e = 0;
     const out = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.008.001.08" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">',

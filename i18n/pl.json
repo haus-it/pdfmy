@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "VAT {0} % od {1}: {2}",
  "USt-IdNr.": "NIP UE",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Brak NIP UE lub numeru podatkowego (sprzedawca)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Brak NIP UE lub numeru podatkowego sprzedawcy",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Utworzono formularz do wypełnienia: {0} pól – wypełnij bezpośrednio na stronie, potem zapisz.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Rozpoznano formularz z {0} polami – wypełnij bezpośrednio na stronie, potem zapisz (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Ostatnie pole na tej stronie.",
- "Vorschlag": "Podpowiedź"
+ "Vorschlag": "Podpowiedź",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Plik był chroniony hasłem. Bez wpisu w polu „Hasło” zostanie zapisany bez ochrony.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Tożsamość niepotwierdzona: certyfikat z podpisem własnym – proszę zapytać podpisującego.",
+ "Signatur gültig, Identität nicht bestätigt": "Podpis ważny, tożsamość niepotwierdzona",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Brak identyfikatora, numeru rejestrowego lub numeru VAT sprzedawcy",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Brak identyfikatora sprzedawcy, numeru rejestrowego lub numeru VAT (sam numer podatkowy nie wystarcza wg EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Czas podany tylko przez komputer podpisującego – bez znacznika czasu niepotwierdzony",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numer faktury {0} został już nadany {1} ({2}). Numery faktur muszą być unikalne – wybierz inny numer lub kliknij ponownie „Utwórz”, aby ponownie wystawić tę samą fakturę."
 }

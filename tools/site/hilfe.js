@@ -142,6 +142,10 @@ const T = s => (window.I18N ? I18N.t(s) : s);
     if (el.tagName === 'DETAILS') el.open = true;
     for (let d = el.parentElement.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;   // Treffer in „Genauer erklärt“: aufklappen
     el.scrollIntoView({ block: 'center' }); el.classList.add('hflash'); setTimeout(() => el.classList.remove('hflash'), 2500);
+    // Fokus an die Fundstelle (Lücke U47): Tastatur und Screenreader lesen dort weiter, statt am Seitenanfang zu landen
+    const tgt = el.tagName === 'DETAILS' ? el.querySelector('summary') || el : el;
+    if (!tgt.matches('a[href],button,summary,input,select,textarea,[tabindex]')) tgt.setAttribute('tabindex', '-1');
+    tgt.focus({ preventScroll: true });
     try { history.replaceState(null, '', '#' + el.id); } catch {}
   });
   chips.addEventListener('click', ev => { const b = ev.target.closest('button[data-q]'); if (!b) return; q.value = T(b.dataset.q); run(); q.focus(); });
@@ -151,10 +155,12 @@ const T = s => (window.I18N ? I18N.t(s) : s);
     if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; run(); }
     if (e.key === 'Enter') { e.preventDefault(); res.querySelector('a[data-go]')?.focus(); }
   });
-  // „/“ oder Strg+K springt ins Suchfeld
+  // „/“ oder Strg+K springt ins Suchfeld. „/“ allein ist ein Ein-Tasten-Kürzel: abschaltbar wie in PDFMy (Einstellungen →
+  // „Ein-Tasten-Kürzel“, WCAG 2.1.4, Lücke U48) – Spracheingabe und Screenreader lösen es sonst aus
+  const oneKeys = () => { try { return JSON.parse(localStorage.getItem('mpdf.settings') || '{}').oneKeys !== false; } catch { return true; } };
   addEventListener('keydown', e => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); q.focus(); q.select(); }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
+    if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && oneKeys()) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); q.focus(); q.select(); }
   });
   // Suchbegriff aus der Adresse (#suche=…), z. B. aus der Hilfe in PDFMy
   const fromHash = () => { const m = location.hash.match(/^#suche=(.*)$/); if (m) { q.value = decodeURIComponent(m[1]); run(); } };

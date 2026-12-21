@@ -2231,7 +2231,6 @@
  "USt-IdNr. des Empfängers": "A címzett közösségi adószáma",
  "USt-IdNr. des Leistungsempfängers: {0}.": "A szolgáltatás igénybevevőjének közösségi adószáma: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Hiányzik a közösségi adószám vagy az adószám (eladó)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Hiányzik az eladó közösségi adószáma (USt-IdNr.) vagy adószáma",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Kitölthető űrlap elkészült: {0} mező – töltse ki közvetlenül az oldalon, majd mentse.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "{0} mezős űrlap felismerve – töltse ki közvetlenül az oldalon, majd mentse (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Az oldal utolsó mezője.",
- "Vorschlag": "Javaslat"
+ "Vorschlag": "Javaslat",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "A fájl jelszóval volt védve. A „Jelszó” mező kitöltése nélkül védelem nélkül lesz mentve.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "A személyazonosság nincs megerősítve: önaláírt tanúsítvány – kérdezze meg az aláírót.",
+ "Signatur gültig, Identität nicht bestätigt": "Az aláírás érvényes, a személyazonosság nincs megerősítve",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Hiányzik az eladó azonosítója, cégjegyzékszáma vagy közösségi adószáma",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Hiányzik az eladó azonosítója, cégjegyzékszáma vagy közösségi adószáma (az adószám önmagában az EN 16931 szerint nem elég)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Az időpontot csak az aláíró számítógépe adta meg – időbélyeg nélkül nincs megerősítve",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "A(z) {0} számlaszámot már kiadták ekkor: {1} ({2}). A számlaszámoknak egyedinek kell lenniük – válasszon másik számot, vagy kattintson újra a „Létrehozás” gombra ugyanazon számla újbóli kiállításához."
 }

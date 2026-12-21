@@ -2231,7 +2231,6 @@
  "USt-IdNr. des Empfängers": "Codul de TVA al destinatarului",
  "USt-IdNr. des Leistungsempfängers: {0}.": "Codul de TVA al beneficiarului: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Lipsește codul TVA sau numărul fiscal (vânzător)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Lipsește codul de TVA (USt-IdNr.) sau codul fiscal al vânzătorului",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formular completabil creat: {0} câmpuri – completați direct pe pagină, apoi salvați.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formular cu {0} câmpuri recunoscut – completați direct pe pagină, apoi salvați (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Ultimul câmp de pe această pagină.",
- "Vorschlag": "Sugestie"
+ "Vorschlag": "Sugestie",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Fișierul era protejat cu parolă. Fără o valoare la „Parolă” va fi salvat neprotejat.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identitate neconfirmată: certificat autosemnat – verificați cu semnatarul.",
+ "Signatur gültig, Identität nicht bestätigt": "Semnătură validă, identitate neconfirmată",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Lipsește identificatorul, numărul de înregistrare sau codul de TVA al vânzătorului",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Lipsește identificatorul vânzătorului, numărul de înregistrare sau codul de TVA (doar codul fiscal nu este suficient conform EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora indicată doar de calculatorul semnatarului – neconfirmată fără marcă temporală",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numărul de factură {0} a fost deja atribuit la {1} ({2}). Numerele de factură trebuie să fie unice – alegeți alt număr sau apăsați din nou „Creare” pentru a reemite aceeași factură."
 }

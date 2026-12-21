@@ -1750,7 +1750,6 @@
  "USt {0} % auf {1}: {2}": "VAT {0} % fuq {1}: {2}",
  "USt-IdNr.": "Nru tal-VAT",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "In-numru tal-VAT jew in-numru tat-taxxa (bejjiegħ) nieqes",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "In-numru tal-VAT (USt-IdNr.) jew in-numru tat-taxxa tal-bejjiegħ nieqes",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Inħolqot formola li tista’ timtela: {0} oqsma – imla direttament fuq il-paġna, imbagħad issejvja.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formola b’{0} oqsma magħrufa – imla direttament fuq il-paġna, imbagħad issejvja (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "L-aħħar qasam f’din il-paġna.",
- "Vorschlag": "Suġġeriment"
+ "Vorschlag": "Suġġeriment",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Il-fajl kien protett b’password. Mingħajr dħul taħt “Password” se jiġi ssejvjat mingħajr protezzjoni.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identità mhux ikkonfermata: ċertifikat iffirmat minnu nnifsu – iċċekkja mal-firmatarju.",
+ "Signatur gültig, Identität nicht bestätigt": "Firma valida, identità mhux ikkonfermata",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Nieqes l-identifikatur, in-numru tar-reġistrazzjoni jew in-numru tal-VAT tal-bejjiegħ",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Nieqes l-identifikatur tal-bejjiegħ, in-numru tar-reġistrazzjoni jew in-numru tal-VAT (in-numru tat-taxxa waħdu mhux biżżejjed skont EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Il-ħin indikat biss mill-kompjuter tal-firmatarju – mhux ikkonfermat mingħajr timbru tal-ħin",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "In-numru tal-fattura {0} diġà ntuża fl-{1} ({2}). In-numri tal-fatturi għandhom ikunu uniċi – agħżel numru ieħor jew erġa’ kklikkja “Oħloq” biex toħroġ l-istess fattura mill-ġdid."
 }

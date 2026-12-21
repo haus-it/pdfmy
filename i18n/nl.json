@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "Btw {0} % over {1}: {2}",
  "USt-IdNr.": "Btw-id",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Btw-id of belastingnummer (verkoper) ontbreekt",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Btw-id of belastingnummer van de verkoper ontbreekt",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Invulbaar formulier gemaakt: {0} velden – direct op de pagina invullen, dan opslaan.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulier met {0} velden herkend – direct op de pagina invullen, dan opslaan (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Laatste veld op deze pagina.",
- "Vorschlag": "Suggestie"
+ "Vorschlag": "Suggestie",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Het bestand was met een wachtwoord beveiligd. Zonder invoer bij ‘Wachtwoord’ wordt het onbeveiligd opgeslagen.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identiteit niet bevestigd: zelfondertekend certificaat – vraag het na bij de ondertekenaar.",
+ "Signatur gültig, Identität nicht bestätigt": "Handtekening geldig, identiteit niet bevestigd",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Verkopers-ID, registratienummer of btw-nummer van de verkoper ontbreekt",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Verkopers-ID, registratienummer of btw-nummer ontbreekt (het fiscale nummer alleen volstaat niet volgens EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tijdstip alleen door de computer van de ondertekenaar opgegeven – zonder tijdstempel niet bevestigd",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Factuurnummer {0} is al op {1} gebruikt ({2}). Factuurnummers moeten uniek zijn – kies een ander nummer of klik nogmaals op ‘Maken’ om dezelfde factuur opnieuw uit te geven."
 }

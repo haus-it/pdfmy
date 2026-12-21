@@ -99,7 +99,7 @@ Status: ✅ geschlossen (Version) · ⏳ offen · ◐ teilweise. Reihenfolge der
 
 | Nr. | Lücke | Status |
 |---|---|---|
-| E1 | Seitenaktionen rückgängig (Löschen, Drehen, Verschieben …) | ◐ Löschen, Verschieben, Duplizieren, Einfügen, Umsortieren (v388); Drehen noch nicht |
+| E1 | Seitenaktionen rückgängig (Löschen, Drehen, Verschieben …) | ✅ v388/v402 (Drehen in v402) |
 | E2 | (= K3) Entzerren löscht Anmerkungen und OCR | ✅ v388 |
 | E3 | „Auf alle Seiten“ zuschneiden: ein Rückgängig-Schritt | ✅ v388 |
 | E4 | Gedrehte Seite mit Anmerkung wird beim Speichern zum Bild | ⏳ |
@@ -113,7 +113,7 @@ Status: ✅ geschlossen (Version) · ⏳ offen · ◐ teilweise. Reihenfolge der
 | E12 | Stempel mit eigenem Text, Name und Uhrzeit | ✅ v388 |
 | E13 | Wasserzeichen als Bild, Lage und Deckkraft (mit S23) | ◐ Lage, Deckkraft, Farbe, Platzhalter (v388); Bild als Wasserzeichen offen |
 | E14 | Seitenzahlen: Startwert, ab Seite 2, „Seite x von y“, Position | ✅ v388 |
-| E15 | Formulare direkt auf der Seite ausfüllen | ⏳ |
+| E15 | Formulare direkt auf der Seite ausfüllen | ✅ v408 |
 | E16 | Feldbeschriftung aus der Kurzinfo (TU) statt technischem Namen | ✅ v388 |
 | E17 | Formular zurücksetzen | ✅ v388 |
 | E18 | Vorhandene Formularfelder bearbeiten | ⏳ |
@@ -184,12 +184,12 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | B32 | Englische Bank-Exporte (N26, Revolut, Wise, PayPal) | ✅ v402 |
 | B33 | CAMT-Sammelbuchungen in Einzelbuchungen aufteilen | ⏳ |
 | B34 | Sammelbestätigung: Anlage bricht nach ~40 Zuwendungen ab | ⏳ |
-| B35 | E-Rechnung: BR-CO-26 falsch bewertet | ⏳ |
-| B36 | E-Rechnung erstellen: Steuersätze AT/CH in der Auswahl | ⏳ |
-| B37 | ZUGFeRD-PDF: Einzelpreis auf 2 Stellen gerundet | ⏳ |
-| B38 | Doppelte Rechnungsnummern, Nummernfolge bei eigenem Format | ⏳ |
+| B35 | E-Rechnung: BR-CO-26 falsch bewertet | ✅ v409 |
+| B36 | E-Rechnung erstellen: Steuersätze AT/CH in der Auswahl | ✅ v409 |
+| B37 | ZUGFeRD-PDF: Einzelpreis auf 2 Stellen gerundet | ✅ v409 |
+| B38 | Doppelte Rechnungsnummern, Nummernfolge bei eigenem Format | ✅ v409 |
 | B39 | ZUGFeRD 1.0 erkennen | ⏳ |
-| B40 | E-Rechnungs-XML: &#x…; und ISO-8859-1 | ⏳ |
+| B40 | E-Rechnungs-XML: &#x…; und ISO-8859-1 | ✅ v409 |
 | B41 | Vereinslisten auch als .ods/.xls | ⏳ |
 | B42 | Vereinsbriefe je Mitglied als PDF und E-Mail-Entwurf | ⏳ |
 | B43 | Zuwendungsbestätigung für Sachzuwendungen | ⏳ |
@@ -199,7 +199,7 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | B47 | XLSX mit Datumssystem 1904 (Mac) | ✅ v402 |
 | B48 | Kalenderdateien nach Bytes falten (RFC 5545) | ✅ v402 |
 | B49 | Vereinsbriefe: 4-stellige PLZ in der Ortszeile | ✅ v402 |
-| B50 | SEPA: einmalige Lastschrift (OOFF) | ⏳ |
+| B50 | SEPA: einmalige Lastschrift (OOFF) | ✅ v409 |
 
 ## S – Signatur, Sicherheit, Datenschutz (zweite Runde)
 
@@ -211,12 +211,12 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | S29 | Prüfung: Schlüsselverwendung des Unterzeichners | ⏳ |
 | S30 | Prüfung: SignerInfo mit SubjectKeyIdentifier | ⏳ |
 | S31 | Prüfung: signing-certificate-v2 abgleichen | ⏳ |
-| S32 | Selbst erstelltes Zertifikat zeigt grün statt „Identität nicht bestätigt“ | ⏳ |
+| S32 | Selbst erstelltes Zertifikat zeigt grün statt „Identität nicht bestätigt“ | ✅ v409 |
 | S33 | Ungültiger Zeitstempel lässt die Leiste grün | ✅ v402 |
-| S34 | Zeit ohne Zeitstempel als unbestätigt kennzeichnen | ⏳ |
+| S34 | Zeit ohne Zeitstempel als unbestätigt kennzeichnen | ✅ v409 |
 | S35 | Mitunterzeichnen trotz Zertifizierung (DocMDP P=1) | ✅ v402 |
 | S36 | LTV: OCSP-Antwort „gesperrt“ wird eingebettet | ⏳ |
-| S37 | Mit Kennwort geöffnete PDF wird unverschlüsselt gespeichert | ⏳ |
+| S37 | Mit Kennwort geöffnete PDF wird unverschlüsselt gespeichert | ✅ v409 |
 | S38 | Versteckte Daten entfernen + PDF/A: Autor bleibt in XMP | ✅ v402 |
 | S39 | Versteckte Daten entfernen löscht Fälschungsschutz-Vermerk | ✅ v402 |
 | S40 | Urkunden: Bilder/Stempel/Formen ohne Fälschungsvermerk | ⏳ |
@@ -252,10 +252,10 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | K40 | Visitenkarte: Telefonnummern international (+49, ohne (0)) | ✅ v402 |
 | K41 | Visitenkarten: mehrere als Sammel-vCard und Outlook/Google-CSV | ⏳ |
 | K42 | Visitenkarte: vCard/MeCard aus QR-Code | ⏳ |
-| K43 | E-Mail-Import: Kopfzeilen in rohem UTF-8 | ⏳ |
-| K44 | E-Mail-Import: Datum (.msg), An/Cc | ⏳ |
-| K45 | E-Mail als Seite: Abbruch nach 600 Zeilen | ⏳ |
-| K46 | E-Mail-Anhänge (pptx, rtf, txt, eml, zip) still verworfen | ⏳ |
+| K43 | E-Mail-Import: Kopfzeilen in rohem UTF-8 | ✅ v409 |
+| K44 | E-Mail-Import: Datum (.msg), An/Cc | ✅ v409 |
+| K45 | E-Mail als Seite: Abbruch nach 600 Zeilen | ✅ v409 |
+| K46 | E-Mail-Anhänge (pptx, rtf, txt, eml, zip) still verworfen | ✅ v409 |
 | K47 | Automatisch drehen auch bei gescannten PDFs | ⏳ |
 | K48 | Excel-Import: Uhrzeiten, 1904, Zeitzone | ✅ v402 |
 | K49 | PDF→TIFF: mehrseitig und komprimiert | ⏳ |
@@ -273,10 +273,10 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | U31 | Outlook-Aufgabenbereich: Knöpfe ohne Dateinamen für Screenreader | ⏳ |
 | U32 | pdfmy Scan: Outlook-Anhang über Pfad statt Kennwort-Weg (Meldung 2026-0027) | ⏳ |
 | U33 | pdfmy Scan: Notweg /attachment nur für PDF und Bilder | ⏳ |
-| U34 | Nicht lesbare übergebene Datei: Ursache nur in der Statuszeile | ⏳ |
+| U34 | Nicht lesbare übergebene Datei: Ursache nur in der Statuszeile | ✅ v409 |
 | U35 | Chrome „Local Network Access“: falsche Meldung „pdfmy Scan läuft nicht“ | ⏳ |
 | U36 | pdfmy Scan: Bilder/Office öffnen im Browser-Tab statt im App-Fenster | ⏳ |
-| U37 | Manifest: file_handlers/share_target ohne .ppt, .epub, .txt u. a. | ⏳ |
+| U37 | Manifest: file_handlers/share_target ohne .ppt, .epub, .txt u. a. | ✅ v409 |
 | U38 | Rechtsklick „In PDFMy öffnen“ ohne .doc/.xls/.ppt/.epub | ⏳ |
 | U39 | pdfmy Scan nur Deutsch bzw. 10 Sprachen | ⏳ |
 | U40 | Browser-Erweiterung nur in 29 Sprachen | ⏳ |
@@ -284,9 +284,9 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 | U42 | Rechts-nach-links: Ausrichtung vieler Teile | ⏳ |
 | U43 | Seitenleiste wird bei jeder OCR-Änderung neu gebaut, Fokus springt | ⏳ |
 | U44 | Mini-Knöpfe ✂ und × ohne zugänglichen Namen | ✅ v402 |
-| U45 | Hinweise verschwinden auch bei Maus/Fokus darauf (WCAG 2.2.1) | ⏳ |
-| U46 | Auswahl „Unterschrift“: aria-expanded, schließt nicht beim Wegtabben | ⏳ |
-| U47 | Hilfe-Suche: Fokus geht nach Treffer verloren | ⏳ |
-| U48 | Hilfe: Ein-Tasten-Kürzel „/“ nicht abschaltbar (WCAG 2.1.4) | ⏳ |
+| U45 | Hinweise verschwinden auch bei Maus/Fokus darauf (WCAG 2.2.1) | ✅ v409 |
+| U46 | Auswahl „Unterschrift“: aria-expanded, schließt nicht beim Wegtabben | ✅ v409 |
+| U47 | Hilfe-Suche: Fokus geht nach Treffer verloren | ✅ v409 |
+| U48 | Hilfe: Ein-Tasten-Kürzel „/“ nicht abschaltbar (WCAG 2.1.4) | ✅ v409 |
 | U49 | „Was ist neu“ zeigt noch v388 | ✅ v402 |
 | U50 | Knopf „Fehler melden“ verspricht noch E-Mail | ✅ v402 |

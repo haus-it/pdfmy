@@ -4104,7 +4104,6 @@
  "USt {0} % auf {1}: {2}": "ضريبة القيمة المضافة {0} % على {1}: {2}",
  "USt-IdNr.": "رقم التعريف الضريبي (USt-IdNr.)",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "رقم التعريف الضريبي (USt-IdNr.) أو الرقم الضريبي (للبائع) ناقص",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "رقم التعريف الضريبي (USt-IdNr.) أو الرقم الضريبي للبائع ناقص",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk مفقود",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5454,5 +5453,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "تم إنشاء نموذج قابل للتعبئة: {0} حقول – املأه مباشرة على الصفحة، ثم احفظ.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "تم التعرف على نموذج فيه {0} حقول – املأه مباشرة على الصفحة، ثم احفظ (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "آخر حقل في هذه الصفحة.",
- "Vorschlag": "اقتراح"
+ "Vorschlag": "اقتراح",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "كان الملف محميًا بكلمة مرور. بدون إدخال في «كلمة المرور» سيُحفظ دون حماية.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "الهوية غير مؤكدة: شهادة موقّعة ذاتيًا – يرجى التحقق مع الموقّع.",
+ "Signatur gültig, Identität nicht bestätigt": "التوقيع صالح، الهوية غير مؤكدة",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "معرّف البائع أو رقم التسجيل أو رقم ضريبة القيمة المضافة مفقود",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "معرّف البائع أو رقم التسجيل أو رقم ضريبة القيمة المضافة مفقود (الرقم الضريبي وحده لا يكفي وفق EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "الوقت مذكور من حاسوب الموقّع فقط – غير مؤكد دون ختم زمني",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "رقم الفاتورة {0} مستخدم بالفعل في {1} ({2}). يجب أن تكون أرقام الفواتير فريدة – اختر رقمًا آخر أو انقر «إنشاء» مرة أخرى لإعادة إصدار الفاتورة نفسها."
 }

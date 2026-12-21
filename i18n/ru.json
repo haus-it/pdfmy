@@ -2231,7 +2231,6 @@
  "USt-IdNr. des Empfängers": "НДС-номер получателя",
  "USt-IdNr. des Leistungsempfängers: {0}.": "НДС-номер получателя услуги: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Отсутствует ИНН плательщика НДС или налоговый номер (продавца)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Нет номера плательщика НДС (USt-IdNr.) или налогового номера продавца",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Заполняемая форма создана: полей – {0}. Заполните прямо на странице, затем сохраните.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Распознана форма с полями: {0} – заполните прямо на странице, затем сохраните (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Последнее поле на этой странице.",
- "Vorschlag": "Подсказка"
+ "Vorschlag": "Подсказка",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Файл был защищён паролем. Без ввода в поле «Пароль» он будет сохранён без защиты.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Личность не подтверждена: самоподписанный сертификат – уточните у подписавшего.",
+ "Signatur gültig, Identität nicht bestätigt": "Подпись действительна, личность не подтверждена",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Отсутствует идентификатор, регистрационный номер или номер плательщика НДС продавца",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Отсутствует идентификатор продавца, регистрационный номер или номер плательщика НДС (одного налогового номера по EN 16931 недостаточно)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Время указано только компьютером подписавшего – без метки времени не подтверждено",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Номер счёта {0} уже был присвоен {1} ({2}). Номера счетов должны быть уникальными – выберите другой номер или снова нажмите «Создать», чтобы повторно выставить тот же счёт."
 }

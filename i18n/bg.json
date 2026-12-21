@@ -2231,7 +2231,6 @@
  "USt-IdNr. des Empfängers": "ДДС номер на получателя",
  "USt-IdNr. des Leistungsempfängers: {0}.": "ДДС номер на получателя на услугата: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Липсва ДДС номер или данъчен номер (продавач)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Липсва ДДС номер (USt-IdNr.) или данъчен номер на продавача",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Създаден е попълваем формуляр: {0} полета – попълнете направо на страницата, след това запазете.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Разпознат е формуляр с {0} полета – попълнете направо на страницата, след това запазете (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Последно поле на тази страница.",
- "Vorschlag": "Предложение"
+ "Vorschlag": "Предложение",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Файлът беше защитен с парола. Без въвеждане в „Парола“ ще бъде запазен незащитен.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Самоличността не е потвърдена: самоподписан сертификат – попитайте подписалия.",
+ "Signatur gültig, Identität nicht bestätigt": "Подписът е валиден, самоличността не е потвърдена",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Липсва идентификатор, регистрационен номер или ДДС номер на продавача",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Липсва идентификатор на продавача, регистрационен номер или ДДС номер (само данъчният номер не е достатъчен по EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Часът е посочен само от компютъра на подписалия – без времеви печат не е потвърден",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Номерът на фактура {0} вече е използван на {1} ({2}). Номерата на фактурите трябва да са уникални – изберете друг номер или натиснете отново „Създаване“, за да издадете същата фактура повторно."
 }

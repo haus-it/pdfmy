@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "Hejmara nasnameya bacê ya wergir (USt-IdNr.)",
  "USt-IdNr. des Leistungsempfängers: {0}.": "Hejmara nasnameya bacê ya wergirê xizmetê (USt-IdNr.): {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "USt-IdNr. an hejmara bacê (firoşkar) kêm e",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "USt-IdNr. an hejmara bacê ya firoşkar kêm e",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk kêm e",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Forma dagirtbar hate çêkirin: {0} qad – rasterast li ser rûpelê dagire, paşê tomar bike.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Form bi {0} qadan hate naskirin – rasterast li ser rûpelê dagire, paşê tomar bike (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Qada dawî ya vê rûpelê.",
- "Vorschlag": "Pêşniyar"
+ "Vorschlag": "Pêşniyar",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Pel bi şîfreyê hatibû parastin. Bê nivîsandina li “Şîfre” wê bê parastin bê tomarkirin.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Nasname nehatiye piştrastkirin: sertîfîkaya xwe-îmzekirî – ji kerema xwe ji îmzekar bipirse.",
+ "Signatur gültig, Identität nicht bestätigt": "Îmze derbasdar e, nasname nehatiye piştrastkirin",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Nasnameya firoşkar, hejmara qeydê an hejmara KDV tune ye",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Nasnameya firoşkar, hejmara qeydê an hejmara KDV tune ye (li gorî EN 16931 tenê hejmara bacê têr nake)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Dem tenê ji aliyê komputera îmzekar ve hatiye dayîn – bê mohra demê nehatiye piştrastkirin",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Hejmara fatûreyê {0} berê di {1} de hatiye dayîn ({2}). Divê hejmarên fatûreyan yekane bin – hejmareke din hilbijêre an jî dîsa li “Çêke” bitikîne da ku heman fatûreyê dîsa derxî."
 }

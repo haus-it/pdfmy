@@ -217,7 +217,15 @@
     return { xml, totals: t, errors };
   }
   // Fortlaufende Rechnungsnummer: RE-2026-0001 …
-  const nextNumber = (last, year) => { const m = String(last || '').match(/(\d{4})-(\d+)$/); const n = m && +m[1] === year ? +m[2] + 1 : 1; return `RE-${year}-${String(n).padStart(4, '0')}`; };
+  /* Nächste Rechnungsnummer im Format der letzten (Lücke B38): „RE-2026-0042“ → „RE-2026-0043“, „R/2026/17“ → „R/2026/18“, „A-0099“ → „A-0100“.
+     Steht ein Jahr vor der laufenden Nummer und ist ein neues Jahr angebrochen: Jahr tauschen, wieder bei 1 beginnen. */
+  const nextNumber = (last, year) => {
+    const s = String(last || '').trim(), t = s.match(/^(.*?)(\d+)$/);
+    if (!t || !t[1] && t[2].length === 4) return `RE-${year}-${'1'.padStart(4, '0')}`;
+    const y = t[1].match(/(?:19|20)\d{2}(?!.*(?:19|20)\d{2})/);
+    if (y && +y[0] !== year) return t[1].slice(0, y.index) + year + t[1].slice(y.index + 4) + '1'.padStart(t[2].length, '0');
+    return t[1] + String(BigInt(t[2]) + 1n).padStart(t[2].length, '0');
+  };
   const api = { build, totals, check, nextNumber, KU_REASON, REASONS, RATES, CATS, reasonFor, skontoLines };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.EInvoiceOut = api;
 })(typeof self !== 'undefined' ? self : globalThis);

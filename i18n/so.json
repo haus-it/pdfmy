@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "Lambarka VAT (USt-IdNr.) ee qaataha",
  "USt-IdNr. des Leistungsempfängers: {0}.": "Lambarka VAT (USt-IdNr.) ee qaataha adeegga: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Lambarka VAT (USt-IdNr.) ama lambarka canshuurta (iibiyaha) ayaa maqan",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Lambarka VAT (USt-IdNr.) ama lambarka canshuurta ee iibiyaha ayaa maqan",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk ayaa maqan",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Foom la buuxin karo ayaa la sameeyay: {0} goob – si toos ah bogga ugu buuxi, kadibna kaydi.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Foom leh {0} goob ayaa la aqoonsaday – si toos ah bogga ugu buuxi, kadibna kaydi (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Goobta ugu dambeysa ee boggan.",
- "Vorschlag": "Talo"
+ "Vorschlag": "Talo",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Faylka waxaa lagu ilaalinayay erey sir ah. Haddii aan wax la gelin “Erayga sirta” waxaa loo kaydin doonaa iyada oo aan la ilaalin.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Aqoonsiga lama xaqiijin: shahaado is-saxiixday – fadlan la xaqiiji saxiixaha.",
+ "Signatur gültig, Identität nicht bestätigt": "Saxiixu waa ansax, aqoonsiga lama xaqiijin",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Aqoonsiga iibiyaha, lambarka diiwaangelinta ama lambarka VAT-ka ayaa maqan",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Aqoonsiga iibiyaha, lambarka diiwaangelinta ama lambarka VAT-ka ayaa maqan (lambarka canshuurta oo keliya kuma filna sida EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Waqtiga waxaa sheegay kombiyuutarka saxiixaha oo keliya – lama xaqiijin shaabad waqti la'aan",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Lambarka qaansheegga {0} waxaa horay loo isticmaalay {1} ({2}). Lambarrada qaansheegyadu waa inay kala gaar ahaadaan – dooro lambar kale ama mar kale guji “Samee” si aad isla qaansheegga mar kale u soo saarto."
 }

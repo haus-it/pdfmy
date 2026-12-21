@@ -2,6 +2,18 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-21
+
+### 20 Lücken geschlossen – app-v409 (GF 21.12.2026)
+- **E-Mails öffnen (.eml, .msg):** Anhänge als Präsentation, RTF, Text, Webseite, XPS, weitergeleitete E-Mail und ZIP werden jetzt übernommen statt verworfen (K46). Umlaute in Betreff und Absender ohne Kodierung werden richtig gelesen (K43). Die E-Mail als Seite zeigt auch Empfänger, Kopie und bei Outlook-.msg das Datum (K44) und bricht nicht mehr nach 600 Zeilen ab (K45). Behoben: Bei Base64-kodierten Anhängen und Betreffzeilen fehlten am Ende 1–2 Bytes – Umlaute in Textanhängen wurden verstümmelt, Betreffzeilen verloren ihre letzten Zeichen.
+- **Signaturprüfung:** Ein selbst ausgestelltes Zertifikat zeigt gelb „Identität nicht bestätigt“ statt grün (S32). Ohne Zeitstempel ist die Uhrzeit als nur vom Rechner des Unterzeichners angegeben gekennzeichnet (S34).
+- **Mit Passwort geöffnete PDF:** Der Speichern-Dialog weist darauf hin, wenn sie ohne Passwort ungeschützt gespeichert würde (S37).
+- **E-Rechnung:** BR-CO-26 nach EN 16931 – Verkäuferkennung, Registernummer oder USt-IdNr.; die Steuernummer allein genügt nicht (B35). Beim Erstellen bietet PDFMy je nach Land die passenden Steuersätze an: Österreich 20/13/10 %, Schweiz 8,1/3,8/2,6 % (B36). Die nächste Rechnungsnummer folgt dem eigenen Format (z. B. „R/2026/17“ → „R/2026/18“, neues Jahr beginnt wieder bei 1), und eine schon vergebene Nummer wird vor dem Erstellen gemeldet (B38).
+- **Vereine – SEPA-Lastschrift:** Steht in der Spalte „Lastschriftart“ „einmalig“ (oder „OOFF“), entsteht eine einmalige Lastschrift, etwa für Aufnahmegebühr oder Veranstaltung (B50). Einzelpreise mit bis zu 4 Nachkommastellen auch in der sichtbaren Rechnung (B37). XML mit eigenem Zeichensatz (ISO-8859-1) und hexadezimalen Zeichenverweisen wird richtig gelesen (B40).
+- **Öffnen:** Lässt sich eine einzelne Datei nicht lesen, erscheinen Ursache und Ausweg als Hinweis statt nur in der Statuszeile (U34). Die installierte App bietet sich für weitere Dateitypen an (PowerPoint 97–2003, EPUB, Text, Webarchiv, Photoshop, WebP; U37).
+- **Barrierefreiheit:** Hinweise bleiben stehen, solange Maus oder Tastaturfokus darauf liegen (WCAG 2.2.1, U45). Das Auswahlmenü „Unterschrift“ meldet seinen Zustand (aria-expanded) und schließt beim Wegtabben (U46). In der Hilfe-Suche landet der Fokus auf dem Treffer (U47); das Kürzel „/“ reagiert nicht mit Strg/Alt, nicht in Eingabefeldern und lässt sich mit den Ein-Tasten-Kürzeln abschalten (WCAG 2.1.4, U48).
+- Übersetzungen und Hilfe in 47 Sprachen.
+
 ## 2026-12-20
 
 ### Formulare direkt auf der Seite ausfüllen – app-v408 (GF 20.12.2026)

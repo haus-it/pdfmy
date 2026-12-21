@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "CBL {0} % ar {1}: {2}",
  "USt-IdNr.": "Uimh. CBL",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Uimh. CBL nó uimhir chánach (díoltóir) ar iarraidh",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Uimhir CBL (USt-IdNr.) nó uimhir chánach an díoltóra ar iarraidh",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Foirm inlíonta cruthaithe: {0} réimse – líon isteach go díreach ar an leathanach, ansin sábháil.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Foirm le {0} réimse aitheanta – líon isteach go díreach ar an leathanach, ansin sábháil (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "An réimse deireanach ar an leathanach seo.",
- "Vorschlag": "Moladh"
+ "Vorschlag": "Moladh",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Bhí an comhad cosanta le pasfhocal. Gan iontráil faoi “Pasfhocal” sábhálfar gan chosaint é.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Céannacht gan dearbhú: teastas féinsínithe – fiafraigh den síniú.",
+ "Signatur gültig, Identität nicht bestätigt": "Síniú bailí, céannacht gan dearbhú",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Tá aitheantóir, uimhir chláraithe nó uimhir CBL an díoltóra ar iarraidh",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Tá aitheantóir an díoltóra, uimhir chláraithe nó uimhir CBL ar iarraidh (ní leor an uimhir chánach amháin de réir EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Am a thug ríomhaire an tsínitheora amháin – gan stampa ama níl sé dearbhaithe",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Úsáideadh uimhir sonraisc {0} cheana ar {1} ({2}). Caithfidh uimhreacha sonraisc a bheith uathúil – roghnaigh uimhir eile, nó cliceáil “Cruthaigh” arís chun an sonrasc céanna a atheisiúint."
 }

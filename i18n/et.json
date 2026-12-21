@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "KM {0} % summalt {1}: {2}",
  "USt-IdNr.": "KMKR nr",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Müüja KMKR nr või maksunumber puudub",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Müüja käibemaksukohustuslasena registreerimise number (USt-IdNr.) või maksunumber puudub",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Täidetav vorm loodud: {0} välja – täitke otse lehel, seejärel salvestage.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Tuvastati {0} väljaga vorm – täitke otse lehel, seejärel salvestage (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Selle lehe viimane väli.",
- "Vorschlag": "Soovitus"
+ "Vorschlag": "Soovitus",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Fail oli parooliga kaitstud. Ilma sisestuseta väljal „Parool“ salvestatakse see kaitseta.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Isik kinnitamata: iseallkirjastatud sertifikaat – küsige allkirjastajalt.",
+ "Signatur gültig, Identität nicht bestätigt": "Allkiri kehtiv, isik kinnitamata",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Müüja tunnus, registrikood või KMKR-number puudub",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Müüja tunnus, registrikood või KMKR-number puudub (ainult maksunumbrist EN 16931 järgi ei piisa)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Aja märkis ainult allkirjastaja arvuti – ilma ajatemplita kinnitamata",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Arve number {0} on juba kasutatud {1} ({2}). Arvenumbrid peavad olema ainulaadsed – valige teine number või klõpsake uuesti „Loo“, et sama arve uuesti väljastada."
 }

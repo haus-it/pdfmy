@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "ALV {0} % summasta {1}: {2}",
  "USt-IdNr.": "ALV-tunniste",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "ALV-tunniste tai veronumero (myyjä) puuttuu",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Myyjän ALV-tunniste (USt-IdNr.) tai verotunniste puuttuu",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Täytettävä lomake luotu: {0} kenttää – täytä suoraan sivulla ja tallenna sitten.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Lomake, jossa {0} kenttää, tunnistettu – täytä suoraan sivulla ja tallenna sitten (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Tämän sivun viimeinen kenttä.",
- "Vorschlag": "Ehdotus"
+ "Vorschlag": "Ehdotus",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Tiedosto oli suojattu salasanalla. Ilman merkintää kohdassa ”Salasana” se tallennetaan suojaamattomana.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Henkilöllisyyttä ei vahvistettu: itse allekirjoitettu varmenne – tarkista allekirjoittajalta.",
+ "Signatur gültig, Identität nicht bestätigt": "Allekirjoitus kelvollinen, henkilöllisyyttä ei vahvistettu",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Myyjän tunniste, rekisterinumero tai ALV-tunniste puuttuu",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Myyjän tunniste, rekisterinumero tai ALV-tunniste puuttuu (pelkkä verotunniste ei riitä EN 16931:n mukaan)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ajan ilmoitti vain allekirjoittajan tietokone – ei vahvistettu ilman aikaleimaa",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Laskunumero {0} on jo käytetty {1} ({2}). Laskunumeroiden on oltava yksilöllisiä – valitse toinen numero tai napsauta ”Luo” uudelleen, jos haluat laatia saman laskun uudelleen."
 }

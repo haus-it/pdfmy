@@ -4731,13 +4731,17 @@ window.routeForLetter = () => {
 /* ---------- E-Rechnung schreiben (ZUGFeRD-PDF / XRechnung nach EN 16931) – lokal erzeugt ---------- */
 const EI_S = ['name', 'street', 'zip', 'city', 'vatId', 'taxNo', 'iban', 'bic', 'contact', 'phone', 'email'], EI_B = ['name', 'street', 'zip', 'city', 'email'];
 const eur = n => I18N.fmtMoney(n);   // nur Anzeige im Formular; die Rechnung selbst formatiert deutsch (money)
+// Steuersätze je Land des Verkäufers (Lücke B36): Deutschland 19/7, Österreich 20/13/10, Schweiz 8,1/3,8/2,6 (seit 2024)
+const EI_VAT = { DE: [19, 7], AT: [20, 13, 10], CH: [8.1, 3.8, 2.6] };
+const einvVatOpts = (c, sel) => { const r = [...(EI_VAT[c] || EI_VAT.DE), 0], v = sel !== '' && sel != null && r.includes(+sel) ? +sel : r[0];
+  return r.map(x => `<option value="${x}" ${x === v ? 'selected' : ''}>${x ? String(x).replace('.', ',') + ' %' : '0 % (Kleinunternehmer)'}</option>`).join(''); };
 function einvLine(l = {}) {
   const tr = document.createElement('tr');
   tr.innerHTML = `<td><input data-k="name" aria-label="Bezeichnung" value="${esc(l.name || '')}" placeholder="z. B. Beratung"></td>
     <td><input data-k="qty" aria-label="Menge" type="number" min="0" step="any" value="${l.qty ?? 1}" style="width:80px"></td>
     <td><select data-k="unit" aria-label="Einheit">${['Stück', 'Std', 'Tag', 'Monat', 'Pauschale', 'kg', 'm', 'km', 'l'].map(u => `<option ${u === (l.unit || 'Stück') ? 'selected' : ''}>${u}</option>`).join('')}</select></td>
     <td><input data-k="price" aria-label="Einzelpreis netto in Euro" type="number" step="any" min="0" value="${l.price ?? ''}" placeholder="0,00" style="width:120px"></td>
-    <td><select data-k="vat" aria-label="Umsatzsteuer"><option value="19">19 %</option><option value="7" ${l.vat == 7 ? 'selected' : ''}>7 %</option><option value="0" ${l.vat == 0 ? 'selected' : ''}>0 % (Kleinunternehmer)</option></select></td>
+    <td><select data-k="vat" aria-label="Umsatzsteuer">${einvVatOpts($('#ei-s-country')?.value, l.vat)}</select></td>
     <td class="num" data-sum></td><td><button type="button" class="linkbtn" data-del aria-label="Position entfernen" title="Position entfernen">✕</button></td>`;
   $('#ei-lines').append(tr);
 }
@@ -4789,6 +4793,8 @@ $('#tileEinv').onclick = openEinv; $('#btnEinv').onclick = openEinv;
 // Gutschrift/Rechnungskorrektur: Bezug auf die ursprüngliche Rechnung (app-v388)
 function einvKindSync() { const k = $('#ei-kind').value; $('#ei-refRow').hidden = $('#ei-refDRow').hidden = !k; }
 $('#ei-kind').addEventListener('change', einvKindSync);
+// Land gewechselt: Steuersätze der Positionen anpassen (gleicher Satz bleibt, sonst Regelsatz des Landes)
+$('#ei-s-country').addEventListener('change', () => { for (const sel of $('#ei-lines').querySelectorAll('[data-k=vat]')) sel.innerHTML = einvVatOpts($('#ei-s-country').value, sel.value); einvRender(); });
 // Gewählten früheren Empfänger mit Anschrift übernehmen
 $('#ei-b-name').addEventListener('change', () => {
   const b = LS.get('einvBuyers', []).find(x => x.name === $('#ei-b-name').value.trim()); if (!b) return;
@@ -4812,6 +4818,14 @@ $('#einvForm').onsubmit = async e => {
   const inv = einvRead(), xr = document.querySelector('input[name=ei-fmt]:checked').value === 'xrechnung';
   const r = EInvoiceOut.build(inv, { xrechnung: xr });
   if (r.errors.length) { $('#ei-err').innerHTML = r.errors.map(x => `<li>${esc(x)}</li>`).join(''); return; }
+  // Doppelte Rechnungsnummer (Lücke B38): einmal warnen; ein zweites „Erstellen“ gibt dieselbe Rechnung bewusst neu aus
+  const dup = LS.get('einvList', []).find(x => x.number === inv.number);
+  if (dup && $('#ei-err').dataset.dup !== inv.number) {
+    $('#ei-err').dataset.dup = inv.number;
+    $('#ei-err').innerHTML = `<li>${esc(I18N.t(`Die Rechnungsnummer ${inv.number} wurde bereits am ${dup.date ? I18N.fmtDate(dup.date) : '–'} vergeben (${dup.buyer || '–'}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.`))}</li>`;
+    return;
+  }
+  delete $('#ei-err').dataset.dup;
   LS.set('einvSeller', inv.seller); LS.set('einvLast', inv.number);
   // Kundenliste und Ausgangsrechnungen fortschreiben (nur auf diesem Gerät; je höchstens 200 bzw. 2000 Einträge)
   if (inv.buyer.name) LS.set('einvBuyers', [{ ...inv.buyer, ref: inv.buyerRef }, ...LS.get('einvBuyers', []).filter(b => b.name !== inv.buyer.name)].slice(0, 200));
@@ -4859,7 +4873,8 @@ async function buildInvoicePdf(inv, t, xmlBytes) {
     if (y + nameLines.length * 12 > H - mm(45)) { newPage(); y = mm(30); head(); }
     txt(String(l.n), cols.pos, y, 9.5); nameLines.forEach((nl, i) => txt(nl, cols.name, y + i * 12, 9.5));
     txt(String(l.qty).replace('.', ','), cols.qty, y, 9.5, false, dark, true); txt(l.unit || 'Stück', cols.unit, y, 9.5);
-    txt(money(l.price), cols.price, y, 9.5, false, dark, true); txt(l.vat + ' %', cols.vat, y, 9.5, false, dark, true); txt(money(l.net), cols.sum, y, 9.5, false, dark, true);
+    // Einzelpreis wie in der XML mit bis zu 4 Nachkommastellen (z. B. 0,0125 €) – sonst weicht die sichtbare Rechnung ab (Lücke B37)
+    txt(l.price.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 }), cols.price, y, 9.5, false, dark, true); txt(l.vat + ' %', cols.vat, y, 9.5, false, dark, true); txt(money(l.net), cols.sum, y, 9.5, false, dark, true);
     y += Math.max(1, nameLines.length) * 12 + 4;
   }
   page.drawLine({ start: { x: L, y: H - y + 6 }, end: { x: R, y: H - y + 6 }, thickness: 0.6, color: grey }); y += 10;
@@ -5223,14 +5238,17 @@ function renderSigBar() {
     bar.hidden = false; return;
   }
   const last = all[all.length - 1], bad = all.filter(r => !sigOk(r)), appended = all.some(r => sigOk(r) && ((!r.wholeFile && !r.laterSigned) || sigChgWarn(r)));
-  bar.className = 'sigbar ' + (bad.length ? 'bad' : appended ? 'warn' : 'ok');
-  $('#sigIcon')?.setAttribute('href', bad.length ? '#i-shield-x' : appended ? '#i-shield-alert' : '#i-shield-check');   // Zustand auch ohne Farbe erkennbar
+  // Selbst ausgestelltes Zertifikat: mathematisch gültig, aber niemand hat die Identität bestätigt – nicht grün (Lücke S32)
+  const selfOnly = !bad.length && all.some(r => r.selfSigned && !r.usageRights);
+  bar.className = 'sigbar ' + (bad.length ? 'bad' : appended || selfOnly ? 'warn' : 'ok');
+  $('#sigIcon')?.setAttribute('href', bad.length ? '#i-shield-x' : appended || selfOnly ? '#i-shield-alert' : '#i-shield-check');   // Zustand auch ohne Farbe erkennbar
   let t;
   if (bad.length) t = `Signatur ungültig: ${bad[0].problems[0] || 'nicht prüfbar'}${bad[0].signer ? ` (${sigWho(bad[0])})` : ''}.`;
   else if (appended) t = `Signiert von ${sigWho(last)}${fmtWhen(last.time || last.m) ? ' am ' + fmtWhen(last.time || last.m) : ''} – gültig, aber nach dem Signieren wurden Änderungen angehängt.`;
   // alle Unterzeichner nennen (nicht nur den letzten) – wer mitunterschrieben hat, soll man auf einen Blick sehen
   else if (all.length > 1) t = `${all.length} Signaturen, alle gültig: ${sigNames(all)}. Dokument seit der letzten Signatur unverändert.`;
   else t = `Signiert von ${sigWho(last)}${fmtWhen(last.time || last.m) ? ' am ' + fmtWhen(last.time || last.m) : ''}. Dokument seit der Signatur unverändert.`;
+  if (selfOnly) t += ' ' + I18N.t('Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.');
   if (!bad.length && trustOk(last)) t += ` Aussteller laut EU-Vertrauensliste qualifiziert (${last.trust.p}, ${last.trust.c}).`;
   if (!bad.length && last.trustChecked) { const lv = PdfVerify.level(last); if (LEVEL_SHORT[lv]) t += ' ' + LEVEL_SHORT[lv]; }   // Stufe nach eIDAS (app-v336)
   // unverändert = dieselbe Prüfung wie beim Speichern (Original wird übernommen, Signatur angehängt)
@@ -5303,9 +5321,9 @@ $('#sigSend').onclick = async () => {
 window.renderSigFields = (ov, p) => {
   const d = p.kind === 'pdf' && state.docs[p.docIdx]; if (!d?.sigFields?.length || !d.sigs) return;
   for (const f of d.sigFields.filter(f => f.page === p.pageIdx)) {
-    const r = d.sigs[f.k], st = !sigOk(r) ? 'bad' : sigChgWarn(r) ? 'warn' : r.wholeFile || r.laterSigned ? 'ok' : 'warn';
+    const r = d.sigs[f.k], st = !sigOk(r) ? 'bad' : sigChgWarn(r) || (r.selfSigned && !r.usageRights) ? 'warn' : r.wholeFile || r.laterSigned ? 'ok' : 'warn';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sigspot ' + st; placeEl(b, PdfVerify.drehen(f, p.rotation || 0));
-    const what = I18N.t(st === 'bad' ? 'Signatur ungültig' : st === 'warn' ? 'Signatur gültig, danach geändert' : 'Signatur gültig');
+    const what = I18N.t(st === 'bad' ? 'Signatur ungültig' : st === 'warn' ? (sigChgWarn(r) || !(r.wholeFile || r.laterSigned) ? 'Signatur gültig, danach geändert' : 'Signatur gültig, Identität nicht bestätigt') : 'Signatur gültig');
     b.title = `${what}: ${sigWho(r)}${fmtWhen(r.time || r.m) ? ', ' + fmtWhen(r.time || r.m) : ''} – ${I18N.t('Klicken für Signaturdetails')}`;
     b.setAttribute('aria-label', b.title);
     b.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${st === 'bad' ? 'i-shield-x' : st === 'warn' ? 'i-shield-alert' : 'i-shield-check'}"/></svg>`;
@@ -5334,7 +5352,7 @@ function sigListRender(only, focusK = -1) {
       ${r.qualified ? '<li><span class="y">✓</span> Qualifiziertes Zertifikat (eIDAS-Kennzeichnung)</li>' : ''}
       ${trustLine(r)}
       ${levelLine(r)}
-      ${r.ts ? (r.ts.ok ? `<li><span class="y">✓</span> ${esc(I18N.t('Zeitstempel geprüft'))}: ${esc(fmtWhen(r.ts.time))}${r.ts.tsa ? ', ' + esc(r.ts.tsa) : ''}</li>` : `<li><span class="n">✗</span> ${esc(I18N.t(r.ts.why || 'Zeitstempel nicht prüfbar'))}</li>`) : r.timestamp ? '<li><span class="y">✓</span> Mit Zeitstempel</li>' : ''}
+      ${r.ts ? (r.ts.ok ? `<li><span class="y">✓</span> ${esc(I18N.t('Zeitstempel geprüft'))}: ${esc(fmtWhen(r.ts.time))}${r.ts.tsa ? ', ' + esc(r.ts.tsa) : ''}</li>` : `<li><span class="n">✗</span> ${esc(I18N.t(r.ts.why || 'Zeitstempel nicht prüfbar'))}</li>`) : r.timestamp ? '<li><span class="y">✓</span> Mit Zeitstempel</li>' : (r.usageRights ? '' : `<li><span class="m">?</span> ${esc(I18N.t('Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt'))}</li>`)}
       ${r.changes?.length ? `<li>${esc(I18N.t('Danach geändert'))}:<ul class="ck">${r.changes.map(c => `<li>${c.warn ? '<span class="n">!</span>' : '<span class="y">✓</span>'} ${esc(I18N.t(c.text))}</li>`).join('')}</ul></li>` : ''}
       ${r.ltv ? '<li><span class="y">✓</span> Langzeitprüfdaten (LTV) eingebettet – bleibt auch nach Ablauf des Zertifikats prüfbar</li>' : ''}
       ${r.problems.length ? `<li class="hint">${esc(r.problems.join(' · '))}</li>` : ''}

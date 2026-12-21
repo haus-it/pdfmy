@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "شماره مالیاتی ارزش افزوده گیرنده",
  "USt-IdNr. des Leistungsempfängers: {0}.": "شماره مالیاتی ارزش افزوده گیرنده خدمت: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "USt-IdNr. یا شماره مالیاتی (فروشنده) وارد نشده است",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "USt-IdNr. یا شماره مالیاتی فروشنده وارد نشده است",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk وجود ندارد",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "فرم قابل پر کردن ساخته شد: {0} فیلد – مستقیماً روی صفحه پر کنید، سپس ذخیره کنید.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "فرم با {0} فیلد شناسایی شد – مستقیماً روی صفحه پر کنید، سپس ذخیره کنید (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "آخرین فیلد این صفحه.",
- "Vorschlag": "پیشنهاد"
+ "Vorschlag": "پیشنهاد",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "فایل با گذرواژه محافظت شده بود. بدون ورود در «گذرواژه» بدون محافظت ذخیره می‌شود.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "هویت تأیید نشده: گواهی خودامضا – لطفاً با امضاکننده بررسی کنید.",
+ "Signatur gültig, Identität nicht bestätigt": "امضا معتبر، هویت تأیید نشده",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "شناسه، شماره ثبت یا شماره مالیات بر ارزش افزوده فروشنده وجود ندارد",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "شناسه فروشنده، شماره ثبت یا شماره مالیات بر ارزش افزوده وجود ندارد (طبق EN 16931 شماره مالیاتی به‌تنهایی کافی نیست)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "زمان فقط از سوی رایانه امضاکننده اعلام شده – بدون مهر زمانی تأیید نشده است",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "شماره فاکتور {0} قبلاً در {1} استفاده شده است ({2}). شماره فاکتورها باید یکتا باشند – شماره دیگری انتخاب کنید یا دوباره «ایجاد» را بزنید تا همان فاکتور دوباره صادر شود."
 }

@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "ID za DDV prejemnika",
  "USt-IdNr. des Leistungsempfängers: {0}.": "ID za DDV prejemnika storitve: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Manjka ID za DDV ali davčna številka (prodajalec)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Manjka ID za DDV (USt-IdNr.) ali davčna številka prodajalca",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "manjka vendor/cjk",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Izpolnljiv obrazec ustvarjen: polj: {0} – izpolnite neposredno na strani, nato shranite.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Prepoznan obrazec s {0} polji – izpolnite neposredno na strani, nato shranite (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Zadnje polje na tej strani.",
- "Vorschlag": "Predlog"
+ "Vorschlag": "Predlog",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Datoteka je bila zaščitena z geslom. Brez vnosa pri »Geslo« bo shranjena brez zaščite.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identiteta ni potrjena: samopodpisano potrdilo – preverite pri podpisniku.",
+ "Signatur gültig, Identität nicht bestätigt": "Podpis veljaven, identiteta ni potrjena",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Manjka identifikator, matična številka ali ID za DDV prodajalca",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Manjka identifikator prodajalca, matična številka ali ID za DDV (sama davčna številka po EN 16931 ne zadošča)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Čas je navedel le računalnik podpisnika – brez časovnega žiga ni potrjen",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Številka računa {0} je bila že dodeljena {1} ({2}). Številke računov morajo biti enolične – izberite drugo številko ali znova kliknite »Ustvari«, da isti račun izdate znova."
 }

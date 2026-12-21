@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "VSK {0} % af {1}: {2}",
  "USt-IdNr.": "VSK-númer",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "VSK-númer eða skattnúmer (seljanda) vantar",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "VSK-númer (USt-IdNr.) eða skattnúmer seljanda vantar",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Útfyllanlegt eyðublað búið til: {0} reitir – fylltu út beint á síðunni og vistaðu síðan.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Eyðublað með {0} reitum greint – fylltu út beint á síðunni og vistaðu síðan (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Síðasti reitur á þessari síðu.",
- "Vorschlag": "Tillaga"
+ "Vorschlag": "Tillaga",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Skráin var varin með lykilorði. Án færslu í „Lykilorð“ verður hún vistuð óvarin.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Auðkenni ekki staðfest: sjálfundirritað skilríki – hafðu samband við undirritara.",
+ "Signatur gültig, Identität nicht bestätigt": "Undirskrift gild, auðkenni ekki staðfest",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Auðkenni, skráningarnúmer eða VSK-númer seljanda vantar",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Auðkenni seljanda, skráningarnúmer eða VSK-númer vantar (skattnúmer eitt nægir ekki skv. EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tími aðeins gefinn upp af tölvu undirritara – ekki staðfestur án tímastimpils",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Reikningsnúmer {0} var þegar notað {1} ({2}). Reikningsnúmer verða að vera einkvæm – veldu annað númer eða smelltu aftur á „Búa til“ til að gefa sama reikning út aftur."
 }

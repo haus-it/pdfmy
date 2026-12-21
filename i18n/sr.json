@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "ПДВ {0} % на {1}: {2}",
  "USt-IdNr.": "ПИБ за ПДВ",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Недостаје ПИБ за ПДВ или порески број (продавац)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Недостаје ПИБ за ПДВ (USt-IdNr.) или порески број продавца",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Направљен образац за попуњавање: поља: {0} – попуните директно на страници, затим сачувајте.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Препознат образац са пољима: {0} – попуните директно на страници, затим сачувајте (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Последње поље на овој страници.",
- "Vorschlag": "Предлог"
+ "Vorschlag": "Предлог",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Датотека је била заштићена лозинком. Без уноса у „Лозинка“ биће сачувана без заштите.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Идентитет није потврђен: самопотписани сертификат – проверите са потписником.",
+ "Signatur gültig, Identität nicht bestätigt": "Потпис важећи, идентитет није потврђен",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Недостаје идентификатор, матични број или ПДВ број продавца",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Недостаје идентификатор продавца, матични број или ПДВ број (сам порески број по EN 16931 није довољан)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Време је навео само рачунар потписника – без временског жига није потврђено",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Број рачуна {0} је већ додељен {1} ({2}). Бројеви рачуна морају бити јединствени – изаберите други број или поново кликните „Направи“ да бисте поново издали исти рачун."
 }

@@ -2231,7 +2231,6 @@
  "USt-IdNr. des Empfängers": "Нумар ПДВ атрымальніка",
  "USt-IdNr. des Leistungsempfängers: {0}.": "Нумар ПДВ атрымальніка паслугі: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Адсутнічае ідэнт. № плацельшчыка ПДВ або падатковы нумар (прадаўца)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Няма нумара плацельшчыка ПДВ (USt-IdNr.) або падатковага нумара прадаўца",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Створана запаўняльная форма: палёў: {0} – запоўніце проста на старонцы, потым захавайце.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Распазнана форма з палямі: {0} – запоўніце проста на старонцы, потым захавайце (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Апошняе поле на гэтай старонцы.",
- "Vorschlag": "Падказка"
+ "Vorschlag": "Падказка",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Файл быў абаронены паролем. Без уводу ў полі «Пароль» ён будзе захаваны без абароны.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Асоба не пацверджана: самападпісаны сертыфікат – удакладніце ў падпісанта.",
+ "Signatur gültig, Identität nicht bestätigt": "Подпіс сапраўдны, асоба не пацверджана",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Адсутнічае ідэнтыфікатар, рэгістрацыйны нумар або нумар плацельшчыка ПДВ прадаўца",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Адсутнічае ідэнтыфікатар прадаўца, рэгістрацыйны нумар або нумар плацельшчыка ПДВ (аднаго падатковага нумара паводле EN 16931 недастаткова)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Час пазначаны толькі камп’ютарам падпісанта – без пазнакі часу не пацверджаны",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Нумар рахунку {0} ужо быў прысвоены {1} ({2}). Нумары рахункаў павінны быць унікальнымі – выберыце іншы нумар або зноў націсніце «Стварыць», каб паўторна выставіць той жа рахунак."
 }

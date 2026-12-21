@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "IVA {0} % sobre {1}: {2}",
  "USt-IdNr.": "NIF-IVA",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Falta el NIF-IVA o el número fiscal (vendedor)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Falta el NIF-IVA o el número fiscal del vendedor",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Vorschlag": "Sugerencia",
  "{0} Eingabefeld(er) und {1} Ankreuzfeld(er) gefunden. Daraus ein ausfüllbares Formular machen? Es öffnet sich als neues Dokument – direkt auf der Seite ausfüllen, dann speichern.": "Se han encontrado {0} campo(s) de texto y {1} casilla(s). ¿Crear con ellos un formulario rellenable? Se abre como documento nuevo: rellénelo directamente en la página y luego guarde.",
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formulario rellenable creado: {0} campos. Rellénelo directamente en la página y luego guarde.",
- "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulario con {0} campos detectado. Rellénelo directamente en la página (Tab = campo siguiente) y luego guarde."
+ "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulario con {0} campos detectado. Rellénelo directamente en la página (Tab = campo siguiente) y luego guarde.",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "El archivo estaba protegido con contraseña. Sin una entrada en «Contraseña» se guardará sin protección.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identidad no confirmada: certificado autofirmado; consulte con el firmante.",
+ "Signatur gültig, Identität nicht bestätigt": "Firma válida, identidad no confirmada",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Falta el identificador, el número de registro o el NIF-IVA del vendedor",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Falta el identificador del vendedor, el número de registro o el NIF-IVA (el número fiscal por sí solo no basta según EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Hora indicada solo por el ordenador del firmante: sin sello de tiempo no está confirmada",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "El número de factura {0} ya se asignó el {1} ({2}). Los números de factura deben ser únicos: elija otro número o pulse de nuevo «Crear» para volver a emitir la misma factura."
 }

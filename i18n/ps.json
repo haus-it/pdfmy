@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "د ترلاسه کوونکي د VAT پېژند شمېره (USt-IdNr.)",
  "USt-IdNr. des Leistungsempfängers: {0}.": "د خدمت ترلاسه کوونکي د VAT پېژند شمېره: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "د VAT پېژند شمېره (USt-IdNr.) یا د مالیې شمېره (پلورونکی) نشته",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "د پلورونکي د VAT پېژند شمېره (USt-IdNr.) یا د مالیې شمېره نشته",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk نشته",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "د ډکولو وړ فورمه جوړه شوه: {0} ساحې – مستقیماً په پاڼه کې يې ډک کړئ، بيا يې خوندي کړئ.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "د {0} ساحو سره فورمه وپېژندل شوه – مستقیماً په پاڼه کې يې ډک کړئ، بيا يې خوندي کړئ (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "پدې پاڼه کې وروستۍ ساحه.",
- "Vorschlag": "وړاندیز"
+ "Vorschlag": "وړاندیز",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "دوتنه په پټنوم خوندي وه. د «پټنوم» برخه کې له ننوتلو پرته به بې خوندیتوبه خوندي شي.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "هویت نه دی تایید شوی: پخپله لاسلیک شوی سند – مهرباني وکړئ له لاسلیک کوونکي سره یې وګورئ.",
+ "Signatur gültig, Identität nicht bestätigt": "لاسلیک سم دی، هویت نه دی تایید شوی",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "د پلورونکي پېژندنه، د ثبت شمېره یا د ارزښت زیات شوي مالیې شمېره نشته",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "د پلورونکي پېژندنه، د ثبت شمېره یا د ارزښت زیات شوي مالیې شمېره نشته (د EN 16931 له مخې یوازې مالیاتي شمېره بسنه نه کوي)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "وخت یوازې د لاسلیک کوونکي کمپیوټر ښودلی – له وخت مهر پرته نه دی تایید شوی",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "د بل شمېره {0} مخکې په {1} کارول شوې ({2}). د بلونو شمېرې باید یوازینۍ وي – بله شمېره وټاکئ یا بیا «جوړول» کېکاږئ چې همغه بل بیا صادر شي."
 }

@@ -2231,7 +2231,6 @@
  "USt-IdNr. des Empfängers": "Nr. identifikues i TVSH-së së marrësit",
  "USt-IdNr. des Leistungsempfängers: {0}.": "Nr. identifikues i TVSH-së së marrësit të shërbimit: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Mungon nr. identifikues i TVSH-së ose numri tatimor (shitësi)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Mungon nr. identifikues i TVSH-së (USt-IdNr.) ose numri tatimor i shitësit",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "U krijua formular i plotësueshëm: {0} fusha – plotësojeni drejtpërdrejt në faqe, pastaj ruajeni.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "U njoh formular me {0} fusha – plotësojeni drejtpërdrejt në faqe, pastaj ruajeni (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Fusha e fundit në këtë faqe.",
- "Vorschlag": "Sugjerim"
+ "Vorschlag": "Sugjerim",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Skedari ishte i mbrojtur me fjalëkalim. Pa një vlerë te “Fjalëkalimi” do të ruhet pa mbrojtje.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identiteti nuk është konfirmuar: certifikatë e vetënënshkruar – kontrolloni me nënshkruesin.",
+ "Signatur gültig, Identität nicht bestätigt": "Nënshkrimi i vlefshëm, identiteti nuk është konfirmuar",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Mungon identifikuesi, numri i regjistrimit ose numri i TVSH-së i shitësit",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Mungon identifikuesi i shitësit, numri i regjistrimit ose numri i TVSH-së (vetëm numri tatimor nuk mjafton sipas EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora e dhënë vetëm nga kompjuteri i nënshkruesit – pa vulë kohore nuk është konfirmuar",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Numri i faturës {0} është caktuar tashmë më {1} ({2}). Numrat e faturave duhet të jenë unikë – zgjidhni një numër tjetër ose klikoni sërish “Krijo” për ta lëshuar sërish të njëjtën faturë."
 }

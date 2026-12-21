@@ -48,6 +48,9 @@
         ],
         "image/png": [
           ".png"
+        ],
+        "image/webp": [
+          ".webp"
         ]
       },
       "launch_type": "single-client"
@@ -96,6 +99,15 @@
         ],
         "application/vnd.oasis.opendocument.presentation": [
           ".odp"
+        ],
+        "application/vnd.ms-powerpoint": [
+          ".ppt",
+          ".pps",
+          ".pot"
+        ],
+        "application/vnd.openxmlformats-officedocument.presentationml.slideshow": [
+          ".ppsx",
+          ".potx"
         ]
       },
       "launch_type": "single-client"
@@ -130,6 +142,36 @@
         ],
         "application/oxps": [
           ".oxps"
+        ],
+        "image/vnd.adobe.photoshop": [
+          ".psd",
+          ".psb"
+        ]
+      },
+      "launch_type": "single-client"
+    },
+    {
+      "action": "./",
+      "name": "E-Book, Text, Webarchiv",
+      "accept": {
+        "application/epub+zip": [
+          ".epub"
+        ],
+        "application/vnd.comicbook+zip": [
+          ".cbz"
+        ],
+        "multipart/related": [
+          ".mht",
+          ".mhtml"
+        ],
+        "text/plain": [
+          ".txt"
+        ],
+        "text/markdown": [
+          ".md"
+        ],
+        "text/csv": [
+          ".csv"
         ]
       },
       "launch_type": "single-client"
@@ -235,7 +277,33 @@
             "text/xml",
             ".xml",
             "application/zip",
-            ".zip"
+            ".zip",
+            "application/vnd.ms-powerpoint",
+            ".ppt",
+            ".pps",
+            "application/vnd.oasis.opendocument.presentation",
+            ".odp",
+            "application/epub+zip",
+            ".epub",
+            "application/rtf",
+            ".rtf",
+            "application/vnd.ms-outlook",
+            ".msg",
+            "text/markdown",
+            ".md",
+            "text/html",
+            ".html",
+            ".htm",
+            "multipart/related",
+            ".mht",
+            ".mhtml",
+            "application/oxps",
+            ".xps",
+            ".oxps",
+            ".cbz",
+            "image/vnd.adobe.photoshop",
+            ".psd",
+            ".heif"
           ]
         }
       ]

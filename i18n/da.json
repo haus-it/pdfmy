@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "Moms {0} % af {1}: {2}",
  "USt-IdNr.": "Momsnr.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Momsnr. eller skattenummer (sælger) mangler",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Sælgers momsnummer (USt-IdNr.) eller skattenummer mangler",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Udfyldbar formular oprettet: {0} felter – udfyld direkte på siden, og gem derefter.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formular med {0} felter genkendt – udfyld direkte på siden, og gem derefter (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Sidste felt på denne side.",
- "Vorschlag": "Forslag"
+ "Vorschlag": "Forslag",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Filen var beskyttet med adgangskode. Uden indtastning under “Adgangskode” gemmes den ubeskyttet.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identitet ikke bekræftet: selvsigneret certifikat – spørg underskriveren.",
+ "Signatur gültig, Identität nicht bestätigt": "Signatur gyldig, identitet ikke bekræftet",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Sælgers id, registreringsnummer eller momsnummer mangler",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Sælgers id, registreringsnummer eller momsnummer mangler (skattenummeret alene er ikke nok efter EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tidspunkt kun angivet af underskriverens computer – ikke bekræftet uden tidsstempel",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Fakturanummer {0} blev allerede brugt den {1} ({2}). Fakturanumre skal være entydige – vælg et andet nummer, eller klik på “Opret” igen for at udstede den samme faktura igen."
 }

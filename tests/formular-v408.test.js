@@ -40,7 +40,7 @@ test('Vorschlag aus „Meine Angaben“: nur für leere Felder, Wert passt zur B
 
 test('Hinweise, Übersetzungen und Hilfe', () => {
   assert.match(app, /direkt auf der Seite ausfüllen \(Tab = nächstes Feld\)/);
-  assert.match(R('js/sw.js'.replace('js/', '')), /app-v408/);
+  assert.ok(+R('sw.js').match(/const VERSION = 'app-v(\d+)'/)[1] >= 408);   // ab app-v408
   for (const k of ['Vorschlag', 'Letztes Feld auf dieser Seite.']) assert.ok(JSON.parse(R('i18n/en-US.json'))[k], k);
   assert.match(R('tools/site/hilfe.html'), /<b>Direkt auf der Seite:<\/b>/);
 });

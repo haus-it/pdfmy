@@ -4104,7 +4104,6 @@
  "USt {0} % auf {1}: {2}": "დღგ {0} % {1}-ზე: {2}",
  "USt-IdNr.": "დღგ-ს საიდენტიფიკაციო ნომერი (USt-IdNr.)",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "დღგ-ს საიდენტიფიკაციო ნომერი ან საგადასახადო ნომერი (გამყიდველი) აკლია",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "გამყიდველის დღგ-ს საიდენტიფიკაციო ნომერი ან საგადასახადო ნომერი აკლია",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk აკლია",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5453,5 +5452,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "შეიქმნა შესავსები ფორმა: {0} ველი – შეავსეთ პირდაპირ გვერდზე, შემდეგ შეინახეთ.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "ამოცნობილია ფორმა {0} ველით – შეავსეთ პირდაპირ გვერდზე, შემდეგ შეინახეთ (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "ამ გვერდის ბოლო ველი.",
- "Vorschlag": "შეთავაზება"
+ "Vorschlag": "შეთავაზება",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "ფაილი პაროლით იყო დაცული. „პაროლის“ ველის შევსების გარეშე ის დაუცველად შეინახება.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "პირადობა დაუდასტურებელია: თვითხელმოწერილი სერტიფიკატი – გთხოვთ, გადაამოწმოთ ხელმომწერთან.",
+ "Signatur gültig, Identität nicht bestätigt": "ხელმოწერა ძალაშია, პირადობა დაუდასტურებელია",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "აკლია გამყიდველის იდენტიფიკატორი, სარეგისტრაციო ნომერი ან დღგ-ის ნომერი",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "აკლია გამყიდველის იდენტიფიკატორი, სარეგისტრაციო ნომერი ან დღგ-ის ნომერი (EN 16931-ის მიხედვით მხოლოდ საგადასახადო ნომერი საკმარისი არ არის)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "დრო მხოლოდ ხელმომწერის კომპიუტერმა მიუთითა – დროის ნიშნულის გარეშე დაუდასტურებელია",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ინვოისის ნომერი {0} უკვე გაიცა {1}-ში ({2}). ინვოისის ნომრები უნიკალური უნდა იყოს – აირჩიეთ სხვა ნომერი ან კვლავ დააჭირეთ „შექმნას“ იმავე ინვოისის ხელახლა გასაცემად."
 }

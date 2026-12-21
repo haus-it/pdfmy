@@ -2231,7 +2231,6 @@
  "USt-IdNr. des Empfängers": "ΑΦΜ ΦΠΑ (ΕΕ) του παραλήπτη",
  "USt-IdNr. des Leistungsempfängers: {0}.": "ΑΦΜ ΦΠΑ (ΕΕ) του λήπτη της υπηρεσίας: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Λείπει ο ΑΦΜ ΦΠΑ ή ο αριθμός φορολογικού μητρώου (πωλητής)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Λείπει ο ΑΦΜ ΦΠΑ (USt-IdNr.) ή ο αριθμός φορολογικού μητρώου του πωλητή",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Δημιουργήθηκε συμπληρώσιμη φόρμα: {0} πεδία – συμπληρώστε απευθείας στη σελίδα και μετά αποθηκεύστε.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Αναγνωρίστηκε φόρμα με {0} πεδία – συμπληρώστε απευθείας στη σελίδα και μετά αποθηκεύστε (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Τελευταίο πεδίο σε αυτή τη σελίδα.",
- "Vorschlag": "Πρόταση"
+ "Vorschlag": "Πρόταση",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Το αρχείο ήταν προστατευμένο με κωδικό. Χωρίς καταχώριση στο «Κωδικός» θα αποθηκευτεί χωρίς προστασία.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Η ταυτότητα δεν επιβεβαιώθηκε: αυτουπογεγραμμένο πιστοποιητικό – ρωτήστε τον υπογράφοντα.",
+ "Signatur gültig, Identität nicht bestätigt": "Υπογραφή έγκυρη, ταυτότητα μη επιβεβαιωμένη",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Λείπει το αναγνωριστικό, ο αριθμός μητρώου ή το ΑΦΜ ΦΠΑ του πωλητή",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Λείπει το αναγνωριστικό του πωλητή, ο αριθμός μητρώου ή το ΑΦΜ ΦΠΑ (μόνο ο φορολογικός αριθμός δεν αρκεί κατά EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Η ώρα δηλώθηκε μόνο από τον υπολογιστή του υπογράφοντος – χωρίς χρονοσήμανση δεν επιβεβαιώνεται",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Ο αριθμός τιμολογίου {0} έχει ήδη δοθεί στις {1} ({2}). Οι αριθμοί τιμολογίων πρέπει να είναι μοναδικοί – επιλέξτε άλλο αριθμό ή πατήστε ξανά «Δημιουργία» για να εκδώσετε ξανά το ίδιο τιμολόγιο."
 }

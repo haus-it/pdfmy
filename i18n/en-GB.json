@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "VAT {0}% on {1}: {2}",
  "USt-IdNr.": "VAT ID no.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "VAT ID no. or tax number (seller) missing",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Seller’s VAT ID no. (USt-IdNr.) or tax number missing",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Fillable form created: {0} fields – fill in directly on the page, then save.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Form with {0} fields detected – fill in directly on the page, then save (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Last field on this page.",
- "Vorschlag": "Suggestion"
+ "Vorschlag": "Suggestion",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "The file was password-protected. Without an entry under “Password” it will be saved unprotected.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identity not confirmed: self-signed certificate – please check with the signer.",
+ "Signatur gültig, Identität nicht bestätigt": "Signature valid, identity not confirmed",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Seller identifier, registration number or VAT ID of the seller is missing",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Seller identifier, registration number or VAT ID is missing (the tax number alone is not enough under EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Time stated only by the signer’s computer – not confirmed without a timestamp",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Invoice number {0} was already used on {1} ({2}). Invoice numbers must be unique – please choose another number, or click “Create” again to reissue the same invoice."
 }

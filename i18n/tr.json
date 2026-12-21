@@ -1750,7 +1750,6 @@
  "USt {0} % auf {1}: {2}": "{1} üzerinden %{0} KDV: {2}",
  "USt-IdNr.": "KDV kimlik no.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "KDV kimlik no. veya vergi numarası (satıcı) eksik",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Satıcının KDV kimlik numarası (USt-IdNr.) veya vergi numarası eksik",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Doldurulabilir form oluşturuldu: {0} alan – doğrudan sayfada doldurun, ardından kaydedin.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "{0} alanlı form algılandı – doğrudan sayfada doldurun, ardından kaydedin (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Bu sayfadaki son alan.",
- "Vorschlag": "Öneri"
+ "Vorschlag": "Öneri",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Dosya parola korumalıydı. “Parola” alanına giriş yapılmazsa korumasız kaydedilir.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Kimlik doğrulanmadı: kendinden imzalı sertifika – lütfen imzalayana danışın.",
+ "Signatur gültig, Identität nicht bestätigt": "İmza geçerli, kimlik doğrulanmadı",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Satıcının kimliği, sicil numarası veya KDV numarası eksik",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Satıcı kimliği, sicil numarası veya KDV numarası eksik (EN 16931’e göre yalnızca vergi numarası yeterli değildir)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Saat yalnızca imzalayanın bilgisayarınca belirtildi – zaman damgası olmadan doğrulanmadı",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "{0} fatura numarası {1} tarihinde zaten verildi ({2}). Fatura numaraları benzersiz olmalıdır – başka bir numara seçin veya aynı faturayı yeniden düzenlemek için tekrar “Oluştur”a tıklayın."
 }

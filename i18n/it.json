@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "IVA {0} % su {1}: {2}",
  "USt-IdNr.": "Partita IVA",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Manca la partita IVA o il numero fiscale (venditore)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Manca la partita IVA (USt-IdNr.) o il numero fiscale del venditore",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Modulo compilabile creato: {0} campi – compila direttamente sulla pagina, poi salva.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Modulo con {0} campi riconosciuto – compila direttamente sulla pagina, poi salva (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Ultimo campo di questa pagina.",
- "Vorschlag": "Suggerimento"
+ "Vorschlag": "Suggerimento",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Il file era protetto da password. Senza una voce in «Password» verrà salvato senza protezione.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identità non confermata: certificato autofirmato – verificare con il firmatario.",
+ "Signatur gültig, Identität nicht bestätigt": "Firma valida, identità non confermata",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Manca l’identificativo, il numero di registro o la partita IVA del venditore",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Manca l’identificativo del venditore, il numero di registro o la partita IVA (il solo codice fiscale non basta secondo EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Ora indicata solo dal computer del firmatario – senza marca temporale non confermata",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Il numero di fattura {0} è già stato assegnato il {1} ({2}). I numeri di fattura devono essere univoci – scegliere un altro numero o fare di nuovo clic su «Crea» per riemettere la stessa fattura."
 }

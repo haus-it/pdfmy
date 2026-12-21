@@ -11,8 +11,10 @@
 
   /* ---------------- .eml (MIME) ---------------- */
   // =?utf-8?B?...?= / =?iso-8859-1?Q?...?=
+  // Kopfzeilen in rohem UTF-8 (RFC 6532, viele Mailprogramme schreiben Umlaute ohne =?utf-8?…?=): als UTF-8 lesen, wenn es gültiges UTF-8 ist (Lücke K43)
+  const raw8 = s => { if (!/[\x80-\xff]/.test(s) || /[^\x00-\xff]/.test(s)) return s; try { return new TextDecoder('utf-8', { fatal: true }).decode(bytesOf(s)); } catch { return s; } };
   function decodeWords(s) {
-    return String(s || '').replace(/\?=\s+=\?/g, '?==?').replace(/=\?([^?]+)\?([bq])\?([^?]*)\?=/gi, (m, cs, enc, txt) => {
+    return raw8(String(s || '')).replace(/\?=\s+=\?/g, '?==?').replace(/=\?([^?]+)\?([bq])\?([^?]*)\?=/gi, (m, cs, enc, txt) => {
       try {
         const b = enc.toLowerCase() === 'b' ? b64(txt) : bytesOf(txt.replace(/_/g, ' ').replace(/=([0-9a-f]{2})/gi, (x, h) => String.fromCharCode(parseInt(h, 16))));
         return decodeText(b, cs);
@@ -20,8 +22,9 @@
     });
   }
   function b64(s) {
-    s = String(s).replace(/[^A-Za-z0-9+/]/g, '');
-    if (typeof atob === 'function') return bytesOf(atob(s.slice(0, s.length - (s.length % 4))));
+    // Füllzeichen „=“ wurden mit entfernt und die letzte Gruppe abgeschnitten – dabei fehlten am Ende 1–2 Bytes (Umlaute, Dateiende)
+    s = String(s).replace(/[^A-Za-z0-9+/]/g, ''); if (s.length % 4 === 1) s = s.slice(0, -1); s += '='.repeat((4 - s.length % 4) % 4);
+    if (typeof atob === 'function') return bytesOf(atob(s));
     return new Uint8Array(Buffer.from(s, 'base64'));
   }
   const qp = s => bytesOf(s.replace(/=\r?\n/g, '').replace(/=([0-9A-Fa-f]{2})/g, (x, h) => String.fromCharCode(parseInt(h, 16))));
@@ -50,7 +53,7 @@
     (function part(raw, depth) {
       const sep = raw.search(/\r?\n\r?\n/); if (sep < 0) return;
       const h = headers(raw.slice(0, sep)), body = raw.slice(sep).replace(/^\r?\n\r?\n/, '');
-      if (depth === 0) { out.subject = decodeWords(h.subject); out.from = decodeWords(h.from); out.date = h.date || ''; }
+      if (depth === 0) { out.subject = decodeWords(h.subject); out.from = decodeWords(h.from); out.date = h.date || ''; out.to = decodeWords(h.to); out.cc = decodeWords(h.cc); }
       const ct = h['content-type'] || 'text/plain', type = ct.split(';')[0].trim().toLowerCase(), enc = (h['content-transfer-encoding'] || '').toLowerCase();
       if (type.startsWith('multipart/')) {
         const bd = param(ct, 'boundary'); if (!bd || depth > 8) return;
@@ -114,12 +117,28 @@
     const children = id => { const out = [], seen = new Set(); (function walk(i, g) { if (i >= dirs.length || i === 0xFFFFFFFF || g > 1e4 || seen.has(i)) return; seen.add(i); const d = dirs[i]; walk(d.left, g + 1); out.push(d); walk(d.right, g + 1); })(dirs[id]?.child ?? 0xFFFFFFFF, 0); return out; };
     return { dirs, stream, children };
   }
+  // Sendezeitpunkt PR_CLIENT_SUBMIT_TIME (0x0039, PT_SYSTIME) aus __properties_version1.0: 8-Byte-FILETIME im Eintrag der Eigenschaft
+  function msgTime(c) {
+    try {
+      const d = c.children(0).find(x => /^__properties_version1\.0$/i.test(x.name)); if (!d) return '';
+      const b = c.stream(d), v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+      for (let o = 32; o + 16 <= b.length; o += 16) {
+        const tag = v.getUint32(o, true); if (tag !== 0x00390040 && tag !== 0x0E060040) continue;
+        const ft = v.getUint32(o + 8, true) + v.getUint32(o + 12, true) * 4294967296, ms = ft / 1e4 - 11644473600000;
+        if (ms > 0) return new Date(ms).toUTCString();
+      }
+    } catch { /* kein Datum */ }
+    return '';
+  }
   function parseMsg(bytes) {
     const c = readCfb(bytes), out = { subject: '', from: '', date: '', body: '', attachments: [] };
     const props = id => { const m = {}; for (const d of c.children(id)) { const k = d.name.match(/^__substg1\.0_([0-9A-F]{4})([0-9A-F]{4})$/i); if (k && d.type === 2) m[k[1].toUpperCase() + k[2].toUpperCase()] = d; } return m; };
     const str = (p, id) => { const u = p[id + '001F'], a = p[id + '001E']; if (u) return new TextDecoder('utf-16le').decode(c.stream(u)).replace(/\0+$/, ''); if (a) return decodeText(c.stream(a), 'windows-1252').replace(/\0+$/, ''); return ''; };
     const top = props(0);
     out.subject = str(top, '0037'); out.from = [str(top, '0C1A'), str(top, '5D01') || str(top, '0C1F')].filter(Boolean).join(' '); out.body = str(top, '1000');
+    out.to = str(top, '0E04'); out.cc = str(top, '0E03');   // Anzeige-Empfänger (PR_DISPLAY_TO / PR_DISPLAY_CC), Lücke K44
+    // Datum: aus den mitgespeicherten Kopfzeilen (PR_TRANSPORT_MESSAGE_HEADERS), sonst aus dem Sendezeitpunkt im Eigenschaften-Strom
+    { const hd = str(top, '007D').match(/^Date:[ \t]*(.+)$/im); if (hd) out.date = hd[1].trim(); else out.date = msgTime(c) || ''; }
     for (const d of c.children(0)) {
       if (d.type !== 1 || !/^__attach_version1\.0_/i.test(d.name)) continue;
       const p = props(c.dirs.indexOf(d)), data = p['37010102'];
@@ -139,7 +158,8 @@
   const MIME = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', xml: 'application/xml', tif: 'image/tiff', tiff: 'image/tiff', heic: 'image/heic', heif: 'image/heif' };
   function usable(list) {
     return list.map(a => ({ ...a, ext: (a.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '' }))
-      .filter(a => /^(pdf|xml|tiff?|heic|heif|docx|docm|xlsx|xlsm|odt|ods|doc|xls)$/.test(a.ext) || (/^(jpe?g|png)$/.test(a.ext) && a.data.length > 15000))
+      // auch Präsentationen, RTF, Text, Webseiten, XPS, weitergeleitete E-Mails und ZIP (Lücke K46); kleine Bilder sind meist Logos der Signatur
+      .filter(a => /^(pdf|xml|tiff?|heic|heif|docx|docm|xlsx|xlsm|odt|ods|doc|xls|epub|pptx|ppsx|potx|odp|ppt|pps|rtf|txt|md|csv|html?|mht|mhtml|xps|oxps|psd|eml|msg|zip)$/.test(a.ext) || (/^(jpe?g|png|webp)$/.test(a.ext) && a.data.length > 15000))
       .map(a => ({ name: a.name, type: MIME[a.ext] || a.type, data: a.data }));
   }
   function parseMail(bytes, name = '') {

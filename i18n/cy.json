@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "TAW {0}% ar {1}: {2}",
  "USt-IdNr.": "Rhif TAW",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Mae rhif TAW neu rif treth (gwerthwr) ar goll",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Mae rhif TAW (USt-IdNr.) neu rif treth y gwerthwr ar goll",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Ffurflen lenwadwy wedi’i chreu: {0} maes – llenwch yn uniongyrchol ar y dudalen, yna cadwch.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Ffurflen gyda {0} maes wedi’i hadnabod – llenwch yn uniongyrchol ar y dudalen, yna cadwch (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Maes olaf ar y dudalen hon.",
- "Vorschlag": "Awgrym"
+ "Vorschlag": "Awgrym",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Roedd y ffeil wedi’i diogelu â chyfrinair. Heb gofnod o dan “Cyfrinair” bydd yn cael ei chadw heb ddiogelwch.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Hunaniaeth heb ei chadarnhau: tystysgrif hunanlofnodedig – holwch y llofnodwr.",
+ "Signatur gültig, Identität nicht bestätigt": "Llofnod dilys, hunaniaeth heb ei chadarnhau",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Mae dynodwr, rhif cofrestru neu rif TAW y gwerthwr ar goll",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Mae dynodwr y gwerthwr, rhif cofrestru neu rif TAW ar goll (nid yw’r rhif treth ar ei ben ei hun yn ddigon yn ôl EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Amser a nodwyd gan gyfrifiadur y llofnodwr yn unig – heb stamp amser nid yw wedi’i gadarnhau",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Cafodd rhif anfoneb {0} ei ddefnyddio eisoes ar {1} ({2}). Rhaid i rifau anfoneb fod yn unigryw – dewiswch rif arall, neu cliciwch “Creu” eto i ailgyhoeddi’r un anfoneb."
 }

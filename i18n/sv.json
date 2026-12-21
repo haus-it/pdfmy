@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "Moms {0} % på {1}: {2}",
  "USt-IdNr.": "Momsreg.nr",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Momsreg.nr eller skattenummer (säljare) saknas",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Säljarens momsregistreringsnummer (USt-IdNr.) eller skattenummer saknas",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Ifyllbart formulär skapat: {0} fält – fyll i direkt på sidan och spara sedan.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulär med {0} fält identifierat – fyll i direkt på sidan och spara sedan (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Sista fältet på den här sidan.",
- "Vorschlag": "Förslag"
+ "Vorschlag": "Förslag",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Filen var lösenordsskyddad. Utan inmatning under ”Lösenord” sparas den oskyddad.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identitet inte bekräftad: självsignerat certifikat – fråga undertecknaren.",
+ "Signatur gültig, Identität nicht bestätigt": "Signaturen giltig, identiteten inte bekräftad",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Säljarens id, registreringsnummer eller momsregistreringsnummer saknas",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Säljarens id, registreringsnummer eller momsregistreringsnummer saknas (enbart skattenummer räcker inte enligt EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Tidpunkten anges bara av undertecknarens dator – inte bekräftad utan tidsstämpel",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Fakturanummer {0} användes redan {1} ({2}). Fakturanummer måste vara unika – välj ett annat nummer eller klicka på ”Skapa” igen för att utfärda samma faktura på nytt."
 }

@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "IVA {0} % sobre {1}: {2}",
  "USt-IdNr.": "N.º IVA intracomunitário",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Falta o n.º IVA ou número fiscal (vendedor)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Falta o n.º IVA intracomunitário ou o número fiscal do vendedor",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formulário preenchível criado: {0} campos – preencha diretamente na página e depois guarde.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulário com {0} campos detetado – preencha diretamente na página e depois guarde (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Último campo desta página.",
- "Vorschlag": "Sugestão"
+ "Vorschlag": "Sugestão",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "O ficheiro estava protegido por palavra-passe. Sem um valor em «Palavra-passe» será guardado sem proteção.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identidade não confirmada: certificado autoassinado – confirme com o signatário.",
+ "Signatur gültig, Identität nicht bestätigt": "Assinatura válida, identidade não confirmada",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Falta o identificador, o número de registo ou o NIF de IVA do vendedor",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Falta o identificador do vendedor, o número de registo ou o NIF de IVA (o número fiscal por si só não basta segundo a EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Hora indicada apenas pelo computador do signatário – sem carimbo temporal não está confirmada",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "O número de fatura {0} já foi atribuído em {1} ({2}). Os números de fatura têm de ser únicos – escolha outro número ou clique novamente em «Criar» para voltar a emitir a mesma fatura."
 }

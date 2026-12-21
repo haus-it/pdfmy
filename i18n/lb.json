@@ -1750,7 +1750,6 @@
  "USt {0} % auf {1}: {2}": "TVA {0} % op {1}: {2}",
  "USt-IdNr.": "TVA-Nr.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "TVA-Nr. oder Steiernummer (Verkeefer) feelt",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "TVA-Nummer (USt-IdNr.) oder Steiernummer vum Verkeefer feelt",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Ausfëllbare Formulaire erstallt: {0} Felder – direkt op der Säit ausfëllen, dann späicheren.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulaire mat {0} Felder erkannt – direkt op der Säit ausfëllen, dann späicheren (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Lescht Feld op dëser Säit.",
- "Vorschlag": "Virschlag"
+ "Vorschlag": "Virschlag",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "D’Datei war mat engem Passwuert geschützt. Ouni Agab bei „Passwuert“ gëtt se ongeschützt gespäichert.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identitéit net bestätegt: selwer ausgestallte Zertifikat – w.e.g. beim Ënnerschreiwer nofroen.",
+ "Signatur gültig, Identität nicht bestätigt": "Ënnerschrëft gëlteg, Identitéit net bestätegt",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Verkeeferkennung, Registernummer oder TVA-Nummer vum Verkeefer feelt",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Verkeeferkennung, Registernummer oder TVA-Nummer feelt (d’Steiernummer eleng geet no EN 16931 net duer)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Zäitpunkt nëmme vum Computer vum Ënnerschreiwer uginn – ouni Zäitstempel net bestätegt",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "D’Rechnungsnummer {0} gouf schonn den {1} vergi ({2}). Rechnungsnummere mussen eemoleg sinn – w.e.g. eng aner Nummer wielen oder nach eng Kéier „Erstellen“, fir déi selwecht Rechnung nei auszestellen."
 }

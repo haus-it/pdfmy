@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "TVA {0} % sur {1} : {2}",
  "USt-IdNr.": "N° de TVA intracom.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Le n° de TVA intracommunautaire ou le numéro fiscal (vendeur) manque",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "N° de TVA intracommunautaire (USt-IdNr.) ou numéro fiscal du vendeur manquant",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Formulaire remplissable créé : {0} champs – remplissez directement sur la page, puis enregistrez.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Formulaire avec {0} champs détecté – remplissez directement sur la page, puis enregistrez (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Dernier champ de cette page.",
- "Vorschlag": "Suggestion"
+ "Vorschlag": "Suggestion",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Le fichier était protégé par mot de passe. Sans saisie dans « Mot de passe », il sera enregistré sans protection.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identité non confirmée : certificat auto-signé – veuillez vérifier auprès du signataire.",
+ "Signatur gültig, Identität nicht bestätigt": "Signature valide, identité non confirmée",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Identifiant, numéro d’immatriculation ou numéro de TVA du vendeur manquant",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Identifiant du vendeur, numéro d’immatriculation ou numéro de TVA manquant (le numéro fiscal seul ne suffit pas selon EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Heure indiquée uniquement par l’ordinateur du signataire – non confirmée sans horodatage",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Le numéro de facture {0} a déjà été attribué le {1} ({2}). Les numéros de facture doivent être uniques – choisissez un autre numéro ou cliquez à nouveau sur « Créer » pour réémettre la même facture."
 }

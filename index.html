@@ -1085,7 +1085,7 @@ body:not(.has-doc) #btnShareTop{display:none}
 .camrevbtn.ok{background:#16a34a!important}
 @media (max-width:600px){ .camauto,.cammode{font-size:12.5px;padding:7px 10px} .camrevbtn{padding:0 12px!important;font-size:14px} .camhint{font-size:13.5px} }
 .toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-8px);opacity:0;z-index:50;max-width:min(560px,92vw);padding:11px 18px;border-radius:10px;background:var(--text);color:var(--panel);box-shadow:var(--sh-lg);font-weight:500;transition:opacity .2s,transform .2s;pointer-events:none}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .upd{animation:pulse 1.2s ease-in-out infinite}
 #taxDlg{width:min(640px,94vw)}
 .taxsum{font-weight:600;margin:14px 0 0}
@@ -1389,7 +1389,7 @@ html.ansicht #ansBar{display:flex;align-items:center;gap:10px;padding:6px 12px;b
         <button data-tool="shape" aria-pressed="false" title="Formen zeichnen: Rechteck, Ellipse, Linie oder Pfeil aufziehen (Umschalt: Linie gerade)"><svg class="ic" aria-hidden="true"><use href="#i-shapes"/></svg><span>Formen</span></button>
         <button id="btnImgIns" type="button" title="Bild oder Logo einfügen (PNG, JPG) – danach verschieben und skalieren"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span>Bild</span></button>
         <button data-tool="stamp" aria-pressed="false" title="Stempel mit Datum, z. B. „Eingegangen“ oder „Bezahlt“"><svg class="ic" aria-hidden="true"><use href="#i-stamp"/></svg><span>Stempel</span></button>
-        <button data-tool="sign" aria-pressed="false" title="Unterschrift platzieren"><svg class="ic" aria-hidden="true"><use href="#i-signature"/></svg><span>Unterschrift</span></button>
+        <button data-tool="sign" aria-pressed="false" aria-haspopup="true" aria-expanded="false" aria-controls="signMenu" title="Unterschrift platzieren"><svg class="ic" aria-hidden="true"><use href="#i-signature"/></svg><span>Unterschrift</span></button>
         <button data-tool="link" aria-pressed="false" title="Link einfügen: Bereich aufziehen, dann Webadresse, E-Mail oder Seitenzahl eingeben – in der gespeicherten PDF anklickbar"><svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg><span>Link</span></button>
         <button data-tool="field" aria-pressed="false" title="Formularfeld anlegen: Rechteck aufziehen (oder klicken) – wird beim Speichern ein ausfüllbares Feld"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg><span>Formularfeld</span></button>
         <button data-tool="rd" aria-pressed="false" title="Echtes Schwärzen: verdeckter Inhalt wird beim Speichern entfernt"><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg><span>Schwärzen</span></button>

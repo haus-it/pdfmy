@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "USt-IdNr. ی وەرگر",
  "USt-IdNr. des Leistungsempfängers: {0}.": "USt-IdNr. ی وەرگری خزمەتگوزاری: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "USt-IdNr. یان ژمارەی باج (فرۆشیار) نییە",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "USt-IdNr. یان ژمارەی باجی فرۆشیار نییە",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "vendor/cjk نییە",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "فۆرمی پڕکراوە دروست کرا: {0} خانە – ڕاستەوخۆ لەسەر پەڕەکە پڕی بکەرەوە، پاشان پاشەکەوت بکە.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "فۆرم بە {0} خانە ناسرایەوە – ڕاستەوخۆ لەسەر پەڕەکە پڕی بکەرەوە، پاشان پاشەکەوت بکە (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "دوایین خانە لەم پەڕەیەدا.",
- "Vorschlag": "پێشنیار"
+ "Vorschlag": "پێشنیار",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "فایلەکە بە وشەی نهێنی پارێزراو بوو. بەبێ نووسین لە «وشەی نهێنی» بەبێ پاراستن پاشەکەوت دەکرێت.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "ناسنامە پشتڕاست نەکراوەتەوە: بڕوانامەی خۆواژۆکراو – تکایە لەگەڵ واژۆکەر پشکنین بکە.",
+ "Signatur gültig, Identität nicht bestätigt": "واژۆ دروستە، ناسنامە پشتڕاست نەکراوەتەوە",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "ناسێنەر، ژمارەی تۆمار یان ژمارەی باجی بەهای زیادکراوی فرۆشیار نییە",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "ناسێنەری فرۆشیار، ژمارەی تۆمار یان ژمارەی باجی بەهای زیادکراو نییە (بەپێی EN 16931 تەنها ژمارەی باج بەس نییە)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "کات تەنها لەلایەن کۆمپیوتەری واژۆکەرەوە دیاری کراوە – بەبێ مۆری کات پشتڕاست نەکراوەتەوە",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "ژمارەی پسوولە {0} پێشتر لە {1} بەکارهاتووە ({2}). ژمارەی پسوولەکان دەبێت تاک بن – ژمارەیەکی تر هەڵبژێرە یان دووبارە «دروستکردن» دابگرە بۆ دەرکردنەوەی هەمان پسوولە."
 }

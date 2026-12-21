@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "PVN {0} % no {1}: {2}",
  "USt-IdNr.": "PVN maksātāja Nr.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Trūkst PVN maksātāja Nr. vai nodokļu maksātāja numura (pārdevējs)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Trūkst pārdevēja PVN reģistrācijas numura (USt-IdNr.) vai nodokļu numura",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Izveidota aizpildāma veidlapa: {0} lauki – aizpildiet tieši lapā, pēc tam saglabājiet.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Atpazīta veidlapa ar {0} laukiem – aizpildiet tieši lapā, pēc tam saglabājiet (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Pēdējais lauks šajā lapā.",
- "Vorschlag": "Ieteikums"
+ "Vorschlag": "Ieteikums",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Fails bija aizsargāts ar paroli. Bez ieraksta laukā “Parole” tas tiks saglabāts bez aizsardzības.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Identitāte nav apstiprināta: pašparakstīts sertifikāts – lūdzu, pārbaudiet pie parakstītāja.",
+ "Signatur gültig, Identität nicht bestätigt": "Paraksts derīgs, identitāte nav apstiprināta",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Trūkst pārdevēja identifikatora, reģistrācijas numura vai PVN numura",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Trūkst pārdevēja identifikatora, reģistrācijas numura vai PVN numura (tikai nodokļu numurs saskaņā ar EN 16931 nav pietiekams)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Laiku norādījis tikai parakstītāja dators – bez laika zīmoga nav apstiprināts",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Rēķina numurs {0} jau tika piešķirts {1} ({2}). Rēķinu numuriem jābūt unikāliem – izvēlieties citu numuru vai vēlreiz noklikšķiniet uz “Izveidot”, lai izrakstītu to pašu rēķinu atkārtoti."
 }

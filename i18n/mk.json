@@ -4843,7 +4843,6 @@
  "USt-IdNr. des Empfängers": "ДДВ идентификациски број на примачот",
  "USt-IdNr. des Leistungsempfängers: {0}.": "ДДВ идентификациски број на примачот на услугата: {0}.",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Недостасува ДДВ-број или даночен број (продавач)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Недостасува ДДВ-број (USt-IdNr.) или даночен број на продавачот",
  "vendor/": "vendor/",
  "vendor/cjk fehlt": "недостасува vendor/cjk",
  "vendor/tesseract/core": "vendor/tesseract/core",
@@ -5421,5 +5420,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Создаден е пополнлив формулар: {0} полиња – пополнете директно на страницата, потоа зачувајте.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Препознаен е формулар со {0} полиња – пополнете директно на страницата, потоа зачувајте (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Последно поле на оваа страница.",
- "Vorschlag": "Предлог"
+ "Vorschlag": "Предлог",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Датотеката беше заштитена со лозинка. Без внес во „Лозинка“ ќе биде зачувана без заштита.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Идентитетот не е потврден: самопотпишан сертификат – проверете кај потписникот.",
+ "Signatur gültig, Identität nicht bestätigt": "Потписот е важечки, идентитетот не е потврден",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Недостасува идентификатор, регистарски број или ДДВ број на продавачот",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Недостасува идентификатор на продавачот, регистарски број или ДДВ број (само даночниот број не е доволен според EN 16931)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Времето е наведено само од компјутерот на потписникот – без временски печат не е потврдено",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Бројот на фактурата {0} веќе е доделен на {1} ({2}). Броевите на фактурите мора да бидат единствени – изберете друг број или повторно кликнете „Креирај“ за повторно издавање на истата фактура."
 }

@@ -1787,7 +1787,6 @@
  "USt {0} % auf {1}: {2}": "DPH {0} % z {1}: {2}",
  "USt-IdNr.": "DIČ (VAT)",
  "USt-IdNr. oder Steuernummer (Verkäufer) fehlt": "Chybí DIČ (VAT) nebo daňové číslo (prodávajícího)",
- "USt-IdNr. oder Steuernummer des Verkäufers fehlt": "Chybí DIČ k DPH (USt-IdNr.) nebo daňové číslo prodávajícího",
  "vendor/": "vendor/",
  "vendor/tesseract/core": "vendor/tesseract/core",
  "vendor/tesseract/lang": "vendor/tesseract/lang",
@@ -5502,5 +5501,12 @@
  "Ausfüllbares Formular erstellt: {0} Felder – direkt auf der Seite ausfüllen, dann speichern.": "Vyplnitelný formulář vytvořen: {0} polí – vyplňte přímo na stránce, pak uložte.",
  "Formular mit {0} Feldern erkannt – direkt auf der Seite ausfüllen (Tab = nächstes Feld), dann speichern.": "Rozpoznán formulář s {0} poli – vyplňte přímo na stránce, pak uložte (Tab ⇥).",
  "Letztes Feld auf dieser Seite.": "Poslední pole na této stránce.",
- "Vorschlag": "Návrh"
+ "Vorschlag": "Návrh",
+ "Die Datei war mit einem Passwort geschützt. Ohne Eintrag bei „Passwort“ wird sie ungeschützt gespeichert.": "Soubor byl chráněn heslem. Bez zadání v poli „Heslo“ bude uložen bez ochrany.",
+ "Identität nicht bestätigt: selbst ausgestelltes Zertifikat – bitte beim Unterzeichner nachfragen.": "Totožnost nepotvrzena: certifikát podepsaný sám sebou – ověřte u podepisujícího.",
+ "Signatur gültig, Identität nicht bestätigt": "Podpis platný, totožnost nepotvrzena",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. des Verkäufers fehlt": "Chybí identifikátor, registrační číslo nebo DIČ prodávajícího",
+ "Verkäuferkennung, Registernummer oder USt-IdNr. fehlt (die Steuernummer allein genügt nach EN 16931 nicht)": "Chybí identifikátor prodávajícího, registrační číslo nebo DIČ (samotné daňové číslo podle EN 16931 nestačí)",
+ "Zeitpunkt nur vom Rechner des Unterzeichners angegeben – ohne Zeitstempel nicht bestätigt": "Čas uvedl jen počítač podepisujícího – bez časového razítka nepotvrzen",
+ "Die Rechnungsnummer {0} wurde bereits am {1} vergeben ({2}). Rechnungsnummern müssen einmalig sein – bitte eine andere Nummer wählen oder noch einmal „Erstellen“, um dieselbe Rechnung neu auszugeben.": "Číslo faktury {0} už bylo přiděleno {1} ({2}). Čísla faktur musí být jedinečná – zvolte jiné číslo, nebo znovu klikněte na „Vytvořit“ a vystavte stejnou fakturu znovu."
 }
