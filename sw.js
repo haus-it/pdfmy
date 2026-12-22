@@ -6,7 +6,7 @@
    Updates laden nur geänderte Dateien (Update-Strategie, KONZEPT.md): Der Offline-Speicher bleibt über Versionen bestehen; beim
    Installieren wird jede gespeicherte Datei mit ihrer Prüfsumme in pruefsummen.json verglichen und nur bei Abweichung neu geladen.
    Bei 100.000 Nutzern spart das je Veröffentlichung Terabytes (vorher: alle ~18 MB je Gerät bei jeder neuen VERSION). */
-const VERSION = 'app-v411';
+const VERSION = 'app-v412';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'js/app.js', 'js/config.js', 'js/i18n.js', 'js/bea.js', 'js/letter.js', 'js/fristen.js', 'js/formdaten.js', 'js/kommentare.js', 'js/schwaerzen.js', 'js/qrstempel.js', 'js/qr.js', 'js/patchcode.js', 'js/formdetect.js', 'js/formcalc.js', 'js/formprofile.js', 'js/reflow.js', 'js/pdfbild.js', 'js/fragen.js', 'js/zuwendung.js', 'js/vereinsvorlagen.js', 'js/kassenbericht.js', 'js/sepalastschrift.js', 'js/versammlung.js', 'js/beitrag.js', 'js/bewerbung.js', 'js/land.js', 'js/qrrechnung.js','js/preflight.js', 'js/hotfolder.js', 'js/a11ycheck.js', 'js/bank.js', 'js/pdfsign.js', 'js/pdfcrypt.js', 'js/sigreq.js', 'js/sigqr.js', 'js/pdfinc.js', 'js/layout.js', 'js/textpdf.js', 'js/glyphless.js', 'js/office.js', 'js/pdfacheck.js', 'js/pptx.js', 'js/slides.js', 'js/pdfverify.js', 'js/docdetect.js', 'js/imaging.js', 'js/compactw.js', 'js/scanw.js', 'js/camera.js', 'js/camw.js', 'js/scanplus.js', 'js/ansicht.js', 'js/tools.js', 'js/journal.js', 'js/einvoice.js', 'js/einvoice-out.js', 'js/email.js', 'js/pro.js', 'js/laden.js',
   'icons/mentor-192.png', 'icons/mentor-512.png', 'icons/mentor-group.png', 'icons/app-192.png', 'icons/badge-96.png'];
 const VENDOR = ['vendor/pdf-lib.min.js', 'vendor/fontkit.umd.min.js', 'vendor/pdfjs/loader.js', 'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/pdfjs/wasm/openjpeg.wasm', 'vendor/pdfjs/wasm/jbig2.wasm', 'vendor/pdfjs/wasm/qcms_bg.wasm',
@@ -45,7 +45,7 @@ async function fetchRetry(f, tries = 3, want = null) {
 const EXTRA = ['vendor/libheif/libheif.js', 'vendor/libheif/libheif.wasm', 'vendor/forge.min.js',
   'vendor/fonts/bricolage-grotesque-latin-standard-normal.woff2', 'vendor/fonts/instrument-sans-latin-wght-normal.woff2', 'vendor/fonts/ibm-plex-mono-latin-400-normal.woff2', 'vendor/fonts/ibm-plex-mono-latin-500-normal.woff2',
   ...['allura', 'caveat', 'dancing-script', 'great-vibes', 'homemade-apple'].map(n => `vendor/fonts/sign/${n}.woff2`),
-  'hilfe.html'];   // Hilfe auch offline, ohne vorher besucht worden zu sein (app-v388); die Sprachfassung kommt über d.ui dazu
+  'hilfe.html', 'einbetten.html'];   // einbetten.html: Teams/Portale auch offline (U29); Hilfe auch offline, ohne vorher besucht worden zu sein (app-v388); die Sprachfassung kommt über d.ui dazu
 const HEAVY = [...['Sans-Oblique', 'Sans-BoldOblique', 'SansMono', 'Serif-Bold', 'Serif-Italic', 'Serif-BoldItalic'].map(n => `vendor/dejavu/DejaVu${n}.ttf`),
   ...['Caladea', 'LiberationMono', 'LiberationSans', 'LiberationSerif', 'PDFMySansC'].flatMap(f => ['Regular', 'Bold', 'Italic', 'BoldItalic'].map(s => `vendor/fonts/metric/${f}-${s}.ttf`))];
 // Offline-Stand prüfen und fehlende Dateien nachladen: { want: [...], load: true|false } → { missing: [...], total }

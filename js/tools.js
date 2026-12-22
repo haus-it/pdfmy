@@ -200,15 +200,26 @@
     const page = t => Array.isArray(t) ? plain(t)
       : t && typeof t === 'object' && t.blocks ? (R ? rich(t) : plain(t.blocks))
       : String(t || '').replace(/\r/g, '').split('\n').map(l => para(l)).join('');
-    const body = pages.map((t, i) => (i ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') + page(t)).join('');
-    // Seitenformat und Ränder der ersten Seite mit Formatierung (sonst A4 mit üblichen Rändern); Ränder 0,5–3,5 cm
-    const first = pages.find(p => p && p.blocks && p.size), tw = v => Math.round(v * 20);
-    let sect = '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/>';
-    if (first && R) {
-      const [W, H] = first.size, ws = first.blocks.flatMap(b => b.ws || (b.cws ? b.cws.flat(2) : [])), cl = v => Math.min(1984, Math.max(283, v));
+    /* Seitenformat und Ränder je Seite (K28, app-v412): vorher galt das Format der ersten Seite für alles – ein A4-Brief mit einer
+       Anlage im Querformat oder in A3 wurde in Word ganz A4 hoch. Wechselt das Format, beginnt ein neuer Abschnitt (Abschnittswechsel
+       „Nächste Seite“) mit eigener Größe, Ausrichtung und Rändern aus dem äußersten Text dieser Seite; Ränder 0,5–3,5 cm.
+       Seiten ohne Formatierung übernehmen das Format der Seite davor (sonst A4 mit üblichen Rändern). */
+    const tw = v => Math.round(v * 20), cl = v => Math.min(1984, Math.max(283, v));
+    const DEF = '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/>';
+    const sectOf = pg => {
+      if (!(pg && pg.blocks && pg.size && R)) return null;
+      const [W, H] = pg.size, ws = pg.blocks.flatMap(b => b.ws || (b.cws ? b.cws.flat(2) : []));
       const m = ws.length ? { l: cl(tw(Math.min(...ws.map(w => w.x)) * W)), r: cl(tw((1 - Math.max(...ws.map(w => w.x + w.w))) * W)), t: cl(tw(Math.min(...ws.map(w => w.y)) * H)), b: cl(tw((1 - Math.max(...ws.map(w => w.y + w.h))) * H)) } : { l: 1418, r: 1134, t: 1134, b: 1134 };
-      sect = `<w:pgSz w:w="${tw(W)}" w:h="${tw(H)}"${W > H ? ' w:orient="landscape"' : ''}/><w:pgMar w:top="${m.t}" w:right="${m.r}" w:bottom="${m.b}" w:left="${m.l}" w:header="709" w:footer="709" w:gutter="0"/>`;
-    }
+      return { key: `${tw(W)}x${tw(H)}`, xml: `<w:pgSz w:w="${tw(W)}" w:h="${tw(H)}"${W > H ? ' w:orient="landscape"' : ''}/><w:pgMar w:top="${m.t}" w:right="${m.r}" w:bottom="${m.b}" w:left="${m.l}" w:header="709" w:footer="709" w:gutter="0"/>` };
+    };
+    let cur = sectOf(pages.find(p => sectOf(p))) || { key: 'A4', xml: DEF }, body = '';
+    pages.forEach((t, i) => {
+      const s = sectOf(t) || cur;
+      if (i) body += s.key !== cur.key ? `<w:p><w:pPr><w:sectPr>${cur.xml}</w:sectPr></w:pPr></w:p>` : '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      if (s.key !== cur.key || !i) cur = s;
+      body += page(t);
+    });
+    const sect = cur.xml;
     const sty = (id, name, extra) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Standard"/><w:next w:val="Standard"/><w:qFormat/>${extra}</w:style>`;
     const border = k => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="auto"/>`;
     const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +

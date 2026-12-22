@@ -75,6 +75,8 @@ Die Nutzung von [www.pdfmy.de](https://www.pdfmy.de) selbst bleibt für alle kos
 - YouTube: [Kanal](https://www.youtube.com/@haus-it)
 - Facebook: [hausit24](https://www.facebook.com/hausit24)
 
+🇬🇪 **Georgische Fassung: [www.pdfmy.ge](https://www.pdfmy.ge)** (Lizenz PDFMy-L-2026-002, siehe [LIZENZEN.md](LIZENZEN.md))
+
 ---
 
 *English: PDFMy is a free, privacy-first PDF and mail-inbox tool that runs entirely in the browser (no upload, no account). Contributions are very welcome – see [CONTRIBUTING.md](CONTRIBUTING.md). Copyright © 2026 Mentor GmbH. **The source code is licensed for non-commercial use only** (PolyForm Noncommercial 1.0.0); commercial use requires a written license from Mentor GmbH. The Mentor GmbH / Haus iT banner and the "powered by Mentor Group" notice must remain visible, and any use of the code must credit "Based on PDFMy – www.pdfmy.de" with a link. Using www.pdfmy.de itself stays free for everyone.*

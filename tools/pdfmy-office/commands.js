@@ -14,7 +14,9 @@ async function readDocument() {
 function openInPdfmy(event) {
   let done = false;
   const finish = () => { if (!done) { done = true; event.completed(); } };
-  PdfmyOffice.open({ get: readDocument, onError: t => console.warn('PDFMy:', t), onClosed: finish });
+  let err = '';
+  // U30: Fehler nicht nur in die Konsole – nach dem Schließen ein kleines Fenster mit der Meldung (außer „schon geöffnet“)
+  PdfmyOffice.open({ get: readDocument, onError: t => { err = t; }, onClosed: () => (err && !/schon geöffnet/.test(err) ? PdfmyOffice.showError(err, finish) : finish()) });
 }
 self.openInPdfmy = openInPdfmy;   // ältere Office-Fassungen rufen die Funktion über ihren Namen
 Office.onReady(() => { if (Office.actions?.associate) Office.actions.associate('openInPdfmy', openInPdfmy); });

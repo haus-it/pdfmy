@@ -50,5 +50,12 @@
       dlg.addEventHandler(Office.EventType.DialogEventReceived, () => onClosed());   // Fenster geschlossen
     });
   }
-  root.PdfmyOffice = { open, documentFile, docName };
+  // U30: Funktionsbefehle (Word/Excel/PowerPoint) haben keine eigene Oberfläche – Fehler in einem kleinen Fenster zeigen
+  function showError(text, done = () => {}) {
+    Office.context.ui.displayDialogAsync(base + 'open.html?fehler=' + encodeURIComponent(text), { height: 30, width: 40, promptBeforeOpen: false }, r => {
+      if (r.status !== Office.AsyncResultStatus.Succeeded) return done();
+      r.value.addEventHandler(Office.EventType.DialogEventReceived, () => done());
+    });
+  }
+  root.PdfmyOffice = { open, documentFile, docName, showError };
 })(self);

@@ -237,7 +237,7 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 |---|---|---|
 | K26 | PDF-Seiten mit /Rotate 90: keine Wortpositionen für Word/Excel | ⏳ |
 | K27 | PDF→Word: harter Umbruch je Seite, Absätze geteilt | ⏳ |
-| K28 | PDF→Word: Seitenformat nur von Seite 1 | ⏳ |
+| K28 | PDF→Word: Seitenformat nur von Seite 1 | ✅ v412 |
 | K29 | PDF→Word: Zeilen- und Absatzabstand fest | ⏳ |
 | K30 | PDF→Word: nur fünf Schriftfamilien | ⏳ |
 | K31 | PDF→Word: Farbe, Unterstreichung, Hoch-/Tiefstellung | ⏳ |
@@ -265,12 +265,12 @@ CHANGELOG und KONZEPT.md Abschnitt 4. Dazu die offenen Punkte der ersten Runde. 
 
 | Nr. | Lücke | Status |
 |---|---|---|
-| U26 | Outlook-Add-in: Skriptfehler, wenn Outlook keinen Anhang weitergibt | ⏳ |
-| U27 | Outlook-Add-in und Übergabe: .doc/.xls/.ppt/.msg u. a. fehlen, .ppt als „PDF“ behandelt | ⏳ |
-| U28 | Office-Dialog wartet ohne Zeitgrenze auf PDFMy | ⏳ |
-| U29 | Offline: einbetten.html fehlt im Offline-Vorrat | ⏳ |
-| U30 | „In PDFMy öffnen“ in Word/Excel/PowerPoint zeigt Fehler nicht an | ⏳ |
-| U31 | Outlook-Aufgabenbereich: Knöpfe ohne Dateinamen für Screenreader | ⏳ |
+| U26 | Outlook-Add-in: Skriptfehler, wenn Outlook keinen Anhang weitergibt | ✅ v412 |
+| U27 | Outlook-Add-in und Übergabe: .doc/.xls/.ppt/.msg u. a. fehlen, .ppt als „PDF“ behandelt | ✅ v412 |
+| U28 | Office-Dialog wartet ohne Zeitgrenze auf PDFMy | ✅ v412 |
+| U29 | Offline: einbetten.html fehlt im Offline-Vorrat | ✅ v412 |
+| U30 | „In PDFMy öffnen“ in Word/Excel/PowerPoint zeigt Fehler nicht an | ✅ v412 |
+| U31 | Outlook-Aufgabenbereich: Knöpfe ohne Dateinamen für Screenreader | ✅ v412 |
 | U32 | pdfmy Scan: Outlook-Anhang über Pfad statt Kennwort-Weg (Meldung 2026-0027) | ⏳ |
 | U33 | pdfmy Scan: Notweg /attachment nur für PDF und Bilder | ⏳ |
 | U34 | Nicht lesbare übergebene Datei: Ursache nur in der Statuszeile | ✅ v409 |

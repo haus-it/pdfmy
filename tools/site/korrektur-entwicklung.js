@@ -18,7 +18,7 @@
 
   // Vorlage für KI-Assistenten: Überschrift „## Feld“ je Formularfeld; ausgefüllt wieder einfügen → Formular wird gefüllt
   const FELDER = [
-    ['Titel', '#kTitel'], ['Art (bug | idea | text | code)', 'art'], ['Fassung (pdfmy.de | andere | entwicklung)', '#kPartner'],
+    ['Titel', '#kTitel'], ['Art (bug | idea | text | code)', 'art'], ['Fassung (pdfmy.ge | pdfmy.de | andere | entwicklung)', '#kPartner'],
     ['Name oder Kennung', '#kName'], ['Betroffen (Seite, Funktion oder Datei)', '#kBereich'], ['Version', '#kVersion'],
     ['Gerät, System und Browser', '#kGeraet'], ['Sprache der Oberfläche', '#kSprache'],
     ['Schritte zum Nachstellen', '#kSchritte'], ['Was passiert', '#kIst'], ['Was sollte passieren', '#kSoll'],

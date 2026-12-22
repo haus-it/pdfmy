@@ -5,7 +5,7 @@
 'use strict';
 const T = s => (self.I18N ? I18N.t(s) : s);
 const $ = s => document.querySelector(s);
-const OPENABLE = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx|xlsx|pptx|odt|ods|odp|rtf|txt|csv|md|xml|eml|xps)$/i;
+const OPENABLE = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|heif|psd|docx|doc|xlsx|xlsm|xls|pptx|ppsx|potx|ppt|pps|pot|odt|ods|odp|epub|rtf|txt|csv|md|html?|mhtml?|xml|eml|msg|xps|oxps|zip)$/i;   // wie „Öffnen“ in PDFMy (U27)
 const say = (s, err) => { $('#msg').textContent = T(s); $('#msg').classList.toggle('err', !!err); };
 let compose = false;
 
@@ -16,7 +16,9 @@ async function attachments() {
   return list.filter(a => a.attachmentType === 'file' && !a.isInline && OPENABLE.test(a.name || ''));
 }
 async function content(a) {
-  const item = Office.context.mailbox.item, c = await call(item.getAttachmentContentAsync.bind(item), a.id);
+  const item = Office.context.mailbox.item;
+  if (typeof item.getAttachmentContentAsync !== 'function') throw new Error(T('Diese Outlook-Fassung gibt Anhänge nicht an Add-ins weiter. Bitte den Anhang öffnen und über „Teilen“ an PDFMy senden.'));   // U26
+  const c = await call(item.getAttachmentContentAsync.bind(item), a.id);
   if (c.format !== Office.MailboxEnums.AttachmentContentFormat.Base64) throw new Error('Dieser Anhang ist keine Datei.');
   return { name: a.name, b64: c.content };
 }
@@ -71,6 +73,7 @@ async function render() {
   for (const a of list) {
     const li = document.createElement('li'), b = document.createElement('button');
     b.textContent = compose && /\.pdf$/i.test(a.name) ? T('Bearbeiten') : T('In PDFMy öffnen');
+    b.type = 'button'; b.setAttribute('aria-label', `${b.textContent}: ${a.name}`);   // U31: welcher Anhang – auch für Screenreader
     b.onclick = () => openOne(a);
     const n = document.createElement('span'); n.className = 'name'; n.textContent = a.name; n.title = a.name;
     li.append(n, b); ul.append(li);

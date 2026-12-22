@@ -5,7 +5,7 @@
 'use strict';
 const T = (s) => (self.I18N ? I18N.t(s) : s);
 const frame = document.getElementById('app'), wait = document.getElementById('wait'), waitText = document.getElementById('waitText');
-let appReady = null, mode = '';
+let appReady = null, ready = false, mode = '';
 const say = s => { waitText.textContent = T(s); };
 
 // PDFMy im Rahmen laden und auf „bereit“ warten (Ping, bis die App antwortet)
@@ -16,7 +16,9 @@ function loadApp() {
     const onMsg = e => { if (e.source === frame.contentWindow && e.origin === location.origin && e.data?.type === 'pdfmy:ready') { removeEventListener('message', onMsg); clearInterval(ping); res(); } };
     addEventListener('message', onMsg);
     const ping = setInterval(() => { try { frame.contentWindow.postMessage({ type: 'pdfmy:ping' }, location.origin); } catch { /* lädt noch */ } }, 300);
-  });
+    // U28: nicht endlos warten – nach 30 s ohne Antwort einen Hinweis zeigen (Laden läuft weiter)
+    setTimeout(() => { if (!ready) { wait.hidden = false; say('PDFMy antwortet nicht. Bitte die Internetverbindung prüfen, das Fenster schließen und erneut versuchen.'); } }, 30000);
+  }).then(() => { ready = true; });
   return appReady;
 }
 // Nachrichten von PDFMy: fertiges PDF zurück an Outlook
@@ -28,6 +30,9 @@ addEventListener('message', e => {
 });
 
 Office.onReady(() => {
+  // U30: Fehlerfenster aus dem Befehl „In PDFMy öffnen“ (launcher.js showError)
+  const fehler = new URLSearchParams(location.search).get('fehler');
+  if (fehler) { say(fehler); waitText.setAttribute('role', 'alert'); document.body.classList.add('fehler'); return; }
   const receive = PdfmyTransfer.receiver(async f => {
     mode = f.mode || '';
     await loadApp();

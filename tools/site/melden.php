@@ -28,7 +28,7 @@ header('Referrer-Policy: no-referrer');
 
 /* Partner mit eigener Fassung (Lizenzverzeichnis LIZENZEN.md) dürfen Meldungen direkt hierher schicken – GF 13.12.2026.
    Nur Melden und Stand abfragen; die Betreiber-Funktionen bleiben ohne CORS (eigener Kopf X-Melde-Key, nicht freigegeben). */
-const PARTNER = [];   // Partnerfassungen, die Meldungen direkt senden dürfen (beendet 19.12.2026)
+const PARTNER = ['https://pdfmy.ge' => 'pdfmy.ge', 'https://www.pdfmy.ge' => 'pdfmy.ge'];   // Partnerfassungen, die Meldungen direkt senden dürfen (pdfmy.ge wieder seit 22.12.2026)
 $herkunft = '';
 $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
 if (isset(PARTNER[$origin]) && !isset($_GET['admin'])) {

@@ -11,7 +11,7 @@ test('Schalter ist gesetzt und gilt nur auf pdfmy.de', () => {
   const pro = R('js/pro.js'), m = pro.match(/const NUR_DIREKT = (.+);/);
   assert.ok(m, 'NUR_DIREKT fehlt');
   const nur = (host, flag = true) => new Function('APP', 'location', `return ${m[1]};`)({ meldenNurDirekt: flag }, { hostname: host });
-  assert.equal(nur('pdfmy.de'), true); assert.equal(nur('www.pdfmy.de'), true); assert.equal(nur('pdfmy.ge'), false, 'Partnerschaft beendet 19.12.2026');
+  assert.equal(nur('pdfmy.de'), true); assert.equal(nur('www.pdfmy.de'), true); assert.equal(nur('pdfmy.ge'), false, 'Partnerfassung mit eigener Gestaltung und eigenem Meldefenster');
   assert.equal(nur('pdf.firma.example'), false, 'eigener Server behält den Weg per E-Mail');
   assert.equal(nur('pdfmy.de.example.com'), false); assert.equal(nur('pdfmy.de', false), false);
 });

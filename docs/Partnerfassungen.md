@@ -1,6 +1,8 @@
 # Partnerfassungen: Updates übergeben, ohne die Gestaltung zu beschädigen
 
-Stand 19.12.2026 · Entscheidung GF 14.12.2026 · derzeit keine aktive Partnerfassung (Vorlage für künftige Partner)
+Stand 22.12.2026 · Entscheidung GF 14.12.2026 · aktive Partnerfassung: pdfmy.ge (wieder eingerichtet 22.12.2026, GF)
+
+> **22.12.2026 (GF):** Die Partnerschaft mit pdfmy.ge ist wieder eingerichtet: Lizenzeintrag PDFMy-L-2026-002 und README-Hinweis, Meldeweg (melden.php, Korrekturseite), Updates über den Partnerweg und die Freigabe in pdfmy Scan (Windows 1.27.0, Mac/Linux 1.17.0). Namen und Firmenangaben des Betreibers bleiben wegen des Löschwunschs vom 19.12.2026 draußen, bis er einer Nennung zustimmt.
 
 ## 1. Ziel
 

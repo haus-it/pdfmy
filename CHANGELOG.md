@@ -2,6 +2,16 @@
 
 Versionen von **pdfmy Scan** folgen der Semantischen Versionierung. Die Web-Anwendung **PDFMy** trägt einen Build-Stand (Zeitstempel bzw. `app-vNN`). Jede Veröffentlichung ist zusätzlich in `docs/RELEASES.md` protokolliert.
 
+## 2026-12-22
+
+### pdfmy.ge wieder Partner, 7 Lücken geschlossen – app-v412 (GF 22.12.2026)
+
+- **pdfmy.ge wieder eingerichtet (GF 22.12.2026):** Lizenz PDFMy-L-2026-002 und Hinweis im README, Meldeweg (pdfmy.ge darf Meldungen direkt senden, Korrekturseite mit „pdfmy.ge“), Updates über den Partnerweg und die Freigabe in **pdfmy Scan 1.27.0** (Windows) und **1.17.0** (Mac/Linux), Start mit 10 %. Namen und Firmenangaben des Betreibers bleiben wegen des Löschwunschs vom 19.12.2026 draußen.
+- **PDF → Word mit gemischten Seitenformaten:** Jede Seite behält im Word-Dokument ihr Format und ihre Ausrichtung (eigener Abschnitt), etwa ein A4-Brief mit einer Anlage im Querformat oder in A3. Bisher galt das Format der ersten Seite für alles (K28).
+- **Outlook-Add-in:** Öffnet jetzt alle Anhänge, die PDFMy kann, auch .doc, .xls, .xlsm, .ppt, .msg, .epub, .zip und HTML (U27). Eine Outlook-Fassung, die Anhänge nicht weitergibt, zeigt eine verständliche Meldung statt eines Skriptfehlers (U26). Die Knöpfe nennen für Screenreader den Dateinamen (U31).
+- **Word, Excel, PowerPoint:** „In PDFMy öffnen“ zeigt Fehler in einem kleinen Fenster statt nur in der Konsole (U30). Antwortet PDFMy nach 30 Sekunden nicht, erscheint ein Hinweis statt endlosen Wartens (U28).
+- **Offline:** Die Einbettungsseite (Teams, Portale) liegt jetzt im Offline-Vorrat (U29).
+
 ## 2026-12-21
 
 ### Erkannten Text prüfen – app-v411 (GF 21.12.2026)
